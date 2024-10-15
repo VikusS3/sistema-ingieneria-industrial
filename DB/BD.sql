@@ -22,6 +22,7 @@ CREATE TABLE `docentes` (
   `nombres` varchar(100) NOT NULL,
   `apellidos` varchar(100) NOT NULL,
   `biografia` text,
+  `grado_academico` varchar(100),
   `dni` varchar(15) NOT NULL,
   `celular` varchar(15),
   `correo` varchar(100) NOT NULL,
@@ -43,6 +44,7 @@ CREATE TABLE `horarios` (
   `id_aula` int NOT NULL,
   `id_semestre` int NOT NULL,
   `dia_semana` enum(Lunes,Martes,Miércoles,Jueves,Viernes,Sábado,Domingo) NOT NULL,
+  `modalidad` enum(presencial,virtual) DEFAULT 'presencial',
   `hora_inicio` time NOT NULL,
   `hora_fin` time NOT NULL,
   `estado` enum(pendiente,en_curso,finalizado) DEFAULT 'pendiente'
