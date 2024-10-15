@@ -5,10 +5,22 @@ CREATE TABLE `programas` (
   `descripcion` text
 );
 
+CREATE TABLE `delegados` (
+  `id_delegado` int PRIMARY KEY AUTO_INCREMENT,
+  `nombres` varchar(100) NOT NULL,
+  `dni` varchar(15) NOT NULL,
+  `celular` varchar(15),
+  `correo` varchar(100) NOT NULL,
+)
+
 CREATE TABLE `cursos` (
   `id_curso` int PRIMARY KEY AUTO_INCREMENT,
   `nombre_curso` varchar(100) NOT NULL,
-  `id_programa` int NOT NULL
+  `ciclo` int NOT NULL,
+  `seccion` varchar(10) NOT NULL,
+  `creditaje` int NOT NULL,
+  `id_programa` int NOT NULL,
+  `id_delegado` int NOT NULL,
 );
 
 CREATE TABLE `aulas` (
@@ -59,3 +71,5 @@ ALTER TABLE `horarios` ADD FOREIGN KEY (`id_curso`) REFERENCES `cursos` (`id_cur
 ALTER TABLE `horarios` ADD FOREIGN KEY (`id_aula`) REFERENCES `aulas` (`id_aula`);
 
 ALTER TABLE `horarios` ADD FOREIGN KEY (`id_semestre`) REFERENCES `semestres` (`id_semestre`);
+
+ALTER TABLE `cursos` ADD FOREIGN KEY (`id_delegado`) REFERENCES `delegados` (`id_delegado`);
