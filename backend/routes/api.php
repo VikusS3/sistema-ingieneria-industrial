@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DelegadoController;
 use App\Http\Controllers\ProgramaController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -10,3 +11,4 @@ Route::get('/user', function (Request $request) {
 
 
 Route::apiResource('programas', ProgramaController::class);
+Route::apiResource('delegados', DelegadoController::class);
