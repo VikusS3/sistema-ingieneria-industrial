@@ -21,7 +21,18 @@ class DelegadoController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validateData = $request->validate([
+            'nombre' => 'required|max:100',
+            'dni' => 'required|max:9',
+            'telefono' => 'required|max:10',
+            'email' => 'required|max:100'
+        ]);
+
+        $delegado = Delegado::create($validateData);
+        if (!$delegado) {
+            return response()->json('Error al crear el delegado', 500);
+        }
+        return response()->json($delegado, 201);
     }
 
     /**
@@ -29,7 +40,11 @@ class DelegadoController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $delegado = Delegado::find($id);
+        if (!$delegado) {
+            return response()->json('Delegado no encontrado', 404);
+        }
+        return response()->json($delegado);
     }
 
     /**
@@ -37,7 +52,21 @@ class DelegadoController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $delegado = Delegado::find($id);
+
+        if (!$delegado) {
+            return response()->json('Delegado no encontrado', 404);
+        }
+
+        $validateData = $request->validate([
+            'nombre' => 'required|max:100',
+            'dni' => 'required|max:9',
+            'telefono' => 'required|max:10',
+            'email' => 'required|max:100'
+        ]);
+
+        $delegado->update($validateData);
+        return response()->json($delegado);
     }
 
     /**
@@ -45,6 +74,11 @@ class DelegadoController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $delegado = Delegado::find($id);
+        if (!$delegado) {
+            return response()->json('Delegado no encontrado', 404);
+        }
+        $delegado->delete();
+        return response()->json('Delegado eliminado');
     }
 }

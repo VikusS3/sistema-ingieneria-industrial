@@ -28,6 +28,9 @@ class ProgramaController extends Controller
         ]);
 
         $programa = Programa::create($validateData);
+        if (!$programa) {
+            return response()->json('Error al crear el programa', 500);
+        }
         return response()->json($programa, 201);
     }
 
@@ -37,6 +40,9 @@ class ProgramaController extends Controller
     public function show(string $id)
     {
         $programa = Programa::find($id);
+        if (!$programa) {
+            return response()->json('Programa no encontrado', 404);
+        }
         return response()->json($programa);
     }
 
