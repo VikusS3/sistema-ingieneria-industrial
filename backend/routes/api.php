@@ -11,7 +11,6 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-
 Route::apiResource('programas', ProgramaController::class);
 Route::apiResource('delegados', DelegadoController::class);
-Route::resource('docentes', DocenteController::class);
+Route::apiResource('docentes', DocenteController::class);

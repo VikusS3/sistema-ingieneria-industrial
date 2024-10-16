@@ -34,11 +34,11 @@ class DocenteController extends Controller
             'estado' => 'required|boolean',
         ]);
 
-        $docentes = Docente::create($validateDate);
-        if (!$docentes) {
+        $docente = Docente::create($validateDate);
+        if (!$docente) {
             return response()->json('Error al crear el docente', 500);
         }
-        return response()->json($docentes, 201);
+        return response()->json($docente, 201);
     }
 
     /**
@@ -46,11 +46,11 @@ class DocenteController extends Controller
      */
     public function show(string $id)
     {
-        $docentes = Docente::find($id);
-        if (!$docentes) {
+        $docente = Docente::find($id);
+        if (!$docente) {
             return response()->json('Docente no encontrado', 404);
         }
-        return response()->json($docentes);
+        return response()->json($docente);
     }
 
     /**
@@ -58,7 +58,27 @@ class DocenteController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $docente = Docente::find($id);
+
+        if (!$docente) {
+            return response()->json('Docente no encontrado', 404);
+        }
+
+        $validateDate = $request->validate([
+            'nombre' => 'required|max:100',
+            'apellido' => 'required|max:100',
+            'email' => 'required|max:255',
+            'biografia' => 'required',
+            'grado_academico' => 'required|max:20',
+            'dni' => 'required|max:11',
+            'telefono' => 'required|max:10',
+            'cumpleanios' => 'required|date',
+            'estado' => 'required|boolean',
+        ]);
+
+        $docente->update($validateDate);
+
+        return response()->json($docente);
     }
 
     /**
