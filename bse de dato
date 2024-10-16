@@ -1,0 +1,73 @@
+Table programas {
+  id_programa int [pk, increment] // Primary Key, Auto Increment
+  codigo varchar(10) [not null]
+  nombre_programa varchar(100) [not null]
+  descripcion text
+}
+
+Table delegados {
+  id_delegado int [pk, increment]
+  nombres varchar(100) [not null]
+  dni varchar(15) [not null]
+  celular varchar(15) [not null]
+  correo varchar(255) [not null]
+}
+
+Table cursos {
+  id_curso int [pk, increment]
+  nombre_curso varchar(100) [not null]
+  ciclo int [not null]
+  seccion varchar(2) [not null]
+  creditaje int [not null]
+  dias enum('Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo') [not null]
+  id_programa int [not null, ref: > programas.id_programa]
+  id_delegado int [not null, ref: > delegados.id_delegado]
+}
+
+Table silabus {
+  id_silabus int [pk, increment]
+  id_docente int [not null, ref: > docentes.id_docente]
+  id_programa int [not null, ref: > programas.id_programa]
+  id_curso int [not null, ref: > cursos.id_curso]
+  id_semestre int [not null, ref: > semestres.id_semestre]
+  entregado bool [default: false]
+}
+
+Table aulas {
+  id_aula int [pk, increment]
+  nombre_aula varchar(50) [not null]
+  capacidad int
+}
+
+Table docentes {
+  id_docente int [pk, increment]
+  nombres varchar(100) [not null]
+  apellidos varchar(100) [not null]
+  biografia text
+  grado_academico varchar(100) [not null]
+  dni varchar(15) [not null]
+  celular varchar(15)
+  correo varchar(100) [not null]
+  cumpleaños date
+  estado enum(activo,inactivo)  [default: 'activo']
+}
+
+Table semestres {
+  id_semestre int [pk, increment]
+  semestre varchar(10) [not null]
+  inicio_semestre date [not null]
+  fin_semestre date [not null]
+}
+
+Table horarios {
+  id_horario int [pk, increment]
+  id_docente int [not null, ref: > docentes.id_docente]
+  id_curso int [not null, ref: > cursos.id_curso]
+  id_aula int [not null, ref: > aulas.id_aula]
+  id_semestre int [not null, ref: > semestres.id_semestre]
+  dia_semana enum('Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo') [not null]
+  modalidad enum('presencial', 'virtual') [default: 'presencial']
+  hora_inicio time [not null]
+  hora_fin time [not null]
+  estado enum(pendiente,en_curso,finalizado) [default: 'pendiente']
+}
