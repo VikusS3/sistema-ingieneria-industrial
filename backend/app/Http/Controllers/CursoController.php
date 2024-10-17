@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Curso;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class CursoController extends Controller
 {
@@ -12,11 +13,15 @@ class CursoController extends Controller
      */
     public function index()
     {
-        $cursos = Curso::all();
-        if ($cursos->isEmpty()) {
-            return response()->json(['message' => 'No se encontraron cursos.'], 404);
+        try {
+            $cursos = Curso::all();
+            if ($cursos->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron cursos.'], 404);
+            }
+            return response()->json($cursos, 200);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error al obtener los cursos.', 'error' => $e->getMessage()], 500);
         }
-        return response()->json($cursos, 200);
     }
 
     /**
@@ -24,21 +29,25 @@ class CursoController extends Controller
      */
     public function store(Request $request)
     {
-        $validateDate = $request->validate([
-            'nombre' => 'required|string',
-            'ciclo' => 'required|string',
-            'seccion' => 'required|string',
-            'creditaje' => 'required|integer',
-            'dias' => 'required|string|in:Lunes,Martes,Miercoles,Jueves,Viernes,Sabado,Domingo',
-            'id_programa' => 'required|integer',
-            'id_delegado' => 'required|integer',
-        ]);
+        try {
+            $validator = Validator::make($request->all(), [
+                'nombre' => 'required|string',
+                'ciclo' => 'required|string',
+                'seccion' => 'required|string',
+                'creditaje' => 'required|integer',
+                'id_programa' => 'required|integer',
+                'id_delegado' => 'required|integer',
+            ]);
 
-        $curso = Curso::create($validateDate);
-        if (!$curso) {
-            return response()->json('Error al crear el curso.', 500);
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 400);
+            }
+
+            $curso = Curso::create($validator->validated());
+            return response()->json($curso, 201);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error al crear el curso.', 'error' => $e->getMessage()], 500);
         }
-        return response()->json($curso, 201);
     }
 
     /**
@@ -46,11 +55,15 @@ class CursoController extends Controller
      */
     public function show(string $id)
     {
-        $curso = Curso::find($id);
-        if (!$curso) {
-            return response()->json('Curso no encontrado.', 404);
+        try {
+            $curso = Curso::find($id);
+            if (!$curso) {
+                return response()->json('Curso no encontrado.', 404);
+            }
+            return response()->json($curso, 200);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error al obtener el curso.', 'error' => $e->getMessage()], 500);
         }
-        return response()->json($curso, 200);
     }
 
     /**
@@ -58,26 +71,30 @@ class CursoController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $curso = Curso::find($id);
-        if (!$curso) {
-            return response()->json('Curso no encontrado.', 404);
-        }
+        try {
+            $curso = Curso::find($id);
+            if (!$curso) {
+                return response()->json('Curso no encontrado.', 404);
+            }
 
-        $validateDate = $request->validate([
-            'nombre' => 'sometimes|required|string',
-            'ciclo' => 'sometimes|required|string',
-            'seccion' => 'sometimes|required|string',
-            'creditaje' => 'sometimes|required|integer',
-            'dias' => 'sometimes|required|string|in:Lunes,Martes,Miercoles,Jueves,Viernes,Sabado,Domingo',
-            'id_programa' => 'sometimes|required|integer',
-            'id_delegado' => 'sometimes|required|integer',
-        ]);
+            $validator = Validator::make($request->all(), [
+                'nombre' => 'sometimes|required|string',
+                'ciclo' => 'sometimes|required|string',
+                'seccion' => 'sometimes|required|string',
+                'creditaje' => 'sometimes|required|integer',
+                'id_programa' => 'sometimes|required|integer',
+                'id_delegado' => 'sometimes|required|integer',
+            ]);
 
-        $curso->update($validateDate);
-        if (!$curso) {
-            return response()->json('Error al actualizar el curso.', 500);
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 400);
+            }
+
+            $curso->update($validator->validated());
+            return response()->json($curso, 200);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error al actualizar el curso.', 'error' => $e->getMessage()], 500);
         }
-        return response()->json($curso, 200);
     }
 
     /**
@@ -85,11 +102,15 @@ class CursoController extends Controller
      */
     public function destroy(string $id)
     {
-        $curso = Curso::find($id);
-        if (!$curso) {
-            return response()->json('Curso no encontrado.', 404);
+        try {
+            $curso = Curso::find($id);
+            if (!$curso) {
+                return response()->json('Curso no encontrado.', 404);
+            }
+            $curso->delete();
+            return response()->json('Curso eliminado.', 200);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error al eliminar el curso.', 'error' => $e->getMessage()], 500);
         }
-        $curso->delete();
-        return response()->json('Curso eliminado.', 200);
     }
 }

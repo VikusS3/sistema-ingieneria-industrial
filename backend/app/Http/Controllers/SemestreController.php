@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Semestre;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class SemestreController extends Controller
 {
@@ -12,11 +13,15 @@ class SemestreController extends Controller
      */
     public function index()
     {
-        $semestres = Semestre::all();
-        if ($semestres->isEmpty()) {
-            return response()->json(['message' => 'No se encontraron semestres'], 404);
+        try {
+            $semestres = Semestre::all();
+            if ($semestres->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron semestres'], 404);
+            }
+            return response()->json($semestres);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener los semestres', 'details' => $e->getMessage()], 500);
         }
-        return response()->json($semestres);
     }
 
     /**
@@ -24,17 +29,22 @@ class SemestreController extends Controller
      */
     public function store(Request $request)
     {
-        $validateDate = $request->validate([
-            'nombre' => 'required|max:50',
-            'fecha_inicio' => 'required|date',
-            'fecha_fin' => 'required|date'
-        ]);
+        try {
+            $validator = Validator::make($request->all(), [
+                'nombre' => 'required|max:50',
+                'fecha_inicio' => 'required|date',
+                'fecha_fin' => 'required|date'
+            ]);
 
-        $semestre = Semestre::create($validateDate);
-        if (!$semestre) {
-            return response()->json('Error al crear el semestre', 500);
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 400);
+            }
+
+            $semestre = Semestre::create($validator->validated());
+            return response()->json($semestre, 201);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al crear el semestre', 'details' => $e->getMessage()], 500);
         }
-        return response()->json($semestre, 201);
     }
 
     /**
@@ -42,11 +52,15 @@ class SemestreController extends Controller
      */
     public function show(string $id)
     {
-        $semestre = Semestre::find($id);
-        if (!$semestre) {
-            return response()->json('Semestre no encontrado', 404);
+        try {
+            $semestre = Semestre::find($id);
+            if (!$semestre) {
+                return response()->json('Semestre no encontrado', 404);
+            }
+            return response()->json($semestre);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener el semestre', 'details' => $e->getMessage()], 500);
         }
-        return response()->json($semestre);
     }
 
     /**
@@ -54,22 +68,27 @@ class SemestreController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $semestre = Semestre::find($id);
-        if (!$semestre) {
-            return response()->json('Semestre no encontrado', 404);
-        }
+        try {
+            $semestre = Semestre::find($id);
+            if (!$semestre) {
+                return response()->json('Semestre no encontrado', 404);
+            }
 
-        $validateDate = $request->validate([
-            'nombre' => 'sometimes|required|max:50',
-            'fecha_inicio' => 'sometimes|required|date',
-            'fecha_fin' => 'sometimes|required|date'
-        ]);
+            $validator = Validator::make($request->all(), [
+                'nombre' => 'sometimes|required|max:50',
+                'fecha_inicio' => 'sometimes|required|date',
+                'fecha_fin' => 'sometimes|required|date'
+            ]);
 
-        $semestre->update($validateDate);
-        if (!$semestre) {
-            return response()->json('Error al actualizar el semestre', 500);
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 400);
+            }
+
+            $semestre->update($validator->validated());
+            return response()->json($semestre);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al actualizar el semestre', 'details' => $e->getMessage()], 500);
         }
-        return response()->json($semestre);
     }
 
     /**
@@ -77,11 +96,15 @@ class SemestreController extends Controller
      */
     public function destroy(string $id)
     {
-        $semestre = Semestre::find($id);
-        if (!$semestre) {
-            return response()->json('Semestre no encontrado', 404);
+        try {
+            $semestre = Semestre::find($id);
+            if (!$semestre) {
+                return response()->json('Semestre no encontrado', 404);
+            }
+            $semestre->delete();
+            return response()->json('Semestre eliminado', 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al eliminar el semestre', 'details' => $e->getMessage()], 500);
         }
-        $semestre->delete();
-        return response()->json('Semestre eliminado', 200);
     }
 }

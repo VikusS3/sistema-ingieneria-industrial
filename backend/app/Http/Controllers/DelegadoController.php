@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Delegado;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class DelegadoController extends Controller
 {
@@ -12,11 +13,15 @@ class DelegadoController extends Controller
      */
     public function index()
     {
-        $delegado = Delegado::all();
-        if ($delegado->isEmpty()) {
-            return response()->json(['message' => 'No se encontraron delegados'], 404);
+        try {
+            $delegado = Delegado::all();
+            if ($delegado->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron delegados'], 404);
+            }
+            return response()->json($delegado);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener los delegados', 'details' => $e->getMessage()], 500);
         }
-        return response()->json($delegado);
     }
 
     /**
@@ -24,18 +29,23 @@ class DelegadoController extends Controller
      */
     public function store(Request $request)
     {
-        $validateData = $request->validate([
-            'nombre' => 'required|max:100',
-            'dni' => 'required|max:9',
-            'telefono' => 'required|max:10',
-            'email' => 'required|max:100'
-        ]);
+        try {
+            $validator = Validator::make($request->all(), [
+                'nombre' => 'required|max:100',
+                'dni' => 'required|max:9',
+                'telefono' => 'required|max:10',
+                'email' => 'required|max:100'
+            ]);
 
-        $delegado = Delegado::create($validateData);
-        if (!$delegado) {
-            return response()->json('Error al crear el delegado', 500);
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 400);
+            }
+
+            $delegado = Delegado::create($validator->validated());
+            return response()->json($delegado, 201);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al crear el delegado', 'details' => $e->getMessage()], 500);
         }
-        return response()->json($delegado, 201);
     }
 
     /**
@@ -43,11 +53,15 @@ class DelegadoController extends Controller
      */
     public function show(string $id)
     {
-        $delegado = Delegado::find($id);
-        if (!$delegado) {
-            return response()->json('Delegado no encontrado', 404);
+        try {
+            $delegado = Delegado::find($id);
+            if (!$delegado) {
+                return response()->json('Delegado no encontrado', 404);
+            }
+            return response()->json($delegado);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener el delegado', 'details' => $e->getMessage()], 500);
         }
-        return response()->json($delegado);
     }
 
     /**
@@ -55,24 +69,29 @@ class DelegadoController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $delegado = Delegado::find($id);
+        try {
+            $delegado = Delegado::find($id);
 
-        if (!$delegado) {
-            return response()->json('Delegado no encontrado', 404);
+            if (!$delegado) {
+                return response()->json('Delegado no encontrado', 404);
+            }
+
+            $validator = Validator::make($request->all(), [
+                'nombre' => 'sometimes|required|max:100',
+                'dni' => 'sometimes|required|max:9',
+                'telefono' => 'sometimes|required|max:10',
+                'email' => 'sometimes|required|max:100'
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 400);
+            }
+
+            $delegado->update($validator->validated());
+            return response()->json($delegado);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al actualizar el delegado', 'details' => $e->getMessage()], 500);
         }
-
-        $validateData = $request->validate([
-            'nombre' => 'sometimes|required|max:100',
-            'dni' => 'sometimes|required|max:9',
-            'telefono' => 'sometimes|required|max:10',
-            'email' => 'sometimes|required|max:100'
-        ]);
-
-        $delegado->update($validateData);
-        if (!$delegado) {
-            return response()->json('Error al actualizar el delegado', 500);
-        }
-        return response()->json($delegado);
     }
 
     /**
@@ -80,11 +99,15 @@ class DelegadoController extends Controller
      */
     public function destroy(string $id)
     {
-        $delegado = Delegado::find($id);
-        if (!$delegado) {
-            return response()->json('Delegado no encontrado', 404);
+        try {
+            $delegado = Delegado::find($id);
+            if (!$delegado) {
+                return response()->json('Delegado no encontrado', 404);
+            }
+            $delegado->delete();
+            return response()->json('Delegado eliminado');
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al eliminar el delegado', 'details' => $e->getMessage()], 500);
         }
-        $delegado->delete();
-        return response()->json('Delegado eliminado');
     }
 }

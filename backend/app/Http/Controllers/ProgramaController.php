@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Programa;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Exception;
 
 class ProgramaController extends Controller
 {
@@ -12,11 +14,15 @@ class ProgramaController extends Controller
      */
     public function index()
     {
-        $progamas = Programa::all();
-        if ($progamas->isEmpty()) {
-            return response()->json(['message' => 'No se encontraron programas'], 404);
+        try {
+            $progamas = Programa::all();
+            if ($progamas->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron programas'], 404);
+            }
+            return response()->json($progamas);
+        } catch (Exception $e) {
+            return response()->json(['error' => 'Error al obtener los programas', 'details' => $e->getMessage()], 500);
         }
-        return response()->json($progamas);
     }
 
     /**
@@ -24,17 +30,22 @@ class ProgramaController extends Controller
      */
     public function store(Request $request)
     {
-        $validateData = $request->validate([
+        $validator = Validator::make($request->all(), [
             'codigo' => 'required|max:10',
             'nombre' => 'required|max:100',
             'descripcion' => 'required|max:255'
         ]);
 
-        $programa = Programa::create($validateData);
-        if (!$programa) {
-            return response()->json('Error al crear el programa', 500);
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 400);
         }
-        return response()->json($programa, 201);
+
+        try {
+            $programa = Programa::create($validator->validated());
+            return response()->json($programa, 201);
+        } catch (Exception $e) {
+            return response()->json(['error' => 'Error al crear el programa', 'details' => $e->getMessage()], 500);
+        }
     }
 
     /**
@@ -42,11 +53,15 @@ class ProgramaController extends Controller
      */
     public function show(string $id)
     {
-        $programa = Programa::find($id);
-        if (!$programa) {
-            return response()->json('Programa no encontrado', 404);
+        try {
+            $programa = Programa::find($id);
+            if (!$programa) {
+                return response()->json('Programa no encontrado', 404);
+            }
+            return response()->json($programa);
+        } catch (Exception $e) {
+            return response()->json(['error' => 'Error al obtener el programa', 'details' => $e->getMessage()], 500);
         }
-        return response()->json($programa);
     }
 
     /**
@@ -54,24 +69,27 @@ class ProgramaController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $programa = Programa::find($id);
-
-        if (!$programa) {
-            return response()->json('Programa no encontrado', 404);
-        }
-
-        $validateData = $request->validate([
+        $validator = Validator::make($request->all(), [
             'codigo' => 'sometimes|required|max:10',
             'nombre' => 'sometimes|required|max:100',
             'descripcion' => 'sometimes|required|max:255'
         ]);
 
-        // Utiliza update para guardar directamente
-        $programa->update($validateData);
-        if (!$programa) {
-            return response()->json('Error al actualizar el programa', 500);
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 400);
         }
-        return response()->json($programa);
+
+        try {
+            $programa = Programa::find($id);
+            if (!$programa) {
+                return response()->json('Programa no encontrado', 404);
+            }
+
+            $programa->update($validator->validated());
+            return response()->json($programa);
+        } catch (Exception $e) {
+            return response()->json(['error' => 'Error al actualizar el programa', 'details' => $e->getMessage()], 500);
+        }
     }
 
     /**
@@ -79,12 +97,16 @@ class ProgramaController extends Controller
      */
     public function destroy(string $id)
     {
-        $programa = Programa::find($id);
-        if (is_null($programa)) {
-            return response()->json('Programa no encontrado', 404);
-        }
+        try {
+            $programa = Programa::find($id);
+            if (is_null($programa)) {
+                return response()->json('Programa no encontrado', 404);
+            }
 
-        $programa->delete();
-        return response()->json('Programa eliminado', 200);
+            $programa->delete();
+            return response()->json('Programa eliminado', 200);
+        } catch (Exception $e) {
+            return response()->json(['error' => 'Error al eliminar el programa', 'details' => $e->getMessage()], 500);
+        }
     }
 }

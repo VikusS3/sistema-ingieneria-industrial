@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Aula;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class AulaController extends Controller
 {
@@ -12,11 +13,15 @@ class AulaController extends Controller
      */
     public function index()
     {
-        $aulas = Aula::all();
-        if ($aulas->isEmpty()) {
-            return response()->json(['message' => 'No se encontraron aulas'], 404);
+        try {
+            $aulas = Aula::all();
+            if ($aulas->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron aulas'], 404);
+            }
+            return response()->json($aulas);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener las aulas', 'details' => $e->getMessage()], 500);
         }
-        return response()->json($aulas);
     }
 
     /**
@@ -24,16 +29,21 @@ class AulaController extends Controller
      */
     public function store(Request $request)
     {
-        $validateData = $request->validate([
-            'nombre' => 'required|max:50',
-            'capacidad' => 'required|integer'
-        ]);
+        try {
+            $validateData = Validator::make($request->all(), [
+                'nombre' => 'required|max:50',
+                'capacidad' => 'required|integer'
+            ]);
 
-        $aula = Aula::create($validateData);
-        if (!$aula) {
-            return response()->json('Error al crear el aula', 500);
+            if ($validateData->fails()) {
+                return response()->json($validateData->errors(), 422);
+            }
+
+            $aula = Aula::create($validateData->validate());
+            return response()->json($aula, 201);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al crear el aula', 'details' => $e->getMessage()], 500);
         }
-        return response()->json($aula, 201);
     }
 
     /**
@@ -41,11 +51,15 @@ class AulaController extends Controller
      */
     public function show(string $id)
     {
-        $aula = Aula::find($id);
-        if (!$aula) {
-            return response()->json('Aula no encontrada', 404);
+        try {
+            $aula = Aula::find($id);
+            if (!$aula) {
+                return response()->json('Aula no encontrada', 404);
+            }
+            return response()->json($aula);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener el aula', 'details' => $e->getMessage()], 500);
         }
-        return response()->json($aula);
     }
 
     /**
@@ -53,19 +67,23 @@ class AulaController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $aula = Aula::find($id);
+        try {
+            $aula = Aula::find($id);
 
-        if (!$aula) {
-            return response()->json('Aula no encontrada', 404);
+            if (!$aula) {
+                return response()->json('Aula no encontrada', 404);
+            }
+
+            $validateData = Validator::make($request->all(), [
+                'nombre' => 'required|max:50',
+                'capacidad' => 'required|integer'
+            ]);
+
+            $aula->update($validateData->validate());
+            return response()->json($aula);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al actualizar el aula', 'details' => $e->getMessage()], 500);
         }
-
-        $validateData = $request->validate([
-            'nombre' => 'sometimes|required|max:50',
-            'capacidad' => 'sometimes|required|integer'
-        ]);
-
-        $aula->update($validateData);
-        return response()->json($aula);
     }
 
     /**
@@ -73,11 +91,15 @@ class AulaController extends Controller
      */
     public function destroy(string $id)
     {
-        $aula = Aula::find($id);
-        if (!$aula) {
-            return response()->json('Aula no encontrada', 404);
+        try {
+            $aula = Aula::find($id);
+            if (!$aula) {
+                return response()->json('Aula no encontrada', 404);
+            }
+            $aula->delete();
+            return response()->json('Aula eliminada', 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al eliminar el aula', 'details' => $e->getMessage()], 500);
         }
-        $aula->delete();
-        return response()->json('Aula eliminada', 200);
     }
 }
