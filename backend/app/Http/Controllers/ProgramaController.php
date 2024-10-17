@@ -68,7 +68,9 @@ class ProgramaController extends Controller
 
         // Utiliza update para guardar directamente
         $programa->update($validateData);
-
+        if (!$programa) {
+            return response()->json('Error al actualizar el programa', 500);
+        }
         return response()->json($programa);
     }
 

@@ -69,6 +69,9 @@ class DelegadoController extends Controller
         ]);
 
         $delegado->update($validateData);
+        if (!$delegado) {
+            return response()->json('Error al actualizar el delegado', 500);
+        }
         return response()->json($delegado);
     }
 

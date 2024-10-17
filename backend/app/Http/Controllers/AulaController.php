@@ -24,7 +24,16 @@ class AulaController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validateData = $request->validate([
+            'nombre' => 'required|max:50',
+            'capacidad' => 'required|integer'
+        ]);
+
+        $aula = Aula::create($validateData);
+        if (!$aula) {
+            return response()->json('Error al crear el aula', 500);
+        }
+        return response()->json($aula, 201);
     }
 
     /**
@@ -32,7 +41,11 @@ class AulaController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $aula = Aula::find($id);
+        if (!$aula) {
+            return response()->json('Aula no encontrada', 404);
+        }
+        return response()->json($aula);
     }
 
     /**
@@ -40,7 +53,19 @@ class AulaController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $aula = Aula::find($id);
+
+        if (!$aula) {
+            return response()->json('Aula no encontrada', 404);
+        }
+
+        $validateData = $request->validate([
+            'nombre' => 'required|max:50',
+            'capacidad' => 'required|integer'
+        ]);
+
+        $aula->update($validateData);
+        return response()->json($aula);
     }
 
     /**
@@ -48,6 +73,11 @@ class AulaController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $aula = Aula::find($id);
+        if (!$aula) {
+            return response()->json('Aula no encontrada', 404);
+        }
+        $aula->delete();
+        return response()->json('Aula eliminada', 200);
     }
 }

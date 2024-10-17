@@ -80,7 +80,9 @@ class DocenteController extends Controller
         ]);
 
         $docente->update($validateDate);
-
+        if (!$docente) {
+            return response()->json('Error al actualizar el docente', 500);
+        }
         return response()->json($docente);
     }
 
