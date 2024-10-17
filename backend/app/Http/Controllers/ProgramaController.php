@@ -13,6 +13,9 @@ class ProgramaController extends Controller
     public function index()
     {
         $progamas = Programa::all();
+        if ($progamas->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron programas'], 404);
+        }
         return response()->json($progamas);
     }
 

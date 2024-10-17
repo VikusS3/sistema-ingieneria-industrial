@@ -14,6 +14,9 @@ class DocenteController extends Controller
     public function index()
     {
         $docentes = Docente::all();
+        if ($docentes->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron docentes'], 404);
+        }
         return response()->json($docentes);
     }
 

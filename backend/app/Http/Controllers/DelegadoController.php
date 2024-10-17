@@ -13,6 +13,9 @@ class DelegadoController extends Controller
     public function index()
     {
         $delegado = Delegado::all();
+        if ($delegado->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron delegados'], 404);
+        }
         return response()->json($delegado);
     }
 
