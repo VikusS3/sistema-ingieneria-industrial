@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AulaController;
+use App\Http\Controllers\CursoController;
 use App\Http\Controllers\DelegadoController;
 use App\Http\Controllers\DocenteController;
 use App\Http\Controllers\ProgramaController;
@@ -18,3 +19,4 @@ Route::apiResource('delegados', DelegadoController::class);
 Route::apiResource('docentes', DocenteController::class);
 Route::apiResource('aulas', AulaController::class);
 Route::apiResource('semestres', SemestreController::class);
+Route::apiResource('cursos', CursoController::class);

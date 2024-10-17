@@ -1,7 +1,7 @@
 CREATE TABLE `programas` (
   `id_programa` int PRIMARY KEY AUTO_INCREMENT,
   `codigo` varchar(10) NOT NULL,
-  `nombre_programa` varchar(100) NOT NULL,
+  `nombre` varchar(100) NOT NULL,
   `descripcion` text
 );
 
@@ -9,8 +9,8 @@ CREATE TABLE `delegados` (
   `id_delegado` int PRIMARY KEY AUTO_INCREMENT,
   `nombres` varchar(100) NOT NULL,
   `dni` varchar(15) NOT NULL,
-  `celular` varchar(15) NOT NULL,
-  `correo` varchar(255) NOT NULL
+  `telefono` varchar(15) NOT NULL,
+  `email` varchar(255) NOT NULL
 );
 
 CREATE TABLE `cursos` (
@@ -41,22 +41,22 @@ CREATE TABLE `aulas` (
 
 CREATE TABLE `docentes` (
   `id_docente` int PRIMARY KEY AUTO_INCREMENT,
-  `nombres` varchar(100) NOT NULL,
-  `apellidos` varchar(100) NOT NULL,
+  `nombre` varchar(100) NOT NULL,
+  `apellido` varchar(100) NOT NULL,
   `biografia` text,
   `grado_academico` varchar(100) NOT NULL,
   `dni` varchar(15) NOT NULL,
-  `celular` varchar(15),
-  `correo` varchar(100) NOT NULL,
-  `cumpleaños` date,
+  `telefono` varchar(15),
+  `email` varchar(100) NOT NULL,
+  `cumpleanios` date,
   `estado` enum(activo,inactivo) DEFAULT 'activo'
 );
 
 CREATE TABLE `semestres` (
   `id_semestre` int PRIMARY KEY AUTO_INCREMENT,
   `semestre` varchar(10) NOT NULL,
-  `inicio_semestre` date NOT NULL,
-  `fin_semestre` date NOT NULL
+  `fecha_inicio` date NOT NULL,
+  `fecha_fin` date NOT NULL
 );
 
 CREATE TABLE `horarios` (
