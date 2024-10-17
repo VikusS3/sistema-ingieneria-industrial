@@ -1,0 +1,118 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Horario;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+
+class HorarioController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $horarios = Horario::all();
+        if ($horarios->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron horarios.'], 404);
+        }
+        return response()->json($horarios, 200);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $validateData = Validator::make($request->all(), [
+            'dia' => 'required|string|in:Lunes,Martes,Miercoles,Jueves,Viernes,Sabado,Domingo',
+            'hora_inicio' => 'required|date_format:H:i:s',
+            'hora_fin' => 'required|date_format:H:i:s|after:hora_inicio',
+            'id_aula' => 'required|integer',
+            'id_curso' => 'required|integer',
+            'id_docente' => 'required|integer',
+            'id_semestre' => 'required|integer',
+            'estado' => 'required|string|in:pendiente,en_curso,finalizado',
+            'modalidad' => 'required|string|in:presencial,virtual',
+        ]);
+
+        // Si la validación falla
+        if ($validateData->fails()) {
+            return response()->json(['errors' => $validateData->errors()], 422);
+        }
+
+
+        try {
+            $horario = Horario::create($validateData);
+            return response()->json($horario, 201);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        $horario = Horario::find($id);
+        if ($horario === null) {
+            return response()->json(['message' => 'Horario no encontrado.'], 404);
+        }
+        return response()->json($horario, 200);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        $horario = Horario::find($id);
+        if ($horario === null) {
+            return response()->json(['message' => 'Horario no encontrado.'], 404);
+        }
+
+        $validateData = Validator::make($request->all(), [
+            'dia' => 'sometimes|required|string|in:Lunes,Martes,Miercoles,Jueves,Viernes,Sabado,Domingo',
+            'hora_inicio' => 'sometimes|required|date_format:H:i:s',
+            'hora_fin' => 'sometimes|required|date_format:H:i:s|after:hora_inicio',
+            'id_aula' => 'sometimes|required|integer',
+            'id_curso' => 'sometimes|required|integer',
+            'id_docente' => 'sometimes|required|integer',
+            'id_semestre' => 'sometimes|required|integer',
+            'estado' => 'sometimes|required|string|in:pendiente,en_curso,finalizado',
+            'modalidad' => 'sometimes|required|string|in:presencial,virtual',
+        ]);
+
+        // Si la validación falla
+        if ($validateData->fails()) {
+            return response()->json(['errors' => $validateData->errors()], 422);
+        }
+
+        try {
+            $horario->update($validateData->validate());
+            return response()->json($horario, 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $horario = Horario::find($id);
+        if ($horario === null) {
+            return response()->json(['message' => 'Horario no encontrado.'], 404);
+        }
+
+        try {
+            $horario->delete();
+            return response()->json(['message' => 'Horario eliminado.'], 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+}
