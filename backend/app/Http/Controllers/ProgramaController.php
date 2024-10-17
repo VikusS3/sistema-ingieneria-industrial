@@ -61,9 +61,9 @@ class ProgramaController extends Controller
         }
 
         $validateData = $request->validate([
-            'codigo' => 'required|max:10',
-            'nombre' => 'required|max:100',
-            'descripcion' => 'required|max:255'
+            'codigo' => 'sometimes|required|max:10',
+            'nombre' => 'sometimes|required|max:100',
+            'descripcion' => 'sometimes|required|max:255'
         ]);
 
         // Utiliza update para guardar directamente

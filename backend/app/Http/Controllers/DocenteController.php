@@ -68,15 +68,15 @@ class DocenteController extends Controller
         }
 
         $validateDate = $request->validate([
-            'nombre' => 'required|max:100',
-            'apellido' => 'required|max:100',
-            'email' => 'required|max:255',
-            'biografia' => 'required',
-            'grado_academico' => 'required|max:20',
-            'dni' => 'required|max:11',
-            'telefono' => 'required|max:10',
-            'cumpleanios' => 'required|date',
-            'estado' => 'required|boolean',
+            'nombre' => 'sometimes|required|max:100',
+            'apellido' => 'sometimes|required|max:100',
+            'email' => 'sometimes|required|max:255',
+            'biografia' => 'sometimes|required',
+            'grado_academico' => 'sometimes|required|max:20',
+            'dni' => 'sometimes|required|max:11',
+            'telefono' => 'sometimes|required|max:10',
+            'cumpleanios' => 'sometimes|required|date',
+            'estado' => 'sometimes|required|boolean',
         ]);
 
         $docente->update($validateDate);

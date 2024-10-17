@@ -60,8 +60,8 @@ class AulaController extends Controller
         }
 
         $validateData = $request->validate([
-            'nombre' => 'required|max:50',
-            'capacidad' => 'required|integer'
+            'nombre' => 'sometimes|required|max:50',
+            'capacidad' => 'sometimes|required|integer'
         ]);
 
         $aula->update($validateData);
