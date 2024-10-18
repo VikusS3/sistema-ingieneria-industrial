@@ -1,8 +1,7 @@
 "use client";
 
-import { Aula } from "@/app/types";
-import { useEffect, useState } from "react";
-import api from "@/app/lib/axiosConfig";
+import SkeletonAulaList from "@/app/components/SkeletonAulaList";
+import { useAulas } from "@/app/hooks/useAulas";
 
 interface AulaListProps {
   shouldRefresh: boolean;
@@ -13,37 +12,13 @@ export default function AulaList({
   shouldRefresh,
   onAulaChange,
 }: AulaListProps) {
-  const [aulas, setAulas] = useState<Aula[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchAulas(); // Llamar a la función fetchAulas al cargar el componente
-  }, [shouldRefresh]);
-
-  const fetchAulas = async () => {
-    try {
-      const response = await api.get("/aulas");
-      setAulas(response.data);
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDelete = async (id: number) => {
-    if (confirm("¿Estás seguro de eliminar este aula?")) {
-      try {
-        await api.delete(`/aulas/${id}`);
-        onAulaChange();
-      } catch (error) {
-        console.error(error);
-      }
-    }
-  };
+  const { aulas, loading, handleDelete } = useAulas(
+    shouldRefresh,
+    onAulaChange
+  );
 
   if (loading) {
-    return <p>Loading...</p>;
+    return <SkeletonAulaList />;
   }
 
   return (
