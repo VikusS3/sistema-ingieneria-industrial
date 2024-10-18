@@ -2,17 +2,8 @@
 import CrudButton from "@/app/components/CrudButtons";
 import { crudOperations } from "@/app/constants/crudOptions";
 import { LogOut, User } from "lucide-react";
-import { useRouter } from "next/navigation";
 
 export default function Page() {
-  const router = useRouter();
-
-  const handleButtonClick = (label: string) => {
-    if (label === "Aulas") {
-      router.push("/aulas"); // Redirigir a la página de aulas
-    }
-  };
-
   return (
     <div className="min-h-screen bg-gray-100 p-8">
       <div className="max-w-6xl mx-auto">
@@ -39,7 +30,6 @@ export default function Page() {
               key={index}
               icon={operation.icon}
               label={operation.label}
-              onClick={() => handleButtonClick(operation.href)}
             />
           ))}
         </div>

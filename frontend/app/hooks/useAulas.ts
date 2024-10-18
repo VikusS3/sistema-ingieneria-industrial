@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { fetchAulas, deleteAula } from "../services/aulaServices";
 import { Aula } from "../types";
+import { toast } from "sonner";
 
 export const useAulas = (
   shouldRefresh: boolean,
@@ -20,6 +21,7 @@ export const useAulas = (
       setAulas(aulasData);
     } catch (error) {
       console.error(error);
+      toast.error("Error al cargar las aulas");
     } finally {
       setLoading(false);
     }
@@ -29,6 +31,8 @@ export const useAulas = (
     if (confirm("¿Estás seguro de eliminar este aula?")) {
       try {
         await deleteAula(id);
+        setAulas((prev) => prev.filter((aula) => aula.id_aula !== id));
+        toast.success("Aula eliminada correctamente");
         onAulaChange();
       } catch (error) {
         console.error(error);

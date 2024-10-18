@@ -1,6 +1,6 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import api from "@/app/lib/axiosConfig";
+
+import { useAulaForm } from "@/app/hooks/useAulaForm";
 
 interface AulaFormProps {
   aulaId?: number; // Para distinguir entre crear y editar
@@ -8,52 +8,14 @@ interface AulaFormProps {
 }
 
 const AulaForm: React.FC<AulaFormProps> = ({ aulaId, onAulaChange }) => {
-  const [nombre, setNombre] = useState("");
-  const [capacidad, setCapacidad] = useState(0);
-
-  useEffect(() => {
-    if (aulaId) {
-      // Si se pasa un aulaId, obtén los detalles del aula para editar
-      const fetchAulaDetails = async () => {
-        try {
-          const response = await api.get(`/aulas/${aulaId}`);
-          setNombre(response.data.nombre);
-          setCapacidad(response.data.capacidad);
-        } catch (error) {
-          console.error(error);
-        }
-      };
-      fetchAulaDetails();
-    } else {
-      // Limpiar campos si se está creando una nueva aula
-      setNombre("");
-      setCapacidad(0);
-    }
-  }, [aulaId]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    try {
-      if (aulaId) {
-        await api.put(`/aulas/${aulaId}`, { nombre, capacidad });
-      } else {
-        await api.post("/aulas", { nombre, capacidad });
-      }
-      // Llama a onAulaChange para limpiar el estado en el componente padre
-      onAulaChange();
-      setNombre("");
-      setCapacidad(0);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  const handleCancel = () => {
-    setNombre("");
-    setCapacidad(0);
-    onAulaChange();
-  };
+  const {
+    capacidad,
+    handleCancel,
+    handleSubmit,
+    nombre,
+    setCapacidad,
+    setNombre,
+  } = useAulaForm(aulaId, onAulaChange);
 
   return (
     <form onSubmit={handleSubmit}>
