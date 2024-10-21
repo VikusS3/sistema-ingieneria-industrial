@@ -8,7 +8,13 @@ export interface Programa {
   id_programa: number;
   codigo: string;
   nombre: string;
-  descripcion: string; 
+  descripcion: string;
 }
 
-  
+export interface Delegado {
+  id_delegado: number;
+  nombre: string;
+  dni: string;
+  telefono: string;
+  email: string;
+}

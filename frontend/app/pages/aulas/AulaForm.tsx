@@ -1,6 +1,6 @@
 "use client";
 
-import { useAulaForm } from "@/app/hooks/useAulaForm";
+import { useAulaForm } from "@/app/hooks/Aulas/useAulaForm";
 
 interface AulaFormProps {
   aulaId?: number; // Para distinguir entre crear y editar

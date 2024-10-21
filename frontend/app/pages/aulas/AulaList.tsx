@@ -1,7 +1,7 @@
 "use client";
 
 import SkeletonAulaList from "@/app/components/SkeletonAulaList";
-import { useAulas } from "@/app/hooks/useAulas";
+import { useAulas } from "@/app/hooks/Aulas/useAulas";
 
 interface AulaListProps {
   shouldRefresh: boolean;
