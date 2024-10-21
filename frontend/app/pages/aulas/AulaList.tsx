@@ -26,8 +26,11 @@ export default function AulaList({
       <h2 className="text-xl font-bold mb-4">Lista de Aulas</h2>
       <ul className="flex flex-row gap-10 justify-center items-center">
         {aulas.map((aula) => (
-          <li key={aula.id_aula} className="p-4 bg-white shadow rounded mb-2">
-            <article className="flex flex-col justify-center items-center">
+          <li
+            key={aula.id_aula}
+            className="p-4 bg-white shadow-xl rounded mb-2 "
+          >
+            <article className="flex flex-col justify-center items-center ">
               <h3 className="text-lg font-bold">{aula.nombre}</h3>
               <p>{aula.capacidad}</p>
               <div className="mt-2 flex ">

@@ -18,53 +18,44 @@ const AulaForm: React.FC<AulaFormProps> = ({ aulaId, onAulaChange }) => {
   } = useAulaForm(aulaId, onAulaChange);
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="mb-4">
-        <label
-          htmlFor="nombre"
-          className="block text-sm font-medium text-gray-700"
-        >
-          Nombre del Aula
-        </label>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2">
+        <label htmlFor="nombre">Nombre</label>
         <input
-          id="nombre"
           type="text"
+          id="nombre"
           value={nombre}
           onChange={(e) => setNombre(e.target.value)}
-          className="mt-1 p-2 w-full border rounded"
           required
-        />
-        <label
-          htmlFor="capacidad"
-          className="block text-sm font-medium text-gray-700 mt-4"
-        >
-          Capacidad del Aula
-        </label>
-        <input
-          id="capacidad"
-          type="number"
-          value={capacidad}
-          onChange={(e) => setCapacidad(Number(e.target.value))}
-          className="mt-1 p-2 w-full border rounded"
-          required
+          className="w-full p-2 border border-gray-400 rounded"
         />
       </div>
-
-      <button
-        type="submit"
-        className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors"
-      >
-        {aulaId ? "Editar Aula" : "Agregar Aula"}
-      </button>
-      {aulaId && (
+      <div className="flex flex-col gap-2">
+        <label htmlFor="capacidad">Capacidad</label>
+        <input
+          type="number"
+          id="capacidad"
+          value={capacidad}
+          onChange={(e) => setCapacidad(parseInt(e.target.value))}
+          required
+          className="w-full p-2 border border-gray-400 rounded"
+        />
+      </div>
+      <div className="flex gap-4">
+        <button
+          type="submit"
+          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+        >
+          Guardar
+        </button>
         <button
           type="button"
           onClick={handleCancel}
-          className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 transition-colors ml-4"
+          className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
         >
           Cancelar
         </button>
-      )}
+      </div>
     </form>
   );
 };

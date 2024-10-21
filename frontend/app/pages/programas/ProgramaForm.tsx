@@ -1,0 +1,75 @@
+"use client";
+import { useProgramaForm } from "@/app/hooks/useProgramaForm";
+
+interface ProgramaFormProps {
+  programaId?: number;
+  onProgramaChange: (id?: number) => void;
+}
+
+export default function ProgramaForm({
+  programaId,
+  onProgramaChange,
+}: ProgramaFormProps) {
+  const {
+    codigo,
+    nombre,
+    descripcion,
+    setCodigo,
+    setDescripcion,
+    setNombre,
+    handleSubmit,
+    handleCancel,
+  } = useProgramaForm(programaId, onProgramaChange);
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2">
+        <label htmlFor="codigo">Código</label>
+        <input
+          type="text"
+          id="codigo"
+          value={codigo}
+          onChange={(e) => setCodigo(e.target.value)}
+          required
+          className="w-full p-2 border border-gray-400 rounded"
+        />
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor="nombre">Nombre</label>
+        <input
+          type="text"
+          id="nombre"
+          value={nombre}
+          onChange={(e) => setNombre(e.target.value)}
+          required
+          className="w-full p-2 border border-gray-400 rounded"
+        />
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor="descripcion">Descripción</label>
+        <textarea
+          id="descripcion"
+          value={descripcion}
+          onChange={(e) => setDescripcion(e.target.value)}
+          required
+          className="w-full p-2 border border-gray-400 rounded resize-none"
+        />
+      </div>
+      <div className="flex gap-4">
+        <button
+          type="submit"
+          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+        >
+          Guardar
+        </button>
+        <button
+          type="button"
+          onClick={handleCancel}
+          className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  );
+}

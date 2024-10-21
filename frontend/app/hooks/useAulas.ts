@@ -21,7 +21,7 @@ export const useAulas = (
       setAulas(aulasData);
     } catch (error) {
       console.error(error);
-      toast.error("Error al cargar las aulas");
+      toast.error("No se pudieron cargar las aulas");
     } finally {
       setLoading(false);
     }
