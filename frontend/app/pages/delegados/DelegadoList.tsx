@@ -31,6 +31,7 @@ export default function DelegadoList({
               <th className="py-3 px-6 text-left">Nombre</th>
               <th className="py-3 px-6 text-left">DNI</th>
               <th className="py-3 px-6 text-left">Teléfono</th>
+              <th className="py-3 px-6 text-left">Semestre</th>
               <th className="py-3 px-6 text-left">Email</th>
               <th className="py-3 px-6 text-center">Acciones</th>
             </tr>
@@ -44,6 +45,7 @@ export default function DelegadoList({
                 <td className="py-3 px-6 text-left">{delegado.nombre}</td>
                 <td className="py-3 px-6 text-left">{delegado.dni}</td>
                 <td className="py-3 px-6 text-left">{delegado.telefono}</td>
+                <td className="py-3 px-6 text-left">{delegado.semestre}</td>
                 <td className="py-3 px-6 text-left">{delegado.email}</td>
                 <td className="py-3 px-6 text-center">
                   <div className="flex item-center justify-center space-x-4">

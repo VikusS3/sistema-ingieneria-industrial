@@ -13,6 +13,7 @@ export const useDelegadoForm = (
   const [nombre, setNombre] = useState("");
   const [dni, setDni] = useState("");
   const [telefono, setTelefono] = useState("");
+  const [semestre, setSemestre] = useState("");
   const [email, setEmail] = useState("");
 
   useEffect(() => {
@@ -23,6 +24,7 @@ export const useDelegadoForm = (
           setNombre(delegado.nombre);
           setDni(delegado.dni);
           setTelefono(delegado.telefono);
+          setSemestre(delegado.semestre);
           setEmail(delegado.email);
         } catch (error) {
           console.error(error);
@@ -34,6 +36,7 @@ export const useDelegadoForm = (
       setNombre("");
       setDni("");
       setTelefono("");
+      setSemestre("");
       setEmail("");
     }
   }, [delegadoId]);
@@ -43,10 +46,17 @@ export const useDelegadoForm = (
 
     try {
       if (delegadoId) {
-        await updateDelegado(delegadoId, nombre, dni, telefono, email);
+        await updateDelegado(
+          delegadoId,
+          nombre,
+          dni,
+          telefono,
+          semestre,
+          email
+        );
         toast.success("Delegado actualizado correctamente");
       } else {
-        await createDelegado(nombre, dni, telefono, email);
+        await createDelegado(nombre, dni, telefono, semestre, email);
         toast.success("Delegado creado correctamente");
       }
       if (onDelegadoChange) onDelegadoChange();
@@ -76,6 +86,8 @@ export const useDelegadoForm = (
     telefono,
     setTelefono,
     email,
+    semestre,
+    setSemestre,
     setEmail,
     handleSubmit,
     handleCancel,

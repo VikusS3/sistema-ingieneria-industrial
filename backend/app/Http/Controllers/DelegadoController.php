@@ -34,6 +34,7 @@ class DelegadoController extends Controller
                 'nombre' => 'required|max:100',
                 'dni' => 'required|max:9',
                 'telefono' => 'required|max:10',
+                'semestre' => 'required|max:10',
                 'email' => 'required|max:100'
             ]);
 
@@ -80,6 +81,7 @@ class DelegadoController extends Controller
                 'nombre' => 'sometimes|required|max:100',
                 'dni' => 'sometimes|required|max:9',
                 'telefono' => 'sometimes|required|max:10',
+                'semestre' => 'sometimes|required|max:10',
                 'email' => 'sometimes|required|max:100'
             ]);
 

@@ -16,6 +16,7 @@ export interface Delegado {
   nombre: string;
   dni: string;
   telefono: string;
+  semestre: string;
   email: string;
 }
 

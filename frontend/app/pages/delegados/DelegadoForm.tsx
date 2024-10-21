@@ -16,12 +16,14 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
     email,
     handleCancel,
     handleSubmit,
+    semestre,
     nombre,
     setDni,
     setEmail,
     setNombre,
     setTelefono,
     telefono,
+    setSemestre,
   } = useDelegadoForm(delegadoId, onDelegadoChange);
 
   return (
@@ -82,6 +84,20 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
         {telefono.length > 0 && telefono.length < 9 && (
           <p className="text-red-500">El teléfono debe tener 9 dígitos</p>
         )}
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <label htmlFor="semestre">Semestre</label>
+        <select
+          id="semestre"
+          value={semestre}
+          onChange={(e) => setSemestre(e.target.value)}
+          required
+          className="w-full p-2 border border-gray-400 rounded"
+        >
+          <option value="2024-2">2024-2</option>
+          <option value="2024-1">2024-1</option>
+        </select>
       </div>
 
       <div className="flex flex-col gap-2">

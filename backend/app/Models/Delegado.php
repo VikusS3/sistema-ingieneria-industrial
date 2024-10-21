@@ -17,6 +17,7 @@ class Delegado extends Model
         'nombre',
         'dni',
         'telefono',
+        'semestre',
         'email'
     ];
 }

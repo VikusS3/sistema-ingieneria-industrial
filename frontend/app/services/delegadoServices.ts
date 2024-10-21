@@ -21,9 +21,10 @@ export const createDelegado = async (
   nombre: string,
   dni: string,
   telefono: string,
+  semestre: string,
   email: string
 ): Promise<void> => {
-  await api.post("/delegados", { nombre, dni, telefono, email });
+  await api.post("/delegados", { nombre, dni, telefono, semestre, email });
 };
 
 export const updateDelegado = async (
@@ -31,7 +32,14 @@ export const updateDelegado = async (
   nombre: string,
   dni: string,
   telefono: string,
+  semestre: string,
   email: string
 ): Promise<void> => {
-  await api.put(`/delegados/${delegadoId}`, { nombre, dni, telefono, email });
+  await api.put(`/delegados/${delegadoId}`, {
+    nombre,
+    dni,
+    telefono,
+    semestre,
+    email,
+  });
 };
