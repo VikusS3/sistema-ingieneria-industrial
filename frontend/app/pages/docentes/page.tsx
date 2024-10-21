@@ -12,7 +12,7 @@ export default function Page() {
   };
   return (
     <div className="min-h-screen bg-gray-100 p-8 ">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <h1 className="text-2xl font-bold mb-6">Gestión de Docentes</h1>
         <div className="flex flex-col gap-4">
           <DocenteForm
