@@ -23,9 +23,12 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
     setNombre,
     setTelefono,
     telefono,
+    //fetchDataSemestres,
+    loadSemestres,
     setSemestre,
   } = useDelegadoForm(delegadoId, onDelegadoChange);
 
+  console.log(loadSemestres);
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
@@ -95,8 +98,12 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
           required
           className="w-full p-2 border border-gray-400 rounded"
         >
-          <option value="2024-2">2024-2</option>
-          <option value="2024-1">2024-1</option>
+          <option value="">Selecciona un semestre</option>
+          {loadSemestres.map((semestre) => (
+            <option key={semestre.id_semestre} value={semestre.nombre}>
+              {semestre.nombre}
+            </option>
+          ))}
         </select>
       </div>
 

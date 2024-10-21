@@ -5,6 +5,8 @@ import {
   updateDelegado,
 } from "@/app/services/delegadoServices";
 import { toast } from "sonner";
+import { fetchSemestres } from "@/app/services/semestreServices";
+import { Semestre } from "@/app/types";
 
 export const useDelegadoForm = (
   delegadoId?: number,
@@ -15,6 +17,9 @@ export const useDelegadoForm = (
   const [telefono, setTelefono] = useState("");
   const [semestre, setSemestre] = useState("");
   const [email, setEmail] = useState("");
+  const [loadSemestres, setLoadSemestres] = useState<Semestre[]>(
+    [] as Semestre[]
+  );
 
   useEffect(() => {
     if (delegadoId) {
@@ -70,10 +75,24 @@ export const useDelegadoForm = (
     }
   };
 
+  //arreglar
+  // const fetchDataSemestres = async (): Promise<void> => {
+  //   try {
+  //     const semestres = await fetchSemestres();
+  //     setLoadSemestres(semestres);
+  //   } catch (error) {
+  //     console.error(error);
+  //     toast.error("Error al cargar los semestres");
+  //   } finally {
+  //     setLoadSemestres([]);
+  //   }
+  // };
+
   const handleCancel = () => {
     setNombre("");
     setDni("");
     setTelefono("");
+    setSemestre("");
     setEmail("");
     if (onDelegadoChange) onDelegadoChange();
   };
@@ -87,6 +106,8 @@ export const useDelegadoForm = (
     setTelefono,
     email,
     semestre,
+    //fetchDataSemestres,
+    loadSemestres,
     setSemestre,
     setEmail,
     handleSubmit,
