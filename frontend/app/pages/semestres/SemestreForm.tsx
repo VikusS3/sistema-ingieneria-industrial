@@ -1,0 +1,77 @@
+"use client";
+
+import { useSemestreForm } from "@/app/hooks/Semestre/useSemestreForm";
+
+interface SemestreFormProps {
+  semestreId?: number;
+  onSemestreChange?: (id?: number) => void;
+}
+
+export default function SemestreForm({
+  semestreId,
+  onSemestreChange,
+}: SemestreFormProps) {
+  const {
+    nombre,
+    setNombre,
+    fechaInicio,
+    setFechaInicio,
+    handleCancel,
+    fechaFin,
+    setFechaFin,
+    handleSubmit,
+  } = useSemestreForm(semestreId, onSemestreChange);
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <label>
+        Nombre
+        <input
+          type="text"
+          value={nombre}
+          onChange={(e) => setNombre(e.target.value)}
+          required
+          className="w-full p-2 border border-gray-400 rounded"
+        />
+      </label>
+
+      <label>
+        Fecha de Inicio
+        <input
+          type="date"
+          value={fechaInicio || ""} // Mantiene el formato correcto
+          onChange={(e) => setFechaInicio(e.target.value)} // Almacena la cadena directamente
+          required
+          className="w-full p-2 border border-gray-400 rounded"
+        />
+      </label>
+
+      <label>
+        Fecha de Fin
+        <input
+          type="date"
+          value={fechaFin || ""} // Mantiene el formato correcto
+          onChange={(e) => setFechaFin(e.target.value)} // Almacena la cadena directamente
+          required
+          className="w-full p-2 border border-gray-400 rounded"
+        />
+      </label>
+
+      <div className="flex gap-4">
+        <button
+          type="submit"
+          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+        >
+          Guardar
+        </button>
+        <button
+          type="button"
+          onClick={handleCancel}
+          className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  );
+}

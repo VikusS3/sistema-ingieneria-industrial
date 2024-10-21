@@ -18,3 +18,10 @@ export interface Delegado {
   telefono: string;
   email: string;
 }
+
+export interface Semestre {
+  id_semestre: number;
+  nombre: string;
+  fecha_inicio: string;
+  fecha_fin: string;
+}
