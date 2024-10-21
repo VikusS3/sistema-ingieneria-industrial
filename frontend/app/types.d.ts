@@ -25,3 +25,16 @@ export interface Semestre {
   fecha_inicio: string;
   fecha_fin: string;
 }
+
+export interface Docente {
+  id_docente: number;
+  nombre: string;
+  apellido: string;
+  biografia: string;
+  dni: string;
+  grado_academico: string;
+  telefono: string;
+  cumpleanios: string;
+  email: string;
+  estado: string;
+}

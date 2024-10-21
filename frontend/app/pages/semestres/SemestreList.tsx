@@ -1,5 +1,6 @@
 "use client";
 
+import SkeletonSemestre from "@/app/components/SkeletonSemestre";
 import { useSemestre } from "@/app/hooks/Semestre/useSemestre";
 
 interface SemestreListProps {
@@ -17,8 +18,7 @@ export default function SemestreList({
   );
 
   if (loading) {
-    // return <SkeletonSemestreList />
-    return <p>Cargando...</p>;
+    return <SkeletonSemestre />;
   }
 
   return (
