@@ -40,7 +40,7 @@ export interface Docente {
   estado: string;
 }
 
-interface Curso {
+export interface Curso {
   id_curso: number;
 
   nombre: string;
@@ -54,4 +54,17 @@ interface Curso {
   programa: Programa;
 
   delegado: Delegado;
+}
+
+export interface Horario {
+  id_horario: number;
+  dia: string;
+  hora_inicio: string;
+  hora_fin: string;
+  aula: Aula;
+  curso: Curso;
+  docente: Docente;
+  semestre: Semestre;
+  estado: string;
+  modalidad: string;
 }

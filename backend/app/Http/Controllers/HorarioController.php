@@ -13,7 +13,7 @@ class HorarioController extends Controller
      */
     public function index()
     {
-        $horarios = Horario::all();
+        $horarios = Horario::with(['aula', 'docente', 'semestre', 'curso'])->get();
         if ($horarios->isEmpty()) {
             return response()->json(['message' => 'No se encontraron horarios.'], 404);
         }
@@ -56,7 +56,7 @@ class HorarioController extends Controller
      */
     public function show(string $id)
     {
-        $horario = Horario::find($id);
+        $horario = Horario::with(['aula', 'docente', 'semestre', 'curso'])->find($id);
         if ($horario === null) {
             return response()->json(['message' => 'Horario no encontrado.'], 404);
         }

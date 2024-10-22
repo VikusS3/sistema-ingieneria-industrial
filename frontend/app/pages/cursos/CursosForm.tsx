@@ -1,6 +1,6 @@
 "use client";
 import { useCursosForm } from "@/app/hooks/Cursos/useCursosForm";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 interface CursosFormProps {
   cursoId?: number;
@@ -30,6 +30,16 @@ export default function CursosForm({
     handleSubmit,
   } = useCursosForm(cursoId, onCursoChange);
 
+  const [secctionError, setSecctionError] = useState(false);
+
+  useEffect(() => {
+    if (seccion.length > 1) {
+      setSecctionError(true);
+    } else {
+      setSecctionError(false);
+    }
+  }, [seccion]);
+
   return (
     <div>
       <h2 className="text-xl font-bold mb-4">Formulario de Cursos</h2>
@@ -44,6 +54,7 @@ export default function CursosForm({
               value={nombre}
               onChange={(e) => setNombre(e.target.value)}
               className="border border-gray-300 p-2 rounded"
+              required
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -53,6 +64,7 @@ export default function CursosForm({
               type="number"
               placeholder="Ciclo"
               value={ciclo}
+              required
               onChange={(e) => setCiclo(e.target.value)}
               className="border border-gray-300 p-2 rounded"
             />
@@ -63,10 +75,19 @@ export default function CursosForm({
               id="seccion"
               type="text"
               placeholder="Sección"
+              required
+              min={1}
+              pattern="[A-Z]{1}"
+              title="La sección debe ser una sola letra de la A a la Z"
               value={seccion}
               onChange={(e) => setSeccion(e.target.value)}
               className="border border-gray-300 p-2 rounded"
             />
+            {secctionError && (
+              <span className="text-red-500">
+                La sección debe ser una sola letra de la A a la Z
+              </span>
+            )}
           </div>
           <div className="flex flex-col gap-2">
             <label htmlFor="creditaje">Creditaje:</label>
@@ -75,6 +96,7 @@ export default function CursosForm({
               type="number"
               placeholder="Creditaje"
               value={creditaje}
+              required
               onChange={(e) => setCreditaje(Number(e.target.value))}
               className="border border-gray-300 p-2 rounded"
             />
@@ -90,6 +112,7 @@ export default function CursosForm({
                 setIdPrograma(newValue);
               }}
               className="border border-gray-300 p-2 rounded"
+              required
             >
               <option value="">Selecciona un programa</option>
               {programas.map((programa) => (
@@ -110,6 +133,7 @@ export default function CursosForm({
                 setIdDelegado(newValue);
               }}
               className="border border-gray-300 p-2 rounded"
+              required
             >
               <option value="">Selecciona un delegado</option>
               {delegados.map((delegado) => (

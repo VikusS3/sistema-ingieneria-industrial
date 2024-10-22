@@ -117,9 +117,9 @@ export const useCursosForm = (
     setCiclo("");
     setSeccion("");
     setCreditaje(0);
-
     setIdPrograma(0);
     setIdDelegado(0);
+    if (onCursoChange) onCursoChange();
   };
 
   return {
