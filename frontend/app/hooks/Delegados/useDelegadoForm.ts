@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import {
   fetchDelegadoDetails,
   createDelegado,
@@ -17,9 +17,7 @@ export const useDelegadoForm = (
   const [telefono, setTelefono] = useState("");
   const [semestre, setSemestre] = useState("");
   const [email, setEmail] = useState("");
-  const [loadSemestres, setLoadSemestres] = useState<Semestre[]>(
-    [] as Semestre[]
-  );
+  const [semestres, setSemestres] = useState<Semestre[]>([]);
 
   useEffect(() => {
     if (delegadoId) {
@@ -75,18 +73,19 @@ export const useDelegadoForm = (
     }
   };
 
-  //arreglar
-  // const fetchDataSemestres = async (): Promise<void> => {
-  //   try {
-  //     const semestres = await fetchSemestres();
-  //     setLoadSemestres(semestres);
-  //   } catch (error) {
-  //     console.error(error);
-  //     toast.error("Error al cargar los semestres");
-  //   } finally {
-  //     setLoadSemestres([]);
-  //   }
-  // };
+  const loadSemestres = async () => {
+    try {
+      const semestresData = await fetchSemestres();
+      setSemestres(semestresData);
+    } catch (error) {
+      console.error(error);
+      toast.error("No se pudieron cargar los semestres");
+    }
+  };
+
+  useEffect(() => {
+    loadSemestres();
+  }, []);
 
   const handleCancel = () => {
     setNombre("");
@@ -106,7 +105,7 @@ export const useDelegadoForm = (
     setTelefono,
     email,
     semestre,
-    //fetchDataSemestres,
+    semestres,
     loadSemestres,
     setSemestre,
     setEmail,

@@ -23,12 +23,10 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
     setNombre,
     setTelefono,
     telefono,
-    //fetchDataSemestres,
-    loadSemestres,
+    semestres,
     setSemestre,
   } = useDelegadoForm(delegadoId, onDelegadoChange);
 
-  console.log(loadSemestres);
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
@@ -58,7 +56,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
           }}
           required
           className="w-full p-2 border border-gray-400 rounded"
-          maxLength={8} // Limitar el input a 8 dígitos en HTML
+          maxLength={8}
           placeholder="8 dígitos"
         />
         {dni.length > 0 && dni.length < 8 && (
@@ -99,7 +97,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
           className="w-full p-2 border border-gray-400 rounded"
         >
           <option value="">Selecciona un semestre</option>
-          {loadSemestres.map((semestre) => (
+          {semestres.map((semestre) => (
             <option key={semestre.id_semestre} value={semestre.nombre}>
               {semestre.nombre}
             </option>
