@@ -14,7 +14,7 @@ class CursoController extends Controller
     public function index()
     {
         try {
-            $cursos = Curso::all();
+            $cursos = Curso::with('programa', 'delegado')->get();
             if ($cursos->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron cursos.'], 404);
             }
@@ -56,7 +56,7 @@ class CursoController extends Controller
     public function show(string $id)
     {
         try {
-            $curso = Curso::find($id);
+            $curso = Curso::with('programa', 'delegado')->find($id);
             if (!$curso) {
                 return response()->json('Curso no encontrado.', 404);
             }

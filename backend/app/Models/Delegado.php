@@ -20,4 +20,9 @@ class Delegado extends Model
         'semestre',
         'email'
     ];
+
+    public function cursos()
+    {
+        return $this->hasMany(Curso::class, 'id_delegado', 'id_delegado');
+    }
 }

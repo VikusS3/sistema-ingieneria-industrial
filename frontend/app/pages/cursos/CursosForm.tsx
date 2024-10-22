@@ -1,0 +1,141 @@
+"use client";
+import { useCursosForm } from "@/app/hooks/Cursos/useCursosForm";
+import { useEffect } from "react";
+
+interface CursosFormProps {
+  cursoId?: number;
+  onCursoChange: (id?: number) => void;
+}
+
+export default function CursosForm({
+  cursoId,
+  onCursoChange,
+}: CursosFormProps) {
+  const {
+    nombre,
+    ciclo,
+    seccion,
+    creditaje,
+    id_programa,
+    id_delegado,
+    programas,
+    delegados,
+    setNombre,
+    setCiclo,
+    setSeccion,
+    setCreditaje,
+    handleCancel,
+    setIdPrograma,
+    setIdDelegado,
+    handleSubmit,
+  } = useCursosForm(cursoId, onCursoChange);
+
+  return (
+    <div>
+      <h2 className="text-xl font-bold mb-4">Formulario de Cursos</h2>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2">
+            <label htmlFor="nombre">Nombre:</label>
+            <input
+              id="nombre"
+              type="text"
+              placeholder="Nombre"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+              className="border border-gray-300 p-2 rounded"
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="ciclo">Ciclo:</label>
+            <input
+              id="ciclo"
+              type="number"
+              placeholder="Ciclo"
+              value={ciclo}
+              onChange={(e) => setCiclo(e.target.value)}
+              className="border border-gray-300 p-2 rounded"
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="seccion">Sección:</label>
+            <input
+              id="seccion"
+              type="text"
+              placeholder="Sección"
+              value={seccion}
+              onChange={(e) => setSeccion(e.target.value)}
+              className="border border-gray-300 p-2 rounded"
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="creditaje">Creditaje:</label>
+            <input
+              id="creditaje"
+              type="number"
+              placeholder="Creditaje"
+              value={creditaje}
+              onChange={(e) => setCreditaje(Number(e.target.value))}
+              className="border border-gray-300 p-2 rounded"
+            />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label htmlFor="programa">Programa:</label>
+            <select
+              id="programa"
+              value={id_programa}
+              onChange={(e) => {
+                const newValue = Number(e.target.value);
+                setIdPrograma(newValue);
+              }}
+              className="border border-gray-300 p-2 rounded"
+            >
+              <option value="">Selecciona un programa</option>
+              {programas.map((programa) => (
+                <option key={programa.id_programa} value={programa.id_programa}>
+                  {programa.nombre}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="delegado">Delegado:</label>
+
+            <select
+              id="delegado"
+              value={id_delegado}
+              onChange={(e) => {
+                const newValue = Number(e.target.value);
+                setIdDelegado(newValue);
+              }}
+              className="border border-gray-300 p-2 rounded"
+            >
+              <option value="">Selecciona un delegado</option>
+              {delegados.map((delegado) => (
+                <option key={delegado.id_delegado} value={delegado.id_delegado}>
+                  {delegado.nombre}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div className="flex gap-4 ">
+          <button
+            type="submit"
+            className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+          >
+            Guardar
+          </button>
+          <button
+            type="button"
+            onClick={handleCancel}
+            className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+          >
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}

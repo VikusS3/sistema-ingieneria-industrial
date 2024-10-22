@@ -18,8 +18,18 @@ class Curso extends Model
         'ciclo',
         'seccion',
         'creditaje',
-        'dias',
         'id_programa',
         'id_delegado',
     ];
+
+    //relacion con el modelo programa y delegado
+    public function programa()
+    {
+        return $this->belongsTo(Programa::class, 'id_programa', 'id_programa');
+    }
+
+    public function delegado()
+    {
+        return $this->belongsTo(Delegado::class, 'id_delegado', 'id_delegado');
+    }
 }

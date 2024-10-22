@@ -39,3 +39,19 @@ export interface Docente {
   email: string;
   estado: string;
 }
+
+interface Curso {
+  id_curso: number;
+
+  nombre: string;
+
+  ciclo: string;
+
+  seccion: string;
+
+  creditaje: number;
+
+  programa: Programa;
+
+  delegado: Delegado;
+}

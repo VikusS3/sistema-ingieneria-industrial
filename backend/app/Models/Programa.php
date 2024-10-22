@@ -20,4 +20,10 @@ class Programa extends Model
         'nombre',
         'descripcion'
     ];
+
+    //relacion con el modelo curso
+    public function cursos()
+    {
+        return $this->hasMany(Curso::class, 'id_programa', 'id_programa');
+    }
 }
