@@ -4,31 +4,18 @@ import DocenteList from "./DocenteList";
 import { DocenteForm } from "./DocenteForm";
 import { BackToDashboard } from "@/app/components/BackToDashboard";
 import Modal from "@/app/components/Modal";
+import useModal from "@/app/hooks/Modal/useModal";
 export default function Page() {
-  const [docenteId, setDocenteId] = useState<number | undefined>(undefined);
   const [shouldFetch, setShouldFetch] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const {
+    isModalOpen,
+    handleChange,
+    openModal,
+    closeModal,
+    onSubmitSuccess,
+    itemId: docenteId,
+  } = useModal(setShouldFetch);
 
-  const handleDocenteChange = (id?: number) => {
-    setDocenteId(id);
-    setShouldFetch((prev) => !prev);
-    setIsModalOpen(true);
-  };
-
-  const openModal = () => {
-    setIsModalOpen(true);
-    setDocenteId(undefined);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setDocenteId(undefined);
-  };
-
-  const onSubmitSuccess = () => {
-    setShouldFetch((prev) => !prev);
-    setIsModalOpen(false);
-  };
   return (
     <div className="min-h-screen bg-gray-100 p-8 ">
       <div className="max-w-6xl mx-auto">
@@ -52,14 +39,14 @@ export default function Page() {
         >
           <DocenteForm
             docenteId={docenteId}
-            onDocenteChange={handleDocenteChange}
+            onDocenteChange={handleChange}
             onSubmitSuccess={onSubmitSuccess}
           />
         </Modal>
         <div className="flex flex-col gap-4">
           <DocenteList
             shouldRefresh={shouldFetch}
-            onDocenteChange={handleDocenteChange}
+            onDocenteChange={handleChange}
             isModalOpen={isModalOpen}
           />
         </div>

@@ -4,32 +4,18 @@ import ProgramaList from "./ProgramaList";
 import ProgramaForm from "./ProgramaForm";
 import { BackToDashboard } from "@/app/components/BackToDashboard";
 import Modal from "@/app/components/Modal";
+import useModal from "@/app/hooks/Modal/useModal";
 
 export default function Page() {
-  const [programaId, setProgramaId] = useState<number | undefined>(undefined);
   const [shouldFetch, setShouldFetch] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleProgramaChange = (id?: number) => {
-    setProgramaId(id);
-    setShouldFetch((prev) => !prev);
-    setIsModalOpen(true);
-  };
-
-  const openModal = () => {
-    setIsModalOpen(true);
-    setProgramaId(undefined);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setProgramaId(undefined);
-  };
-
-  const onSubmitSuccess = () => {
-    setShouldFetch((prev) => !prev);
-    setIsModalOpen(false);
-  };
+  const {
+    isModalOpen,
+    handleChange: handleProgramaChange,
+    openModal,
+    closeModal,
+    onSubmitSuccess,
+    itemId: programaId,
+  } = useModal(setShouldFetch);
   return (
     <div className="min-h-screen bg-gray-100 p-8 ">
       <div className="max-w-4xl mx-auto">

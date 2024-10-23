@@ -4,31 +4,17 @@ import CursosList from "./CursosList";
 import CursosForm from "./CursosForm";
 import { BackToDashboard } from "@/app/components/BackToDashboard";
 import Modal from "@/app/components/Modal";
+import useModal from "@/app/hooks/Modal/useModal";
 export default function Page() {
-  const [cursoId, setCursoId] = useState<number | undefined>(undefined);
   const [shouldFetch, setShouldFetch] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleCursoChange = (id?: number) => {
-    setCursoId(id);
-    setShouldFetch((prev) => !prev);
-    setIsModalOpen(true);
-  };
-
-  const openModal = () => {
-    setIsModalOpen(true);
-    setCursoId(undefined);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setCursoId(undefined);
-  };
-
-  const onSubmitSuccess = () => {
-    setShouldFetch((prev) => !prev);
-    setIsModalOpen(false);
-  };
+  const {
+    isModalOpen,
+    handleChange,
+    openModal,
+    closeModal,
+    onSubmitSuccess,
+    itemId,
+  } = useModal(setShouldFetch);
   return (
     <div className="min-h-screen bg-gray-100 p-8 ">
       <div className="max-w-4xl mx-auto">
@@ -51,15 +37,15 @@ export default function Page() {
           title="Agregar/Editar Curso"
         >
           <CursosForm
-            cursoId={cursoId}
-            onCursoChange={handleCursoChange}
+            cursoId={itemId}
+            onCursoChange={handleChange}
             onSubmitSuccess={onSubmitSuccess}
           />
         </Modal>
         <div className="flex flex-col gap-4">
           <CursosList
             shouldRefresh={shouldFetch}
-            onCursoChange={handleCursoChange}
+            onCursoChange={handleChange}
             isModalOpen={isModalOpen}
           />
         </div>

@@ -4,32 +4,19 @@ import SemestreForm from "./SemestreForm";
 import SemestreList from "./SemestreList";
 import { BackToDashboard } from "@/app/components/BackToDashboard";
 import Modal from "@/app/components/Modal";
+import useModal from "@/app/hooks/Modal/useModal";
 
 export default function Page() {
-  const [semestreId, setSemestreId] = useState<number | undefined>(undefined);
   const [shouldFetch, setShouldFetch] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleSemestreChange = (id?: number) => {
-    setSemestreId(id);
-    setShouldFetch((prev) => !prev);
-    setIsModalOpen(true);
-  };
-
-  const openModal = () => {
-    setIsModalOpen(true);
-    setSemestreId(undefined);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setSemestreId(undefined);
-  };
-
-  const onSubmitSuccess = () => {
-    setShouldFetch((prev) => !prev);
-    setIsModalOpen(false);
-  };
+  const {
+    isModalOpen,
+    openModal,
+    closeModal,
+    itemId: semestreId,
+    handleChange: handleSemestreChange,
+    onSubmitSuccess,
+  } = useModal(setShouldFetch);
   return (
     <div className="min-h-screen bg-gray-100 p-8 ">
       <div className="max-w-4xl mx-auto">

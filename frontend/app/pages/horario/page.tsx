@@ -4,31 +4,18 @@ import HorarioList from "./HorarioList";
 import HorarioForm from "./HorarioForm";
 import { BackToDashboard } from "@/app/components/BackToDashboard";
 import Modal from "@/app/components/Modal";
+import useModal from "@/app/hooks/Modal/useModal";
 
 export default function Page() {
   const [shouldFetch, setShouldFetch] = useState(false);
-  const [horarioId, setHorarioId] = useState<number | undefined>(undefined);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const handleHorarioChange = (id?: number) => {
-    setHorarioId(id);
-    setShouldFetch((prev) => !prev);
-    setIsModalOpen(true);
-  };
-
-  const openModal = () => {
-    setIsModalOpen(true);
-    setHorarioId(undefined);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setHorarioId(undefined);
-  };
-
-  const onSubmitSuccess = () => {
-    setShouldFetch((prev) => !prev);
-    setIsModalOpen(false);
-  };
+  const {
+    isModalOpen,
+    handleChange,
+    openModal,
+    closeModal,
+    onSubmitSuccess,
+    itemId: horarioId,
+  } = useModal(setShouldFetch);
 
   return (
     <div className="min-h-screen bg-gray-100 p-8 ">
@@ -53,14 +40,14 @@ export default function Page() {
         >
           <HorarioForm
             horarioId={horarioId}
-            onHorarioChange={handleHorarioChange}
+            onHorarioChange={handleChange}
             onSubmitSuccess={onSubmitSuccess}
           />
         </Modal>
         <div className="flex flex-col gap-4">
           <HorarioList
             shouldRefresh={shouldFetch}
-            onHorarioChange={handleHorarioChange}
+            onHorarioChange={handleChange}
             isModalOpen={isModalOpen}
           />
         </div>

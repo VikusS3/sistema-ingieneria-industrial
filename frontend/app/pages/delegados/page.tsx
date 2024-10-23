@@ -4,32 +4,18 @@ import DelegadoForm from "./DelegadoForm";
 import DelegadoList from "./DelegadoList";
 import { BackToDashboard } from "@/app/components/BackToDashboard";
 import Modal from "@/app/components/Modal";
+import useModal from "@/app/hooks/Modal/useModal";
 
 export default function Page() {
-  const [delegadoId, setDelegadoId] = useState<number | undefined>(undefined);
   const [shouldFetch, setShouldFetch] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleDelegadoChange = (id?: number) => {
-    setDelegadoId(id);
-    setShouldFetch((prev) => !prev);
-    setIsModalOpen(true);
-  };
-
-  const openModal = () => {
-    setIsModalOpen(true);
-    setDelegadoId(undefined);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setDelegadoId(undefined);
-  };
-
-  const onSubmitSuccess = () => {
-    setShouldFetch((prev) => !prev);
-    setIsModalOpen(false);
-  };
+  const {
+    isModalOpen,
+    handleChange,
+    openModal,
+    closeModal,
+    onSubmitSuccess,
+    itemId,
+  } = useModal(setShouldFetch);
 
   return (
     <div className="min-h-screen bg-gray-100 p-8 ">
@@ -53,15 +39,15 @@ export default function Page() {
           title="Agregar/Editar Delegado"
         >
           <DelegadoForm
-            delegadoId={delegadoId}
-            onDelegadoChange={handleDelegadoChange}
+            delegadoId={itemId}
+            onDelegadoChange={handleChange}
             onSubmitSuccess={onSubmitSuccess}
           />
         </Modal>
         <div className="flex flex-col gap-4">
           <DelegadoList
             shouldRefresh={shouldFetch}
-            onDelegadoChange={handleDelegadoChange}
+            onDelegadoChange={handleChange}
             isModalOpen={isModalOpen}
           />
         </div>
