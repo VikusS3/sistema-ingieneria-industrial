@@ -30,6 +30,7 @@ export default function Page() {
               key={index}
               icon={operation.icon}
               label={operation.label}
+              href={operation.href}
             />
           ))}
         </div>
