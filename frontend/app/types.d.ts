@@ -68,3 +68,13 @@ export interface Horario {
   estado: string;
   modalidad: string;
 }
+
+export interface Usuario {
+  id_usuario: number;
+  nombre: string;
+  apellido: string;
+  correo: string;
+  dni: string;
+  rol: string;
+  estado: string;
+}
