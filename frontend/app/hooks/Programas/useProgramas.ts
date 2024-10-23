@@ -1,7 +1,10 @@
 // frontend/app/hooks/useAulas.ts
 import { useEffect, useState } from "react";
-import { Programa } from "../types";
-import { deletePrograma, fetchProgramas } from "../services/programasServices";
+import { Programa } from "@/app/types";
+import {
+  deletePrograma,
+  fetchProgramas,
+} from "@/app/services/programasServices";
 import { toast } from "sonner";
 
 export const useProgramas = (

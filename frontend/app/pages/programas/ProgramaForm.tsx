@@ -1,5 +1,5 @@
 "use client";
-import { useProgramaForm } from "@/app/hooks/useProgramaForm";
+import { useProgramaForm } from "@/app/hooks/Programas/useProgramaForm";
 
 interface ProgramaFormProps {
   programaId?: number;

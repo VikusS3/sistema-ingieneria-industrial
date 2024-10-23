@@ -1,5 +1,5 @@
 import SkeletonProgramaList from "@/app/components/SkeletonProgramaList";
-import { useProgramas } from "@/app/hooks/useProgramas";
+import { useProgramas } from "@/app/hooks/Programas/useProgramas";
 
 interface ProgramaListProps {
   shouldRefresh: boolean;

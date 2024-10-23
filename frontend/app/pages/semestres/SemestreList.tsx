@@ -38,12 +38,11 @@ export default function SemestreList({
                   {semestre.nombre}
                 </h3>
                 <p className="text-gray-700">
-                  Fecha de Inicio:{" "}
-                  {new Date(semestre.fecha_inicio).toLocaleDateString()}
+                  Fecha de Inicio: {semestre.fecha_inicio}
                 </p>
                 <p className="text-gray-700">
                   Fecha de Fin:{" "}
-                  {new Date(semestre.fecha_fin).toLocaleDateString()}
+                  {semestre.fecha_fin ? semestre.fecha_fin : "No definida"}
                 </p>
               </div>
               <div className="mt-4 flex justify-between">
