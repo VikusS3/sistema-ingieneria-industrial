@@ -6,18 +6,20 @@ import { useSemestre } from "@/app/hooks/Semestre/useSemestre";
 interface SemestreListProps {
   shouldRefresh: boolean;
   onSemestreChange: (id?: number) => void;
+  isModalOpen: boolean;
 }
 
 export default function SemestreList({
   shouldRefresh,
   onSemestreChange,
+  isModalOpen,
 }: SemestreListProps) {
   const { semestres, loading, handleDelete } = useSemestre(
     shouldRefresh,
     onSemestreChange
   );
 
-  if (loading) {
+  if (loading && !isModalOpen) {
     return <SkeletonSemestre />;
   }
 

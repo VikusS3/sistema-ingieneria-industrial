@@ -14,7 +14,10 @@ export default function AulaList({
   onAulaChange,
   isModalOpen, // Recibimos el nuevo prop
 }: AulaListProps) {
-  const { aulas, loading, handleDelete } = useAulas(shouldRefresh);
+  const { aulas, loading, handleDelete } = useAulas(
+    shouldRefresh,
+    onAulaChange
+  );
 
   // Evitamos mostrar el loading si el modal está abierto
   if (loading && !isModalOpen) {

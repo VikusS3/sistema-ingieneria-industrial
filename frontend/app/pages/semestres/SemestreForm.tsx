@@ -5,11 +5,13 @@ import { useSemestreForm } from "@/app/hooks/Semestre/useSemestreForm";
 interface SemestreFormProps {
   semestreId?: number;
   onSemestreChange?: (id?: number) => void;
+  onSubmitSuccess?: () => void;
 }
 
 export default function SemestreForm({
   semestreId,
   onSemestreChange,
+  onSubmitSuccess,
 }: SemestreFormProps) {
   const {
     nombre,
@@ -20,7 +22,7 @@ export default function SemestreForm({
     fechaFin,
     setFechaFin,
     handleSubmit,
-  } = useSemestreForm(semestreId, onSemestreChange);
+  } = useSemestreForm(semestreId, onSemestreChange, onSubmitSuccess);
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">

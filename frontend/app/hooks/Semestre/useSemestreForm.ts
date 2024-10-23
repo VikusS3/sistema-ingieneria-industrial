@@ -8,7 +8,8 @@ import { toast } from "sonner";
 
 export const useSemestreForm = (
   semestreId?: number,
-  onSemestreChange?: (id?: number) => void
+  onSemestreChange?: (id?: number) => void,
+  onSubmitSuccess?: () => void
 ) => {
   const [nombre, setNombre] = useState("");
   const [fechaInicio, setFechaInicio] = useState<string | null>(null);
@@ -49,7 +50,7 @@ export const useSemestreForm = (
           toast.success("Semestre creado correctamente");
         }
 
-        if (onSemestreChange) onSemestreChange();
+        if (onSubmitSuccess) onSubmitSuccess();
 
         // Limpiar el formulario
         setNombre("");
