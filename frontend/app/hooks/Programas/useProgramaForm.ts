@@ -8,7 +8,8 @@ import { toast } from "sonner";
 
 export const useProgramaForm = (
   programaId?: number,
-  onProgramaChange?: (id?: number) => void
+  onProgramaChange?: (id?: number) => void,
+  onSubmitSuccess?: () => void
 ) => {
   const [codigo, setCodigo] = useState("");
   const [nombre, setNombre] = useState("");
@@ -46,7 +47,7 @@ export const useProgramaForm = (
         await createPrograma(codigo, nombre, descripcion);
         toast.success("Programa creado correctamente");
       }
-      if (onProgramaChange) onProgramaChange();
+      if (onSubmitSuccess) onSubmitSuccess();
       setCodigo("");
       setNombre("");
       setDescripcion("");

@@ -4,18 +4,20 @@ import { useProgramas } from "@/app/hooks/Programas/useProgramas";
 interface ProgramaListProps {
   shouldRefresh: boolean;
   onProgramaChange: (id?: number) => void;
+  isModalOpen: boolean;
 }
 
 export default function ProgramaList({
   shouldRefresh,
   onProgramaChange,
+  isModalOpen,
 }: ProgramaListProps) {
   const { handleDelete, loading, programas } = useProgramas(
     shouldRefresh,
     onProgramaChange
   );
 
-  if (loading) {
+  if (loading && !isModalOpen) {
     return <SkeletonProgramaList />;
   }
   return (

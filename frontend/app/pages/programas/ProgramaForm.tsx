@@ -4,11 +4,13 @@ import { useProgramaForm } from "@/app/hooks/Programas/useProgramaForm";
 interface ProgramaFormProps {
   programaId?: number;
   onProgramaChange: (id?: number) => void;
+  onSubmitSuccess?: () => void;
 }
 
 export default function ProgramaForm({
   programaId,
   onProgramaChange,
+  onSubmitSuccess,
 }: ProgramaFormProps) {
   const {
     codigo,
@@ -19,7 +21,7 @@ export default function ProgramaForm({
     setNombre,
     handleSubmit,
     handleCancel,
-  } = useProgramaForm(programaId, onProgramaChange);
+  } = useProgramaForm(programaId, onProgramaChange, onSubmitSuccess);
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
