@@ -18,7 +18,7 @@ class Usuario extends Model
         'apellido',
         'correo',
         'dni',
-        'estado'
-
+        'estado',
+        'rol'
     ];
 }
