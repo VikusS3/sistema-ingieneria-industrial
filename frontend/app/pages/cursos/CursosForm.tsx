@@ -5,11 +5,13 @@ import { useEffect, useState } from "react";
 interface CursosFormProps {
   cursoId?: number;
   onCursoChange: (id?: number) => void;
+  onSubmitSuccess?: () => void;
 }
 
 export default function CursosForm({
   cursoId,
   onCursoChange,
+  onSubmitSuccess,
 }: CursosFormProps) {
   const {
     nombre,
@@ -28,7 +30,7 @@ export default function CursosForm({
     setIdPrograma,
     setIdDelegado,
     handleSubmit,
-  } = useCursosForm(cursoId, onCursoChange);
+  } = useCursosForm(cursoId, onCursoChange, onSubmitSuccess);
 
   const [secctionError, setSecctionError] = useState(false);
 
@@ -42,9 +44,8 @@ export default function CursosForm({
 
   return (
     <div>
-      <h2 className="text-xl font-bold mb-4">Formulario de Cursos</h2>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-2">
             <label htmlFor="nombre">Nombre:</label>
             <input
@@ -101,7 +102,6 @@ export default function CursosForm({
               className="border border-gray-300 p-2 rounded"
             />
           </div>
-
           <div className="flex flex-col gap-2">
             <label htmlFor="programa">Programa:</label>
             <select
@@ -124,7 +124,6 @@ export default function CursosForm({
           </div>
           <div className="flex flex-col gap-2">
             <label htmlFor="delegado">Delegado:</label>
-
             <select
               id="delegado"
               value={id_delegado}
@@ -144,7 +143,7 @@ export default function CursosForm({
             </select>
           </div>
         </div>
-        <div className="flex gap-4 ">
+        <div className="flex gap-4 mt-4">
           <button
             type="submit"
             className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"

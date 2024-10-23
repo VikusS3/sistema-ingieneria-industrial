@@ -12,7 +12,8 @@ import { Delegado } from "@/app/types";
 
 export const useCursosForm = (
   cursoId?: number,
-  onCursoChange?: (id?: number) => void
+  onCursoChange?: (id?: number) => void,
+  onSubmitSuccess?: () => void
 ) => {
   const [nombre, setNombre] = useState("");
   const [ciclo, setCiclo] = useState("");
@@ -98,7 +99,7 @@ export const useCursosForm = (
         );
         toast.success("Curso creado correctamente");
       }
-      if (onCursoChange) onCursoChange();
+      if (onSubmitSuccess) onSubmitSuccess();
       setNombre("");
       setCiclo("");
       setSeccion("");

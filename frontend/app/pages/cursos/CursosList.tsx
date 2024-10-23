@@ -5,18 +5,20 @@ import { useCursos } from "@/app/hooks/Cursos/useCursos";
 interface CursosListProps {
   shouldRefresh: boolean;
   onCursoChange: (id?: number) => void;
+  isModalOpen: boolean;
 }
 
 export default function CursosList({
   shouldRefresh,
   onCursoChange,
+  isModalOpen,
 }: CursosListProps) {
   const { cursos, loading, handleDelete } = useCursos(
     shouldRefresh,
     onCursoChange
   );
 
-  if (loading) {
+  if (loading && !isModalOpen) {
     return <SkeletonCursos />;
   }
   return (
