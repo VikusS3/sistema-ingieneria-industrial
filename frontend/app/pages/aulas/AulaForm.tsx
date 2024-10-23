@@ -5,9 +5,14 @@ import { useAulaForm } from "@/app/hooks/Aulas/useAulaForm";
 interface AulaFormProps {
   aulaId?: number; // Para distinguir entre crear y editar
   onAulaChange: (id?: number) => void; // Prop para notificar al padre que se cambió el aula
+  onSubmitSuccess?: () => void; // Prop para notificar al padre que se guardó el aula
 }
 
-const AulaForm: React.FC<AulaFormProps> = ({ aulaId, onAulaChange }) => {
+const AulaForm: React.FC<AulaFormProps> = ({
+  aulaId,
+  onAulaChange,
+  onSubmitSuccess,
+}) => {
   const {
     capacidad,
     handleCancel,
@@ -15,7 +20,7 @@ const AulaForm: React.FC<AulaFormProps> = ({ aulaId, onAulaChange }) => {
     nombre,
     setCapacidad,
     setNombre,
-  } = useAulaForm(aulaId, onAulaChange);
+  } = useAulaForm(aulaId, onAulaChange, onSubmitSuccess);
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">

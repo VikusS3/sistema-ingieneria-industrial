@@ -1,23 +1,23 @@
+// frontend/app/components/AulaList.tsx
 "use client";
-
 import SkeletonAulaList from "@/app/components/SkeletonAulaList";
 import { useAulas } from "@/app/hooks/Aulas/useAulas";
 
 interface AulaListProps {
   shouldRefresh: boolean;
   onAulaChange: (id?: number) => void;
+  isModalOpen: boolean; // Nuevo prop para saber si el modal está abierto
 }
 
 export default function AulaList({
   shouldRefresh,
   onAulaChange,
+  isModalOpen, // Recibimos el nuevo prop
 }: AulaListProps) {
-  const { aulas, loading, handleDelete } = useAulas(
-    shouldRefresh,
-    onAulaChange
-  );
+  const { aulas, loading, handleDelete } = useAulas(shouldRefresh);
 
-  if (loading) {
+  // Evitamos mostrar el loading si el modal está abierto
+  if (loading && !isModalOpen) {
     return <SkeletonAulaList />;
   }
 
@@ -36,7 +36,7 @@ export default function AulaList({
               <div className="mt-2 flex ">
                 <button
                   className="bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600 mr-2"
-                  onClick={() => onAulaChange(aula.id_aula)} // Llama a la función para editar
+                  onClick={() => onAulaChange(aula.id_aula)} // Llama a la función para editar y abre el modal
                 >
                   Editar
                 </button>

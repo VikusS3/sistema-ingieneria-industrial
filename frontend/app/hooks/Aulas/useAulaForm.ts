@@ -9,7 +9,8 @@ import { toast } from "sonner";
 
 export const useAulaForm = (
   aulaId?: number,
-  onAulaChange?: (id?: number) => void
+  onAulaChange?: (id?: number) => void,
+  onSubmitSuccess?: () => void
 ) => {
   const [nombre, setNombre] = useState("");
   const [capacidad, setCapacidad] = useState(0);
@@ -44,7 +45,8 @@ export const useAulaForm = (
         await createAula(nombre, capacidad);
         toast.success("Aula creada correctamente");
       }
-      if (onAulaChange) onAulaChange();
+
+      if (onSubmitSuccess) onSubmitSuccess();
       setNombre("");
       setCapacidad(0);
     } catch (error) {
