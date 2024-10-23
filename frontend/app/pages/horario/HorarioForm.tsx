@@ -1,15 +1,17 @@
 "use client";
 import { useHorarioForm } from "@/app/hooks/Horario/useHorarioForm";
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 interface HorarioFormProps {
   horarioId?: number;
   onHorarioChange: (id?: number) => void;
+  onSubmitSuccess?: () => void;
 }
 
 export default function HorarioForm({
   horarioId,
   onHorarioChange,
+  onSubmitSuccess,
 }: HorarioFormProps) {
   const {
     hora_inicio,
@@ -36,7 +38,7 @@ export default function HorarioForm({
     setModalidad,
     handleCancel,
     handleSubmit,
-  } = useHorarioForm(horarioId, onHorarioChange);
+  } = useHorarioForm(horarioId, onHorarioChange, onSubmitSuccess);
 
   const [horaError, setHoraError] = useState(false);
 

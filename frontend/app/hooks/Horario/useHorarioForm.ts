@@ -16,7 +16,8 @@ import { Semestre } from "@/app/types";
 
 export const useHorarioForm = (
   horarioId?: number,
-  onHorarioChange?: (id?: number) => void
+  onHorarioChange?: (id?: number) => void,
+  onSubmitSuccess?: () => void
 ) => {
   const [hora_inicio, setHoraInicio] = useState("");
   const [hora_fin, setHoraFin] = useState("");
@@ -77,7 +78,15 @@ export const useHorarioForm = (
       };
       fetchDetails();
     } else {
-      handleCancel();
+      setHoraInicio("");
+      setHoraFin("");
+      setDia("");
+      setIdAula(0);
+      setIdCurso(0);
+      setIdDocente(0);
+      setIdSemestre(0);
+      setEstado("");
+      setModalidad("");
     }
   }, [horarioId]);
 
@@ -113,8 +122,16 @@ export const useHorarioForm = (
         );
         toast.success("Horario creado correctamente");
       }
-      onHorarioChange?.();
-      handleCancel();
+      if (onSubmitSuccess) onSubmitSuccess();
+      setHoraInicio("");
+      setHoraFin("");
+      setDia("");
+      setIdAula(0);
+      setIdCurso(0);
+      setIdDocente(0);
+      setIdSemestre(0);
+      setEstado("");
+      setModalidad("");
     } catch (error) {
       console.error(error);
       toast.error("Error al guardar el horario");

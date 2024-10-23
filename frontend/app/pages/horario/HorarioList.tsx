@@ -5,18 +5,20 @@ import { useHorarios } from "@/app/hooks/Horario/useHorario";
 interface HorarioListProps {
   shouldRefresh: boolean;
   onHorarioChange: (id?: number) => void;
+  isModalOpen?: boolean;
 }
 
 export default function HorarioList({
   shouldRefresh,
   onHorarioChange,
+  isModalOpen,
 }: HorarioListProps) {
   const { handleDelete, loading, horarios } = useHorarios(
     shouldRefresh,
     onHorarioChange
   );
 
-  if (loading) {
+  if (loading && !isModalOpen) {
     return <SkeletonHorario />;
   }
   return (
