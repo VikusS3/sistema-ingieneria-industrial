@@ -1,16 +1,18 @@
 "use client";
-import { useState } from "react"; // Asegúrate de importar useState
+
 import { useDocenteForm } from "@/app/hooks/Docentes/useDocentesForm";
 import { useDocenteValidation } from "@/app/hooks/Docentes/useDocenteValidation";
 
 interface DocenteFormProps {
   docenteId?: number; // Para distinguir entre crear y editar
   onDocenteChange: (id?: number) => void; // Prop para notificar al padre que se cambió el docente
+  onSubmitSuccess?: () => void; // Prop para notificar al padre que se guardó el docente
 }
 
 export const DocenteForm: React.FC<DocenteFormProps> = ({
   docenteId,
   onDocenteChange,
+  onSubmitSuccess,
 }) => {
   const {
     nombre,
@@ -33,7 +35,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
     setCumpleanios,
     setEmail,
     setEstado,
-  } = useDocenteForm(docenteId, onDocenteChange);
+  } = useDocenteForm(docenteId, onDocenteChange, onSubmitSuccess);
 
   const {
     dniError,
@@ -172,6 +174,9 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
             required
             className="w-full p-2 border border-gray-400 rounded"
           >
+            <option value="" disabled>
+              Selecciona un estado
+            </option>
             <option value="1">Activo</option>
             <option value="0">Inactivo</option>
           </select>

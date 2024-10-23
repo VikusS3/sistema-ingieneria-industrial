@@ -1,4 +1,4 @@
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   fetchDocenteDetails,
   createDocente,
@@ -8,7 +8,8 @@ import { toast } from "sonner";
 
 export const useDocenteForm = (
   docenteId?: number,
-  onDocenteChange?: (id?: number) => void
+  onDocenteChange?: (id?: number) => void,
+  onSubmitSuccess?: () => void
 ) => {
   const [nombre, setNombre] = useState("");
   const [apellido, setApellido] = useState("");
@@ -85,7 +86,7 @@ export const useDocenteForm = (
         );
         toast.success("Docente creado correctamente");
       }
-      if (onDocenteChange) onDocenteChange();
+      if (onSubmitSuccess) onSubmitSuccess();
       setNombre("");
       setApellido("");
       setBiografia("");

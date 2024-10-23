@@ -1,3 +1,4 @@
+import { CircleX } from "lucide-react";
 import React from "react";
 
 interface ModalProps {
@@ -24,7 +25,7 @@ export default function Modal({
             onClick={onClose}
             className="text-gray-500 hover:text-gray-700"
           >
-            &times;
+            <CircleX />
           </button>
         </div>
         {children}

@@ -6,18 +6,20 @@ import { useDocentes } from "@/app/hooks/Docentes/useDocentes";
 interface DocenteListProps {
   shouldRefresh: boolean;
   onDocenteChange: (id?: number) => void;
+  isModalOpen?: boolean;
 }
 
 export default function DocenteList({
   shouldRefresh,
   onDocenteChange,
+  isModalOpen,
 }: DocenteListProps) {
   const { docentes, loading, handleDelete } = useDocentes(
     shouldRefresh,
     onDocenteChange
   );
 
-  if (loading) {
+  if (loading && !isModalOpen) {
     return <SkeletonDocentes />;
   }
 
