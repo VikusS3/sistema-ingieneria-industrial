@@ -1,7 +1,6 @@
 "use client";
 
 import { useDocenteForm } from "@/app/hooks/Docentes/useDocentesForm";
-import { useDocenteValidation } from "@/app/hooks/Docentes/useDocenteValidation";
 
 interface DocenteFormProps {
   docenteId?: number; // Para distinguir entre crear y editar
@@ -37,43 +36,8 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
     setEstado,
   } = useDocenteForm(docenteId, onDocenteChange, onSubmitSuccess);
 
-  const {
-    dniError,
-    setDniError,
-    setTelefonoError,
-    validateDni,
-    telefonoError,
-    validateTelefono,
-  } = useDocenteValidation();
-
-  const handleSubmitWithValidation = (e: React.FormEvent) => {
-    e.preventDefault();
-    let hasError = false;
-
-    // Resetear errores
-    setDniError("");
-    setTelefonoError("");
-
-    // Validar DNI
-    if (!validateDni(dni)) {
-      setDniError("El DNI debe tener exactamente 8 dígitos.");
-      hasError = true;
-    }
-
-    // Validar teléfono
-    if (!validateTelefono(telefono)) {
-      setTelefonoError("El teléfono debe tener exactamente 9 dígitos.");
-      hasError = true;
-    }
-
-    // Si hay errores, no se envía el formulario
-    if (hasError) return;
-
-    handleSubmit(e);
-  };
-
   return (
-    <form onSubmit={handleSubmitWithValidation} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="flex flex-col gap-2">
           <label htmlFor="nombre">Nombre</label>
@@ -103,12 +67,20 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
             type="text"
             id="dni"
             value={dni}
-            onChange={(e) => setDni(e.target.value)}
+            onChange={(e) => {
+              const dniValue = e.target.value;
+              // Validar que solo acepte números y que el máximo sean 8 dígitos
+              if (/^\d{0,8}$/.test(dniValue)) {
+                setDni(dniValue);
+              }
+            }}
             required
             maxLength={8}
             className="w-full p-2 border border-gray-400 rounded"
           />
-          {dniError && <span className="text-red-500">{dniError}</span>}{" "}
+          {dni.length > 0 && dni.length < 8 && (
+            <p className="text-red-500">El DNI debe tener 8 dígitos</p>
+          )}{" "}
           {/* Mensaje de error */}
         </div>
         <div className="flex flex-col gap-2">
@@ -118,14 +90,19 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
             id="telefono"
             value={telefono}
             maxLength={9}
-            onChange={(e) => setTelefono(e.target.value)}
+            onChange={(e) => {
+              const telefonoValue = e.target.value;
+              // Validar que solo acepte números y que el máximo sean 9 dígitos
+              if (/^\d{0,9}$/.test(telefonoValue)) {
+                setTelefono(telefonoValue);
+              }
+            }}
             required
             className="w-full p-2 border border-gray-400 rounded"
           />
-          {telefonoError && (
-            <span className="text-red-500">{telefonoError}</span>
-          )}{" "}
-          {/* Mensaje de error */}
+          {telefono.length > 0 && telefono.length < 9 && (
+            <p className="text-red-500">El teléfono debe tener 9 dígitos</p>
+          )}
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="cumpleanios">Cumpleaños</label>

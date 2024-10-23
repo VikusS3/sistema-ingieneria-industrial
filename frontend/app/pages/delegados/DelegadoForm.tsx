@@ -5,11 +5,13 @@ import { useDelegadoForm } from "@/app/hooks/Delegados/useDelegadoForm";
 interface DelegadoFormProps {
   delegadoId?: number; // Para distinguir entre crear y editar
   onDelegadoChange: (id?: number) => void; // Prop para notificar al padre que se cambió el delegado
+  onSubmitSuccess?: () => void; // Prop para notificar al padre que se creó o editó el delegado
 }
 
 const DelegadoForm: React.FC<DelegadoFormProps> = ({
   delegadoId,
   onDelegadoChange,
+  onSubmitSuccess,
 }) => {
   const {
     dni,
@@ -25,7 +27,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
     telefono,
     semestres,
     setSemestre,
-  } = useDelegadoForm(delegadoId, onDelegadoChange);
+  } = useDelegadoForm(delegadoId, onDelegadoChange, onSubmitSuccess);
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">

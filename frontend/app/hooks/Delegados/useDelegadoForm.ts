@@ -10,7 +10,8 @@ import { Semestre } from "@/app/types";
 
 export const useDelegadoForm = (
   delegadoId?: number,
-  onDelegadoChange?: (id?: number) => void
+  onDelegadoChange?: (id?: number) => void,
+  onSubmitSuccess?: () => void
 ) => {
   const [nombre, setNombre] = useState("");
   const [dni, setDni] = useState("");
@@ -62,7 +63,7 @@ export const useDelegadoForm = (
         await createDelegado(nombre, dni, telefono, semestre, email);
         toast.success("Delegado creado correctamente");
       }
-      if (onDelegadoChange) onDelegadoChange();
+      if (onSubmitSuccess) onSubmitSuccess();
       setNombre("");
       setDni("");
       setTelefono("");

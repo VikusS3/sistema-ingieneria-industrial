@@ -5,18 +5,20 @@ import { useDelegados } from "@/app/hooks/Delegados/useDelegado";
 interface DelegadoListProps {
   shouldRefresh: boolean;
   onDelegadoChange: (id?: number) => void;
+  isModalOpen: boolean;
 }
 
 export default function DelegadoList({
   shouldRefresh,
   onDelegadoChange,
+  isModalOpen,
 }: DelegadoListProps) {
   const { delegados, loading, handleDelete } = useDelegados(
     shouldRefresh,
     onDelegadoChange
   );
 
-  if (loading) {
+  if (loading && !isModalOpen) {
     return <SkeletonDelegadoList />;
   }
 
