@@ -1,20 +1,35 @@
 import api from "../lib/axiosConfig";
 import { Semestre } from "../types";
+import { handleError } from "../utils/errorHandler";
 
 export const fetchSemestres = async (): Promise<Semestre[]> => {
-  const { data } = await api.get("/semestres");
-  return data;
+  try {
+    const response = await api.get("/semestres");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
 };
 
 export const deleteSemestre = async (id: number): Promise<void> => {
-  await api.delete(`/semestres/${id}`);
+  try {
+    await api.delete(`/semestres/${id}`);
+  } catch (error) {
+    handleError(error);
+  }
 };
 
 export const fetchSemestreDetails = async (
   semestreId: number
 ): Promise<Semestre> => {
-  const { data } = await api.get(`/semestres/${semestreId}`);
-  return data;
+  try {
+    const response = await api.get(`/semestres/${semestreId}`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return {} as Semestre;
+  }
 };
 
 export const createSemestre = async (
@@ -22,7 +37,11 @@ export const createSemestre = async (
   fecha_inicio: string,
   fecha_fin: string
 ): Promise<void> => {
-  await api.post("/semestres", { nombre, fecha_inicio, fecha_fin });
+  try {
+    await api.post("/semestres", { nombre, fecha_inicio, fecha_fin });
+  } catch (error) {
+    handleError(error);
+  }
 };
 
 export const updateSemestre = async (
@@ -31,9 +50,13 @@ export const updateSemestre = async (
   fecha_inicio: string,
   fecha_fin: string
 ): Promise<void> => {
-  await api.put(`/semestres/${semestreId}`, {
-    nombre,
-    fecha_inicio,
-    fecha_fin,
-  });
+  try {
+    await api.put(`/semestres/${semestreId}`, {
+      nombre,
+      fecha_inicio,
+      fecha_fin,
+    });
+  } catch (error) {
+    handleError(error);
+  }
 };

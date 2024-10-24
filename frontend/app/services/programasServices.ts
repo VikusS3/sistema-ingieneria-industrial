@@ -1,20 +1,35 @@
 import api from "../lib/axiosConfig";
 import { Programa } from "../types";
+import { handleError } from "../utils/errorHandler";
 
 export const fetchProgramas = async (): Promise<Programa[]> => {
-  const response = await api.get("/programas");
-  return response.data;
+  try {
+    const response = await api.get("/programas");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
 };
 
 export const deletePrograma = async (id: number): Promise<void> => {
-  await api.delete(`/programas/${id}`);
+  try {
+    await api.delete(`/programas/${id}`);
+  } catch (error) {
+    handleError(error);
+  }
 };
 
 export const fetchProgramaDetails = async (
   programaId: number
 ): Promise<Programa> => {
-  const response = await api.get(`/programas/${programaId}`);
-  return response.data;
+  try {
+    const response = await api.get(`/programas/${programaId}`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return {} as Programa;
+  }
 };
 
 export const createPrograma = async (
@@ -22,7 +37,11 @@ export const createPrograma = async (
   nombre: string,
   descripcion: string
 ): Promise<void> => {
-  await api.post("/programas", { codigo, nombre, descripcion });
+  try {
+    await api.post("/programas", { codigo, nombre, descripcion });
+  } catch (error) {
+    handleError(error);
+  }
 };
 
 export const updatePrograma = async (
@@ -31,5 +50,9 @@ export const updatePrograma = async (
   nombre: string,
   descripcion: string
 ): Promise<void> => {
-  await api.put(`/programas/${programaId}`, { codigo, nombre, descripcion });
+  try {
+    await api.put(`/programas/${programaId}`, { codigo, nombre, descripcion });
+  } catch (error) {
+    handleError(error);
+  }
 };

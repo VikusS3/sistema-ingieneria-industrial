@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import {
   fetchDocenteDetails,
@@ -20,27 +21,42 @@ export const useDocenteForm = (
   const [cumpleanios, setCumpleanios] = useState("");
   const [email, setEmail] = useState("");
   const [estado, setEstado] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (docenteId) {
       const fetchDetails = async () => {
         try {
-          const docente = await fetchDocenteDetails(docenteId);
-          setNombre(docente.nombre);
-          setApellido(docente.apellido);
-          setBiografia(docente.biografia);
-          setDni(docente.dni);
-          setGrado_academico(docente.grado_academico);
-          setTelefono(docente.telefono);
-          setCumpleanios(docente.cumpleanios);
-          setEmail(docente.email);
-          setEstado(docente.estado);
-        } catch (error) {
+          if (docenteId) {
+            const docente = await fetchDocenteDetails(docenteId);
+            setNombre(docente.nombre);
+            setApellido(docente.apellido);
+            setBiografia(docente.biografia);
+            setDni(docente.dni);
+            setGrado_academico(docente.grado_academico);
+            setTelefono(docente.telefono);
+            setCumpleanios(docente.cumpleanios);
+            setEmail(docente.email);
+            setEstado(docente.estado);
+          } else {
+            setNombre("");
+            setApellido("");
+            setBiografia("");
+            setDni("");
+            setGrado_academico("");
+            setTelefono("");
+            setCumpleanios("");
+            setEmail("");
+            setEstado("");
+          }
+        } catch (error: any) {
           console.error(error);
-          toast.error("Error al cargar los detalles del docente");
+          toast.error(
+            error.message || "Error al cargar los detalles del docente"
+          );
         }
       };
-      fetchDetails();
+      if (docenteId) fetchDetails();
     } else {
       setNombre("");
       setApellido("");
@@ -56,7 +72,7 @@ export const useDocenteForm = (
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+    setLoading(true);
     try {
       if (docenteId) {
         await updateDocente(
@@ -96,9 +112,11 @@ export const useDocenteForm = (
       setCumpleanios("");
       setEmail("");
       setEstado("");
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
-      toast.error("Error al guardar el docente");
+      toast.error(error.message || "Error al guardar el docente");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -135,6 +153,7 @@ export const useDocenteForm = (
     estado,
     setEstado,
     handleSubmit,
+    loading,
     handleCancel,
   };
 };

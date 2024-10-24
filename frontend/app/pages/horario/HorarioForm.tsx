@@ -27,6 +27,7 @@ export default function HorarioForm({
     cursos,
     docentes,
     semestres,
+    loading,
     setHoraInicio,
     setHoraFin,
     setDia,
@@ -62,6 +63,7 @@ export default function HorarioForm({
               type="time"
               step={1}
               value={hora_inicio}
+              disabled={loading}
               onChange={(e) => setHoraInicio(e.target.value)}
               required
               className="input-primary w-full p-2 border border-gray-300 rounded"
@@ -75,6 +77,7 @@ export default function HorarioForm({
               step={1}
               onChange={(e) => setHoraFin(e.target.value)}
               required
+              disabled={loading}
               className="input-primary w-full p-2 border border-gray-300 rounded"
             />
             {horaError && (
@@ -89,6 +92,7 @@ export default function HorarioForm({
               value={dia}
               onChange={(e) => setDia(e.target.value)}
               required
+              disabled={loading}
               className="input-primary w-full p-2 border border-gray-300 rounded"
             >
               <option value="">Seleccionar</option>
@@ -106,6 +110,7 @@ export default function HorarioForm({
             <select
               value={id_aula}
               onChange={(e) => setIdAula(Number(e.target.value))}
+              disabled={loading}
               required
               className="input-primary w-full p-2 border border-gray-300 rounded"
             >
@@ -123,6 +128,7 @@ export default function HorarioForm({
               value={id_curso}
               onChange={(e) => setIdCurso(Number(e.target.value))}
               required
+              disabled={loading}
               className="input-primary w-full p-2 border border-gray-300 rounded"
             >
               <option value={0}>Seleccionar</option>
@@ -139,6 +145,7 @@ export default function HorarioForm({
               value={id_docente}
               onChange={(e) => setIdDocente(Number(e.target.value))}
               required
+              disabled={loading}
               className="input-primary w-full p-2 border border-gray-300 rounded"
             >
               <option value={0}>Seleccionar</option>
@@ -155,6 +162,7 @@ export default function HorarioForm({
               value={id_semestre}
               onChange={(e) => setIdSemestre(Number(e.target.value))}
               required
+              disabled={loading}
               className="input-primary w-full p-2 border border-gray-300 rounded"
             >
               <option value={0}>Seleccionar</option>
@@ -170,6 +178,7 @@ export default function HorarioForm({
             <select
               value={estado}
               onChange={(e) => setEstado(e.target.value)}
+              disabled={loading}
               required
               className="input-primary w-full p-2 border border-gray-300 rounded"
             >
@@ -184,6 +193,7 @@ export default function HorarioForm({
             <select
               value={modalidad}
               onChange={(e) => setModalidad(e.target.value)}
+              disabled={loading}
               required
               className="input-primary w-full p-2 border border-gray-300 rounded"
             >
@@ -198,7 +208,7 @@ export default function HorarioForm({
             type="submit"
             className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
           >
-            Guardar
+            {loading ? "Guardando..." : "Guardar"}
           </button>
           <button
             type="button"

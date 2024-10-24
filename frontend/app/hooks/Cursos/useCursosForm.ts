@@ -48,7 +48,6 @@ export const useCursosForm = (
   useEffect(() => {
     if (cursoId) {
       const fetchDetails = async () => {
-        setLoading(true);
         try {
           if (cursoId) {
             const curso = await fetchCursoDetails(cursoId);
@@ -71,8 +70,6 @@ export const useCursosForm = (
           toast.error(
             error.message || "Error al cargar los detalles del curso"
           );
-        } finally {
-          setLoading(false);
         }
       };
       if (cursoId) fetchDetails();

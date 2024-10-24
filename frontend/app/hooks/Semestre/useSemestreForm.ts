@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import {
   fetchSemestreDetails,
@@ -12,63 +13,66 @@ export const useSemestreForm = (
   onSubmitSuccess?: () => void
 ) => {
   const [nombre, setNombre] = useState("");
-  const [fechaInicio, setFechaInicio] = useState<string | null>(null);
-  const [fechaFin, setFechaFin] = useState<string | null>(null);
+  const [fechaInicio, setFechaInicio] = useState("");
+  const [fechaFin, setFechaFin] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (semestreId) {
       const fetchDetails = async () => {
         try {
-          const semestre = await fetchSemestreDetails(semestreId);
-          setNombre(semestre.nombre);
-          setFechaInicio(semestre.fecha_inicio); // Asume que ya viene en formato correcto
-          setFechaFin(semestre.fecha_fin); // Asume que ya viene en formato correcto
-        } catch (error) {
+          if (semestreId) {
+            const semestre = await fetchSemestreDetails(semestreId);
+            setNombre(semestre.nombre);
+            setFechaInicio(semestre.fecha_inicio);
+            setFechaFin(semestre.fecha_fin);
+          } else {
+            setNombre("");
+            setFechaInicio("");
+            setFechaFin("");
+          }
+        } catch (error: any) {
           console.error(error);
-          toast.error("Error al cargar los detalles del semestre");
+          toast.error(
+            error.message || "Error al cargar los detalles del semestre"
+          );
         }
       };
-      fetchDetails();
+      if (semestreId) fetchDetails();
     } else {
       setNombre("");
-      setFechaInicio(null);
-      setFechaFin(null);
+      setFechaInicio("");
+      setFechaFin("");
     }
   }, [semestreId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+    setLoading(true);
     try {
-      // Verificar que las fechas no sean nulas
-      if (fechaInicio && fechaFin) {
-        if (semestreId) {
-          await updateSemestre(semestreId, nombre, fechaInicio, fechaFin);
-          toast.success("Semestre actualizado correctamente");
-        } else {
-          await createSemestre(nombre, fechaInicio, fechaFin);
-          toast.success("Semestre creado correctamente");
-        }
-
-        if (onSubmitSuccess) onSubmitSuccess();
-
-        // Limpiar el formulario
-        setNombre("");
-        setFechaInicio(null);
-        setFechaFin(null);
+      if (semestreId) {
+        await updateSemestre(semestreId, nombre, fechaInicio, fechaFin);
+        toast.success("Semestre actualizado correctamente");
       } else {
-        throw new Error("Fecha de inicio y fecha de fin no pueden ser nulas");
+        await createSemestre(nombre, fechaInicio, fechaFin);
+        toast.success("Semestre creado correctamente");
       }
-    } catch (error) {
+      if (onSubmitSuccess) onSubmitSuccess();
+      setNombre("");
+      setFechaInicio("");
+      setFechaFin("");
+    } catch (error: any) {
       console.error(error);
-      toast.error("Error al guardar el semestre");
+      toast.error(error.message || "Error al guardar el semestre");
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleCancel = () => {
     setNombre("");
-    setFechaInicio(null);
-    setFechaFin(null);
+    setFechaInicio("");
+    setFechaFin("");
     if (onSemestreChange) onSemestreChange();
   };
 
@@ -76,6 +80,7 @@ export const useSemestreForm = (
     nombre,
     setNombre,
     fechaInicio,
+    loading,
     setFechaInicio,
     fechaFin,
     setFechaFin,

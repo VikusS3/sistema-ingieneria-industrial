@@ -19,6 +19,7 @@ export default function UserForm({
     dni,
     rol,
     estado,
+    loading,
     setNombre,
     setApellido,
     setEmail,
@@ -38,6 +39,7 @@ export default function UserForm({
           value={nombre}
           onChange={(e) => setNombre(e.target.value)}
           required
+          disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
         />
       </label>
@@ -49,6 +51,7 @@ export default function UserForm({
           value={apellido}
           onChange={(e) => setApellido(e.target.value)}
           required
+          disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
         />
       </label>
@@ -58,6 +61,7 @@ export default function UserForm({
         <input
           type="email"
           value={email}
+          disabled={loading}
           onChange={(e) => setEmail(e.target.value)}
           required
           className="w-full p-2 border border-gray-400 rounded"
@@ -69,6 +73,7 @@ export default function UserForm({
         <input
           type="text"
           value={dni}
+          disabled={loading}
           onChange={(e) => {
             const dniValue = e.target.value;
             if (/^\d{0,8}$/.test(dniValue)) {
@@ -89,7 +94,7 @@ export default function UserForm({
         <select
           value={rol}
           onChange={(e) => setRol(e.target.value)}
-          required
+          disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
         >
           <option value="">Seleccione un rol</option>
@@ -104,6 +109,7 @@ export default function UserForm({
           value={estado}
           onChange={(e) => setEstado(e.target.value)}
           required
+          disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
         >
           <option value="">Seleccione un estado</option>
@@ -117,7 +123,7 @@ export default function UserForm({
           type="submit"
           className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
         >
-          Guardar
+          {loading ? "Guardando..." : "Guardar"}
         </button>
         <button
           type="button"

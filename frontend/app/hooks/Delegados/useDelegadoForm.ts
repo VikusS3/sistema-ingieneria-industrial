@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import {
   fetchDelegadoDetails,
@@ -19,23 +20,34 @@ export const useDelegadoForm = (
   const [semestre, setSemestre] = useState("");
   const [email, setEmail] = useState("");
   const [semestres, setSemestres] = useState<Semestre[]>([]);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (delegadoId) {
       const fetchDetails = async () => {
         try {
-          const delegado = await fetchDelegadoDetails(delegadoId);
-          setNombre(delegado.nombre);
-          setDni(delegado.dni);
-          setTelefono(delegado.telefono);
-          setSemestre(delegado.semestre);
-          setEmail(delegado.email);
-        } catch (error) {
+          if (delegadoId) {
+            const delegado = await fetchDelegadoDetails(delegadoId);
+            setNombre(delegado.nombre);
+            setDni(delegado.dni);
+            setTelefono(delegado.telefono);
+            setSemestre(delegado.semestre);
+            setEmail(delegado.email);
+          } else {
+            setNombre("");
+            setDni("");
+            setTelefono("");
+            setSemestre("");
+            setEmail("");
+          }
+        } catch (error: any) {
           console.error(error);
-          toast.error("Error al cargar los detalles del delegado");
+          toast.error(
+            error.message || "Error al cargar los detalles del delegado"
+          );
         }
       };
-      fetchDetails();
+      if (delegadoId) fetchDetails();
     } else {
       setNombre("");
       setDni("");
@@ -47,7 +59,7 @@ export const useDelegadoForm = (
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+    setLoading(true);
     try {
       if (delegadoId) {
         await updateDelegado(
@@ -68,9 +80,11 @@ export const useDelegadoForm = (
       setDni("");
       setTelefono("");
       setEmail("");
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
-      toast.error("Error al guardar el delegado");
+      toast.error(error.message || "Error al guardar el delegado");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -105,6 +119,7 @@ export const useDelegadoForm = (
     telefono,
     setTelefono,
     email,
+    loading,
     semestre,
     semestres,
     loadSemestres,

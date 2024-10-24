@@ -24,6 +24,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
     setEmail,
     setNombre,
     setTelefono,
+    loading,
     telefono,
     semestres,
     setSemestre,
@@ -40,6 +41,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
           onChange={(e) => setNombre(e.target.value)}
           required
           className="w-full p-2 border border-gray-400 rounded"
+          disabled={loading}
         />
       </div>
 
@@ -57,6 +59,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
             }
           }}
           required
+          disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
           maxLength={8}
           placeholder="8 dígitos"
@@ -80,6 +83,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
             }
           }}
           required
+          disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
           maxLength={9} // Limitar el input a 9 dígitos en HTML
           placeholder="9 dígitos"
@@ -96,6 +100,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
           value={semestre}
           onChange={(e) => setSemestre(e.target.value)}
           required
+          disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
         >
           <option value="">Selecciona un semestre</option>
@@ -115,6 +120,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
+          disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
         />
       </div>
@@ -124,7 +130,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
           type="submit"
           className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
         >
-          Guardar
+          {loading ? "Guardando..." : "Guardar"}
         </button>
         <button
           type="button"

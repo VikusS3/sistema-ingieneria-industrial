@@ -16,6 +16,7 @@ export default function ProgramaForm({
     codigo,
     nombre,
     descripcion,
+    loading,
     setCodigo,
     setDescripcion,
     setNombre,
@@ -33,6 +34,7 @@ export default function ProgramaForm({
           value={codigo}
           onChange={(e) => setCodigo(e.target.value)}
           required
+          disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
         />
       </div>
@@ -41,6 +43,7 @@ export default function ProgramaForm({
         <input
           type="text"
           id="nombre"
+          disabled={loading}
           value={nombre}
           onChange={(e) => setNombre(e.target.value)}
           required
@@ -51,6 +54,7 @@ export default function ProgramaForm({
         <label htmlFor="descripcion">Descripción</label>
         <textarea
           id="descripcion"
+          disabled={loading}
           value={descripcion}
           onChange={(e) => setDescripcion(e.target.value)}
           required
@@ -62,7 +66,7 @@ export default function ProgramaForm({
           type="submit"
           className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
         >
-          Guardar
+          {loading ? "Guardando..." : "Guardar"}
         </button>
         <button
           type="button"

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import {
   fetchHorarioDetails,
@@ -32,6 +33,7 @@ export const useHorarioForm = (
   const [cursos, setCursos] = useState<Curso[]>([]);
   const [docentes, setDocentes] = useState<Docente[]>([]);
   const [semestres, setSemestres] = useState<Semestre[]>([]);
+  const [loading, setLoading] = useState(false);
 
   // Fetch aulas, cursos, docentes y semestres data
   useEffect(() => {
@@ -61,22 +63,36 @@ export const useHorarioForm = (
     if (horarioId) {
       const fetchDetails = async () => {
         try {
-          const horario = await fetchHorarioDetails(horarioId);
-          setHoraInicio(horario.hora_inicio);
-          setHoraFin(horario.hora_fin);
-          setDia(horario.dia);
-          setIdAula(horario.aula.id_aula);
-          setIdCurso(horario.curso.id_curso);
-          setIdDocente(horario.docente.id_docente);
-          setIdSemestre(horario.semestre.id_semestre);
-          setEstado(horario.estado);
-          setModalidad(horario.modalidad);
-        } catch (error) {
+          if (horarioId) {
+            const horario = await fetchHorarioDetails(horarioId);
+            setHoraInicio(horario.hora_inicio);
+            setHoraFin(horario.hora_fin);
+            setDia(horario.dia);
+            setIdAula(horario.aula.id_aula);
+            setIdCurso(horario.curso.id_curso);
+            setIdDocente(horario.docente.id_docente);
+            setIdSemestre(horario.semestre.id_semestre);
+            setEstado(horario.estado);
+            setModalidad(horario.modalidad);
+          } else {
+            setHoraInicio("");
+            setHoraFin("");
+            setDia("");
+            setIdAula(0);
+            setIdCurso(0);
+            setIdDocente(0);
+            setIdSemestre(0);
+            setEstado("");
+            setModalidad("");
+          }
+        } catch (error: any) {
           console.error(error);
-          toast.error("Error al cargar los detalles del horario");
+          toast.error(
+            error.message || "Error al cargar los detalles del horario"
+          );
         }
       };
-      fetchDetails();
+      if (horarioId) fetchDetails();
     } else {
       setHoraInicio("");
       setHoraFin("");
@@ -92,7 +108,7 @@ export const useHorarioForm = (
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+    setLoading(true);
     try {
       if (horarioId) {
         await updateHorario(
@@ -132,9 +148,11 @@ export const useHorarioForm = (
       setIdSemestre(0);
       setEstado("");
       setModalidad("");
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
-      toast.error("Error al guardar el horario");
+      toast.error(error.message || "Error al guardar el horario");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -165,6 +183,7 @@ export const useHorarioForm = (
     cursos,
     docentes,
     semestres,
+    loading,
     setHoraInicio,
     setHoraFin,
     setDia,

@@ -2,23 +2,7 @@
 import api from "@/app/lib/axiosConfig";
 import { Aula } from "@/app/types";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const handleError = (error: any) => {
-  if (error.response) {
-    console.error(
-      `Error ${error.response.status}: ${error.response.data.message}`
-    );
-    throw new Error(
-      `Error ${error.response.status}: ${error.response.data.message}`
-    );
-  } else if (error.request) {
-    console.error("No se pudo conectar con el servidor");
-    throw new Error("No se pudo conectar con el servidor");
-  } else {
-    console.error(`Error: ${error.message}`);
-    throw new Error(`Error: ${error.message}`);
-  }
-};
+import { handleError } from "@/app/utils/errorHandler";
 
 export const fetchAulas = async (): Promise<Aula[]> => {
   try {

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import {
   fetchUsuarioDetails,
@@ -17,6 +18,7 @@ export const useUserForm = (
   const [dni, setDni] = useState("");
   const [rol, setRol] = useState("");
   const [estado, setEstado] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (usuarioId) {
@@ -29,9 +31,11 @@ export const useUserForm = (
           setDni(usuario.dni);
           setRol(usuario.rol);
           setEstado(usuario.estado);
-        } catch (error) {
+        } catch (error: any) {
           console.error(error);
-          toast.error("Error al cargar los detalles del usuario");
+          toast.error(
+            error.message || "Error al cargar los detalles del usuario"
+          );
         }
       };
       fetchDetails();
@@ -46,7 +50,7 @@ export const useUserForm = (
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+    setLoading(true);
     try {
       if (usuarioId) {
         await updateUsuario(
@@ -69,9 +73,11 @@ export const useUserForm = (
       setEmail("");
       setDni("");
       setRol("");
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
-      toast.error("Error al guardar el usuario");
+      toast.error(error.message || "Error al guardar el usuario");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -81,6 +87,7 @@ export const useUserForm = (
     setEmail("");
     setDni("");
     setRol("");
+    if (onUsuarioChange) onUsuarioChange();
   };
 
   return {
@@ -90,6 +97,7 @@ export const useUserForm = (
     dni,
     rol,
     estado,
+    loading,
     setEstado,
     setNombre,
     setApellido,

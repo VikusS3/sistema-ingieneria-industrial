@@ -28,6 +28,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
     setNombre,
     setApellido,
     setBiografia,
+    loading,
     setDni,
     setGrado_academico,
     setTelefono,
@@ -47,6 +48,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
             required
+            disabled={loading}
             className="w-full p-2 border border-gray-400 rounded"
           />
         </div>
@@ -58,6 +60,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
             value={apellido}
             onChange={(e) => setApellido(e.target.value)}
             required
+            disabled={loading}
             className="w-full p-2 border border-gray-400 rounded"
           />
         </div>
@@ -67,6 +70,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
             type="text"
             id="dni"
             value={dni}
+            disabled={loading}
             onChange={(e) => {
               const dniValue = e.target.value;
               // Validar que solo acepte números y que el máximo sean 8 dígitos
@@ -89,6 +93,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
             type="text"
             id="telefono"
             value={telefono}
+            disabled={loading}
             maxLength={9}
             onChange={(e) => {
               const telefonoValue = e.target.value;
@@ -110,6 +115,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
             type="date"
             id="cumpleanios"
             value={cumpleanios}
+            disabled={loading}
             onChange={(e) => setCumpleanios(e.target.value)}
             required
             className="w-full p-2 border border-gray-400 rounded"
@@ -120,6 +126,8 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
           <select
             id="grado-academico"
             value={grado_academico}
+            required
+            disabled={loading}
             onChange={(e) => setGrado_academico(e.target.value)}
             className="w-full p-2 border border-gray-400 rounded"
           >
@@ -137,6 +145,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
             type="email"
             id="email"
             value={email}
+            disabled={loading}
             onChange={(e) => setEmail(e.target.value)}
             required
             className="w-full p-2 border border-gray-400 rounded"
@@ -149,6 +158,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
             value={estado}
             onChange={(e) => setEstado(e.target.value)}
             required
+            disabled={loading}
             className="w-full p-2 border border-gray-400 rounded"
           >
             <option value="" disabled>
@@ -163,6 +173,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
           <textarea
             id="biografia"
             value={biografia}
+            disabled={loading}
             onChange={(e) => setBiografia(e.target.value)}
             required
             className="w-full p-2 border border-gray-400 rounded"
@@ -174,7 +185,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
           type="submit"
           className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
         >
-          Guardar
+          {loading ? "Guardando..." : "Guardar"}
         </button>
         <button
           type="button"

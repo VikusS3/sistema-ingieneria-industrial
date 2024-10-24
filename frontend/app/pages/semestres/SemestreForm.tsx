@@ -18,6 +18,7 @@ export default function SemestreForm({
     setNombre,
     fechaInicio,
     setFechaInicio,
+    loading,
     handleCancel,
     fechaFin,
     setFechaFin,
@@ -31,6 +32,7 @@ export default function SemestreForm({
         <input
           type="text"
           value={nombre}
+          disabled={loading}
           onChange={(e) => setNombre(e.target.value)}
           required
           className="w-full p-2 border border-gray-400 rounded"
@@ -44,6 +46,7 @@ export default function SemestreForm({
           value={fechaInicio || ""} // Mantiene el formato correcto
           onChange={(e) => setFechaInicio(e.target.value)} // Almacena la cadena directamente
           required
+          disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
         />
       </label>
@@ -55,6 +58,7 @@ export default function SemestreForm({
           value={fechaFin || ""} // Mantiene el formato correcto
           onChange={(e) => setFechaFin(e.target.value)} // Almacena la cadena directamente
           required
+          disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
         />
       </label>
@@ -64,7 +68,7 @@ export default function SemestreForm({
           type="submit"
           className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
         >
-          Guardar
+          {loading ? "Guardando..." : "Guardar"}
         </button>
         <button
           type="button"

@@ -20,7 +20,6 @@ export const useAulaForm = (
   useEffect(() => {
     if (aulaId) {
       const fetchDetails = async () => {
-        setLoading(true);
         try {
           if (aulaId) {
             const aula = await fetchAulaDetails(aulaId);
@@ -33,8 +32,6 @@ export const useAulaForm = (
         } catch (error: any) {
           console.error(error);
           toast.error(error.message || "Error al cargar los detalles del aula");
-        } finally {
-          setLoading(false);
         }
       };
       //fetchDetails();

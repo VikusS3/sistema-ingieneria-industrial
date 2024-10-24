@@ -1,20 +1,35 @@
 import api from "../lib/axiosConfig";
 import { Usuario } from "../types";
+import { handleError } from "../utils/errorHandler";
 
 export const fetchUsuarios = async (): Promise<Usuario[]> => {
-  const { data } = await api.get("/usuarios");
-  return data;
+  try {
+    const response = await api.get("/usuarios");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
 };
 
 export const deleteUsuario = async (id: number): Promise<void> => {
-  await api.delete(`/usuarios/${id}`);
+  try {
+    await api.delete(`/usuarios/${id}`);
+  } catch (error) {
+    handleError(error);
+  }
 };
 
 export const fetchUsuarioDetails = async (
   usuarioId: number
 ): Promise<Usuario> => {
-  const { data } = await api.get(`/usuarios/${usuarioId}`);
-  return data;
+  try {
+    const response = await api.get(`/usuarios/${usuarioId}`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return {} as Usuario;
+  }
 };
 
 export const createUsuario = async (
@@ -25,14 +40,18 @@ export const createUsuario = async (
   rol: string,
   estado: string
 ): Promise<void> => {
-  await api.post("/usuarios", {
-    nombre,
-    apellido,
-    correo,
-    dni,
-    rol,
-    estado,
-  });
+  try {
+    await api.post("/usuarios", {
+      nombre,
+      apellido,
+      correo,
+      dni,
+      rol,
+      estado,
+    });
+  } catch (error) {
+    handleError(error);
+  }
 };
 
 export const updateUsuario = async (
@@ -44,12 +63,16 @@ export const updateUsuario = async (
   rol: string,
   estado: string
 ): Promise<void> => {
-  await api.put(`/usuarios/${usuarioId}`, {
-    nombre,
-    apellido,
-    correo,
-    dni,
-    rol,
-    estado,
-  });
+  try {
+    await api.put(`/usuarios/${usuarioId}`, {
+      nombre,
+      apellido,
+      correo,
+      dni,
+      rol,
+      estado,
+    });
+  } catch (error) {
+    handleError(error);
+  }
 };

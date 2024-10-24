@@ -1,20 +1,35 @@
 import api from "../lib/axiosConfig";
 import { Horario } from "../types";
+import { handleError } from "../utils/errorHandler";
 
 export const fetchHorarios = async (): Promise<Horario[]> => {
-  const response = await api.get("/horarios");
-  return response.data;
+  try {
+    const response = await api.get("/horarios");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
 };
 
 export const deleteHorario = async (id: number): Promise<void> => {
-  await api.delete(`/horarios/${id}`);
+  try {
+    await api.delete(`/horarios/${id}`);
+  } catch (error) {
+    handleError(error);
+  }
 };
 
 export const fetchHorarioDetails = async (
   horarioId: number
 ): Promise<Horario> => {
-  const response = await api.get(`/horarios/${horarioId}`);
-  return response.data;
+  try {
+    const response = await api.get(`/horarios/${horarioId}`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return {} as Horario;
+  }
 };
 
 export const createHorario = async (
@@ -28,17 +43,21 @@ export const createHorario = async (
   estado: string,
   modalidad: string
 ): Promise<void> => {
-  await api.post("/horarios", {
-    hora_inicio,
-    hora_fin,
-    dia,
-    id_aula,
-    id_curso,
-    id_docente,
-    id_semestre,
-    estado,
-    modalidad,
-  });
+  try {
+    await api.post("/horarios", {
+      hora_inicio,
+      hora_fin,
+      dia,
+      id_aula,
+      id_curso,
+      id_docente,
+      id_semestre,
+      estado,
+      modalidad,
+    });
+  } catch (error) {
+    handleError(error);
+  }
 };
 
 export const updateHorario = async (
@@ -53,15 +72,19 @@ export const updateHorario = async (
   estado: string,
   modalidad: string
 ): Promise<void> => {
-  await api.put(`/horarios/${horarioId}`, {
-    hora_inicio,
-    hora_fin,
-    dia,
-    id_aula,
-    id_curso,
-    id_docente,
-    id_semestre,
-    estado,
-    modalidad,
-  });
+  try {
+    await api.put(`/horarios/${horarioId}`, {
+      hora_inicio,
+      hora_fin,
+      dia,
+      id_aula,
+      id_curso,
+      id_docente,
+      id_semestre,
+      estado,
+      modalidad,
+    });
+  } catch (error) {
+    handleError(error);
+  }
 };
