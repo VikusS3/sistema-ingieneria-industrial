@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Usuario;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 
 class UsuarioController extends Controller
 {
@@ -111,6 +112,47 @@ class UsuarioController extends Controller
             return response()->json('Usuario eliminado');
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al eliminar el usuario', 'details' => $e->getMessage()], 500);
+        }
+    }
+
+    public function login(Request $request)
+    {
+        try {
+            // Validar la solicitud
+            $validator = Validator::make($request->all(), [
+                'dni' => 'required|digits:8',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json(['errors' => $validator->errors()], 400);
+            }
+
+            // Intentar encontrar al usuario
+            $usuario = Usuario::where('dni', $request->dni)->first();
+
+            if (!$usuario) {
+                return response()->json(['error' => 'Usuario no encontrado'], 404);
+            }
+
+            // Autenticar al usuario
+            Auth::login($usuario);
+
+            // Generar un token
+            $token = $usuario->createToken('token-name')->plainTextToken;
+
+            // Devolver el token y los datos del usuario
+            return response()->json([
+                'token' => $token,
+                'usuario' => [
+                    'id' => $usuario->id_usuario, // Asegúrate de que este campo exista en tu modelo
+                    'nombre' => $usuario->nombre,
+                    'apellido' => $usuario->apellido,
+                    'dni' => $usuario->dni,
+                    'rol' => $usuario->rol,
+                ]
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al iniciar sesión', 'details' => $e->getMessage()], 500);
         }
     }
 }

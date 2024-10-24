@@ -3,16 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable; // Cambia esta línea
+use Laravel\Sanctum\HasApiTokens; // Asegúrate de que este trait esté incluido
 
-class Usuario extends Model
+class Usuario extends Authenticatable // Asegúrate de extender Authenticatable
 {
-    use HasFactory;
+    use HasFactory, HasApiTokens; // Incluye el trait HasApiTokens si usas Sanctum
 
-    protected $table = 'usuarios';
+    protected $table = 'usuarios'; // Asegúrate de que el nombre de la tabla sea correcto
 
-    protected $primaryKey = 'id_usuario';
-
+    protected $primaryKey = 'id_usuario'; // Asegúrate de que el nombre de la clave primaria sea correcto
     protected $fillable = [
         'nombre',
         'apellido',

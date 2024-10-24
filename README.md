@@ -1,7 +1,8 @@
 ### TODO:
 
     [x] Terminar el crud de Usuarios
-    [] Terminar de manejar los errores
+    [x] Terminar de manejar los errores
+    [] Hacer el inicio de sesion
     [] Cambiar el boton de cancelar de los form o que cierre el modal directamente agregnado otro
     [] Corregir el cuando se elimina se habre el modal
     [] Mejorar la UI

@@ -10,7 +10,7 @@ use App\Http\Controllers\SemestreController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Types\Relations\Role;
+
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -24,3 +24,4 @@ Route::apiResource('semestres', SemestreController::class);
 Route::apiResource('cursos', CursoController::class);
 Route::apiResource('horarios', HorarioController::class);
 Route::apiResource('usuarios', UsuarioController::class);
+Route::post('login', [UsuarioController::class, 'login']);
