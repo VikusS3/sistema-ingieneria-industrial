@@ -25,6 +25,7 @@ export default function UserForm({
     setDni,
     setRol,
     setEstado,
+    handleCancel,
     handleSubmit,
   } = useUserForm(userId, onUserChange, onSubmitSuccess);
 
@@ -68,40 +69,62 @@ export default function UserForm({
         <input
           type="text"
           value={dni}
-          onChange={(e) => setDni(e.target.value)}
+          onChange={(e) => {
+            const dniValue = e.target.value;
+            if (/^\d{0,8}$/.test(dniValue)) {
+              setDni(dniValue);
+            }
+          }}
           required
+          max={8}
           className="w-full p-2 border border-gray-400 rounded"
         />
+        {dni.length > 0 && dni.length < 8 && (
+          <p className="text-red-500">El DNI debe tener 8 dígitos</p>
+        )}{" "}
       </label>
 
       <label>
         Rol
-        <input
-          type="text"
+        <select
           value={rol}
           onChange={(e) => setRol(e.target.value)}
           required
           className="w-full p-2 border border-gray-400 rounded"
-        />
+        >
+          <option value="">Seleccione un rol</option>
+          <option value="admin">Admin</option>
+          <option value="usuario">Usuario</option>
+        </select>
       </label>
 
       <label>
         Estado
-        <input
-          type="text"
+        <select
           value={estado}
           onChange={(e) => setEstado(e.target.value)}
           required
           className="w-full p-2 border border-gray-400 rounded"
-        />
+        >
+          <option value="">Seleccione un estado</option>
+          <option value="activo">Activo</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
       </label>
 
       <div className="flex gap-4">
         <button
           type="submit"
-          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
         >
           Guardar
+        </button>
+        <button
+          type="button"
+          onClick={handleCancel}
+          className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+        >
+          Cancelar
         </button>
       </div>
     </form>

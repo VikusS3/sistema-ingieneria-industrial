@@ -1,4 +1,5 @@
 "use client";
+import SkeletonUser from "@/app/components/SkeletonUser";
 import { useUsuarios } from "@/app/hooks/Usuarios/useUser";
 
 interface UserListProps {
@@ -18,7 +19,7 @@ export default function UserList({
   );
 
   if (loading && !isModalOpen) {
-    return <p>Cargando usuarios...</p>;
+    return <SkeletonUser />;
   }
   return (
     <div>
@@ -31,11 +32,9 @@ export default function UserList({
             className="p-4 bg-white shadow-xl rounded mb-2"
           >
             <article className="flex flex-col justify-center items-center ">
-              <span>
-                <strong> {usuario.nombre}</strong>
-              </span>
               <h3 className="text-lg font-bold">{usuario.nombre}</h3>
               <p>{usuario.dni}</p>
+              <p>{usuario.rol}</p>
               <div className="mt-2 flex ">
                 <button
                   className="bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600 mr-2"

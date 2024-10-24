@@ -20,16 +20,16 @@ export const fetchUsuarioDetails = async (
 export const createUsuario = async (
   nombre: string,
   apellido: string,
-  email: string,
-  password: string,
+  correo: string,
+  dni: string,
   rol: string,
   estado: string
 ): Promise<void> => {
   await api.post("/usuarios", {
     nombre,
     apellido,
-    email,
-    password,
+    correo,
+    dni,
     rol,
     estado,
   });
@@ -39,16 +39,16 @@ export const updateUsuario = async (
   usuarioId: number,
   nombre: string,
   apellido: string,
-  email: string,
-  password: string,
+  correo: string,
+  dni: string,
   rol: string,
   estado: string
 ): Promise<void> => {
   await api.put(`/usuarios/${usuarioId}`, {
     nombre,
     apellido,
-    email,
-    password,
+    correo,
+    dni,
     rol,
     estado,
   });
