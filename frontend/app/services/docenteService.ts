@@ -1,20 +1,35 @@
 import api from "../lib/axiosConfig";
 import { Docente } from "../types";
+import { handleError } from "../utils/errorHandler";
 
 export const fetchDocentes = async (): Promise<Docente[]> => {
-  const response = await api.get("/docentes");
-  return response.data;
+  try {
+    const response = await api.get("/docentes");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
 };
 
 export const deleteDocente = async (id: number): Promise<void> => {
-  await api.delete(`/docentes/${id}`);
+  try {
+    await api.delete(`/docentes/${id}`);
+  } catch (error) {
+    handleError(error);
+  }
 };
 
 export const fetchDocenteDetails = async (
   docenteId: number
 ): Promise<Docente> => {
-  const response = await api.get(`/docentes/${docenteId}`);
-  return response.data;
+  try {
+    const response = await api.get(`/docentes/${docenteId}`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return {} as Docente;
+  }
 };
 
 export const createDocente = async (
@@ -28,17 +43,21 @@ export const createDocente = async (
   email: string,
   estado: string
 ): Promise<void> => {
-  await api.post("/docentes", {
-    nombre,
-    apellido,
-    biografia,
-    dni,
-    grado_academico,
-    telefono,
-    cumpleanios,
-    email,
-    estado,
-  });
+  try {
+    await api.post("/docentes", {
+      nombre,
+      apellido,
+      biografia,
+      dni,
+      grado_academico,
+      telefono,
+      cumpleanios,
+      email,
+      estado,
+    });
+  } catch (error) {
+    handleError(error);
+  }
 };
 
 export const updateDocente = async (
@@ -53,15 +72,19 @@ export const updateDocente = async (
   email: string,
   estado: string
 ): Promise<void> => {
-  await api.put(`/docentes/${docenteId}`, {
-    nombre,
-    apellido,
-    biografia,
-    dni,
-    grado_academico,
-    telefono,
-    cumpleanios,
-    email,
-    estado,
-  });
+  try {
+    await api.put(`/docentes/${docenteId}`, {
+      nombre,
+      apellido,
+      biografia,
+      dni,
+      grado_academico,
+      telefono,
+      cumpleanios,
+      email,
+      estado,
+    });
+  } catch (error) {
+    handleError(error);
+  }
 };
