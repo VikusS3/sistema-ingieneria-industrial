@@ -19,6 +19,7 @@ const AulaForm: React.FC<AulaFormProps> = ({
     handleSubmit,
     nombre,
     setCapacidad,
+    loading,
     setNombre,
   } = useAulaForm(aulaId, onAulaChange, onSubmitSuccess);
 
@@ -33,6 +34,7 @@ const AulaForm: React.FC<AulaFormProps> = ({
           onChange={(e) => setNombre(e.target.value)}
           required
           className="w-full p-2 border border-gray-400 rounded"
+          disabled={loading}
         />
       </div>
       <div className="flex flex-col gap-2">
@@ -44,6 +46,7 @@ const AulaForm: React.FC<AulaFormProps> = ({
           onChange={(e) => setCapacidad(parseInt(e.target.value))}
           required
           className="w-full p-2 border border-gray-400 rounded"
+          disabled={loading}
         />
       </div>
       <div className="flex gap-4">
@@ -51,7 +54,7 @@ const AulaForm: React.FC<AulaFormProps> = ({
           type="submit"
           className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
         >
-          Guardar
+          {loading ? "Guardando..." : "Guardar"}
         </button>
         <button
           type="button"

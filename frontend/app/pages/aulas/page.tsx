@@ -8,7 +8,6 @@ import Modal from "@/app/components/Modal";
 import useModal from "@/app/hooks/Modal/useModal";
 
 export default function Page() {
-  //const [aulaId, setAulaId] = useState<number | undefined>(undefined);
   const [shouldFetch, setShouldFetch] = useState(false);
   const {
     isModalOpen,
@@ -18,28 +17,6 @@ export default function Page() {
     onSubmitSuccess,
     itemId,
   } = useModal(setShouldFetch);
-  // const [isModalOpen, setIsModalOpen] = useState(false);
-
-  // const handleAulaChange = (id?: number) => {
-  //   setAulaId(id);
-  //   setShouldFetch((prev) => !prev);
-  //   setIsModalOpen(true);
-  // };
-
-  // const openModal = () => {
-  //   setIsModalOpen(true);
-  //   setAulaId(undefined);
-  // };
-
-  // const closeModal = () => {
-  //   setIsModalOpen(false);
-  //   setAulaId(undefined);
-  // };
-
-  // const onSubmitSuccess = () => {
-  //   setShouldFetch((prev) => !prev);
-  //   setIsModalOpen(false); // Cerramos el modal después de agregar o editar
-  // };
 
   return (
     <div className="min-h-screen bg-gray-100 p-8">

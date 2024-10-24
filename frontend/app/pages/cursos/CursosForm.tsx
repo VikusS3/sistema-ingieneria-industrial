@@ -30,6 +30,7 @@ export default function CursosForm({
     setIdPrograma,
     setIdDelegado,
     handleSubmit,
+    loading,
   } = useCursosForm(cursoId, onCursoChange, onSubmitSuccess);
 
   const [secctionError, setSecctionError] = useState(false);
@@ -56,6 +57,7 @@ export default function CursosForm({
               onChange={(e) => setNombre(e.target.value)}
               className="border border-gray-300 p-2 rounded"
               required
+              disabled={loading}
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -66,6 +68,7 @@ export default function CursosForm({
               placeholder="Ciclo"
               value={ciclo}
               required
+              disabled={loading}
               onChange={(e) => setCiclo(e.target.value)}
               className="border border-gray-300 p-2 rounded"
             />
@@ -80,6 +83,7 @@ export default function CursosForm({
               min={1}
               pattern="[A-Z]{1}"
               title="La sección debe ser una sola letra de la A a la Z"
+              disabled={loading}
               value={seccion}
               onChange={(e) => setSeccion(e.target.value)}
               className="border border-gray-300 p-2 rounded"
@@ -98,6 +102,7 @@ export default function CursosForm({
               placeholder="Creditaje"
               value={creditaje}
               required
+              disabled={loading}
               onChange={(e) => setCreditaje(Number(e.target.value))}
               className="border border-gray-300 p-2 rounded"
             />
@@ -113,6 +118,7 @@ export default function CursosForm({
               }}
               className="border border-gray-300 p-2 rounded"
               required
+              disabled={loading}
             >
               <option value="">Selecciona un programa</option>
               {programas.map((programa) => (
@@ -133,6 +139,7 @@ export default function CursosForm({
               }}
               className="border border-gray-300 p-2 rounded"
               required
+              disabled={loading}
             >
               <option value="">Selecciona un delegado</option>
               {delegados.map((delegado) => (
@@ -148,7 +155,7 @@ export default function CursosForm({
             type="submit"
             className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
           >
-            Guardar
+            {loading ? "Guardando..." : "Guardar"}
           </button>
           <button
             type="button"

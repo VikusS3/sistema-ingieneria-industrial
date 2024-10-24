@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import {
   fetchCursoDetails,
@@ -23,6 +24,7 @@ export const useCursosForm = (
   const [id_delegado, setIdDelegado] = useState(0);
   const [programas, setProgramas] = useState<Programa[]>([]);
   const [delegados, setDelegados] = useState<Delegado[]>([]);
+  const [loading, setLoading] = useState(false);
 
   // Fetch programas y delegados data
   useEffect(() => {
@@ -34,9 +36,9 @@ export const useCursosForm = (
         ]);
         setProgramas(programasData);
         setDelegados(delegadosData);
-      } catch (error) {
+      } catch (error: any) {
         console.error(error);
-        toast.error("Error al cargar los datos");
+        toast.error(error.message || "Error al cargar los datos");
       }
     };
 
@@ -46,34 +48,40 @@ export const useCursosForm = (
   useEffect(() => {
     if (cursoId) {
       const fetchDetails = async () => {
+        setLoading(true);
         try {
-          const curso = await fetchCursoDetails(cursoId);
-          setNombre(curso.nombre);
-          setCiclo(curso.ciclo);
-          setSeccion(curso.seccion);
-          setCreditaje(curso.creditaje);
-          setIdPrograma(curso.programa.id_programa);
-          setIdDelegado(curso.delegado.id_delegado);
-        } catch (error) {
+          if (cursoId) {
+            const curso = await fetchCursoDetails(cursoId);
+            setNombre(curso.nombre);
+            setCiclo(curso.ciclo);
+            setSeccion(curso.seccion);
+            setCreditaje(curso.creditaje);
+            setIdPrograma(curso.programa.id_programa);
+            setIdDelegado(curso.delegado.id_delegado);
+          } else {
+            setNombre("");
+            setCiclo("");
+            setSeccion("");
+            setCreditaje(0);
+            setIdPrograma(0);
+            setIdDelegado(0);
+          }
+        } catch (error: any) {
           console.error(error);
-          toast.error("Error al cargar los detalles del curso");
+          toast.error(
+            error.message || "Error al cargar los detalles del curso"
+          );
+        } finally {
+          setLoading(false);
         }
       };
-      fetchDetails();
-    } else {
-      setNombre("");
-      setCiclo("");
-      setSeccion("");
-      setCreditaje(0);
-
-      setIdPrograma(0);
-      setIdDelegado(0);
+      if (cursoId) fetchDetails();
     }
   }, [cursoId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+    setLoading(true);
     try {
       if (cursoId) {
         await updateCurso(
@@ -82,7 +90,6 @@ export const useCursosForm = (
           ciclo,
           seccion,
           creditaje,
-
           id_programa,
           id_delegado
         );
@@ -93,7 +100,6 @@ export const useCursosForm = (
           ciclo,
           seccion,
           creditaje,
-
           id_programa,
           id_delegado
         );
@@ -104,12 +110,13 @@ export const useCursosForm = (
       setCiclo("");
       setSeccion("");
       setCreditaje(0);
-
       setIdPrograma(0);
       setIdDelegado(0);
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
-      toast.error("Error al guardar el curso");
+      toast.error(error.message || "Error al guardar el curso");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -128,7 +135,7 @@ export const useCursosForm = (
     ciclo,
     seccion,
     creditaje,
-
+    loading,
     id_programa,
     id_delegado,
     programas,

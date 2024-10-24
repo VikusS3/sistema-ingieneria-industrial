@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // frontend/app/hooks/useAulaForm.ts
 import { useEffect, useState } from "react";
 import {
@@ -14,20 +15,30 @@ export const useAulaForm = (
 ) => {
   const [nombre, setNombre] = useState("");
   const [capacidad, setCapacidad] = useState(0);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (aulaId) {
       const fetchDetails = async () => {
+        setLoading(true);
         try {
-          const aula = await fetchAulaDetails(aulaId);
-          setNombre(aula.nombre);
-          setCapacidad(aula.capacidad);
-        } catch (error) {
+          if (aulaId) {
+            const aula = await fetchAulaDetails(aulaId);
+            setNombre(aula.nombre);
+            setCapacidad(aula.capacidad);
+          } else {
+            setNombre("");
+            setCapacidad(0);
+          }
+        } catch (error: any) {
           console.error(error);
-          toast.error("Error al cargar los detalles del aula");
+          toast.error(error.message || "Error al cargar los detalles del aula");
+        } finally {
+          setLoading(false);
         }
       };
-      fetchDetails();
+      //fetchDetails();
+      if (aulaId) fetchDetails();
     } else {
       setNombre("");
       setCapacidad(0);
@@ -36,7 +47,7 @@ export const useAulaForm = (
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+    setLoading(true);
     try {
       if (aulaId) {
         await updateAula(aulaId, nombre, capacidad);
@@ -49,9 +60,11 @@ export const useAulaForm = (
       if (onSubmitSuccess) onSubmitSuccess();
       setNombre("");
       setCapacidad(0);
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
-      toast.error("Error al guardar el aula");
+      toast.error(error.message || "Error al guardar el aula");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -68,5 +81,6 @@ export const useAulaForm = (
     setCapacidad,
     handleSubmit,
     handleCancel,
+    loading,
   };
 };

@@ -35,6 +35,7 @@ export const useCursos = (
         onCursoChange();
       } catch (error) {
         console.error(error);
+        toast.error("No se pudo eliminar el curso");
       }
     }
   };
