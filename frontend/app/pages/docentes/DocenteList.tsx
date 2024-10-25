@@ -1,7 +1,10 @@
 "use client";
 
-import SkeletonDocentes from "@/app/components/SkeletonDocentes";
+import SearchBar from "@/app/components/SearchBar";
+import SkeletonDocentes from "@/app/components/skeletons/SkeletonDocentes";
+import { searchFieldsDocentes } from "@/app/constants/searchFields";
 import { useDocentes } from "@/app/hooks/Docentes/useDocentes";
+import useFilter from "@/app/hooks/Filtros/useFilter";
 
 interface DocenteListProps {
   shouldRefresh: boolean;
@@ -19,6 +22,11 @@ export default function DocenteList({
     onDocenteChange
   );
 
+  const { setSearchField, setQuery, filteredData } = useFilter(
+    docentes,
+    "nombre"
+  );
+
   if (loading && !isModalOpen) {
     return <SkeletonDocentes />;
   }
@@ -26,7 +34,14 @@ export default function DocenteList({
   return (
     <div>
       <h2 className="text-xl font-bold mb-4">Lista de Docentes</h2>
-
+      {/*Buscador*/}
+      <SearchBar
+        fields={searchFieldsDocentes}
+        onSearch={(field, searchQuery) => {
+          setSearchField(field);
+          setQuery(searchQuery);
+        }}
+      />
       <div className="overflow-x-auto">
         <table className="min-w-full bg-white">
           <thead className="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
@@ -42,7 +57,7 @@ export default function DocenteList({
             </tr>
           </thead>
           <tbody className="text-gray-600 text-sm font-light">
-            {docentes.map((docente) => (
+            {filteredData.map((docente) => (
               <tr
                 key={docente.id_docente}
                 className="border-b border-gray-200 hover:bg-gray-100"

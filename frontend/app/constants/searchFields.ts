@@ -7,3 +7,38 @@ export const searchFieldsDocentes = [
   { label: "Cumpleaños", value: "cumpleanios" },
   { label: "Telefono", value: "telefono" },
 ];
+
+export const searchFieldDelegados = [
+  { label: "Nombre", value: "nombre" },
+  { label: "Dni", value: "dni" },
+  { label: "Telefono", value: "telefono" },
+  { label: "Semestre", value: "semestre" },
+  { label: "Email", value: "email" },
+];
+
+export const searchFieldsUsuarios = [
+  { label: "Nombre", value: "nombre" },
+  { label: "Dni", value: "dni" },
+  { label: "Email", value: "correo" },
+  { label: "Rol", value: "rol" },
+];
+
+export const searchFieldsSemestres = [
+  { label: "Nombre", value: "nombre" },
+  { label: "Fecha Inicio", value: "fecha_inicio" },
+  { label: "Fecha Fin", value: "fecha_fin" },
+];
+
+export const searchFieldsAulas = [
+  { label: "Nombre", value: "nombre" },
+  { label: "Capacidad", value: "capacidad" },
+];
+
+export const searchFieldsCursos = [
+  { label: "Nombre", value: "nombre" },
+  { label: "Ciclo", value: "ciclo" },
+  { label: "Seccion", value: "seccion" },
+  { label: "Creditaje", value: "creditaje" },
+  { label: "Programa", value: "programa" },
+  { label: "Delegado", value: "delegado" },
+];

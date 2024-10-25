@@ -1,0 +1,70 @@
+// CursosTable.tsx
+
+import { CursosTableProps } from "@/app/types";
+import { Pencil, Trash2 } from "lucide-react";
+
+const CursosTable: React.FC<CursosTableProps> = ({
+  cursos,
+  onCursoChange,
+  handleDelete,
+}) => {
+  return (
+    <div className="overflow-x-auto">
+      <table className="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
+        <thead className="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+          <tr>
+            <th className="py-3 px-6 text-left">Nombre</th>
+            <th className="py-3 px-6 text-left">Ciclo</th>
+            <th className="py-3 px-6 text-left">Sección</th>
+            <th className="py-3 px-6 text-left">Creditaje</th>
+            <th className="py-3 px-6 text-left">Programa</th>
+            <th className="py-3 px-6 text-left">Delegado</th>
+            <th className="py-3 px-6 text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody className="text-gray-600 text-sm font-light">
+          {cursos.map((curso) => (
+            <tr
+              key={curso.id_curso}
+              className="border-b border-gray-200 hover:bg-gray-100 transition-colors duration-200"
+            >
+              <td className="py-3 px-6 text-left font-medium">
+                {curso.nombre}
+              </td>
+              <td className="py-3 px-6 text-left">{curso.ciclo}</td>
+              <td className="py-3 px-6 text-left">{curso.seccion}</td>
+              <td className="py-3 px-6 text-left">{curso.creditaje}</td>
+              <td className="py-3 px-6 text-left">
+                {curso.programa?.nombre || "N/A"}
+              </td>
+              <td className="py-3 px-6 text-left">
+                {curso.delegado?.nombre || "N/A"}
+              </td>
+              <td className="py-3 px-6 text-center">
+                <div className="flex items-center justify-center space-x-3">
+                  <button
+                    className="bg-blue-500 text-white px-3 py-2 rounded-lg hover:bg-blue-600 transition duration-200 flex items-center"
+                    onClick={() => onCursoChange(curso.id_curso)}
+                  >
+                    <Pencil className="w-4 h-4 mr-1" /> {/* Icono de lápiz */}
+                    Editar
+                  </button>
+                  <button
+                    className="bg-red-500 text-white px-3 py-2 rounded-lg hover:bg-red-600 transition duration-200 flex items-center"
+                    onClick={() => handleDelete(curso.id_curso)}
+                  >
+                    <Trash2 className="w-4 h-4 mr-1" />{" "}
+                    {/* Icono de papelera */}
+                    Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+export default CursosTable;

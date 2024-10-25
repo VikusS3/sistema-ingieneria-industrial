@@ -1,4 +1,4 @@
-import SkeletonProgramaList from "@/app/components/SkeletonProgramaList";
+import SkeletonProgramaList from "@/app/components/skeletons/SkeletonProgramaList";
 import { useProgramas } from "@/app/hooks/Programas/useProgramas";
 
 interface ProgramaListProps {

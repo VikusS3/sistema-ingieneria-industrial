@@ -1,5 +1,5 @@
 "use client";
-import SkeletonHorario from "@/app/components/SkeletonHorario";
+import SkeletonHorario from "@/app/components/skeletons/SkeletonHorario";
 import { useHorarios } from "@/app/hooks/Horario/useHorario";
 
 interface HorarioListProps {

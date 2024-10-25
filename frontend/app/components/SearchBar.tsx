@@ -1,19 +1,19 @@
-// components/SearchBar.tsx
 import React, { useState, useEffect } from "react";
 
-interface SearchBarProps {
-  // Opciones para seleccionar el campo de búsqueda
-  fields: { label: string; value: string }[];
+interface SearchField {
+  label: string;
+  value: string; // Cambiado a string
+}
 
-  // Función para realizar la búsqueda
+interface SearchBarProps {
+  fields: SearchField[];
   onSearch: (field: string, query: string) => void;
 }
 
 const SearchBar: React.FC<SearchBarProps> = ({ fields, onSearch }) => {
-  const [selectedField, setSelectedField] = useState(fields[0].value);
-  const [query, setQuery] = useState("");
+  const [selectedField, setSelectedField] = useState<string>(fields[0].value);
+  const [query, setQuery] = useState<string>("");
 
-  // Llamar al onSearch cada vez que cambia el campo o el término de búsqueda
   useEffect(() => {
     onSearch(selectedField, query);
   }, [selectedField, query, onSearch]);

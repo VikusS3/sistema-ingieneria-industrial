@@ -1,7 +1,11 @@
 // frontend/app/components/AulaList.tsx
 "use client";
-import SkeletonAulaList from "@/app/components/SkeletonAulaList";
+import AulaCard from "@/app/components/aulas/AulaCard";
+import SearchBar from "@/app/components/SearchBar";
+import SkeletonAulaList from "@/app/components/skeletons/SkeletonAulaList";
+import { searchFieldsAulas } from "@/app/constants/searchFields";
 import { useAulas } from "@/app/hooks/Aulas/useAulas";
+import useFilter from "@/app/hooks/Filtros/useFilter";
 
 interface AulaListProps {
   shouldRefresh: boolean;
@@ -19,6 +23,8 @@ export default function AulaList({
     onAulaChange
   );
 
+  const { filteredData, setSearchField, setQuery } = useFilter(aulas, "nombre");
+
   // Evitamos mostrar el loading si el modal está abierto
   if (loading && !isModalOpen) {
     return <SkeletonAulaList />;
@@ -27,31 +33,21 @@ export default function AulaList({
   return (
     <div>
       <h2 className="text-xl font-bold mb-4">Lista de Aulas</h2>
+      <SearchBar
+        fields={searchFieldsAulas}
+        onSearch={(field, searchQuery) => {
+          setSearchField(field);
+          setQuery(searchQuery);
+        }}
+      />
       <ul className="flex flex-row gap-10 justify-center items-center">
-        {aulas.map((aula) => (
-          <li
+        {filteredData.map((aula) => (
+          <AulaCard
             key={aula.id_aula}
-            className="p-4 bg-white shadow-xl rounded mb-2 "
-          >
-            <article className="flex flex-col justify-center items-center ">
-              <h3 className="text-lg font-bold">{aula.nombre}</h3>
-              <p>{aula.capacidad}</p>
-              <div className="mt-2 flex ">
-                <button
-                  className="bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600 mr-2"
-                  onClick={() => onAulaChange(aula.id_aula)} // Llama a la función para editar y abre el modal
-                >
-                  Editar
-                </button>
-                <button
-                  className="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600"
-                  onClick={() => handleDelete(aula.id_aula)} // Llama a la función para eliminar
-                >
-                  Eliminar
-                </button>
-              </div>
-            </article>
-          </li>
+            aula={aula}
+            onAulaChange={onAulaChange}
+            handleDelete={handleDelete}
+          />
         ))}
       </ul>
     </div>

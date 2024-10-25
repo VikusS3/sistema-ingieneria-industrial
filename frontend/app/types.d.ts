@@ -78,3 +78,43 @@ export interface Usuario {
   rol: string;
   estado: string;
 }
+
+interface UserCardProps {
+  usuario: {
+    id_usuario: number;
+    nombre: string;
+    apellido: string;
+    dni: string;
+    correo: string;
+    rol: string;
+  };
+  onUserChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+}
+
+interface SemestreCardProps {
+  semestre: {
+    id_semestre: number;
+    nombre: string;
+    fecha_inicio: string;
+    fecha_fin?: string;
+  };
+  onSemestreChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+}
+
+interface AulaCardProps {
+  aula: {
+    id_aula: number;
+    nombre: string;
+    capacidad: number;
+  };
+  onAulaChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+}
+
+interface CursosTableProps {
+  cursos: Curso[];
+  onCursoChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+}

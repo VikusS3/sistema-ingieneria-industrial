@@ -1,6 +1,9 @@
 "use client";
-import SkeletonDelegadoList from "@/app/components/SkeletonDelegadoList";
+import SearchBar from "@/app/components/SearchBar";
+import SkeletonDelegadoList from "@/app/components/skeletons/SkeletonDelegadoList";
+import { searchFieldDelegados } from "@/app/constants/searchFields";
 import { useDelegados } from "@/app/hooks/Delegados/useDelegado";
+import useFilter from "@/app/hooks/Filtros/useFilter";
 
 interface DelegadoListProps {
   shouldRefresh: boolean;
@@ -17,6 +20,10 @@ export default function DelegadoList({
     shouldRefresh,
     onDelegadoChange
   );
+  const { filteredData, setQuery, setSearchField } = useFilter(
+    delegados,
+    "nombre"
+  );
 
   if (loading && !isModalOpen) {
     return <SkeletonDelegadoList />;
@@ -26,6 +33,14 @@ export default function DelegadoList({
     <div>
       <h2 className="text-xl font-bold mb-4">Lista de Delegados</h2>
 
+      {/* Buscador */}
+      <SearchBar
+        fields={searchFieldDelegados}
+        onSearch={(field, searchQuery) => {
+          setSearchField(field);
+          setQuery(searchQuery);
+        }}
+      />
       <div className="overflow-x-auto">
         <table className="min-w-full bg-white">
           <thead className="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
@@ -39,7 +54,7 @@ export default function DelegadoList({
             </tr>
           </thead>
           <tbody className="text-gray-600 text-sm font-light">
-            {delegados.map((delegado) => (
+            {filteredData.map((delegado) => (
               <tr
                 key={delegado.id_delegado}
                 className="border-b border-gray-200 hover:bg-gray-100"

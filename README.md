@@ -5,7 +5,7 @@
     [x] Hacer el inicio de sesion
     [x] Manejar los roles de usuario para sus vistas correspondientes
     [x] Proteger las vistas
-    [] Añadir un buscador
+    [x] Añadir un buscador
     [] Proteger las rutas de mi API
     [] Añadir Reportes
     [] Añadir Graficos de estadisticas
@@ -20,3 +20,4 @@
 
     [] Cambiar el boton de cancelar de los form o que cierre el modal directamente agregnado otro
     [] Corregir el cuando se elimina se habre el modal
+    [] Cambiar el tipo de buscador segun el campo a buscar
