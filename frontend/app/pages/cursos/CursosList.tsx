@@ -2,6 +2,7 @@
 import CursosTable from "@/app/components/cursos/TableCursos";
 import SearchBar from "@/app/components/SearchBar";
 import SkeletonCursos from "@/app/components/skeletons/SkeletonCursos";
+import { relatedFieldsCursos } from "@/app/constants/relatedFields";
 import { searchFieldsCursos } from "@/app/constants/searchFields";
 import { useCursos } from "@/app/hooks/Cursos/useCursos";
 import useFilter from "@/app/hooks/Filtros/useFilter";
@@ -24,7 +25,8 @@ export default function CursosList({
 
   const { filteredData, setSearchField, setQuery } = useFilter(
     cursos,
-    "nombre"
+    "nombre",
+    relatedFieldsCursos
   );
 
   if (loading && !isModalOpen) {

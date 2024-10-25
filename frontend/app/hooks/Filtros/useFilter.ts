@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 
 export default function useFilter<T>(
   data: T[],
-  initialField: keyof T | string
+  initialField: keyof T | string,
+  relatedFields?: { [key: string]: (item: T) => string }
 ) {
   const [filteredData, setFilteredData] = useState<T[]>(data);
   const [searchField, setSearchField] = useState<keyof T | string>(
@@ -12,13 +13,21 @@ export default function useFilter<T>(
 
   useEffect(() => {
     const filtered = data.filter((item) => {
+      if (relatedFields) {
+        for (const key in relatedFields) {
+          const fieldValue = relatedFields[key](item);
+          if (fieldValue.toLowerCase().includes(query.toLowerCase())) {
+            return true;
+          }
+        }
+      }
       const fieldValue = item[searchField as keyof T];
       return fieldValue
         ? fieldValue.toString().toLowerCase().includes(query.toLowerCase())
         : false;
     });
     setFilteredData(filtered);
-  }, [data, searchField, query]);
+  }, [data, searchField, query, relatedFields]);
 
   return {
     filteredData,
