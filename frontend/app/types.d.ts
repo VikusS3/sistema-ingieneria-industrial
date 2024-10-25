@@ -118,3 +118,21 @@ interface CursosTableProps {
   onCursoChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
+
+interface DelegadoTableProps {
+  delegados: Delegado[];
+  onDelegadoChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+}
+
+interface DocenteTableProps {
+  docentes: Docente[];
+  onDocenteChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+}
+
+interface HorarioTableProps {
+  horarios: Horario[];
+  onHorarioChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+}

@@ -42,3 +42,15 @@ export const searchFieldsCursos = [
   { label: "Programa", value: "programa" },
   { label: "Delegado", value: "delegado" },
 ];
+
+export const searchFieldsHorarios = [
+  { label: "Hora Inicio", value: "hora_inicio" },
+  { label: "Hora Fin", value: "hora_fin" },
+  { label: "Dia", value: "dia" },
+  { label: "Aula", value: "aula" },
+  { label: "Curso", value: "curso" },
+  { label: "Docente", value: "docente" },
+  { label: "Semestre", value: "semestre" },
+  { label: "Estado", value: "estado" },
+  { label: "Modalidad", value: "modalidad" },
+];

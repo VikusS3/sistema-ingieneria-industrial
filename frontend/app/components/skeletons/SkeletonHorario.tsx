@@ -13,6 +13,7 @@ export default function SkeletonHorario() {
             <th className="py-3 px-6 text-left">Semestre</th>
             <th className="py-3 px-6 text-left">Estado</th>
             <th className="py-3 px-6 text-left">Modalidad</th>
+            <th className="py-3 px-6 text-center">Acciones</th>
           </tr>
         </thead>
         <tbody className="text-gray-600 text-sm font-light">

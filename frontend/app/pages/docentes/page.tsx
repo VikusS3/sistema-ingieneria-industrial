@@ -20,7 +20,7 @@ export default function Page() {
   return (
     <AuthGuard>
       <div className="min-h-screen bg-gray-100 p-8 ">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-[74rem] mx-auto">
           <div className="mb-6">
             <BackToDashboard />
           </div>
