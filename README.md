@@ -2,10 +2,21 @@
 
     [x] Terminar el crud de Usuarios
     [x] Terminar de manejar los errores
-    [] Hacer el inicio de sesion
-    [] Cambiar el boton de cancelar de los form o que cierre el modal directamente agregnado otro
-    [] Corregir el cuando se elimina se habre el modal
+    [x] Hacer el inicio de sesion
+    [x] Manejar los roles de usuario para sus vistas correspondientes
+    [x] Proteger las vistas
+    [] Añadir un buscador
+    [] Proteger las rutas de mi API
+    [] Añadir Reportes
+    [] Añadir Graficos de estadisticas
+    [] Añadir la pagina para el usuario DARLE DISEÑO
+    [] Añadir un paginador
     [] Mejorar la UI
         : Agregando mejores diseños de tablas
         : Agregando un diseño mas atractivo
         : Agregando componentes para las fechas y horas
+
+### Sin mucha prioridad:
+
+    [] Cambiar el boton de cancelar de los form o que cierre el modal directamente agregnado otro
+    [] Corregir el cuando se elimina se habre el modal

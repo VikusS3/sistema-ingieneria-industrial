@@ -5,6 +5,7 @@ import ProgramaForm from "./ProgramaForm";
 import { BackToDashboard } from "@/app/components/BackToDashboard";
 import Modal from "@/app/components/Modal";
 import useModal from "@/app/hooks/Modal/useModal";
+import AuthGuard from "@/app/components/AuthGuard";
 
 export default function Page() {
   const [shouldFetch, setShouldFetch] = useState(false);
@@ -17,40 +18,42 @@ export default function Page() {
     itemId: programaId,
   } = useModal(setShouldFetch);
   return (
-    <div className="min-h-screen bg-gray-100 p-8 ">
-      <div className="max-w-4xl mx-auto">
-        <div className="mb-6">
-          <BackToDashboard />
-        </div>
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold mb-6">Gestión de Programas</h1>
-          <button
-            onClick={openModal}
-            className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-          >
-            Agregar Programas
-          </button>
-        </div>
+    <AuthGuard>
+      <div className="min-h-screen bg-gray-100 p-8 ">
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-6">
+            <BackToDashboard />
+          </div>
+          <div className="flex justify-between items-center mb-6">
+            <h1 className="text-2xl font-bold mb-6">Gestión de Programas</h1>
+            <button
+              onClick={openModal}
+              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+            >
+              Agregar Programas
+            </button>
+          </div>
 
-        <Modal
-          isOpen={isModalOpen}
-          onClose={closeModal}
-          title="Agregar/Editar Programas"
-        >
-          <ProgramaForm
-            programaId={programaId}
-            onProgramaChange={handleProgramaChange}
-            onSubmitSuccess={onSubmitSuccess}
-          />
-        </Modal>
-        <div className="flex flex-col gap-4">
-          <ProgramaList
-            shouldRefresh={shouldFetch}
-            onProgramaChange={handleProgramaChange}
-            isModalOpen={isModalOpen}
-          />
+          <Modal
+            isOpen={isModalOpen}
+            onClose={closeModal}
+            title="Agregar/Editar Programas"
+          >
+            <ProgramaForm
+              programaId={programaId}
+              onProgramaChange={handleProgramaChange}
+              onSubmitSuccess={onSubmitSuccess}
+            />
+          </Modal>
+          <div className="flex flex-col gap-4">
+            <ProgramaList
+              shouldRefresh={shouldFetch}
+              onProgramaChange={handleProgramaChange}
+              isModalOpen={isModalOpen}
+            />
+          </div>
         </div>
       </div>
-    </div>
+    </AuthGuard>
   );
 }

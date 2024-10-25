@@ -31,7 +31,12 @@ const useAuth = () => {
       const usuarioData = response.data.usuario;
       setUsuarioData(usuarioData);
       console.log(usuarioData.nombre);
-      router.push("/pages/dashboard"); // Redirige al dashboard después de login exitoso
+
+      //Regidir a su pagina correspondiente segun su rol
+
+      if (usuarioData.rol === "admin") router.push("/pages/dashboard");
+      else if (usuarioData.rol === "usuario")
+        router.push("/pages/dashboard/usuario");
     } catch (error) {
       handleError(error); // Maneja el error según tu lógica
       toast.error("Error al iniciar sesión"); // Muestra un mensaje de error

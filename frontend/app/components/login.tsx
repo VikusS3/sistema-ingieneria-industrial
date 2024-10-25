@@ -5,11 +5,14 @@ import useAuth from "../hooks/Auth/useAuth";
 
 export default function Login() {
   const [dni, setDni] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuth();
 
-  const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    login(dni);
+    setIsLoading(true);
+    await login(dni);
+    setIsLoading(false);
   };
   return (
     <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
@@ -37,8 +40,9 @@ export default function Login() {
         <button
           type="submit"
           className="w-full bg-blue-500 text-white py-2 px-4 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 flex items-center justify-center"
+          disabled={isLoading}
         >
-          Ingresar
+          {isLoading ? "Cargando..." : "Iniciar sesión"}
         </button>
       </form>
     </div>

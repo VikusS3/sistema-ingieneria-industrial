@@ -5,6 +5,7 @@ import { DocenteForm } from "./DocenteForm";
 import { BackToDashboard } from "@/app/components/BackToDashboard";
 import Modal from "@/app/components/Modal";
 import useModal from "@/app/hooks/Modal/useModal";
+import AuthGuard from "@/app/components/AuthGuard";
 export default function Page() {
   const [shouldFetch, setShouldFetch] = useState(false);
   const {
@@ -17,40 +18,42 @@ export default function Page() {
   } = useModal(setShouldFetch);
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8 ">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-6">
-          <BackToDashboard />
-        </div>
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold mb-6">Gestión de Docentes</h1>
-          <button
-            onClick={openModal}
-            className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-          >
-            Agregar Docente
-          </button>
-        </div>
+    <AuthGuard>
+      <div className="min-h-screen bg-gray-100 p-8 ">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-6">
+            <BackToDashboard />
+          </div>
+          <div className="flex justify-between items-center mb-6">
+            <h1 className="text-2xl font-bold mb-6">Gestión de Docentes</h1>
+            <button
+              onClick={openModal}
+              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+            >
+              Agregar Docente
+            </button>
+          </div>
 
-        <Modal
-          isOpen={isModalOpen}
-          onClose={closeModal}
-          title="Agregar/Editar Docente"
-        >
-          <DocenteForm
-            docenteId={docenteId}
-            onDocenteChange={handleChange}
-            onSubmitSuccess={onSubmitSuccess}
-          />
-        </Modal>
-        <div className="flex flex-col gap-4">
-          <DocenteList
-            shouldRefresh={shouldFetch}
-            onDocenteChange={handleChange}
-            isModalOpen={isModalOpen}
-          />
+          <Modal
+            isOpen={isModalOpen}
+            onClose={closeModal}
+            title="Agregar/Editar Docente"
+          >
+            <DocenteForm
+              docenteId={docenteId}
+              onDocenteChange={handleChange}
+              onSubmitSuccess={onSubmitSuccess}
+            />
+          </Modal>
+          <div className="flex flex-col gap-4">
+            <DocenteList
+              shouldRefresh={shouldFetch}
+              onDocenteChange={handleChange}
+              isModalOpen={isModalOpen}
+            />
+          </div>
         </div>
       </div>
-    </div>
+    </AuthGuard>
   );
 }
