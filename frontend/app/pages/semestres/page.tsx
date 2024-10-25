@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import SemestreForm from "./SemestreForm";
-import SemestreList from "../../components/skeletons/SemestreList";
+import SemestreList from "./SemestreList";
 import { BackToDashboard } from "@/app/components/BackToDashboard";
 import Modal from "@/app/components/Modal";
 import useModal from "@/app/hooks/Modal/useModal";

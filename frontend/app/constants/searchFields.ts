@@ -54,3 +54,9 @@ export const searchFieldsHorarios = [
   { label: "Estado", value: "estado" },
   { label: "Modalidad", value: "modalidad" },
 ];
+
+export const searchFieldsProgramas = [
+  { label: "Codigo", value: "codigo" },
+  { label: "Nombre", value: "nombre" },
+  { label: "Descripcion", value: "descripcion" },
+];

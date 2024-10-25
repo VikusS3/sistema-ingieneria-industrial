@@ -80,36 +80,26 @@ export interface Usuario {
 }
 
 interface UserCardProps {
-  usuario: {
-    id_usuario: number;
-    nombre: string;
-    apellido: string;
-    dni: string;
-    correo: string;
-    rol: string;
-  };
+  usuario: Usuario;
   onUserChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
 interface SemestreCardProps {
-  semestre: {
-    id_semestre: number;
-    nombre: string;
-    fecha_inicio: string;
-    fecha_fin?: string;
-  };
+  semestre: Semestre;
   onSemestreChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
 interface AulaCardProps {
-  aula: {
-    id_aula: number;
-    nombre: string;
-    capacidad: number;
-  };
+  aula: Aula;
   onAulaChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+}
+
+interface ProgramaCardProps {
+  programa: Programa;
+  onProgramaChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
