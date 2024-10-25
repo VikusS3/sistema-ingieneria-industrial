@@ -6,10 +6,10 @@
     [x] Manejar los roles de usuario para sus vistas correspondientes
     [x] Proteger las vistas
     [x] Añadir un buscador
+    [] Añadir la pagina para el usuario DARLE DISEÑO
     [] Proteger las rutas de mi API
     [] Añadir Reportes
     [] Añadir Graficos de estadisticas
-    [] Añadir la pagina para el usuario DARLE DISEÑO
     [] Añadir un paginador
     [] Mejorar la UI
         : Agregando mejores diseños de tablas
