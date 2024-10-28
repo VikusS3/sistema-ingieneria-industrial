@@ -10,7 +10,12 @@ const UserCard: React.FC<UserCardProps> = ({
   handleDelete,
 }) => {
   return (
-    <div className="bg-white rounded-xl shadow-md p-4 w-full hover:shadow-lg transition-all duration-300 border border-gray-100 flex flex-col justify-between">
+    <div
+      className={`p-4 ${
+        usuario.estado === "inactivo" ? "bg-gray-200" : "bg-white"
+      }
+      rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 w-full h-full`}
+    >
       <div className="flex justify-between items-start mb-4 flex-wrap">
         {" "}
         <div className="flex items-center gap-3 flex-1">
@@ -64,6 +69,14 @@ const UserCard: React.FC<UserCardProps> = ({
           <span className="text-sm">
             Rol:
             <span className="text-gray-800 font-semibold">{usuario.rol}</span>
+          </span>
+        </div>
+        <div className="flex items-center gap-2 text-gray-600">
+          <span className="text-sm">
+            Estado:
+            <span className="text-gray-800 font-semibold">
+              {usuario.estado}
+            </span>
           </span>
         </div>
       </div>

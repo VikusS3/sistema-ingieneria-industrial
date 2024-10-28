@@ -1,6 +1,7 @@
 "use client";
 import AuthGuard from "@/app/components/AuthGuard";
-import CrudButton from "@/app/components/CrudButtons";
+
+import CrudButtonUsuario from "@/app/components/CrudButtonsUsuario";
 import { visualOptions } from "@/app/constants/crudOptions";
 import useAuth from "@/app/hooks/Auth/useAuth";
 import { LogOut, User } from "lucide-react";
@@ -36,7 +37,7 @@ export default function Page() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
             {visualOptions.map((operation, index) => (
-              <CrudButton
+              <CrudButtonUsuario
                 key={index}
                 icon={operation.icon}
                 label={operation.label}

@@ -3,9 +3,9 @@ export const searchFieldsDocentes = [
   { label: "Apellido", value: "apellido" },
   { label: "Email", value: "email" },
   { label: "Dni", value: "dni" },
-  { label: "Grado Academico", value: "grado_academico" },
-  { label: "Cumpleaños", value: "cumpleanios" },
-  { label: "Telefono", value: "telefono" },
+  // { label: "Grado Academico", value: "grado_academico" },
+  // { label: "Cumpleaños", value: "cumpleanios" },
+  // { label: "Telefono", value: "telefono" },
 ];
 
 export const searchFieldDelegados = [
@@ -24,9 +24,9 @@ export const searchFieldsUsuarios = [
 ];
 
 export const searchFieldsSemestres = [
-  { label: "Nombre", value: "nombre" },
-  { label: "Fecha Inicio", value: "fecha_inicio" },
-  { label: "Fecha Fin", value: "fecha_fin" },
+  { label: "Semestre", value: "nombre" },
+  // { label: "Fecha Inicio", value: "fecha_inicio" },
+  // { label: "Fecha Fin", value: "fecha_fin" },
 ];
 
 export const searchFieldsAulas = [
@@ -38,7 +38,7 @@ export const searchFieldsCursos = [
   { label: "Nombre", value: "nombre" },
   { label: "Ciclo", value: "ciclo" },
   { label: "Seccion", value: "seccion" },
-  { label: "Creditaje", value: "creditaje" },
+  // { label: "Creditaje", value: "creditaje" },
   { label: "Programa", value: "programa" },
   { label: "Delegado", value: "delegado" },
 ];
@@ -58,5 +58,5 @@ export const searchFieldsHorarios = [
 export const searchFieldsProgramas = [
   { label: "Codigo", value: "codigo" },
   { label: "Nombre", value: "nombre" },
-  { label: "Descripcion", value: "descripcion" },
+  // { label: "Descripcion", value: "descripcion" },
 ];

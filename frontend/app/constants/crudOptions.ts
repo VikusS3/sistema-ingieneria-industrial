@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 
 export const crudOperations = [
-  { icon: Users, label: "Usuarios", href: "/pages/usuarios" },
   { icon: Calendar, label: "Horario", href: "/pages/horario" },
   { icon: GraduationCap, label: "Docentes", href: "/pages/docentes" },
   { icon: UserCheck, label: "Delegados", href: "/pages/delegados" },
@@ -18,10 +17,10 @@ export const crudOperations = [
   { icon: Sun, label: "Semestres", href: "/pages/semestres" },
   { icon: School, label: "Aulas", href: "/pages/aulas" },
   { icon: Book, label: "Cursos", href: "/pages/cursos" },
+  { icon: Users, label: "Usuarios", href: "/pages/usuarios" },
 ];
 
 export const visualOptions = [
-  { icon: Users, label: "Usuarios", href: "/pages/usuarios" },
   { icon: Calendar, label: "Horario", href: "/pages/horario" },
   { icon: GraduationCap, label: "Docentes", href: "/pages/docentes" },
   { icon: UserCheck, label: "Delegados", href: "/pages/delegados" },

@@ -34,7 +34,7 @@ export default function Page({
 
   return (
     <div>
-      <h2 className="text-xl font-bold mb-4">Lista de Aulas</h2>
+      <h2 className="text-xl font-bold mb-4">Lista de Aulas- Usuari</h2>
       <SearchBar
         fields={searchFieldsAulas}
         onSearch={(field, searchQuery) => {
