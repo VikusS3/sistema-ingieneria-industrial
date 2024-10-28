@@ -14,13 +14,13 @@ class DelegadoController extends Controller
     public function index()
     {
         try {
-            $delegado = Delegado::all();
-            if ($delegado->isEmpty()) {
-                return response()->json(['message' => 'No se encontraron delegados'], 404);
+            $delegados = Delegado::where('estado', 'activo')->get();
+            if ($delegados->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron delegados activos'], 404);
             }
-            return response()->json($delegado);
+            return response()->json($delegados);
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Error al obtener los delegados', 'details' => $e->getMessage()], 500);
+            return response()->json(['error' => 'Error al obtener los delegados activos', 'details' => $e->getMessage()], 500);
         }
     }
 
@@ -35,7 +35,8 @@ class DelegadoController extends Controller
                 'dni' => 'required|max:9',
                 'telefono' => 'required|max:10',
                 'semestre' => 'required|max:10',
-                'email' => 'required|max:100'
+                'email' => 'required|max:100',
+                'estado' => 'required|string|in:activo,inactivo',
             ]);
 
             if ($validator->fails()) {
@@ -82,7 +83,8 @@ class DelegadoController extends Controller
                 'dni' => 'sometimes|required|max:9',
                 'telefono' => 'sometimes|required|max:10',
                 'semestre' => 'sometimes|required|max:10',
-                'email' => 'sometimes|required|max:100'
+                'email' => 'sometimes|required|max:100',
+                'estado' => 'sometimes|required|string|in:activo,inactivo',
             ]);
 
             if ($validator->fails()) {
@@ -106,10 +108,25 @@ class DelegadoController extends Controller
             if (!$delegado) {
                 return response()->json('Delegado no encontrado', 404);
             }
-            $delegado->delete();
-            return response()->json('Delegado eliminado');
+            $delegado->activo = 'inactivo';
+            $delegado->save();
+            return response()->json('Delegado marcado como inactivo');
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Error al eliminar el delegado', 'details' => $e->getMessage()], 500);
+            return response()->json(['error' => 'Error al marcar el delegado como inactivo', 'details' => $e->getMessage()], 500);
         }
     }
+
+    // public function destroy(string $id)
+    // {
+    //     try {
+    //         $delegado = Delegado::find($id);
+    //         if (!$delegado) {
+    //             return response()->json('Delegado no encontrado', 404);
+    //         }
+    //         $delegado->delete();
+    //         return response()->json('Delegado eliminado');
+    //     } catch (\Exception $e) {
+    //         return response()->json(['error' => 'Error al eliminar el delegado', 'details' => $e->getMessage()], 500);
+    //     }
+    // }
 }

@@ -38,10 +38,18 @@ export const createDelegado = async (
   dni: string,
   telefono: string,
   semestre: string,
-  email: string
+  email: string,
+  estado: string
 ): Promise<void> => {
   try {
-    await api.post("/delegados", { nombre, dni, telefono, semestre, email });
+    await api.post("/delegados", {
+      nombre,
+      dni,
+      telefono,
+      semestre,
+      email,
+      estado,
+    });
   } catch (error) {
     handleError(error);
   }
@@ -53,7 +61,8 @@ export const updateDelegado = async (
   dni: string,
   telefono: string,
   semestre: string,
-  email: string
+  email: string,
+  estado: string
 ): Promise<void> => {
   try {
     await api.put(`/delegados/${delegadoId}`, {
@@ -62,6 +71,7 @@ export const updateDelegado = async (
       telefono,
       semestre,
       email,
+      estado,
     });
   } catch (error) {
     handleError(error);

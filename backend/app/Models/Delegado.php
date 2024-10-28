@@ -18,7 +18,8 @@ class Delegado extends Model
         'dni',
         'telefono',
         'semestre',
-        'email'
+        'email',
+        'estado',
     ];
 
     public function cursos()

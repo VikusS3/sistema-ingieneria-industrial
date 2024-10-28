@@ -158,14 +158,14 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
             value={estado}
             onChange={(e) => setEstado(e.target.value)}
             required
-            disabled={loading}
+            disabled={true}
             className="w-full p-2 border border-gray-400 rounded"
           >
             <option value="" disabled>
               Selecciona un estado
             </option>
-            <option value="1">Activo</option>
-            <option value="0">Inactivo</option>
+            <option value="0">Activo</option>
+            <option value="1">Inactivo</option>
           </select>
         </div>
         <div className="flex flex-col gap-2 md:col-span-2">

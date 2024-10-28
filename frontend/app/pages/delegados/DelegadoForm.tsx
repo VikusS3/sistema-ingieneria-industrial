@@ -20,6 +20,8 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
     handleSubmit,
     semestre,
     nombre,
+    estado,
+    setEstado,
     setDni,
     setEmail,
     setNombre,
@@ -123,6 +125,22 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
           disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
         />
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <label htmlFor="estado">Estado</label>
+        <select
+          id="estado"
+          value={estado}
+          onChange={(e) => setEstado(e.target.value)}
+          required
+          disabled={true}
+          className="w-full p-2 border border-gray-400 rounded"
+        >
+          <option value="">Selecciona un estado</option>
+          <option value="activo">Activo</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
       </div>
 
       <div className="flex gap-4 ">

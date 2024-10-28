@@ -18,6 +18,7 @@ export interface Delegado {
   telefono: string;
   semestre: string;
   email: string;
+  estado: string;
 }
 
 export interface Semestre {

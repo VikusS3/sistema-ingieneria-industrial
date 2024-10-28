@@ -15,7 +15,7 @@ class DocenteController extends Controller
     public function index()
     {
         try {
-            $docentes = Docente::all();
+            $docentes = Docente::where('estado', false)->get();
             if ($docentes->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron docentes'], 404);
             }
@@ -117,10 +117,12 @@ class DocenteController extends Controller
                 return response()->json('Docente no encontrado', 404);
             }
 
-            $docente->delete();
-            return response()->json(['message' => 'Docente eliminado correctamente']);
+            $docente->estado = true;
+            $docente->save();
+
+            return response()->json(['message' => 'Estado del docente cambiado correctamente']);
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Error al eliminar el docente', 'details' => $e->getMessage()], 500);
+            return response()->json(['error' => 'Error al cambiar el estado del docente', 'details' => $e->getMessage()], 500);
         }
     }
 }
