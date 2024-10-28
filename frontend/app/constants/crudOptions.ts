@@ -21,11 +21,11 @@ export const crudOperations = [
 ];
 
 export const visualOptions = [
-  { icon: Calendar, label: "Horario", href: "/pages/horario" },
-  { icon: GraduationCap, label: "Docentes", href: "/pages/docentes" },
-  { icon: UserCheck, label: "Delegados", href: "/pages/delegados" },
-  { icon: BookOpen, label: "Programas", href: "/pages/programas" },
-  { icon: Sun, label: "Semestres", href: "/pages/semestres" },
+  { icon: Calendar, label: "Horario", href: "/pages/horario/usuario/" },
+  { icon: GraduationCap, label: "Docentes", href: "/pages/docentes/usuario/" },
+  { icon: UserCheck, label: "Delegados", href: "/pages/delegados/usuario/" },
+  { icon: BookOpen, label: "Programas", href: "/pages/programas/usuario/" },
+  { icon: Sun, label: "Semestres", href: "/pages/semestres/usuario/" },
   { icon: School, label: "Aulas", href: "/pages/aulas/usuario/" },
-  { icon: Book, label: "Cursos", href: "/pages/cursos" },
+  { icon: Book, label: "Cursos", href: "/pages/cursos/usuario/" },
 ];

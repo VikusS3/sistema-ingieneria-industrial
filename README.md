@@ -6,7 +6,7 @@
     [x] Manejar los roles de usuario para sus vistas correspondientes
     [x] Proteger las vistas
     [x] Añadir un buscador
-    [] Cambiar el estado de semestre, docente, delegado
+    [x] Cambiar el estado de semestre, docente, delegado
     [] Añadir la pagina para el usuario DARLE DISEÑO
     [] Que solo pueda visualizar la info USUARIO
     [] Vista general de horario para el docente y alumno

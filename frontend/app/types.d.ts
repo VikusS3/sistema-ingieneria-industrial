@@ -99,6 +99,10 @@ interface AulaCardProps {
   handleDelete: (id: number) => void;
 }
 
+interface AulaCardUserProps {
+  aula: Aula;
+}
+
 interface ProgramaCardProps {
   programa: Programa;
   onProgramaChange: (id: number) => void;
@@ -109,6 +113,10 @@ interface CursosTableProps {
   cursos: Curso[];
   onCursoChange: (id: number) => void;
   handleDelete: (id: number) => void;
+}
+
+interface CursosTableUserProps {
+  cursos: Curso[];
 }
 
 interface DelegadoTableProps {

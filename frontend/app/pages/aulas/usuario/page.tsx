@@ -1,57 +1,30 @@
-//pagina solo para visualizar las aulas
-
-// frontend/app/components/AulaList.tsx
 "use client";
-import AulaCard from "@/app/components/aulas/AulaCard";
-import SearchBar from "@/app/components/SearchBar";
-import SkeletonAulaList from "@/app/components/skeletons/SkeletonAulaList";
-import { searchFieldsAulas } from "@/app/constants/searchFields";
-import { useAulas } from "@/app/hooks/Aulas/useAulas";
-import useFilter from "@/app/hooks/Filtros/useFilter";
+import AuthGuard from "@/app/components/AuthGuard";
+import { BackToDashboardUsuario } from "@/app/components/BackToDashboardUsuario";
 
-interface AulaListProps {
-  shouldRefresh: boolean;
-  onAulaChange: (id?: number) => void;
-  isModalOpen: boolean; // Nuevo prop para saber si el modal está abierto
-}
+import AulaListUser from "./AulaListUser";
 
-export default function Page({
-  shouldRefresh,
-  onAulaChange,
-  isModalOpen, // Recibimos el nuevo prop
-}: AulaListProps) {
-  const { aulas, loading, handleDelete } = useAulas(
-    shouldRefresh,
-    onAulaChange
-  );
-
-  const { filteredData, setSearchField, setQuery } = useFilter(aulas, "nombre");
-
-  // Evitamos mostrar el loading si el modal está abierto
-  if (loading && !isModalOpen) {
-    return <SkeletonAulaList />;
-  }
-
+export default function Page() {
   return (
-    <div>
-      <h2 className="text-xl font-bold mb-4">Lista de Aulas- Usuari</h2>
-      <SearchBar
-        fields={searchFieldsAulas}
-        onSearch={(field, searchQuery) => {
-          setSearchField(field);
-          setQuery(searchQuery);
-        }}
-      />
-      <ul className="flex flex-row gap-10 justify-center items-center">
-        {filteredData.map((aula) => (
-          <AulaCard
-            key={aula.id_aula}
-            aula={aula}
-            onAulaChange={onAulaChange}
-            handleDelete={handleDelete}
-          />
-        ))}
-      </ul>
-    </div>
+    <AuthGuard>
+      <div className="min-h-screen bg-gray-100 p-8">
+        <div className="max-w-4xl mx-auto">
+          {/* Botón para volver al dashboard */}
+          <div className="mb-6">
+            <BackToDashboardUsuario />
+          </div>
+
+          {/* Título y botón para abrir el modal */}
+
+          {/* Lista de aulas */}
+          <div className="flex flex-col gap-4">
+            <AulaListUser
+              shouldRefresh={false} // Prop para refrescar la lista
+              onAulaChange={() => {}} // Usar para editar
+            />
+          </div>
+        </div>
+      </div>
+    </AuthGuard>
   );
 }
