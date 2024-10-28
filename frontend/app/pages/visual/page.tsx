@@ -10,6 +10,7 @@ export default function Page() {
           onHorarioChange={handleChange}
           isModalOpen={isModalOpen}
         /> */}
+          horario libre
         </div>
       </div>
     </div>
