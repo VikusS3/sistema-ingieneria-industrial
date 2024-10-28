@@ -35,10 +35,11 @@ export const fetchSemestreDetails = async (
 export const createSemestre = async (
   nombre: string,
   fecha_inicio: string,
-  fecha_fin: string
+  fecha_fin: string,
+  estado: string
 ): Promise<void> => {
   try {
-    await api.post("/semestres", { nombre, fecha_inicio, fecha_fin });
+    await api.post("/semestres", { nombre, fecha_inicio, fecha_fin, estado });
   } catch (error) {
     handleError(error);
   }
@@ -48,13 +49,15 @@ export const updateSemestre = async (
   semestreId: number,
   nombre: string,
   fecha_inicio: string,
-  fecha_fin: string
+  fecha_fin: string,
+  estado: string
 ): Promise<void> => {
   try {
     await api.put(`/semestres/${semestreId}`, {
       nombre,
       fecha_inicio,
       fecha_fin,
+      estado,
     });
   } catch (error) {
     handleError(error);

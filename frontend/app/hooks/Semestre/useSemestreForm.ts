@@ -15,6 +15,7 @@ export const useSemestreForm = (
   const [nombre, setNombre] = useState("");
   const [fechaInicio, setFechaInicio] = useState("");
   const [fechaFin, setFechaFin] = useState("");
+  const [estado, setEstado] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -26,6 +27,7 @@ export const useSemestreForm = (
             setNombre(semestre.nombre);
             setFechaInicio(semestre.fecha_inicio);
             setFechaFin(semestre.fecha_fin);
+            setEstado(semestre.estado);
           } else {
             setNombre("");
             setFechaInicio("");
@@ -43,6 +45,7 @@ export const useSemestreForm = (
       setNombre("");
       setFechaInicio("");
       setFechaFin("");
+      setEstado("");
     }
   }, [semestreId]);
 
@@ -51,16 +54,17 @@ export const useSemestreForm = (
     setLoading(true);
     try {
       if (semestreId) {
-        await updateSemestre(semestreId, nombre, fechaInicio, fechaFin);
+        await updateSemestre(semestreId, nombre, fechaInicio, fechaFin, estado);
         toast.success("Semestre actualizado correctamente");
       } else {
-        await createSemestre(nombre, fechaInicio, fechaFin);
+        await createSemestre(nombre, fechaInicio, fechaFin, estado);
         toast.success("Semestre creado correctamente");
       }
       if (onSubmitSuccess) onSubmitSuccess();
       setNombre("");
       setFechaInicio("");
       setFechaFin("");
+      setEstado("");
     } catch (error: any) {
       console.error(error);
       toast.error(error.message || "Error al guardar el semestre");
@@ -81,6 +85,8 @@ export const useSemestreForm = (
     setNombre,
     fechaInicio,
     loading,
+    estado,
+    setEstado,
     setFechaInicio,
     fechaFin,
     setFechaFin,

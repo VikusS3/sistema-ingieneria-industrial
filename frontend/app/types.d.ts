@@ -25,6 +25,7 @@ export interface Semestre {
   nombre: string;
   fecha_inicio: string;
   fecha_fin: string;
+  estado: string;
 }
 
 export interface Docente {

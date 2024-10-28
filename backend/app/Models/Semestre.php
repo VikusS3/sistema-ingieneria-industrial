@@ -17,5 +17,6 @@ class Semestre extends Model
         'nombre',
         'fecha_inicio',
         'fecha_fin',
+        'estado',
     ];
 }

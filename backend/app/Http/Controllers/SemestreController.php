@@ -33,7 +33,8 @@ class SemestreController extends Controller
             $validator = Validator::make($request->all(), [
                 'nombre' => 'required|max:50',
                 'fecha_inicio' => 'required|date',
-                'fecha_fin' => 'required|date'
+                'fecha_fin' => 'required|date',
+                'estado' => 'required|in:activo,inactivo'
             ]);
 
             if ($validator->fails()) {
@@ -77,7 +78,8 @@ class SemestreController extends Controller
             $validator = Validator::make($request->all(), [
                 'nombre' => 'sometimes|required|max:50',
                 'fecha_inicio' => 'sometimes|required|date',
-                'fecha_fin' => 'sometimes|required|date'
+                'fecha_fin' => 'sometimes|required|date',
+                'estado' => 'sometimes|required|in:activo,inactivo'
             ]);
 
             if ($validator->fails()) {

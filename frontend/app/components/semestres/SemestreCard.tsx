@@ -11,7 +11,10 @@ const SemestreCard: React.FC<SemestreCardProps> = ({
   return (
     <li
       key={semestre.id_semestre}
-      className="bg-white shadow-lg rounded-lg overflow-hidden transition-all duration-300 hover:shadow-xl"
+      className={`${
+        semestre.estado === "inactivo" ? "bg-gray-200" : "bg-white"
+      } 
+      rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300`}
     >
       <article className="flex flex-col justify-between h-full p-6">
         <div>

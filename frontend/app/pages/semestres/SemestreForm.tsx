@@ -21,6 +21,8 @@ export default function SemestreForm({
     loading,
     handleCancel,
     fechaFin,
+    estado,
+    setEstado,
     setFechaFin,
     handleSubmit,
   } = useSemestreForm(semestreId, onSemestreChange, onSubmitSuccess);
@@ -61,6 +63,21 @@ export default function SemestreForm({
           disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
         />
+      </label>
+
+      <label htmlFor="">
+        Estado
+        <select
+          value={estado}
+          onChange={(e) => setEstado(e.target.value)}
+          required
+          disabled={loading}
+          className="w-full p-2 border border-gray-400 rounded"
+        >
+          <option value="">Selecciona un estado</option>
+          <option value="activo">Activo</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
       </label>
 
       <div className="flex gap-4">
