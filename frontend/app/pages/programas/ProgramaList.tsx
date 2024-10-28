@@ -31,7 +31,7 @@ export default function ProgramaList({
   }
   return (
     <div>
-      <h2 className="text-xl font-bold mb-4">Lista de Aulas</h2>
+      <h2 className="text-xl font-bold mb-4">Lista de Programas</h2>
       <SearchBar
         fields={searchFieldsProgramas}
         onSearch={(field, searchQuery) => {

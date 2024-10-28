@@ -93,6 +93,10 @@ interface SemestreCardProps {
   handleDelete: (id: number) => void;
 }
 
+interface SemestreCardUserProps {
+  semestre: Semestre;
+}
+
 interface AulaCardProps {
   aula: Aula;
   onAulaChange: (id: number) => void;
@@ -107,6 +111,10 @@ interface ProgramaCardProps {
   programa: Programa;
   onProgramaChange: (id: number) => void;
   handleDelete: (id: number) => void;
+}
+
+interface ProgramaCardUserProps {
+  programa: Programa;
 }
 
 interface CursosTableProps {
@@ -125,14 +133,26 @@ interface DelegadoTableProps {
   handleDelete: (id: number) => void;
 }
 
+interface DelegadoTableUserProps {
+  delegados: Delegado[];
+}
+
 interface DocenteTableProps {
   docentes: Docente[];
   onDocenteChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
+interface DocenteTableUserProps {
+  docentes: Docente[];
+}
+
 interface HorarioTableProps {
   horarios: Horario[];
   onHorarioChange: (id: number) => void;
   handleDelete: (id: number) => void;
+}
+
+interface HorarioTableUserProps {
+  horarios: Horario[];
 }

@@ -1,6 +1,7 @@
 "use client";
 import CursosTableUser from "@/app/components/cursos/TableCursosUser";
 import SearchBar from "@/app/components/SearchBar";
+import SkeletonCursos from "@/app/components/skeletons/SkeletonCursos";
 import { relatedFieldsCursos } from "@/app/constants/relatedFields";
 import { searchFieldsCursos } from "@/app/constants/searchFields";
 import { useCursos } from "@/app/hooks/Cursos/useCursos";
@@ -24,6 +25,10 @@ export default function CursoListUser({
     "nombre",
     relatedFieldsCursos
   );
+
+  if (loading) {
+    return <SkeletonCursos />;
+  }
   return (
     <div>
       <h2 className="text-xl font-bold mb-4">Lista de Cursos</h2>
