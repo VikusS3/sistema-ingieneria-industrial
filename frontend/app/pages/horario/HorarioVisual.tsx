@@ -61,11 +61,11 @@ export default function HorarioVisual() {
               key={index + 1}
               onClick={() => handlePageChange(index + 1)}
               className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out 
-        ${
-          currentPage === index + 1
-            ? "bg-blue-600 text-white shadow-md"
-            : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
-        }`}
+      ${
+        currentPage === index + 1
+          ? "bg-blue-600 text-white shadow-md"
+          : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
+      }`}
             >
               {index + 1}
             </button>

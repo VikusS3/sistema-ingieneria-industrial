@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\HorarioActualizado;
 use App\Models\Horario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -45,6 +46,7 @@ class HorarioController extends Controller
 
         try {
             $horario = Horario::create($validateData->validate());
+            event(new HorarioActualizado($horario));
             return response()->json($horario, 201);
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);
@@ -92,6 +94,7 @@ class HorarioController extends Controller
 
         try {
             $horario->update($validateData->validate());
+            event(new HorarioActualizado($horario));
             return response()->json($horario, 200);
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);

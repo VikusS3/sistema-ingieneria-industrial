@@ -10,6 +10,7 @@
     [x] Añadir la pagina para el usuario DARLE DISEÑO
     [x] Que solo pueda visualizar la info USUARIO
     [x] Vista general de horario para el docente y alumno
+    [x] Que si el usuario esta inactivo no pueda acceder al sistema
     [] Lograr que se actualize el horario si se agrega datos desde el administrador
     [] Añadir crud para los silabus
     [] Permitir quee suba el archivo pdf del silabus

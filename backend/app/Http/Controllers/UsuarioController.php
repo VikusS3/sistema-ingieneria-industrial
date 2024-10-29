@@ -134,6 +134,11 @@ class UsuarioController extends Controller
                 return response()->json(['error' => 'Usuario no encontrado'], 404);
             }
 
+            // Verificar si el usuario está activo
+            if ($usuario->estado !== 'activo') {
+                return response()->json(['error' => 'Usuario inactivo'], 403);
+            }
+
             // Autenticar al usuario
             Auth::login($usuario);
 
