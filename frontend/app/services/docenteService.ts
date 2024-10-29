@@ -88,3 +88,14 @@ export const updateDocente = async (
     handleError(error);
   }
 };
+
+export const fetchDocentesActivos = async (): Promise<Docente[]> => {
+  try {
+    const response = await api.get("/docente/activos-list");
+    const { data } = response.data;
+    return data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};

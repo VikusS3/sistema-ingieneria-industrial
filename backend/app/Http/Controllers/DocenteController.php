@@ -125,4 +125,25 @@ class DocenteController extends Controller
             return response()->json(['error' => 'Error al cambiar el estado del docente', 'details' => $e->getMessage()], 500);
         }
     }
+
+    public function showDocentesActivos()
+    {
+        try {
+            // Obtener docentes activos, asumiendo que false representa activos
+            $docentes = Docente::where('estado', false)->get();
+
+            // Si no se encontraron docentes, retorna un arreglo vacío con código 200
+            if ($docentes->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron docentes activos', 'data' => []], 200);
+            }
+
+            return response()->json(['data' => $docentes], 200);
+        } catch (\Exception $e) {
+            // Captura de errores y retorno de mensaje de error
+            return response()->json([
+                'error' => 'Error al obtener los docentes activos',
+                'details' => $e->getMessage()
+            ], 500);
+        }
+    }
 }

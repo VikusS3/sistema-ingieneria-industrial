@@ -43,7 +43,7 @@ export default function HorarioVisual() {
                 <td className="py-3 px-6 text-left">
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                      horario.modalidad === "Virtual"
+                      horario.modalidad === "virtual"
                         ? "bg-blue-200 text-blue-800"
                         : "bg-green-200 text-green-800"
                     }`}
@@ -55,16 +55,17 @@ export default function HorarioVisual() {
             ))}
           </tbody>
         </table>
-        <div className="mt-4">
+        <div className="mt-4 flex justify-center space-x-2">
           {Array.from({ length: totalPages }, (_, index) => (
             <button
               key={index + 1}
               onClick={() => handlePageChange(index + 1)}
-              className={`px-2 py-1 mx-1 ${
-                currentPage === index + 1
-                  ? "bg-blue-500 text-white"
-                  : "bg-gray-200"
-              }`}
+              className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out 
+        ${
+          currentPage === index + 1
+            ? "bg-blue-600 text-white shadow-md"
+            : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
+        }`}
             >
               {index + 1}
             </button>

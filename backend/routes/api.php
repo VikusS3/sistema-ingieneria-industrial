@@ -16,6 +16,7 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+//Rutas de la API
 Route::apiResource('programas', ProgramaController::class);
 Route::apiResource('delegados', DelegadoController::class);
 Route::apiResource('docentes', DocenteController::class);
@@ -24,6 +25,11 @@ Route::apiResource('semestres', SemestreController::class);
 Route::apiResource('cursos', CursoController::class);
 Route::apiResource('horarios', HorarioController::class);
 Route::apiResource('usuarios', UsuarioController::class);
+
+//Rutas de la API para el login
 Route::post('login', [UsuarioController::class, 'login']);
 
+
+//Rutas de funciones personalizadas
 Route::get('horario/{dia?}', [HorarioController::class, 'showHorarioPublic']);
+Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);

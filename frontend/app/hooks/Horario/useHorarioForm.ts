@@ -10,7 +10,7 @@ import { fetchAulas } from "@/app/services/aulaServices";
 import { Aula } from "@/app/types";
 import { fetchCursos } from "@/app/services/cursosServices";
 import { Curso } from "@/app/types";
-import { fetchDocentes } from "@/app/services/docenteService";
+import { fetchDocentesActivos } from "@/app/services/docenteService";
 import { Docente } from "@/app/types";
 import { fetchSemestres } from "@/app/services/semestreServices";
 import { Semestre } from "@/app/types";
@@ -43,7 +43,7 @@ export const useHorarioForm = (
           await Promise.all([
             fetchAulas(),
             fetchCursos(),
-            fetchDocentes(),
+            fetchDocentesActivos(),
             fetchSemestres(),
           ]);
         setAulas(aulasData);
