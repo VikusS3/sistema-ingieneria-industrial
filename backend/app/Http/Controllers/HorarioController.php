@@ -115,4 +115,23 @@ class HorarioController extends Controller
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }
+
+    public function showHorarioPublic($dia = null)
+    {
+        try {
+            $dia = $dia ?? now()->locale('es')->dayName;
+
+            $horarios = Horario::with(['aula', 'docente', 'semestre', 'curso'])
+                ->where('dia', $dia)
+                ->get();
+
+            if ($horarios->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron horarios.'], 404);
+            }
+
+            return response()->json($horarios, 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
 }

@@ -25,3 +25,5 @@ Route::apiResource('cursos', CursoController::class);
 Route::apiResource('horarios', HorarioController::class);
 Route::apiResource('usuarios', UsuarioController::class);
 Route::post('login', [UsuarioController::class, 'login']);
+
+Route::get('horario/{dia?}', [HorarioController::class, 'showHorarioPublic']);

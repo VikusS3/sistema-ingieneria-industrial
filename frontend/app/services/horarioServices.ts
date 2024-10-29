@@ -88,3 +88,13 @@ export const updateHorario = async (
     handleError(error);
   }
 };
+
+export const fetchHorarioByDay = async (dia: string): Promise<Horario[]> => {
+  try {
+    const response = await api.get(`/horario/${dia}`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};

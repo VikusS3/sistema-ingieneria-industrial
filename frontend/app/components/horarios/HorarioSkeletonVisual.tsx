@@ -1,0 +1,51 @@
+import React from "react";
+
+const HorarioSkeletonVisual = () => {
+  return (
+    <div className="p-6 bg-gray-50 rounded-lg shadow-lg">
+      <h1 className="text-2xl font-bold text-gray-800 mb-6 text-center">
+        Horario de Clases para Hoy
+      </h1>
+      <div className="overflow-x-auto">
+        <table className="min-w-full bg-white rounded-lg shadow-md">
+          <thead>
+            <tr className="bg-indigo-100 text-indigo-800 uppercase text-sm leading-normal">
+              <th className="py-3 px-6 text-left font-semibold">Hora Inicio</th>
+              <th className="py-3 px-6 text-left font-semibold">Hora Fin</th>
+              <th className="py-3 px-6 text-left font-semibold">Curso</th>
+              <th className="py-3 px-6 text-left font-semibold">Docente</th>
+              <th className="py-3 px-6 text-left font-semibold">Aula</th>
+              <th className="py-3 px-6 text-left font-semibold">Modalidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[...Array(5)].map((_, index) => (
+              <tr key={index} className="border-b border-gray-200">
+                <td className="py-3 px-6">
+                  <div className="h-4 bg-gray-200 rounded animate-pulse"></div>
+                </td>
+                <td className="py-3 px-6">
+                  <div className="h-4 bg-gray-200 rounded animate-pulse"></div>
+                </td>
+                <td className="py-3 px-6">
+                  <div className="h-4 bg-gray-200 rounded animate-pulse"></div>
+                </td>
+                <td className="py-3 px-6">
+                  <div className="h-4 bg-gray-200 rounded animate-pulse"></div>
+                </td>
+                <td className="py-3 px-6">
+                  <div className="h-4 bg-gray-200 rounded animate-pulse"></div>
+                </td>
+                <td className="py-3 px-6">
+                  <div className="h-4 bg-gray-200 rounded animate-pulse w-16"></div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
+export default HorarioSkeletonVisual;
