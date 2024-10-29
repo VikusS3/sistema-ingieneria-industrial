@@ -9,7 +9,8 @@
     [x] Cambiar el estado de semestre, docente, delegado
     [x] Añadir la pagina para el usuario DARLE DISEÑO
     [x] Que solo pueda visualizar la info USUARIO
-    [] Vista general de horario para el docente y alumno
+    [x] Vista general de horario para el docente y alumno
+    [] Lograr que se actualize el horario si se agrega datos desde el administrador
     [] Añadir crud para los silabus
     [] Permitir quee suba el archivo pdf del silabus
     [] Historico de datos de las tablas

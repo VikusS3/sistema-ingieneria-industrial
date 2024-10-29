@@ -71,6 +71,26 @@ export interface Horario {
   modalidad: string;
 }
 
+export interface HorarioResponse {
+  current_page: number;
+  data: Horario[];
+  first_page_url: string;
+  from: number;
+  last_page: number;
+  last_page_url: string;
+  links: Array<{
+    url: string | null;
+    label: string;
+    active: boolean;
+  }>;
+  next_page_url: string | null;
+  path: string;
+  per_page: number;
+  prev_page_url: string | null;
+  to: number;
+  total: number;
+}
+
 export interface Usuario {
   id_usuario: number;
   nombre: string;

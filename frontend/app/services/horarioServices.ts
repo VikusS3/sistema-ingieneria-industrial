@@ -1,5 +1,5 @@
 import api from "../lib/axiosConfig";
-import { Horario } from "../types";
+import { Horario, HorarioResponse } from "../types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchHorarios = async (): Promise<Horario[]> => {
@@ -89,12 +89,28 @@ export const updateHorario = async (
   }
 };
 
-export const fetchHorarioByDay = async (dia: string): Promise<Horario[]> => {
+export const fetchHorarioByDay = async (
+  dia: string
+): Promise<HorarioResponse> => {
   try {
     const response = await api.get(`/horario/${dia}`);
     return response.data;
   } catch (error) {
     handleError(error);
-    return [];
+    return {
+      current_page: 1,
+      data: [],
+      first_page_url: "",
+      from: 0,
+      last_page: 0,
+      last_page_url: "",
+      links: [],
+      next_page_url: null,
+      path: "",
+      per_page: 10,
+      prev_page_url: null,
+      to: 0,
+      total: 0,
+    };
   }
 };
