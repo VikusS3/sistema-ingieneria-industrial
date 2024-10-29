@@ -18,10 +18,14 @@ export default function HorarioList({
   onHorarioChange,
   isModalOpen,
 }: HorarioListProps) {
-  const { handleDelete, loading, horarios } = useHorarios(
-    shouldRefresh,
-    onHorarioChange
-  );
+  const {
+    handleDelete,
+    loading,
+    horarios,
+    handlePageChange,
+    totalPages,
+    currentPage,
+  } = useHorarios(shouldRefresh, onHorarioChange);
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     horarios,
@@ -47,6 +51,9 @@ export default function HorarioList({
         horarios={filteredData}
         onHorarioChange={onHorarioChange}
         handleDelete={handleDelete}
+        totalPages={totalPages}
+        currentPage={currentPage}
+        handlePageChange={handlePageChange}
       />
     </div>
   );

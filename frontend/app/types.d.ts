@@ -171,6 +171,9 @@ interface HorarioTableProps {
   horarios: Horario[];
   onHorarioChange: (id: number) => void;
   handleDelete: (id: number) => void;
+  totalPages: number;
+  currentPage: number;
+  handlePageChange: (page: number) => void;
 }
 
 interface HorarioTableUserProps {

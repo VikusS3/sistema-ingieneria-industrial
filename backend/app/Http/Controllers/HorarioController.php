@@ -13,7 +13,7 @@ class HorarioController extends Controller
      */
     public function index()
     {
-        $horarios = Horario::with(['aula', 'docente', 'semestre', 'curso'])->get();
+        $horarios = Horario::with(['aula', 'docente', 'semestre', 'curso'])->paginate(10);
         if ($horarios->isEmpty()) {
             return response()->json(['message' => 'No se encontraron horarios.'], 404);
         }

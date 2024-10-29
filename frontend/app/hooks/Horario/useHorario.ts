@@ -9,15 +9,18 @@ export const useHorarios = (
 ) => {
   const [horarios, setHorarios] = useState<Horario[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
 
   useEffect(() => {
     loadHorarios();
-  }, [shouldRefresh]);
+  }, [shouldRefresh, currentPage]);
 
   const loadHorarios = async () => {
     try {
-      const horariosData = await fetchHorarios();
-      setHorarios(horariosData);
+      const horariosData = await fetchHorarios(currentPage);
+      setHorarios(horariosData.data);
+      setTotalPages(horariosData.last_page);
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar los horarios");
@@ -41,5 +44,17 @@ export const useHorarios = (
     }
   };
 
-  return { horarios, loading, handleDelete };
+  const handlePageChange = (page: number) => {
+    console.log("page", page);
+    setCurrentPage(page);
+  };
+
+  return {
+    horarios,
+    loading,
+    handleDelete,
+    handlePageChange,
+    totalPages,
+    currentPage,
+  };
 };

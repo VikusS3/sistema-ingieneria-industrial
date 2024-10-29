@@ -1,4 +1,4 @@
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, ShieldBan, Trash2 } from "lucide-react";
 import { DocenteTableProps } from "@/app/types";
 
 export const TableDocentes: React.FC<DocenteTableProps> = ({
@@ -8,8 +8,8 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
 }) => {
   return (
     <div className="overflow-x-auto">
-      <table className="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
-        <thead className="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+      <table className="min-w-full bg-white border border-gray-300 rounded-lg shadow-md">
+        <thead className="bg-gray-300 text-gray-600 uppercase text-sm leading-normal">
           <tr>
             <th className="py-3 px-6 text-left">Nombre</th>
             <th className="py-3 px-6 text-left">Apellido</th>
@@ -25,7 +25,9 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
           {docentes.map((docente) => (
             <tr
               key={docente.id_docente}
-              className="border-b border-gray-200 hover:bg-gray-100 transition duration-200"
+              className={`border-b border-gray-300 transition duration-200 ${
+                !docente.estado ? "hover:bg-gray-200" : "bg-red-200 "
+              }`}
             >
               <td className="py-3 px-6 text-left">{docente.nombre}</td>
               <td className="py-3 px-6 text-left">{docente.apellido}</td>
@@ -45,10 +47,17 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
                     Editar
                   </button>
                   <button
-                    className="bg-red-500 text-white px-3 py-2 rounded-lg hover:bg-red-600 transition duration-200 flex items-center"
+                    className={`bg-red-500 text-white px-3 py-2 rounded-lg transition duration-200 flex items-center ${
+                      !docente.estado
+                        ? "hover:bg-red-600"
+                        : "opacity-50 cursor-not-allowed"
+                    }`}
                     onClick={() => handleDelete(docente.id_docente)}
+                    disabled={Boolean(docente.estado)}
                   >
-                    <Trash2 className="w-4 h-4 mr-1" /> Eliminar
+                    {/* Icono para inactivar a un docente */}
+                    <ShieldBan className="w-4 h-4 mr-1" />
+                    Inactivar
                   </button>
                 </div>
               </td>

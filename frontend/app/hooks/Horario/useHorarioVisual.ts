@@ -21,7 +21,7 @@ export const useHorarioVisual = () => {
       try {
         const horariosData = await fetchHorarioByDay(diaActual);
         setHorarios(horariosData.data);
-        setTotalPages(horariosData.current_page);
+        setTotalPages(horariosData.last_page);
       } catch (error) {
         console.error(error);
         toast.error("No se pudieron cargar los horarios");
