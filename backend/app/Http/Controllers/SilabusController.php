@@ -14,7 +14,10 @@ class SilabusController extends Controller
     // Obtener todos los silabus
     public function index()
     {
-        $silabus = Silabus::all();
+        $silabus = Silabus::all()->paginate(6);
+        if ($silabus->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron silabus.'], 404);
+        }
         return response()->json($silabus, 200);
     }
 
