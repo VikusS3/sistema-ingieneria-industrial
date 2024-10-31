@@ -54,7 +54,6 @@ export default function HorarioForm({
 
   return (
     <div className="w-full">
-      <h2 className="text-xl font-bold mb-4">Formulario de Horarios</h2>
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>

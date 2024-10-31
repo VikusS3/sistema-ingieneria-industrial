@@ -5,6 +5,7 @@ import { relatedFieldsSilabus } from "@/app/constants/relatedFields";
 import { searchFieldsSilabus } from "@/app/constants/searchFields";
 import useFilter from "@/app/hooks/Filtros/useFilter";
 import { useSilabus } from "@/app/hooks/Silabus/useSilabus";
+import SkeletonHorario from "@/app/components/skeletons/SkeletonHorario";
 
 interface SilabusListProps {
   shouldRefresh: boolean;
@@ -33,7 +34,7 @@ export default function SilabusList({
   );
 
   if (loading && !isModalOpen) {
-    return <p>Cargando...</p>;
+    return <SkeletonHorario />;
   }
 
   return (

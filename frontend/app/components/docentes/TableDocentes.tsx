@@ -1,4 +1,4 @@
-import { Pencil, ShieldBan, Trash2 } from "lucide-react";
+import { Pencil, ShieldBan } from "lucide-react";
 import { DocenteTableProps } from "@/app/types";
 
 export const TableDocentes: React.FC<DocenteTableProps> = ({

@@ -1,5 +1,6 @@
 "use client";
 import { useSilabusForm } from "@/app/hooks/Silabus/useSilabusForm";
+import { Eye } from "lucide-react";
 
 interface SilabusFormProps {
   silabusId?: number;
@@ -24,6 +25,7 @@ export default function SilabusForm({
     id_semestre,
     programas,
     semestres,
+    pdfUrl,
     setEntregado,
     handleCancel,
     setIdCurso,
@@ -34,15 +36,14 @@ export default function SilabusForm({
   } = useSilabusForm(silabusId, onSilabusChange, onSubmitSuccess);
 
   return (
-    <div className="w-full">
-      <h2 className="text-xl font-bold mb-4">Formulario de Sílabo</h2>
+    <div className="w-full ">
       <form onSubmit={handleSubmit} encType="multipart/form-data">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Campo de selección de Curso */}
           <div>
             <label
               htmlFor="id_curso"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 mb-1"
             >
               Curso
             </label>
@@ -51,7 +52,7 @@ export default function SilabusForm({
               name="id_curso"
               value={id_curso}
               onChange={(e) => setIdCurso(Number(e.target.value))}
-              className="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
             >
               <option value="">Seleccione un curso</option>
               {cursos.map((curso) => (
@@ -66,7 +67,7 @@ export default function SilabusForm({
           <div>
             <label
               htmlFor="id_docente"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 mb-1"
             >
               Docente
             </label>
@@ -75,7 +76,7 @@ export default function SilabusForm({
               name="id_docente"
               value={id_docente}
               onChange={(e) => setIdDocente(Number(e.target.value))}
-              className="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
             >
               <option value="">Seleccione un docente</option>
               {docentes.map((docente) => (
@@ -90,7 +91,7 @@ export default function SilabusForm({
           <div>
             <label
               htmlFor="id_programa"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 mb-1"
             >
               Programa
             </label>
@@ -99,7 +100,7 @@ export default function SilabusForm({
               name="id_programa"
               value={id_programa}
               onChange={(e) => setIdPrograma(Number(e.target.value))}
-              className="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
             >
               <option value="">Seleccione un programa</option>
               {programas.map((programa) => (
@@ -114,7 +115,7 @@ export default function SilabusForm({
           <div>
             <label
               htmlFor="id_semestre"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 mb-1"
             >
               Semestre
             </label>
@@ -123,7 +124,7 @@ export default function SilabusForm({
               name="id_semestre"
               value={id_semestre}
               onChange={(e) => setIdSemestre(Number(e.target.value))}
-              className="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
             >
               <option value="">Seleccione un semestre</option>
               {semestres.map((semestre) => (
@@ -138,27 +139,39 @@ export default function SilabusForm({
           <div>
             <label
               htmlFor="pdf"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 mb-1"
             >
               PDF
             </label>
-            <input
-              type="file"
-              id="pdf"
-              name="pdf"
-              accept="application/pdf"
-              onChange={(e) =>
-                setPdf(e.target.files ? e.target.files[0] : null)
-              }
-              className="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-            />
+            <div className="flex items-center gap-2">
+              <input
+                type="file"
+                id="pdf"
+                name="pdf"
+                accept="application/pdf"
+                onChange={(e) =>
+                  setPdf(e.target.files ? e.target.files[0] : null)
+                }
+                className="mt-1 block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+              />
+              {pdfUrl && (
+                <a
+                  href={pdfUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-blue-500 hover:underline"
+                >
+                  <Eye />
+                </a>
+              )}
+            </div>
           </div>
 
           {/* Campo de selección de Entregado */}
           <div>
             <label
               htmlFor="entregado"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 mb-1"
             >
               Entregado
             </label>
@@ -167,7 +180,7 @@ export default function SilabusForm({
               name="entregado"
               value={entregado}
               onChange={(e) => setEntregado(Number(e.target.value))}
-              className="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
             >
               <option value="">Seleccione una opción</option>
               <option value="0">No</option>
@@ -175,12 +188,13 @@ export default function SilabusForm({
             </select>
           </div>
         </div>
-        {/* Botón de envío */}
-        <div className="mt-4 flex justify-end gap-4">
+
+        {/* Botones de acción */}
+        <div className="mt-6 flex justify-end gap-4">
           <button
             type="submit"
             disabled={loading}
-            className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+            className="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors"
           >
             {loading ? "Guardando..." : "Guardar"}
           </button>
@@ -188,7 +202,7 @@ export default function SilabusForm({
             type="button"
             onClick={handleCancel}
             disabled={loading}
-            className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+            className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
           >
             Cancelar
           </button>
