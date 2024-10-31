@@ -1,5 +1,6 @@
+// frontend/app/services/silabusServices.ts
 import api from "../lib/axiosConfig";
-import { Silabus, SilabusResponse } from "../types";
+import { SilabusPdf, SilabusResponse } from "../types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchSilabus = async (page: number): Promise<SilabusResponse> => {
@@ -36,32 +37,23 @@ export const deleteSilabus = async (id: number): Promise<void> => {
 
 export const fetchSilabusDetails = async (
   silabusId: number
-): Promise<Silabus> => {
+): Promise<SilabusPdf> => {
   try {
     const response = await api.get(`/silabus/${silabusId}`);
-    return response.data;
+    const { data, pdf_url } = response.data;
+    return { ...data, pdf_url };
   } catch (error) {
     handleError(error);
-    return {} as Silabus;
+    return {} as SilabusPdf;
   }
 };
 
-export const createSilabus = async (
-  id_docente: number,
-  id_semestre: number,
-  id_programa: number,
-  id_curso: number,
-  pdf: string,
-  entregado: boolean
-): Promise<void> => {
+export const createSilabus = async (data: FormData): Promise<void> => {
   try {
-    await api.post("/silabus", {
-      id_docente,
-      id_semestre,
-      id_programa,
-      id_curso,
-      pdf,
-      entregado,
+    await api.post("/silabus", data, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
     });
   } catch (error) {
     handleError(error);
@@ -70,21 +62,24 @@ export const createSilabus = async (
 
 export const updateSilabus = async (
   id_silabus: number,
-  id_docente: number,
-  id_semestre: number,
-  id_programa: number,
-  id_curso: number,
-  pdf: string,
-  entregado: boolean
+  data: FormData
 ): Promise<void> => {
   try {
-    await api.put(`/silabus/${id_silabus}`, {
-      id_docente,
-      id_semestre,
-      id_programa,
-      id_curso,
-      pdf,
-      entregado,
+    await api.put(`/silabus/${id_silabus}`, data, {});
+  } catch (error) {
+    handleError(error);
+  }
+};
+
+export const updateSilabusPdf = async (
+  id_silabus: number,
+  data: FormData
+): Promise<void> => {
+  try {
+    await api.put(`/silabus/${id_silabus}/pdf`, data, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
     });
   } catch (error) {
     handleError(error);

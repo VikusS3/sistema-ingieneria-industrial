@@ -11,7 +11,11 @@
     [x] Que solo pueda visualizar la info USUARIO
     [x] Vista general de horario para el docente y alumno
     [x] Que si el usuario esta inactivo no pueda acceder al sistema
-    [] Añadir crud para los silabus
+    [x] Que agregue y elimine el silabus
+    [x] Que permita editar los datos del silabus
+    [] Que permita ver el silabus
+    [] Que permita actualizar el silabus
+    [] Que permita cambiar de si y no el campo entregado
     [] Que los selects sean buscadores
     [] Lograr que se actualize el horario si se agrega datos desde el administrador
     [] Permitir quee suba el archivo pdf del silabus

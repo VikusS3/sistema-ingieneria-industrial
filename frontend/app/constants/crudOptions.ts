@@ -7,6 +7,7 @@ import {
   Sun,
   School,
   Book,
+  FileText,
 } from "lucide-react";
 
 export const crudOperations = [
@@ -17,6 +18,7 @@ export const crudOperations = [
   { icon: Sun, label: "Semestres", href: "/pages/semestres" },
   { icon: School, label: "Aulas", href: "/pages/aulas" },
   { icon: Book, label: "Cursos", href: "/pages/cursos" },
+  { icon: FileText, label: "Silabus", href: "/pages/silabus" },
   { icon: Users, label: "Usuarios", href: "/pages/usuarios" },
 ];
 

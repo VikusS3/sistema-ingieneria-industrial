@@ -1,8 +1,10 @@
+// frontend/app/hooks/useSilabusForm.ts
 import { useEffect, useState } from "react";
 import {
   createSilabus,
   fetchSilabusDetails,
   updateSilabus,
+  updateSilabusPdf,
 } from "@/app/services/silabusServices";
 import { toast } from "sonner";
 import { fetchCursos } from "@/app/services/cursosServices";
@@ -23,8 +25,9 @@ export const useSilabusForm = (
   const [id_semestre, setIdSemestre] = useState(0);
   const [id_programa, setIdPrograma] = useState(0);
   const [id_curso, setIdCurso] = useState(0);
-  const [pdf, setPdf] = useState("");
-  const [entregado, setEntregado] = useState(false);
+  const [pdf, setPdf] = useState<File | null>(null);
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+  const [entregado, setEntregado] = useState(0);
 
   const [docentes, setDocentes] = useState<Docente[]>([]);
   const [semestres, setSemestres] = useState<Semestre[]>([]);
@@ -62,13 +65,20 @@ export const useSilabusForm = (
       const fetchDetails = async () => {
         try {
           if (silabusId) {
-            const silabusData = await fetchSilabusDetails(silabusId);
-            setIdDocente(silabusData.docente.id_docente);
-            setIdSemestre(silabusData.semestre.id_semestre);
-            setIdPrograma(silabusData.programa.id_programa);
-            setIdCurso(silabusData.curso.id_curso);
-            setPdf(silabusData.pdf);
-            setEntregado(silabusData.entregado);
+            const {
+              id_docente,
+              id_semestre,
+              id_programa,
+              id_curso,
+              pdf_url,
+              entregado,
+            } = await fetchSilabusDetails(silabusId);
+            setIdDocente(id_docente);
+            setIdSemestre(id_semestre);
+            setIdPrograma(id_programa);
+            setIdCurso(id_curso);
+            setPdfUrl(pdf_url ?? null);
+            setEntregado(entregado ? 1 : 0);
           }
         } catch (error) {
           console.error(error);
@@ -80,42 +90,49 @@ export const useSilabusForm = (
     }
   }, [silabusId]);
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const formData = new FormData();
+    formData.append("id_docente", id_docente.toString());
+    formData.append("id_semestre", id_semestre.toString());
+    formData.append("id_programa", id_programa.toString());
+    formData.append("id_curso", id_curso.toString());
+    formData.append("entregado", entregado ? "1" : "0");
+
+    if (pdf) {
+      formData.append("pdf", pdf as Blob);
+    }
+
     try {
       setLoading(true);
       if (silabusId) {
-        await updateSilabus(
-          silabusId,
-          id_docente,
-          id_semestre,
-          id_programa,
-          id_curso,
-          pdf,
-          entregado
-        );
+        await updateSilabus(silabusId, formData);
+
+        if (pdf) {
+          await updateSilabusPdf(silabusId, formData);
+        }
       } else {
-        await createSilabus(
-          id_docente,
-          id_semestre,
-          id_programa,
-          id_curso,
-          pdf,
-          entregado
-        );
+        await createSilabus(formData);
       }
       toast.success("Silabus guardado correctamente");
-      if (onSubmitSuccess) {
-        onSubmitSuccess();
-      }
-      if (onSilabusChange) {
-        onSilabusChange(silabusId);
-      }
+      if (onSubmitSuccess) onSubmitSuccess();
     } catch (error) {
       console.error(error);
       toast.error("Error al guardar el silabus");
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleCancel = () => {
+    setIdDocente(0);
+    setIdSemestre(0);
+    setIdPrograma(0);
+    setIdCurso(0);
+    setPdf(null);
+    setEntregado(0);
+    onSilabusChange?.();
   };
 
   return {
@@ -130,11 +147,13 @@ export const useSilabusForm = (
     programas,
     cursos,
     loading,
+    pdfUrl,
     setIdDocente,
     setIdSemestre,
     setIdPrograma,
     setIdCurso,
     setPdf,
+    handleCancel,
     setEntregado,
     handleSubmit,
   };

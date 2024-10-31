@@ -55,6 +55,13 @@ export const searchFieldsHorarios = [
   { label: "Modalidad", value: "modalidad" },
 ];
 
+export const searchFieldsSilabus = [
+  { label: "Curso", value: "curso" },
+  { label: "Docente", value: "docente" },
+  { label: "Programa", value: "programa" },
+  { label: "Semestre", value: "semestre" },
+];
+
 export const searchFieldsProgramas = [
   { label: "Codigo", value: "codigo" },
   { label: "Nombre", value: "nombre" },

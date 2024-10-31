@@ -77,7 +77,31 @@ export interface Silabus {
   semestre: Semestre;
   programa: Programa;
   curso: Curso;
-  pdf: string;
+  pdf: File | null;
+  entregado: boolean;
+  pdf_url?: string; // Agrega pdf_url como una propiedad opcional
+}
+
+export interface SilabusPdf {
+  id_docente: number;
+
+  id_semestre: number; // Add this line
+
+  id_programa: number;
+
+  id_curso: number;
+
+  pdf_url?: string;
+
+  entregado: boolean;
+}
+
+interface SilabusFormData {
+  id_docente: number;
+  id_semestre: number;
+  id_programa: number;
+  id_curso: number;
+  pdf: File | null;
   entregado: boolean;
 }
 
@@ -200,6 +224,15 @@ interface DocenteTableUserProps {
 interface HorarioTableProps {
   horarios: Horario[];
   onHorarioChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+  totalPages: number;
+  currentPage: number;
+  handlePageChange: (page: number) => void;
+}
+
+interface SilabusTableProps {
+  silabus: Silabus[];
+  onSilabusChange: (id: number) => void;
   handleDelete: (id: number) => void;
   totalPages: number;
   currentPage: number;

@@ -35,3 +35,4 @@ Route::post('login', [UsuarioController::class, 'login']);
 //Rutas de funciones personalizadas
 Route::get('horario/{dia?}', [HorarioController::class, 'showHorarioPublic']);
 Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);
+Route::put('silabus/{id}/pdf', [SilabusController::class, 'updatePdf']);

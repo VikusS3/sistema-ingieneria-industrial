@@ -14,7 +14,7 @@ class SilabusController extends Controller
     // Obtener todos los silabus
     public function index()
     {
-        $silabus = Silabus::all()->paginate(6);
+        $silabus = Silabus::with('docente', 'programa', 'curso', 'semestre')->paginate(5);
         if ($silabus->isEmpty()) {
             return response()->json(['message' => 'No se encontraron silabus.'], 404);
         }
@@ -24,13 +24,16 @@ class SilabusController extends Controller
     // Obtener un silabus por ID
     public function show($id)
     {
-        $silabu = Silabus::find($id);
+        $silabu = Silabus::with('docente', 'programa', 'curso', 'semestre')->find($id);
 
         if (!$silabu) {
             return response()->json(['message' => 'Silabus no encontrado'], 404);
         }
 
-        return response()->json($silabu, 200);
+        return response()->json([
+            'data' => $silabu,
+            'pdf_url' => asset('storage/' . $silabu->pdf_path),
+        ]);
     }
 
     // Crear un nuevo silabus
@@ -67,53 +70,58 @@ class SilabusController extends Controller
     // Actualizar un silabus
     public function update(Request $request, string $id)
     {
-        Log::info($request->all()); // Verificar que se reciban los datos
+        // Paso 1: Validar la solicitud
+        $validatedData = $request->validate([
+            'id_docente' => 'sometimes|required|exists:docentes,id_docente',
+            'id_programa' => 'sometimes|required|exists:programas,id_programa',
+            'id_curso' => 'sometimes|required|exists:cursos,id_curso',
+            'id_semestre' => 'sometimes|required|exists:semestres,id_semestre',
+            'entregado' => 'sometimes|required|boolean',
+        ]);
+
+        // Paso 2: Buscar el registro
         $silabus = Silabus::find($id);
-        Log::info($silabus); // Verificar que se encuentre el silabus
         if (!$silabus) {
             return response()->json(['message' => 'Silabus no encontrado'], 404);
         }
 
-        // Validación
-        Log::info('Datos recibidos en la actualización:', $request->all());
+        // Paso 3: Actualizar el registro sin afectar el PDF
+        $silabus->update(array_filter($validatedData)); // Filtra solo los datos que están presentes
 
+        // Paso 4: Devolver una respuesta
+        return response()->json([
+            'message' => 'Silabus actualizado correctamente',
+            'data' => $silabus,
+            'pdf_url' => asset('storage/' . $silabus->pdf_path),
+        ], 200);
+    }
+
+    public function updatePdf(Request $request, string $id)
+    {
+        // Paso 1: Validar la solicitud
         $request->validate([
-            'id_programa' => 'sometimes|required|exists:programas,id_programa',
-            'id_curso' => 'sometimes|required|exists:cursos,id_curso',
-            'id_semestre' => 'sometimes|required|exists:semestres,id_semestre',
-            'id_docente' => 'sometimes|required|exists:docentes,id_docente',
-            'pdf' => 'sometimes|file|mimes:pdf,doc,docx|max:2048',
-            'entregado' => 'sometimes|boolean',
+            'pdf' => 'required|file|mimes:pdf|max:2048', // Máximo de 2 MB
         ]);
 
-        Log::info('Datos validados:', $request->all());
-
-        // Actualizar el archivo PDF si se envió uno nuevo
-        if ($request->hasFile('pdf')) {
-            if ($silabus->pdf_path && Storage::disk('public')->exists($silabus->pdf_path)) {
-                Storage::disk('public')->delete($silabus->pdf_path);
-            }
-            $silabus->pdf_path = $request->file('pdf')->store('silabus', 'public');
+        // Paso 2: Buscar el registro
+        $silabus = Silabus::find($id);
+        if (!$silabus) {
+            return response()->json(['message' => 'Silabus no encontrado'], 404);
         }
 
-        // Actualizar otros campos
-        $silabus->id_docente = $request->input('id_docente', $silabus->id_docente);
-        $silabus->id_semestre = $request->input('id_semestre', $silabus->id_semestre);
-        $silabus->id_programa = $request->input('id_programa', $silabus->id_programa);
-        $silabus->id_curso = $request->input('id_curso', $silabus->id_curso);
-        $silabus->entregado = $request->input('entregado', $silabus->entregado);
-
-        // Guardar cambios
-        try {
-            $silabus->save();
-            Log::info('Silabus actualizado exitosamente', ['id' => $silabus->id]);
-        } catch (\Exception $e) {
-            Log::error('Error al actualizar el silabus: ' . $e->getMessage());
-            return response()->json(['error' => 'Error al actualizar el silabus'], 500);
+        // Paso 3: Eliminar el archivo PDF anterior
+        if ($silabus->pdf_path && Storage::disk('public')->exists($silabus->pdf_path)) {
+            Storage::disk('public')->delete($silabus->pdf_path);
         }
 
+        // Paso 4: Guardar el nuevo archivo PDF
+        $path = $request->file('pdf')->store('silabus', 'public');
+        $silabus->pdf_path = $path;
+        $silabus->save();
+
+        // Paso 5: Devolver una respuesta
         return response()->json([
-            'message' => 'Silabus actualizado exitosamente',
+            'message' => 'PDF actualizado correctamente',
             'data' => $silabus,
             'pdf_url' => asset('storage/' . $silabus->pdf_path),
         ], 200);
