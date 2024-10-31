@@ -13,7 +13,10 @@
     [x] Que si el usuario esta inactivo no pueda acceder al sistema
     [x] Que agregue y elimine el silabus
     [x] Que permita editar los datos del silabus
-    [] Que permita ver el silabus
+    [x] Que permita ver el silabus
+    [] Crear la tabla Sustentaciones
+    [] Crear el crud en el backend para la tabla Sustentaciones
+    [] Implementar las funcionalidades desde el frontend
     [] Que permita actualizar el silabus
     [] Que permita cambiar de si y no el campo entregado
     [] Que los selects sean buscadores

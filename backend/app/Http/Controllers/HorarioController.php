@@ -28,8 +28,8 @@ class HorarioController extends Controller
     {
         $validateData = Validator::make($request->all(), [
             'dia' => 'required|string|in:Lunes,Martes,Miercoles,Jueves,Viernes,Sabado,Domingo',
-            'hora_inicio' => 'required|date_format:H:i:s',
-            'hora_fin' => 'required|date_format:H:i:s|after:hora_inicio',
+            'hora_inicio' => 'required|date_format:H:i',
+            'hora_fin' => 'required|date_format:H:i|after:hora_inicio',
             'id_aula' => 'required|integer',
             'id_curso' => 'required|integer',
             'id_docente' => 'required|integer',
@@ -77,8 +77,8 @@ class HorarioController extends Controller
 
         $validateData = Validator::make($request->all(), [
             'dia' => 'sometimes|required|string|in:Lunes,Martes,Miercoles,Jueves,Viernes,Sabado,Domingo',
-            'hora_inicio' => 'sometimes|required|date_format:H:i:s',
-            'hora_fin' => 'sometimes|required|date_format:H:i:s|after:hora_inicio',
+            'hora_inicio' => 'sometimes|required|date_format:H:i',
+            'hora_fin' => 'sometimes|required|date_format:H:i|after:hora_inicio',
             'id_aula' => 'sometimes|required|integer',
             'id_curso' => 'sometimes|required|integer',
             'id_docente' => 'sometimes|required|integer',

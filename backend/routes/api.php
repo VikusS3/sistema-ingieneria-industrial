@@ -8,6 +8,7 @@ use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\ProgramaController;
 use App\Http\Controllers\SemestreController;
 use App\Http\Controllers\SilabusController;
+use App\Http\Controllers\SustentacionController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -27,6 +28,7 @@ Route::apiResource('cursos', CursoController::class);
 Route::apiResource('horarios', HorarioController::class);
 Route::apiResource('usuarios', UsuarioController::class);
 Route::apiResource('silabus', SilabusController::class);
+Route::apiResource('sustentaciones', SustentacionController::class);
 
 //Rutas de la API para el login
 Route::post('login', [UsuarioController::class, 'login']);
