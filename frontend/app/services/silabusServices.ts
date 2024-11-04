@@ -6,7 +6,8 @@ import { handleError } from "../utils/errorHandler";
 export const fetchSilabus = async (page: number): Promise<SilabusResponse> => {
   try {
     const response = await api.get(`/silabus?page=${page}`);
-    return response.data;
+    const { data } = response.data;
+    return data;
   } catch (error) {
     handleError(error);
     return {

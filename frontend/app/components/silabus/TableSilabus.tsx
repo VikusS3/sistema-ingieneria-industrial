@@ -19,6 +19,7 @@ export const TableSilabus: React.FC<SilabusTableProps> = ({
             <th className="py-3 px-6 text-left">Semestre</th>
             <th className="py-3 px-6 text-left">Programa</th>
             <th className="py-3 px-6 text-left">Entregado</th>
+            <th className="py-3 px-6 text-left">PDF</th>
             <th className="py-3 px-6 text-center">Acciones</th>
           </tr>
         </thead>
@@ -32,9 +33,22 @@ export const TableSilabus: React.FC<SilabusTableProps> = ({
               <td className="py-3 px-6 text-left">{silabu.docente.nombre}</td>
               <td className="py-3 px-6 text-left">{silabu.semestre.nombre}</td>
               <td className="py-3 px-6 text-left">{silabu.programa.nombre}</td>
+
               <td className="py-3 px-6 text-left">
                 {silabu.entregado ? "Si" : "No"}
               </td>
+              {silabu.pdf_url && (
+                <td className="py-3 px-6 text-left">
+                  <a
+                    href={silabu.pdf_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-500 hover:underline"
+                  >
+                    Ver PDF
+                  </a>
+                </td>
+              )}
               <td className="py-3 px-6 text-center">
                 <div className="flex items-center justify-center space-x-3">
                   <button

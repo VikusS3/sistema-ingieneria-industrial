@@ -1,5 +1,4 @@
-import { SilabusTableProps, SilabusTableUserProps } from "@/app/types";
-import { Pencil, Trash2 } from "lucide-react";
+import { SilabusTableUserProps } from "@/app/types";
 
 export const TableSilabusUser: React.FC<SilabusTableUserProps> = ({
   silabus,
@@ -18,7 +17,7 @@ export const TableSilabusUser: React.FC<SilabusTableUserProps> = ({
             <th className="py-3 px-6 text-left">Semestre</th>
             <th className="py-3 px-6 text-left">Programa</th>
             <th className="py-3 px-6 text-left">Entregado</th>
-            <th className="py-3 px-6 text-center">Acciones</th>
+            <th className="py-3 px-6 text-left">PDF</th>
           </tr>
         </thead>
         <tbody className="text-gray-600 text-sm font-light">
@@ -31,9 +30,22 @@ export const TableSilabusUser: React.FC<SilabusTableUserProps> = ({
               <td className="py-3 px-6 text-left">{silabu.docente.nombre}</td>
               <td className="py-3 px-6 text-left">{silabu.semestre.nombre}</td>
               <td className="py-3 px-6 text-left">{silabu.programa.nombre}</td>
+
               <td className="py-3 px-6 text-left">
                 {silabu.entregado ? "Si" : "No"}
               </td>
+              {silabu.pdf_url && (
+                <td className="py-3 px-6 text-left">
+                  <a
+                    href={silabu.pdf_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-500 hover:underline"
+                  >
+                    Ver PDF
+                  </a>
+                </td>
+              )}
             </tr>
           ))}
         </tbody>

@@ -18,7 +18,14 @@ class SilabusController extends Controller
         if ($silabus->isEmpty()) {
             return response()->json(['message' => 'No se encontraron silabus.'], 404);
         }
-        return response()->json($silabus, 200);
+        $silabus->getCollection()->transform(function ($silabu) {
+            $silabu->pdf_url = asset('storage/' . $silabu->pdf_path);
+            return $silabu;
+        });
+
+        return response()->json([
+            'data' => $silabus,
+        ]);
     }
 
     // Obtener un silabus por ID
