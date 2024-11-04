@@ -1,0 +1,132 @@
+import api from "../lib/axiosConfig";
+import { Sustentaciones, SustentacionesResponse } from "../types";
+import { handleError } from "../utils/errorHandler";
+
+export const fetchSustentaciones = async (
+  page: number
+): Promise<SustentacionesResponse> => {
+  try {
+    const response = await api.get(`/sustentaciones?page=${page}`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return {
+      current_page: 1,
+      data: [],
+      first_page_url: "",
+      from: 0,
+      last_page: 0,
+      last_page_url: "",
+      links: [],
+      next_page_url: null,
+      path: "",
+      per_page: 10,
+      prev_page_url: null,
+      to: 0,
+      total: 0,
+    };
+  }
+};
+
+export const deleteSustentacion = async (id: number): Promise<void> => {
+  try {
+    await api.delete(`/sustentaciones/${id}`);
+  } catch (error) {
+    handleError(error);
+  }
+};
+
+export const fetchSustentacionDetails = async (
+  sustentacionId: number
+): Promise<Sustentaciones> => {
+  try {
+    const response = await api.get(`/sustentaciones/${sustentacionId}`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return {} as Sustentaciones;
+  }
+};
+
+export const createSustentacion = async (
+  nombre_sustentador: string,
+  grado_sustentar: string,
+  mencion: string,
+  nombre_tesis: string,
+  jurado_presidente: number,
+  jurado_examinador_1: number,
+  jurado_examinador_2: number,
+  asesor: number,
+  dia: string,
+  hora: string,
+  lugar: string,
+  estado: string
+): Promise<void> => {
+  try {
+    await api.post("/sustentaciones", {
+      nombre_sustentador,
+      grado_sustentar,
+      mencion,
+      nombre_tesis,
+      jurado_presidente,
+      jurado_examinador_1,
+      jurado_examinador_2,
+      asesor,
+      dia,
+      hora,
+      lugar,
+      estado,
+    });
+  } catch (error) {
+    handleError(error);
+  }
+};
+
+export const updateSustentacion = async (
+  sustentacionId: number,
+  nombre_sustentador: string,
+  grado_sustentar: string,
+  mencion: string,
+  nombre_tesis: string,
+  jurado_presidente: number,
+  jurado_examinador_1: number,
+  jurado_examinador_2: number,
+  asesor: number,
+  dia: string,
+  hora: string,
+  lugar: string,
+  estado: string
+): Promise<void> => {
+  try {
+    console.log({
+      nombre_sustentador,
+      grado_sustentar,
+      mencion,
+      nombre_tesis,
+      jurado_presidente,
+      jurado_examinador_1,
+      jurado_examinador_2,
+      asesor,
+      dia,
+      hora,
+      lugar,
+      estado,
+    });
+    await api.put(`/sustentaciones/${sustentacionId}`, {
+      nombre_sustentador,
+      grado_sustentar,
+      mencion,
+      nombre_tesis,
+      jurado_presidente,
+      jurado_examinador_1,
+      jurado_examinador_2,
+      asesor,
+      dia,
+      hora,
+      lugar,
+      estado,
+    });
+  } catch (error: any) {
+    handleError(error);
+  }
+};

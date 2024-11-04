@@ -1,4 +1,4 @@
-import { Curso, Horario, Silabus } from "../types";
+import { Curso, Horario, Silabus, Sustentaciones } from "../types";
 
 export const relatedFieldsCursos = {
   programa: (item: Curso) => item.programa.nombre,
@@ -17,4 +17,13 @@ export const relatedFieldsSilabus = {
   docente: (item: Silabus) => item.docente.nombre,
   programa: (item: Silabus) => item.programa.nombre,
   semestre: (item: Silabus) => item.semestre.nombre,
+};
+
+export const relatedFieldsSustentaciones = {
+  jurado_presidente: (item: Sustentaciones) => item.jurado_presidente.nombre,
+  jurado_examinador_1: (item: Sustentaciones) =>
+    item.jurado_examinador_1.nombre,
+  jurado_examinador_2: (item: Sustentaciones) =>
+    item.jurado_examinador_2.nombre,
+  asesor: (item: Sustentaciones) => item.asesor.nombre,
 };

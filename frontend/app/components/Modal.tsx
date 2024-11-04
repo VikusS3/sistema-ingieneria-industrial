@@ -18,7 +18,7 @@ export default function Modal({
 
   return (
     <div className="fixed inset-0 bg-gray-900 bg-opacity-50 flex justify-center items-center">
-      <div className="bg-white rounded-lg w-full max-w-lg p-6">
+      <div className="bg-white rounded-lg w-full max-w-[38rem] p-6">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-bold">{title}</h2>
           <button

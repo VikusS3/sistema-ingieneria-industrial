@@ -82,6 +82,42 @@ export interface Silabus {
   pdf_url?: string; // Agrega pdf_url como una propiedad opcional
 }
 
+export interface Sustentaciones {
+  id_sustentacion: number;
+  nombre_sustentador: string;
+  grado_sustentar: string;
+  mencion: string;
+  nombre_tesis: string;
+  jurado_presidente: Docente;
+  jurado_examinador_1: Docente;
+  jurado_examinador_2: Docente;
+  asesor: Docente;
+  dia: string;
+  hora: string;
+  lugar: string;
+  estado: string;
+}
+
+export interface SustentacionesResponse {
+  current_page: number;
+  data: Sustentaciones[];
+  first_page_url: string;
+  from: number;
+  last_page: number;
+  last_page_url: string;
+  links: Array<{
+    url: string | null;
+    label: string;
+    active: boolean;
+  }>;
+  next_page_url: string | null;
+  path: string;
+  per_page: number;
+  prev_page_url: string | null;
+  to: number;
+  total: number;
+}
+
 export interface SilabusPdf {
   id_docente: number;
 
@@ -205,6 +241,15 @@ interface DelegadoTableProps {
   delegados: Delegado[];
   onDelegadoChange: (id: number) => void;
   handleDelete: (id: number) => void;
+}
+
+interface SustentacionesTableProps {
+  sustentaciones: Sustentaciones[];
+  onSustentacionChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+  handlePageChange: (page: number) => void;
+  totalPages: number;
+  currentPage: number;
 }
 
 interface DelegadoTableUserProps {

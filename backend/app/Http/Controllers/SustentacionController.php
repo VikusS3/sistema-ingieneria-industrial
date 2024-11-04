@@ -6,6 +6,8 @@ use App\Models\Sustentaciones;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
+use function Illuminate\Log\log;
+
 class SustentacionController extends Controller
 {
     /**
@@ -30,14 +32,16 @@ class SustentacionController extends Controller
         $validateData = Validator::make($request->all(), [
             'nombre_sustentador' => 'required|string',
             'grado_sustentar' => 'required|string',
+            'mencion' => 'required|string',
             'nombre_tesis' => 'required|string',
             'jurado_presidente' => 'required|integer',
             'jurado_examinador_1' => 'required|integer',
             'jurado_examinador_2' => 'required|integer',
             'asesor' => 'required|integer',
             'dia' => 'required|date',
-            'hora' => 'required|date_format:H:i',
+            'hora' => 'required|date_format:H:i:s',
             'lugar' => 'required|string',
+            'estado' => 'required|string'
         ]);
 
         // Si la validación falla
@@ -72,23 +76,27 @@ class SustentacionController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        log($request);
         $sustentacion = Sustentaciones::find($id);
         if ($sustentacion === null) {
             return response()->json(['message' => 'Sustentación no encontrada'], 404);
         }
 
         $validateData = Validator::make($request->all(), [
-            'nombre_sustentador' => 'required|string',
-            'grado_sustentar' => 'required|string',
-            'nombre_tesis' => 'required|string',
-            'jurado_presidente' => 'required|integer',
-            'jurado_examinador_1' => 'required|integer',
-            'jurado_examinador_2' => 'required|integer',
-            'asesor' => 'required|integer',
-            'dia' => 'required|date',
-            'hora' => 'required|date_format:H:i',
-            'lugar' => 'required|string',
+            'nombre_sustentador' => 'sometimes|required|string',
+            'grado_sustentar' => 'sometimes|required|string',
+            'mencion' => 'sometimes|required|string',
+            'nombre_tesis' => 'sometimes|required|string',
+            'jurado_presidente' => 'sometimes|required|integer',
+            'jurado_examinador_1' => 'sometimes|required|integer',
+            'jurado_examinador_2' => 'sometimes|required|integer',
+            'asesor' => 'sometimes|required|integer',
+            'dia' => 'sometimes|required|date',
+            'hora' => 'sometimes|required|date_format:H:i:s',
+            'lugar' => 'sometimes|required|string',
+            'estado' => 'sometimes|required|string'
         ]);
+
 
         // Si la validación falla
         if ($validateData->fails()) {

@@ -16,6 +16,7 @@ class Sustentaciones extends Model
     protected $fillable = [
         'nombre_sustentador',
         'grado_sustentar',
+        'mencion',
         'nombre_tesis',
         'jurado_presidente',
         'jurado_examinador_1',
@@ -24,6 +25,7 @@ class Sustentaciones extends Model
         'dia',
         'hora',
         'lugar',
+        'estado'
     ];
 
     //relaciones con la tabla docente

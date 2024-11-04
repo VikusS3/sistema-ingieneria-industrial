@@ -8,10 +8,12 @@ import {
   School,
   Book,
   FileText,
+  Speech,
 } from "lucide-react";
 
 export const crudOperations = [
   { icon: Calendar, label: "Horario", href: "/pages/horario" },
+  { icon: Speech, label: "Sustentaciones", href: "/pages/sustentaciones" },
   { icon: GraduationCap, label: "Docentes", href: "/pages/docentes" },
   { icon: UserCheck, label: "Delegados", href: "/pages/delegados" },
   { icon: BookOpen, label: "Programas", href: "/pages/programas" },
@@ -27,7 +29,13 @@ export const visualOptions = [
   { icon: GraduationCap, label: "Docentes", href: "/pages/docentes/usuario/" },
   { icon: UserCheck, label: "Delegados", href: "/pages/delegados/usuario/" },
   { icon: BookOpen, label: "Programas", href: "/pages/programas/usuario/" },
+  {
+    icon: Speech,
+    label: "Sustentaciones",
+    href: "/pages/sustentaciones/usuario/",
+  },
   { icon: Sun, label: "Semestres", href: "/pages/semestres/usuario/" },
   { icon: School, label: "Aulas", href: "/pages/aulas/usuario/" },
   { icon: Book, label: "Cursos", href: "/pages/cursos/usuario/" },
+  { icon: FileText, label: "Silabus", href: "/pages/silabus/usuario/" },
 ];

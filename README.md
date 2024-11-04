@@ -14,9 +14,12 @@
     [x] Que agregue y elimine el silabus
     [x] Que permita editar los datos del silabus
     [x] Que permita ver el silabus
-    [] Crear la tabla Sustentaciones
-    [] Crear el crud en el backend para la tabla Sustentaciones
-    [] Implementar las funcionalidades desde el frontend
+    [x] Crear la tabla Sustentaciones
+    [x] Crear el crud en el backend para la tabla Sustentaciones
+    [x] Agregar un select para las carreras
+    [x] Implementar las funcionalidades desde el frontend de sustentaciones
+    [] Crear la pagina de sustentaciones para el usuario
+    [] Crear la pagina de silabus para el usuario
     [] Que permita actualizar el silabus
     [] Que permita cambiar de si y no el campo entregado
     [] Que los selects sean buscadores

@@ -60,7 +60,7 @@ export default function HorarioForm({
             <label className="text-sm block mb-1">Hora Inicio</label>
             <input
               type="time"
-              step={60} // Allows only hour and minute selection
+              step={1} // Allows only hour and minute selection
               value={hora_inicio}
               disabled={loading}
               onChange={(e) => setHoraInicio(e.target.value)}
@@ -73,7 +73,7 @@ export default function HorarioForm({
             <input
               type="time"
               value={hora_fin}
-              step={60}
+              step={1}
               onChange={(e) => setHoraFin(e.target.value)}
               required
               disabled={loading}

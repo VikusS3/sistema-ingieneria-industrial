@@ -67,3 +67,18 @@ export const searchFieldsProgramas = [
   { label: "Nombre", value: "nombre" },
   // { label: "Descripcion", value: "descripcion" },
 ];
+
+export const searchFieldsSustentaciones = [
+  { label: "Nombre Sustentador", value: "nombre_sustentador" },
+  { label: "Grado a Sustentar", value: "grado_sustentar" },
+  { label: "Mencion", value: "mencion" },
+  { label: "Nombre Tesis", value: "nombre_tesis" },
+  { label: "Jurado Presidente", value: "jurado_presidente" },
+  { label: "Jurado Examinador 1", value: "jurado_examinador_1" },
+  { label: "Jurado Examinador 2", value: "jurado_examinador_2" },
+  { label: "Asesor", value: "asesor" },
+  { label: "Dia", value: "dia" },
+  { label: "Hora", value: "hora" },
+  { label: "Lugar", value: "lugar" },
+  { label: "Estado", value: "estado" },
+];

@@ -50,13 +50,13 @@ export default function Login() {
           {isLoading ? "Cargando..." : "Iniciar sesión"}
         </button>
         {/*link solo para ver el horario carpeta visual*/}
-        <button
-          onClick={handleClickHorario}
-          className="w-full bg-blue-500 mt-5 text-white py-2 px-4 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 flex items-center justify-center"
-        >
-          Ver Horario
-        </button>
       </form>
+      <button
+        onClick={handleClickHorario}
+        className="w-full bg-blue-500 mt-5 text-white py-2 px-4 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 flex items-center justify-center"
+      >
+        Ver Horario
+      </button>
     </div>
   );
 }
