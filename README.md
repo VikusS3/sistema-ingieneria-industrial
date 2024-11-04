@@ -18,10 +18,11 @@
     [x] Crear el crud en el backend para la tabla Sustentaciones
     [x] Agregar un select para las carreras
     [x] Implementar las funcionalidades desde el frontend de sustentaciones
-    [] Crear la pagina de sustentaciones para el usuario
-    [] Crear la pagina de silabus para el usuario
+    [x] Crear la pagina de sustentaciones para el usuario
+    [x] Crear la pagina de silabus para el usuario
+    [x] Que permita cambiar de si y no el campo entregado,
+    [x] Crear la paginacion de la tabla cursos
     [] Que permita actualizar el silabus
-    [] Que permita cambiar de si y no el campo entregado
     [] Que los selects sean buscadores
     [] Lograr que se actualize el horario si se agrega datos desde el administrador
     [] Permitir quee suba el archivo pdf del silabus
