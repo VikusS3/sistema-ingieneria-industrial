@@ -134,7 +134,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
           value={estado}
           onChange={(e) => setEstado(e.target.value)}
           required
-          disabled={true}
+          disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
         >
           <option value="">Selecciona un estado</option>

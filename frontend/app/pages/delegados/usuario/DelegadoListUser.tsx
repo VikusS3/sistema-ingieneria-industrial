@@ -15,7 +15,8 @@ export default function DelegadoListUser({
   shouldRefresh,
   onDelegadoChange,
 }: DelegadoListUserProps) {
-  const { delegados, loading } = useDelegados(shouldRefresh, onDelegadoChange);
+  const { delegados, loading, currentPage, handlePageChange, totalPages } =
+    useDelegados(shouldRefresh, onDelegadoChange);
   const { filteredData, setQuery, setSearchField } = useFilter(
     delegados,
     "nombre"
@@ -34,7 +35,12 @@ export default function DelegadoListUser({
           setQuery(searchQuery);
         }}
       />
-      <DelegadoTableUser delegados={filteredData} />
+      <DelegadoTableUser
+        delegados={filteredData}
+        handlePageChange={handlePageChange}
+        totalPages={totalPages}
+        currentPage={currentPage}
+      />
     </div>
   );
 }

@@ -18,7 +18,8 @@ export default function HorarioListUser({
   shouldRefresh,
   onHorarioChange,
 }: HorarioListProps) {
-  const { loading, horarios } = useHorarios(shouldRefresh, onHorarioChange);
+  const { loading, horarios, currentPage, handlePageChange, totalPages } =
+    useHorarios(shouldRefresh, onHorarioChange);
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     horarios,
@@ -40,7 +41,12 @@ export default function HorarioListUser({
         }}
       />
 
-      <TableHorarioUser horarios={filteredData} />
+      <TableHorarioUser
+        horarios={filteredData}
+        currentPage={currentPage}
+        totalPages={totalPages}
+        handlePageChange={handlePageChange}
+      />
     </div>
   );
 }

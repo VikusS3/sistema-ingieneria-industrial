@@ -9,15 +9,18 @@ export const useDocentes = (
 ) => {
   const [docentes, setDocentes] = useState<Docente[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
 
   useEffect(() => {
     loadDocentes();
-  }, [shouldRefresh]);
+  }, [shouldRefresh, currentPage]);
 
   const loadDocentes = async () => {
     try {
-      const docentesData = await fetchDocentes();
-      setDocentes(docentesData);
+      const docentesData = await fetchDocentes(currentPage);
+      setDocentes(docentesData.data);
+      setTotalPages(docentesData.last_page);
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar los docentes");
@@ -41,5 +44,17 @@ export const useDocentes = (
     }
   };
 
-  return { docentes, loading, handleDelete };
+  const handlePageChange = (page: number) => {
+    console.log("page", page);
+    setCurrentPage(page);
+  };
+
+  return {
+    docentes,
+    loading,
+    handleDelete,
+    totalPages,
+    currentPage,
+    handlePageChange,
+  };
 };

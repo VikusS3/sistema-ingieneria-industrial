@@ -181,6 +181,46 @@ export interface HorarioResponse {
   total: number;
 }
 
+export interface DocenteResponse {
+  current_page: number;
+  data: Docente[];
+  first_page_url: string;
+  from: number;
+  last_page: number;
+  last_page_url: string;
+  links: Array<{
+    url: string | null;
+    label: string;
+    active: boolean;
+  }>;
+  next_page_url: string | null;
+  path: string;
+  per_page: number;
+  prev_page_url: string | null;
+  to: number;
+  total: number;
+}
+
+export interface DelegadoResponse {
+  current_page: number;
+  data: Delegado[];
+  first_page_url: string;
+  from: number;
+  last_page: number;
+  last_page_url: string;
+  links: Array<{
+    url: string | null;
+    label: string;
+    active: boolean;
+  }>;
+  next_page_url: string | null;
+  path: string;
+  per_page: number;
+  prev_page_url: string | null;
+  to: number;
+  total: number;
+}
+
 export interface Usuario {
   id_usuario: number;
   nombre: string;
@@ -241,6 +281,9 @@ interface DelegadoTableProps {
   delegados: Delegado[];
   onDelegadoChange: (id: number) => void;
   handleDelete: (id: number) => void;
+  handlePageChange: (page: number) => void;
+  totalPages: number;
+  currentPage: number;
 }
 
 interface SustentacionesTableProps {
@@ -254,16 +297,25 @@ interface SustentacionesTableProps {
 
 interface DelegadoTableUserProps {
   delegados: Delegado[];
+  handlePageChange: (page: number) => void;
+  totalPages: number;
+  currentPage: number;
 }
 
 interface DocenteTableProps {
   docentes: Docente[];
   onDocenteChange: (id: number) => void;
   handleDelete: (id: number) => void;
+  totalPages: number;
+  currentPage: number;
+  handlePageChange: (page: number) => void;
 }
 
 interface DocenteTableUserProps {
   docentes: Docente[];
+  handlePageChange: (page: number) => void;
+  totalPages: number;
+  currentPage: number;
 }
 
 interface HorarioTableProps {
@@ -286,6 +338,9 @@ interface SilabusTableProps {
 
 interface HorarioTableUserProps {
   horarios: Horario[];
+  handlePageChange: (page: number) => void;
+  totalPages: number;
+  currentPage: number;
 }
 
 interface SilabusTableUserProps {

@@ -18,7 +18,8 @@ export default function DocenteListUser({
   onDocenteChange,
   isModalOpen,
 }: DocenteListProps) {
-  const { docentes, loading } = useDocentes(shouldRefresh, onDocenteChange);
+  const { docentes, loading, currentPage, handlePageChange, totalPages } =
+    useDocentes(shouldRefresh, onDocenteChange);
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     docentes,
@@ -40,7 +41,12 @@ export default function DocenteListUser({
           setQuery(searchQuery);
         }}
       />
-      <TableDocentesUser docentes={filteredData} />
+      <TableDocentesUser
+        docentes={filteredData}
+        currentPage={currentPage}
+        totalPages={totalPages}
+        handlePageChange={handlePageChange}
+      />
     </div>
   );
 }

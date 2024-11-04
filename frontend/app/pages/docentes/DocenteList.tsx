@@ -18,10 +18,14 @@ export default function DocenteList({
   onDocenteChange,
   isModalOpen,
 }: DocenteListProps) {
-  const { docentes, loading, handleDelete } = useDocentes(
-    shouldRefresh,
-    onDocenteChange
-  );
+  const {
+    docentes,
+    loading,
+    handleDelete,
+    currentPage,
+    handlePageChange,
+    totalPages,
+  } = useDocentes(shouldRefresh, onDocenteChange);
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     docentes,
@@ -47,6 +51,9 @@ export default function DocenteList({
         docentes={filteredData}
         onDocenteChange={onDocenteChange}
         handleDelete={handleDelete}
+        currentPage={currentPage}
+        totalPages={totalPages}
+        handlePageChange={handlePageChange}
       />
     </div>
   );

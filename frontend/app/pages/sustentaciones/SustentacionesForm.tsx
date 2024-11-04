@@ -203,8 +203,7 @@ export default function SustentacionesForm({
             >
               <option value="">Seleccionar</option>
               <option value="Pendiente">Pendiente</option>
-              <option value="Aprobado">Aprobado</option>
-              <option value="Desaprobado">Desaprobado</option>
+              <option value="Finalizado">Finalizado</option>
             </select>
           </div>
         </div>

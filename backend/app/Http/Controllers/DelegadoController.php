@@ -14,7 +14,7 @@ class DelegadoController extends Controller
     public function index()
     {
         try {
-            $delegados = Delegado::where('estado', 'activo')->get();
+            $delegados = Delegado::where('estado', 'activo')->paginate(8);
             if ($delegados->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron delegados activos'], 404);
             }

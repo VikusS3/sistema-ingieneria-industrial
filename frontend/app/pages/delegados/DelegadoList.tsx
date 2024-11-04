@@ -17,10 +17,14 @@ export default function DelegadoList({
   onDelegadoChange,
   isModalOpen,
 }: DelegadoListProps) {
-  const { delegados, loading, handleDelete } = useDelegados(
-    shouldRefresh,
-    onDelegadoChange
-  );
+  const {
+    delegados,
+    loading,
+    handleDelete,
+    currentPage,
+    handlePageChange,
+    totalPages,
+  } = useDelegados(shouldRefresh, onDelegadoChange);
   const { filteredData, setQuery, setSearchField } = useFilter(
     delegados,
     "nombre"
@@ -47,6 +51,9 @@ export default function DelegadoList({
         delegados={filteredData}
         onDelegadoChange={onDelegadoChange}
         handleDelete={handleDelete}
+        currentPage={currentPage}
+        totalPages={totalPages}
+        handlePageChange={handlePageChange}
       />
     </div>
   );

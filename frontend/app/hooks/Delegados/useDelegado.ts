@@ -12,15 +12,18 @@ export const useDelegados = (
 ) => {
   const [delegados, setDelegados] = useState<Delegado[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
 
   useEffect(() => {
     loadDelegados();
-  }, [shouldRefresh]);
+  }, [shouldRefresh, currentPage]);
 
   const loadDelegados = async () => {
     try {
-      const delegadosData = await fetchDelegados();
-      setDelegados(delegadosData);
+      const delegadosData = await fetchDelegados(currentPage);
+      setDelegados(delegadosData.data);
+      setTotalPages(delegadosData.last_page);
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar los delegados");
@@ -44,5 +47,16 @@ export const useDelegados = (
     }
   };
 
-  return { delegados, loading, handleDelete };
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  return {
+    delegados,
+    loading,
+    handleDelete,
+    handlePageChange,
+    totalPages,
+    currentPage,
+  };
 };
