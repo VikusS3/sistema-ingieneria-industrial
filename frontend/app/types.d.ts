@@ -287,3 +287,18 @@ interface SilabusTableProps {
 interface HorarioTableUserProps {
   horarios: Horario[];
 }
+
+interface SilabusTableUserProps {
+  silabus: Silabus[];
+  handlePageChange: (page: number) => void;
+  totalPages: number;
+  currentPage: number;
+}
+
+interface SustentacionesTableUserProps {
+  sustentaciones: Sustentaciones[];
+
+  handlePageChange: (page: number) => void;
+  totalPages: number;
+  currentPage: number;
+}
