@@ -5,6 +5,7 @@ import { relatedFieldsSustentaciones } from "@/app/constants/relatedFields";
 import { searchFieldsSustentaciones } from "@/app/constants/searchFields";
 import useFilter from "@/app/hooks/Filtros/useFilter";
 import { useSustentaciones } from "@/app/hooks/Sustentaciones/useSustentaciones";
+import SkeletonSustentaciones from "@/app/components/skeletons/SkeletonSustentaciones";
 
 interface SustentacionesListProps {
   shouldRefresh: boolean;
@@ -33,7 +34,7 @@ export default function SustentacionesList({
   );
 
   if (loading && !isModalOpen) {
-    return <p>Loading...</p>;
+    return <SkeletonSustentaciones />;
   }
 
   return (
