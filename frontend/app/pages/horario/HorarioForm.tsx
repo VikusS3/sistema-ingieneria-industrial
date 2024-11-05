@@ -1,6 +1,7 @@
 "use client";
 import { useHorarioForm } from "@/app/hooks/Horario/useHorarioForm";
 import { useEffect, useState } from "react";
+import Select from "react-select";
 
 interface HorarioFormProps {
   horarioId?: number;
@@ -51,6 +52,26 @@ export default function HorarioForm({
       setHoraError(false);
     }
   }, [hora_inicio, hora_fin]);
+
+  const aulaOptions = aulas.map((aula) => ({
+    value: aula.id_aula,
+    label: aula.nombre,
+  }));
+
+  const docentesOptions = docentes.map((docente) => ({
+    value: docente.id_docente,
+    label: docente.nombre,
+  }));
+
+  const cursoOptions = cursos.map((curso) => ({
+    value: curso.id_curso,
+    label: curso.nombre,
+  }));
+
+  const semestreOptions = semestres.map((semestre) => ({
+    value: semestre.id_semestre,
+    label: semestre.nombre,
+  }));
 
   return (
     <div className="w-full">
@@ -106,7 +127,7 @@ export default function HorarioForm({
           </div>
           <div>
             <label className="text-sm block mb-1">Aula</label>
-            <select
+            {/* <select
               value={id_aula}
               onChange={(e) => setIdAula(Number(e.target.value))}
               disabled={loading}
@@ -119,58 +140,70 @@ export default function HorarioForm({
                   {aula.nombre}
                 </option>
               ))}
-            </select>
+            </select> */}
+            <Select
+              options={aulaOptions}
+              value={aulaOptions.find((option) => option.value === id_aula)}
+              onChange={(selectedOption) =>
+                setIdAula(selectedOption?.value ?? 0)
+              }
+              isLoading={loading}
+              isClearable
+              placeholder="Buscar aula..."
+              className="basic-single"
+              classNamePrefix="select"
+            />
           </div>
           <div>
             <label className="text-sm block mb-1">Curso</label>
-            <select
-              value={id_curso}
-              onChange={(e) => setIdCurso(Number(e.target.value))}
-              required
-              disabled={loading}
-              className="input-primary w-full p-2 border border-gray-300 rounded"
-            >
-              <option value={0}>Seleccionar</option>
-              {cursos.map((curso) => (
-                <option key={curso.id_curso} value={curso.id_curso}>
-                  {curso.nombre}
-                </option>
-              ))}
-            </select>
+
+            <Select
+              options={cursoOptions}
+              value={cursoOptions.find((option) => option.value === id_curso)}
+              onChange={(selectedOption) =>
+                setIdCurso(selectedOption?.value ?? 0)
+              }
+              isLoading={loading}
+              isClearable
+              placeholder="Buscar curso..."
+              className="basic-single"
+              classNamePrefix="select"
+            />
           </div>
           <div>
             <label className="text-sm block mb-1">Docente</label>
-            <select
-              value={id_docente}
-              onChange={(e) => setIdDocente(Number(e.target.value))}
-              required
-              disabled={loading}
-              className="input-primary w-full p-2 border border-gray-300 rounded"
-            >
-              <option value={0}>Seleccionar</option>
-              {docentes.map((docente) => (
-                <option key={docente.id_docente} value={docente.id_docente}>
-                  {docente.nombre}
-                </option>
-              ))}
-            </select>
+
+            <Select
+              options={docentesOptions}
+              value={docentesOptions.find(
+                (option) => option.value === id_docente
+              )}
+              onChange={(selectedOption) =>
+                setIdDocente(selectedOption?.value ?? 0)
+              }
+              isLoading={loading}
+              isClearable
+              placeholder="Buscar docente..."
+              className="basic-single"
+              classNamePrefix="select"
+            />
           </div>
           <div>
             <label className="text-sm block mb-1">Semestre</label>
-            <select
-              value={id_semestre}
-              onChange={(e) => setIdSemestre(Number(e.target.value))}
-              required
-              disabled={loading}
-              className="input-primary w-full p-2 border border-gray-300 rounded"
-            >
-              <option value={0}>Seleccionar</option>
-              {semestres.map((semestre) => (
-                <option key={semestre.id_semestre} value={semestre.id_semestre}>
-                  {semestre.nombre}
-                </option>
-              ))}
-            </select>
+            <Select
+              options={semestreOptions}
+              value={semestreOptions.find(
+                (option) => option.value === id_semestre
+              )}
+              onChange={(selectedOption) =>
+                setIdSemestre(selectedOption?.value ?? 0)
+              }
+              isLoading={loading}
+              isClearable
+              placeholder="Buscar semestre..."
+              className="basic-single"
+              classNamePrefix="select"
+            />
           </div>
           <div>
             <label className="text-sm block mb-1">Estado</label>

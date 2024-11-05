@@ -39,7 +39,7 @@ export default function ProgramaList({
           setQuery(searchQuery);
         }}
       />
-      <ul className="flex flex-row gap-10 justify-center items-center">
+      <ul className="grid gap-10 justify-center items-center sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {filteredData.map((programa) => (
           <ProgramaCard
             key={programa.id_programa}

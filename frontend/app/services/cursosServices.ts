@@ -15,7 +15,7 @@ export const fetchCursos = async (page: number): Promise<CursoResponse> => {
 
 export const fetchCursosAll = async (): Promise<Curso[]> => {
   try {
-    const response = await api.get("/cursos");
+    const response = await api.get("/curso/all-cursos");
     return response.data;
   } catch (error) {
     handleError(error);

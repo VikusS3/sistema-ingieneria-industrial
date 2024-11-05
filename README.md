@@ -22,11 +22,11 @@
     [x] Crear la pagina de silabus para el usuario
     [x] Que permita cambiar de si y no el campo entregado,
     [x] Crear la paginacion de la tabla cursos
-    [] Que los selects sean buscadores
+    [x] Que los selects sean buscadores
+    [] Proteger las rutas de mi API
     [] Lograr que se actualize el horario si se agrega datos desde el administrador
     [] Permitir quee suba el archivo pdf del silabus
     [] Historico de datos de las tablas
-    [] Proteger las rutas de mi API
     [] Añadir Reportes
     [] Añadir Graficos de estadisticas
     [] Añadir un paginador

@@ -30,7 +30,6 @@ const useAuth = () => {
       setIsAuthenticated(true);
       const usuarioData = response.data.usuario;
       setUsuarioData(usuarioData);
-      console.log(usuarioData.nombre);
 
       //Regidir a su pagina correspondiente segun su rol
 

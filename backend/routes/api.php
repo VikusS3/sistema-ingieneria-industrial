@@ -18,23 +18,38 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-//Rutas de la API
-Route::apiResource('programas', ProgramaController::class);
-Route::apiResource('delegados', DelegadoController::class);
-Route::apiResource('docentes', DocenteController::class);
-Route::apiResource('aulas', AulaController::class);
-Route::apiResource('semestres', SemestreController::class);
-Route::apiResource('cursos', CursoController::class);
-Route::apiResource('horarios', HorarioController::class);
-Route::apiResource('usuarios', UsuarioController::class);
-Route::apiResource('silabus', SilabusController::class);
-Route::apiResource('sustentaciones', SustentacionController::class);
+// //Rutas de la API
+// Route::apiResource('programas', ProgramaController::class);
+// Route::apiResource('delegados', DelegadoController::class);
+// Route::apiResource('docentes', DocenteController::class);
+// Route::apiResource('aulas', AulaController::class);
+// Route::apiResource('semestres', SemestreController::class);
+// Route::apiResource('cursos', CursoController::class);
+// Route::apiResource('horarios', HorarioController::class);
+// Route::apiResource('usuarios', UsuarioController::class);
+// Route::apiResource('silabus', SilabusController::class);
+// Route::apiResource('sustentaciones', SustentacionController::class);
 
-//Rutas de la API para el login
+//rutas protegidas
+Route::middleware('auth:sanctum')->group(function () {
+    Route::apiResource('programas', ProgramaController::class);
+    Route::apiResource('delegados', DelegadoController::class);
+    Route::apiResource('docentes', DocenteController::class);
+    Route::apiResource('aulas', AulaController::class);
+    Route::apiResource('semestres', SemestreController::class);
+    Route::apiResource('cursos', CursoController::class);
+    Route::apiResource('horarios', HorarioController::class);
+    Route::apiResource('usuarios', UsuarioController::class);
+    Route::apiResource('silabus', SilabusController::class);
+    Route::apiResource('sustentaciones', SustentacionController::class);
+});
+
 Route::post('login', [UsuarioController::class, 'login']);
+//Rutas de la API para el login
 
 
 //Rutas de funciones personalizadas
 Route::get('horario/{dia?}', [HorarioController::class, 'showHorarioPublic']);
 Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);
 Route::put('silabus/{id}/pdf', [SilabusController::class, 'updatePdf']);
+Route::get('curso/all-cursos', [CursoController::class, 'showAll']);

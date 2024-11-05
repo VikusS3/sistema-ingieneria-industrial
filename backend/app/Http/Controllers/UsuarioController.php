@@ -137,7 +137,7 @@ class UsuarioController extends Controller
             // Verificar si el usuario está activo
             if ($usuario->estado !== 'activo') {
                 return response()->json(['error' => 'Usuario inactivo'], 403);
-            }
+            } 
 
             // Autenticar al usuario
             Auth::login($usuario);

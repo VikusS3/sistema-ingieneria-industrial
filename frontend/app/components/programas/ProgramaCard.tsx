@@ -17,7 +17,7 @@ const ProgramaCard: React.FC<ProgramaCardProps> = ({
         </span>
         <h3 className="text-xl font-bold mt-2">{programa.nombre}</h3>
         <p className="text-gray-700 mt-1">{programa.descripcion}</p>
-        <div className="mt-4 flex justify-center space-x-3">
+        <div className="mt-2 flex justify-center space-x-3">
           <button
             className="bg-blue-500 text-white px-3 py-2 rounded-lg hover:bg-blue-600 transition duration-200 flex items-center"
             onClick={() => onProgramaChange(programa.id_programa)} // Llama a la función para editar
