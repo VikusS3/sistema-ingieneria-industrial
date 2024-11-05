@@ -23,8 +23,9 @@
     [x] Que permita cambiar de si y no el campo entregado,
     [x] Crear la paginacion de la tabla cursos
     [x] Que los selects sean buscadores
-    [] Proteger las rutas de mi API
-    [] Lograr que se actualize el horario si se agrega datos desde el administrador
+    [x] Proteger las rutas de mi API
+    [] Añadir un mensaje para decirle que no esta autenticado
+    [] Añadir un boton de actualizar las tablas para el usuario
     [] Permitir quee suba el archivo pdf del silabus
     [] Historico de datos de las tablas
     [] Añadir Reportes
@@ -37,7 +38,9 @@
 
 ### Sin mucha prioridad:
 
+    [] optimizar las llamadas a la api
     [] Que permita actualizar el silabus
-    [] Cambiar el boton de cancelar de los form o que cierre el modal directamente agregnado otro
-    [] Corregir el cuando se elimina se habre el modal
-    [] Cambiar el tipo de buscador segun el campo a buscar
+    [x] Cambiar el boton de cancelar de los form o que cierre el modal directamente agregnado otro
+    [x] Corregir el cuando se elimina se habre el modal
+    [x] Cambiar el tipo de buscador segun el campo a buscar
+    [] Que al buscar si tiene paginas, que las quite segun el los resultados

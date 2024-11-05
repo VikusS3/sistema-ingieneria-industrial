@@ -1,11 +1,20 @@
 "use client";
 
 import HorarioSkeletonVisual from "@/app/components/horarios/HorarioSkeletonVisual";
+import { days } from "@/app/constants/days";
 import { useHorarioVisual } from "@/app/hooks/Horario/useHorarioVisual";
+import { useEffect, useState } from "react";
 
 export default function HorarioVisual() {
-  const { horarios, loading, currentPage, totalPages, handlePageChange } =
-    useHorarioVisual();
+  const {
+    horarios,
+    loading,
+    currentPage,
+    totalPages,
+    handlePageChange,
+    capitalizedDay,
+    currentTime,
+  } = useHorarioVisual();
 
   if (loading) {
     return <HorarioSkeletonVisual />;
@@ -13,64 +22,65 @@ export default function HorarioVisual() {
   return (
     <div className="p-6 bg-gray-50 rounded-lg shadow-lg">
       <h1 className="text-2xl font-bold text-gray-800 mb-6 text-center">
-        Horario de Clases para Hoy
+        Horario de Clases {""} {capitalizedDay}
       </h1>
-      <div className="overflow-x-auto">
-        <table className="min-w-full bg-white rounded-lg shadow-md">
-          <thead>
-            <tr className="bg-indigo-100 text-indigo-800 uppercase text-sm leading-normal">
-              <th className="py-3 px-6 text-left font-semibold">Hora Inicio</th>
-              <th className="py-3 px-6 text-left font-semibold">Hora Fin</th>
-              <th className="py-3 px-6 text-left font-semibold">Curso</th>
-              <th className="py-3 px-6 text-left font-semibold">Docente</th>
-              <th className="py-3 px-6 text-left font-semibold">Aula</th>
-              <th className="py-3 px-6 text-left font-semibold">Modalidad</th>
+      <div className="text-right text-gray-600 mb-4 font-bold">
+        Hora Actual: <span className="text-base">{currentTime} </span>
+      </div>
+
+      <div className="overflow-x-auto"></div>
+      <table className="min-w-full bg-white rounded-lg shadow-md">
+        <thead>
+          <tr className="bg-indigo-900 text-indigo-100 uppercase text-sm leading-normal">
+            <th className="py-3 px-6 text-left font-semibold">Hora Inicio</th>
+            <th className="py-3 px-6 text-left font-semibold">Hora Fin</th>
+            <th className="py-3 px-6 text-left font-semibold">Curso</th>
+            <th className="py-3 px-6 text-left font-semibold">Docente</th>
+            <th className="py-3 px-6 text-left font-semibold">Aula</th>
+            <th className="py-3 px-6 text-left font-semibold">Modalidad</th>
+          </tr>
+        </thead>
+        <tbody className="text-gray-700 text-sm">
+          {horarios.map((horario) => (
+            <tr
+              key={horario.id_horario}
+              className="border-b border-gray-300 hover:bg-indigo-50 transition-colors duration-150"
+            >
+              <td className="py-3 px-6 text-left">{horario.hora_inicio}</td>
+              <td className="py-3 px-6 text-left">{horario.hora_fin}</td>
+              <td className="py-3 px-6 text-left">{horario.curso.nombre}</td>
+              <td className="py-3 px-6 text-left">{horario.docente.nombre}</td>
+              <td className="py-3 px-6 text-left">{horario.aula.nombre}</td>
+              <td className="py-3 px-6 text-left">
+                <span
+                  className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                    horario.modalidad === "virtual"
+                      ? "bg-blue-200 text-blue-800"
+                      : "bg-green-200 text-green-800"
+                  }`}
+                >
+                  {horario.modalidad}
+                </span>
+              </td>
             </tr>
-          </thead>
-          <tbody className="text-gray-700 text-sm">
-            {horarios.map((horario) => (
-              <tr
-                key={horario.id_horario}
-                className="border-b border-gray-200 hover:bg-indigo-50 transition-colors duration-150"
-              >
-                <td className="py-3 px-6 text-left">{horario.hora_inicio}</td>
-                <td className="py-3 px-6 text-left">{horario.hora_fin}</td>
-                <td className="py-3 px-6 text-left">{horario.curso.nombre}</td>
-                <td className="py-3 px-6 text-left">
-                  {horario.docente.nombre}
-                </td>
-                <td className="py-3 px-6 text-left">{horario.aula.nombre}</td>
-                <td className="py-3 px-6 text-left">
-                  <span
-                    className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                      horario.modalidad === "virtual"
-                        ? "bg-blue-200 text-blue-800"
-                        : "bg-green-200 text-green-800"
-                    }`}
-                  >
-                    {horario.modalidad}
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <div className="mt-4 flex justify-center space-x-2">
-          {Array.from({ length: totalPages }, (_, index) => (
-            <button
-              key={index + 1}
-              onClick={() => handlePageChange(index + 1)}
-              className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out 
+          ))}
+        </tbody>
+      </table>
+      <div className="mt-4 flex justify-center space-x-2">
+        {Array.from({ length: totalPages }, (_, index) => (
+          <button
+            key={index + 1}
+            onClick={() => handlePageChange(index + 1)}
+            className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out 
       ${
         currentPage === index + 1
           ? "bg-blue-600 text-white shadow-md"
           : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
       }`}
-            >
-              {index + 1}
-            </button>
-          ))}
-        </div>
+          >
+            {index + 1}
+          </button>
+        ))}
       </div>
     </div>
   );

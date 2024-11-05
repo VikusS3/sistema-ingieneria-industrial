@@ -53,3 +53,4 @@ Route::get('horario/{dia?}', [HorarioController::class, 'showHorarioPublic']);
 Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);
 Route::put('silabus/{id}/pdf', [SilabusController::class, 'updatePdf']);
 Route::get('curso/all-cursos', [CursoController::class, 'showAll']);
+// Route::get('horario-streaming/stream', [HorarioController::class, 'streamHorarios']);

@@ -46,7 +46,7 @@ class HorarioController extends Controller
 
         try {
             $horario = Horario::create($validateData->validate());
-            event(new HorarioActualizado($horario));
+
             return response()->json($horario, 201);
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);
@@ -94,7 +94,7 @@ class HorarioController extends Controller
 
         try {
             $horario->update($validateData->validate());
-            event(new HorarioActualizado($horario));
+
             return response()->json($horario, 200);
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);
@@ -138,4 +138,28 @@ class HorarioController extends Controller
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }
+
+    // public function streamHorarios(Request $request)
+    // {
+    //     $response = response()->stream(function () {
+    //         while (true) {
+    //             // Obtén el horario actualizado, puedes adaptar esto a tus necesidades
+    //             $horarios = Horario::with(['aula', 'docente', 'semestre', 'curso'])
+    //                 ->where('dia', now()->locale('es')->dayName)
+    //                 ->orderBy('hora_inicio', 'asc')
+    //                 ->get();
+
+    //             // Envía los datos a través del stream
+    //             echo "data: " . json_encode($horarios) . "\n\n";
+
+    //             // Limita la frecuencia de las actualizaciones
+    //             sleep(10); // Actualiza cada 10 segundos
+    //         }
+    //     });
+
+    //     $response->headers->set('Content-Type', 'text/event-stream');
+    //     $response->headers->set('Cache-Control', 'no-cache');
+    //     $response->headers->set('Connection', 'keep-alive');
+    //     return $response;
+    // }
 }

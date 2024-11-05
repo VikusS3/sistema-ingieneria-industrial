@@ -1,16 +1,27 @@
 import { days } from "@/app/constants/days";
 import { fetchHorarioByDay } from "@/app/services/horarioServices";
 import { Horario } from "@/app/types";
-
-import Pusher from "pusher-js";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { env } from "process";
+
 export const useHorarioVisual = () => {
   const [horarios, setHorarios] = useState<Horario[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [currentTime, setCurrentTime] = useState(
+    new Date().toLocaleTimeString()
+  );
+
+  const day = days[new Date().getDay()];
+  const capitalizedDay = day.charAt(0).toUpperCase() + day.slice(1);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTime(new Date().toLocaleTimeString());
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
 
   const getDay = () => {
     const fecha = new Date();
@@ -32,48 +43,36 @@ export const useHorarioVisual = () => {
   };
 
   useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTime(new Date().toLocaleTimeString());
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
     loadHorarios();
   }, [currentPage]);
 
-  //   // Cambia de página automáticamente cada 5 segundos
-  //   useEffect(() => {
-  //     const interval = setInterval(() => {
-  //       setCurrentPage((prevPage) => {
-  //         const nextPage = prevPage + 1;
-  //         return nextPage > totalPages ? 1 : nextPage; // Si supera el total, reinicia a la página 1
-  //       });
-  //     }, 5000); // Cambiar de página cada 5 segundos
-
-  //     return () => clearInterval(interval); // Limpiar el intervalo al desmontar el componente
-  //   }, [totalPages]);
-
-  //configuracion de pusheer para que se actualice en tiempo real
-
+  // // Función para manejar el streaming de datos
   // useEffect(() => {
-  //   const pusherKey = process.env.PUSHER_APP_KEY || "";
-  //   const pusherCluster = process.env.PUSHER_APP_CLUSTER || "";
-  //   const pusher = new Pusher(pusherKey, {
-  //     cluster: pusherCluster, // Asegúrate de especificar el clúster
-  //   });
+  //   const eventSource = new EventSource(
+  //     `${api.defaults.baseURL}/horario-streaming/stream`
+  //   );
 
-  //   const channel = pusher.subscribe("horarios");
+  //   eventSource.onmessage = (event) => {
+  //     const updatedHorarios = JSON.parse(event.data);
+  //     setHorarios(updatedHorarios); // Actualiza el estado con los horarios recibidos
+  //   };
 
-  //   channel.bind("HorarioActualizado", (data: Horario) => {
-  //     // Actualiza la lista de horarios cuando se recibe el evento
-  //     setHorarios((prevHorarios) => {
-  //       const updatedHorarios = prevHorarios.map((horario) =>
-  //         horario.id_horario === data.id_horario
-  //           ? { ...horario, ...data }
-  //           : horario
-  //       );
-  //       return updatedHorarios;
-  //     });
-  //   });
+  //   eventSource.onerror = (error) => {
+  //     console.error("Error en la conexión SSE:", error);
+  //     toast.error("Error en la conexión a la actualización de horarios");
+  //     eventSource.close(); // Cierra la conexión si hay un error
+  //   };
 
-  //   // Limpia la suscripción al desmontar el componente
+  //   // Limpiar el efecto
   //   return () => {
-  //     channel.unbind_all();
-  //     channel.unsubscribe();
+  //     eventSource.close();
   //   };
   // }, []);
 
@@ -87,5 +86,7 @@ export const useHorarioVisual = () => {
     currentPage,
     handlePageChange,
     totalPages,
+    currentTime,
+    capitalizedDay,
   };
 };

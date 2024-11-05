@@ -7,7 +7,7 @@ const ProgramaCardUser: React.FC<ProgramaCardUserProps> = ({ programa }) => {
       className="p-4 bg-white shadow-lg rounded-lg mb-4 "
     >
       <article className="flex flex-col justify-center items-center text-center">
-        <span className="text-sm text-gray-600 uppercase font-semibold">
+        <span className="text-sm text-blue-800 uppercase font-semibold">
           <strong>{programa.codigo}</strong>
         </span>
         <h3 className="text-xl font-bold mt-2">{programa.nombre}</h3>
