@@ -1,8 +1,17 @@
 import axios from 'axios';
 window.axios = axios;
-
+import Echo from 'laravel-echo';
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
+
+window.Pusher = require('pusher-js');
+
+window.Echo = new Echo({
+    broadcaster: 'pusher',
+    key: process.env.PUSHER_APP_CLUSTER,
+    cluster: process.env.PUSHER_APP_CLUSTER,
+    encrypted: true,
+});
 /**
  * Echo exposes an expressive API for subscribing to channels and listening
  * for events that are broadcast by Laravel. Echo and event broadcasting

@@ -24,13 +24,14 @@
     [x] Crear la paginacion de la tabla cursos
     [x] Que los selects sean buscadores
     [x] Proteger las rutas de mi API
+    [x] Añadir un boton de actualizar las tablas para el usuario
+    [] Inactivar delegados pero que se muestren
     [] Añadir un mensaje para decirle que no esta autenticado
-    [] Añadir un boton de actualizar las tablas para el usuario
     [] Permitir quee suba el archivo pdf del silabus
     [] Historico de datos de las tablas
     [] Añadir Reportes
     [] Añadir Graficos de estadisticas
-    [] Añadir un paginador
+    [x] Añadir un paginador
     [] Mejorar la UI
         : Agregando mejores diseños de tablas
         : Agregando un diseño mas atractivo

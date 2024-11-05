@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\AulaUpdated;
 use App\Models\Aula;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -80,6 +81,8 @@ class AulaController extends Controller
             ]);
 
             $aula->update($validateData->validate());
+
+            broadcast(new AulaUpdated($aula));
             return response()->json($aula);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al actualizar el aula', 'details' => $e->getMessage()], 500);
