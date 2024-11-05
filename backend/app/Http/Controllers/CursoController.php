@@ -14,7 +14,7 @@ class CursoController extends Controller
     public function index()
     {
         try {
-            $cursos = Curso::with('programa', 'delegado')->get();
+            $cursos = Curso::with('programa', 'delegado')->paginate(6);
             if ($cursos->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron cursos.'], 404);
             }

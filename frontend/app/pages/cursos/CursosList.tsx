@@ -18,10 +18,14 @@ export default function CursosList({
   onCursoChange,
   isModalOpen,
 }: CursosListProps) {
-  const { cursos, loading, handleDelete } = useCursos(
-    shouldRefresh,
-    onCursoChange
-  );
+  const {
+    cursos,
+    loading,
+    handleDelete,
+    currentPage,
+    handlePageChange,
+    totalPages,
+  } = useCursos(shouldRefresh, onCursoChange);
 
   const { filteredData, setSearchField, setQuery } = useFilter(
     cursos,
@@ -46,6 +50,9 @@ export default function CursosList({
         cursos={filteredData}
         onCursoChange={onCursoChange}
         handleDelete={handleDelete}
+        handlePageChange={handlePageChange}
+        totalPages={totalPages}
+        currentPage={currentPage}
       />
     </div>
   );

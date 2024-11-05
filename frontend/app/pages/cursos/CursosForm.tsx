@@ -121,6 +121,7 @@ export default function CursosForm({
               disabled={loading}
             >
               <option value="">Selecciona un programa</option>
+
               {programas.map((programa) => (
                 <option key={programa.id_programa} value={programa.id_programa}>
                   {programa.nombre}
@@ -142,6 +143,7 @@ export default function CursosForm({
               disabled={loading}
             >
               <option value="">Selecciona un delegado</option>
+              <option value="Sin Delegado">Sin Delegado</option>
               {delegados.map((delegado) => (
                 <option key={delegado.id_delegado} value={delegado.id_delegado}>
                   {delegado.nombre}
@@ -162,7 +164,7 @@ export default function CursosForm({
             onClick={handleCancel}
             className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
           >
-            Cancelar
+            Limpiar
           </button>
         </div>
       </form>

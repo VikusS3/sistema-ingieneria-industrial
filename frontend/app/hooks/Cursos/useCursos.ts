@@ -9,15 +9,18 @@ export const useCursos = (
 ) => {
   const [cursos, setCursos] = useState<Curso[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
 
   useEffect(() => {
     loadCursos();
-  }, [shouldRefresh]);
+  }, [shouldRefresh, currentPage]);
 
   const loadCursos = async () => {
     try {
-      const cursosData = await fetchCursos();
-      setCursos(cursosData);
+      const cursosData = await fetchCursos(currentPage);
+      setCursos(cursosData.data);
+      setTotalPages(cursosData.last_page);
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar los cursos");
@@ -40,5 +43,16 @@ export const useCursos = (
     }
   };
 
-  return { cursos, loading, handleDelete };
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  return {
+    cursos,
+    loading,
+    handleDelete,
+    handlePageChange,
+    totalPages,
+    currentPage,
+  };
 };

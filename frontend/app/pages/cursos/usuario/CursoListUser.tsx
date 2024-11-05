@@ -16,10 +16,8 @@ export default function CursoListUser({
   shouldRefresh,
   onCursoChange,
 }: CursosListProps) {
-  const { cursos, loading, handleDelete } = useCursos(
-    shouldRefresh,
-    onCursoChange
-  );
+  const { cursos, loading, currentPage, handlePageChange, totalPages } =
+    useCursos(shouldRefresh, onCursoChange);
   const { filteredData, setSearchField, setQuery } = useFilter(
     cursos,
     "nombre",
@@ -39,7 +37,12 @@ export default function CursoListUser({
           setQuery(searchQuery);
         }}
       />
-      <CursosTableUser cursos={filteredData} />
+      <CursosTableUser
+        cursos={filteredData}
+        handlePageChange={handlePageChange}
+        totalPages={totalPages}
+        currentPage={currentPage}
+      />
     </div>
   );
 }

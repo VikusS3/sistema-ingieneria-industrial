@@ -1,8 +1,19 @@
 import api from "../lib/axiosConfig";
-import { Curso } from "../types";
+import { Curso, CursoResponse } from "../types";
 
 import { handleError } from "../utils/errorHandler";
-export const fetchCursos = async (): Promise<Curso[]> => {
+
+export const fetchCursos = async (page: number): Promise<CursoResponse> => {
+  try {
+    const response = await api.get(`/cursos?page=${page}`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return {} as CursoResponse;
+  }
+};
+
+export const fetchCursosAll = async (): Promise<Curso[]> => {
   try {
     const response = await api.get("/cursos");
     return response.data;

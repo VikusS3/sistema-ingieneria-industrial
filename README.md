@@ -22,7 +22,6 @@
     [x] Crear la pagina de silabus para el usuario
     [x] Que permita cambiar de si y no el campo entregado,
     [x] Crear la paginacion de la tabla cursos
-    [] Que permita actualizar el silabus
     [] Que los selects sean buscadores
     [] Lograr que se actualize el horario si se agrega datos desde el administrador
     [] Permitir quee suba el archivo pdf del silabus
@@ -38,6 +37,7 @@
 
 ### Sin mucha prioridad:
 
+    [] Que permita actualizar el silabus
     [] Cambiar el boton de cancelar de los form o que cierre el modal directamente agregnado otro
     [] Corregir el cuando se elimina se habre el modal
     [] Cambiar el tipo de buscador segun el campo a buscar

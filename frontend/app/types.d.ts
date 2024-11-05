@@ -98,6 +98,26 @@ export interface Sustentaciones {
   estado: string;
 }
 
+export interface CursoResponse {
+  current_page: number;
+  data: Curso[];
+  first_page_url: string;
+  from: number;
+  last_page: number;
+  last_page_url: string;
+  links: Array<{
+    url: string | null;
+    label: string;
+    active: boolean;
+  }>;
+  next_page_url: string | null;
+  path: string;
+  per_page: number;
+  prev_page_url: string | null;
+  to: number;
+  total: number;
+}
+
 export interface SustentacionesResponse {
   current_page: number;
   data: Sustentaciones[];
@@ -275,11 +295,23 @@ interface CursosTableProps {
 
 interface CursosTableUserProps {
   cursos: Curso[];
+  handlePageChange: (page: number) => void;
+  totalPages: number;
+  currentPage: number;
 }
 
 interface DelegadoTableProps {
   delegados: Delegado[];
   onDelegadoChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+  handlePageChange: (page: number) => void;
+  totalPages: number;
+  currentPage: number;
+}
+
+interface CursosTableProps {
+  cursos: Curso[];
+  onCursoChange: (id: number) => void;
   handleDelete: (id: number) => void;
   handlePageChange: (page: number) => void;
   totalPages: number;

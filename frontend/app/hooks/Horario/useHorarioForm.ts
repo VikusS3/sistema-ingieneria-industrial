@@ -8,7 +8,7 @@ import {
 import { toast } from "sonner";
 import { fetchAulas } from "@/app/services/aulaServices";
 import { Aula } from "@/app/types";
-import { fetchCursos } from "@/app/services/cursosServices";
+import { fetchCursos, fetchCursosAll } from "@/app/services/cursosServices";
 import { Curso } from "@/app/types";
 import { fetchDocentesActivos } from "@/app/services/docenteService";
 import { Docente } from "@/app/types";
@@ -42,7 +42,7 @@ export const useHorarioForm = (
         const [aulasData, cursosData, docentesData, semestresData] =
           await Promise.all([
             fetchAulas(),
-            fetchCursos(),
+            fetchCursosAll(),
             fetchDocentesActivos(),
             fetchSemestres(),
           ]);

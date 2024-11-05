@@ -32,10 +32,11 @@ export const useCursosForm = (
       try {
         const [programasData, delegadosData] = await Promise.all([
           fetchProgramas(),
-          fetchDelegados(),
+          //cambiar a futuro
+          fetchDelegados(1),
         ]);
         setProgramas(programasData);
-        setDelegados(delegadosData);
+        setDelegados(delegadosData.data);
       } catch (error: any) {
         console.error(error);
         toast.error(error.message || "Error al cargar los datos");
