@@ -2,7 +2,11 @@
 import { useHorarioForm } from "@/app/hooks/Horario/useHorarioForm";
 import { useEffect, useState } from "react";
 import Select from "react-select";
-
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { TimePicker } from "@mui/x-date-pickers/TimePicker";
+import dayjs from "dayjs";
 interface HorarioFormProps {
   horarioId?: number;
   onHorarioChange: (id?: number) => void;
@@ -46,10 +50,14 @@ export default function HorarioForm({
 
   //funcion para verificar que la hora de fin no sea menor a la hora de inicio
   useEffect(() => {
-    if (hora_inicio > hora_fin) {
-      setHoraError(true);
-    } else {
-      setHoraError(false);
+    if (hora_inicio && hora_fin) {
+      const horaInicio = new Date(`01/01/2000 ${hora_inicio}`);
+      const horaFin = new Date(`01/01/2000 ${hora_fin}`);
+      if (horaFin < horaInicio) {
+        setHoraError(true);
+      } else {
+        setHoraError(false);
+      }
     }
   }, [hora_inicio, hora_fin]);
 
@@ -77,35 +85,51 @@ export default function HorarioForm({
     <div className="w-full">
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
+          {/* <div>
             <label className="text-sm block mb-1">Hora Inicio</label>
             <input
               type="time"
               step={1} // Allows only hour and minute selection
-              value={hora_inicio}
+              value={hora_inicio ? dayjs(hora_inicio, "HH:mm:ss") : null}
               disabled={loading}
               onChange={(e) => setHoraInicio(e.target.value)}
               required
               className="input-primary w-full p-2 border border-gray-300 rounded"
             />
-          </div>
+          </div> */}
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <DemoContainer components={["TimePicker"]}>
+              <TimePicker
+                label="Hora Inicio"
+                value={hora_inicio ? dayjs(hora_inicio, "HH:mm:ss") : null}
+                onChange={(newValue) =>
+                  setHoraInicio(newValue ? newValue.format("HH:mm:ss") : "")
+                }
+                disabled={loading}
+              />
+            </DemoContainer>
+          </LocalizationProvider>
+
           <div>
-            <label className="text-sm block mb-1">Hora Fin</label>
-            <input
-              type="time"
-              value={hora_fin}
-              step={1}
-              onChange={(e) => setHoraFin(e.target.value)}
-              required
-              disabled={loading}
-              className="input-primary w-full p-2 border border-gray-300 rounded"
-            />
-            {horaError && (
-              <p className="text-red-500 text-sm">
-                La hora de fin no puede ser menor a la hora de inicio
-              </p>
-            )}
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <DemoContainer components={["TimePicker"]}>
+                <TimePicker
+                  label="Hora Fin"
+                  value={hora_fin ? dayjs(hora_fin, "HH:mm:ss") : null}
+                  onChange={(newValue) =>
+                    setHoraFin(newValue ? newValue.format("HH:mm:ss") : "")
+                  }
+                  disabled={loading}
+                />
+              </DemoContainer>
+              {horaError && (
+                <p className="text-red-500 text-sm">
+                  La hora de fin no puede ser menor a la hora de inicio
+                </p>
+              )}
+            </LocalizationProvider>
           </div>
+
           <div>
             <label className="text-sm block mb-1">Día</label>
             <select

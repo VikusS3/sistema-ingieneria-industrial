@@ -2,9 +2,19 @@ import api from "../lib/axiosConfig";
 import { Horario, HorarioResponse } from "../types";
 import { handleError } from "../utils/errorHandler";
 
-export const fetchHorarios = async (page: number): Promise<HorarioResponse> => {
+export const fetchHorarios = async (
+  page: number,
+  searchField?: string,
+  query?: string
+): Promise<HorarioResponse> => {
   try {
-    const response = await api.get(`/horarios?page=${page}`);
+    const params: { [key: string]: any } = { page };
+    if (searchField && query) {
+      params.field = searchField;
+      params.search = query;
+    }
+
+    const response = await api.get("/horarios", { params });
     return response.data;
   } catch (error) {
     handleError(error);

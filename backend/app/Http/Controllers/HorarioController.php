@@ -12,9 +12,21 @@ class HorarioController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $horarios = Horario::with(['aula', 'docente', 'semestre', 'curso'])->orderBy('hora_inicio', 'asc')->paginate(6);
+        $query = Horario::with(['aula', 'docente', 'semestre', 'curso'])->orderBy('hora_inicio', 'asc');
+
+        // Aplicar filtro de búsqueda
+        if ($request->has('search') && $request->has('field')) {
+            $field = $request->input('field');
+            $search = $request->input('search');
+
+            $query->where($field, 'like', '%' . $search . '%');
+        }
+
+        // Paginación después del filtrado
+        $horarios = $query->paginate(6);
+
         if ($horarios->isEmpty()) {
             return response()->json(['message' => 'No se encontraron horarios.'], 404);
         }

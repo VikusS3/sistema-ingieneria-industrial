@@ -11,14 +11,16 @@ export const useHorarios = (
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [searchField, setSearchField] = useState<string | undefined>();
+  const [query, setQuery] = useState<string | undefined>();
 
   useEffect(() => {
     loadHorarios();
-  }, [shouldRefresh, currentPage]);
+  }, [shouldRefresh, currentPage, searchField, query]);
 
   const loadHorarios = async () => {
     try {
-      const horariosData = await fetchHorarios(currentPage);
+      const horariosData = await fetchHorarios(currentPage, searchField, query);
       setHorarios(horariosData.data);
       setTotalPages(horariosData.last_page);
     } catch (error) {
@@ -54,6 +56,9 @@ export const useHorarios = (
     loading,
     handleDelete,
     handlePageChange,
+    setQuery,
+    setCurrentPage,
+    setSearchField,
     totalPages,
     currentPage,
   };
