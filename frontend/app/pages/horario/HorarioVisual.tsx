@@ -35,6 +35,7 @@ export default function HorarioVisual() {
             <th className="py-3 px-6 text-left font-semibold">Hora Inicio</th>
             <th className="py-3 px-6 text-left font-semibold">Hora Fin</th>
             <th className="py-3 px-6 text-left font-semibold">Curso</th>
+            <th className="py-3 px-6 text-left font-semibold">Seccion</th>
             <th className="py-3 px-6 text-left font-semibold">Docente</th>
             <th className="py-3 px-6 text-left font-semibold">Aula</th>
             <th className="py-3 px-6 text-left font-semibold">Modalidad</th>
@@ -49,9 +50,11 @@ export default function HorarioVisual() {
               <td className="py-3 px-6 text-left">{horario.hora_inicio}</td>
               <td className="py-3 px-6 text-left">{horario.hora_fin}</td>
               <td className="py-3 px-6 text-left">{horario.curso.nombre}</td>
+              <td className="py-3 px-6 text-left">{horario.curso.seccion}</td>
               <td className="py-3 px-6 text-left">
                 {horario.docente.nombre} {horario.docente.apellido}
               </td>
+
               <td className="py-3 px-6 text-left">{horario.aula.nombre} </td>
               <td className="py-3 px-6 text-left">
                 <span

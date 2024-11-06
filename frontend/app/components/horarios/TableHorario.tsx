@@ -40,6 +40,7 @@ export const TableHorario: React.FC<HorarioTableProps> = ({
               <td className="py-3 px-6 text-left">{horario.docente.nombre}</td>
               <td className="py-3 px-6 text-left">{horario.semestre.nombre}</td>
               <td className="py-3 px-6 text-left">{horario.estado}</td>
+
               <td className="py-3 px-6 text-left">{horario.modalidad}</td>
               <td className="py-3 px-6 text-center">
                 <div className="flex items-center justify-center space-x-3">

@@ -25,7 +25,7 @@
     [x] Que los selects sean buscadores
     [x] Proteger las rutas de mi API
     [x] Añadir un boton de actualizar las tablas para el usuario
-    [] Inactivar delegados pero que se muestren
+    [x] Inactivar delegados pero que se muestren
     [] Añadir un mensaje para decirle que no esta autenticado
     [] Permitir quee suba el archivo pdf del silabus
     [] Historico de datos de las tablas
