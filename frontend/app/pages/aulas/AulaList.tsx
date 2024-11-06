@@ -40,7 +40,7 @@ export default function AulaList({
           setQuery(searchQuery);
         }}
       />
-      <ul className="flex flex-row gap-10 justify-center items-center">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {filteredData.map((aula) => (
           <AulaCard
             key={aula.id_aula}
