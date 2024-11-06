@@ -69,7 +69,7 @@ export const useHorarioVisual = (autoPaginate: boolean) => {
         } else {
           setCurrentPage(1); // Volver a la primera página si llega al final
         }
-      }, 10000); // Cambia de página cada 5 segundos
+      }, 10000); // Cambia de página cada 10 segundos
 
       return () => clearInterval(timer); // Limpiar el intervalo al desmontar el componente
     }

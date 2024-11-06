@@ -95,7 +95,38 @@ class DocenteController extends Controller
             ]);
 
             if ($validator->fails()) {
-                return response()->json(['errors' => $validator->errors()], 400);
+                $errors = $validator->errors();
+                $messages = [];
+
+                if ($errors->has('nombre')) {
+                    $messages[] = 'El nombre es obligatorio y no debe exceder los 100 caracteres.';
+                }
+                if ($errors->has('apellido')) {
+                    $messages[] = 'El apellido es obligatorio y no debe exceder los 100 caracteres.';
+                }
+                if ($errors->has('email')) {
+                    $messages[] = 'El email es obligatorio, no debe exceder los 255 caracteres y debe ser único.';
+                }
+                if ($errors->has('biografia')) {
+                    $messages[] = 'La biografía es obligatoria.';
+                }
+                if ($errors->has('grado_academico')) {
+                    $messages[] = 'El grado académico es obligatorio y no debe exceder los 20 caracteres.';
+                }
+                if ($errors->has('dni')) {
+                    $messages[] = 'El DNI es obligatorio y no debe exceder los 11 caracteres.';
+                }
+                if ($errors->has('telefono')) {
+                    $messages[] = 'El teléfono es obligatorio y no debe exceder los 10 caracteres.';
+                }
+                if ($errors->has('cumpleanios')) {
+                    $messages[] = 'La fecha de cumpleaños es obligatoria y debe ser una fecha válida.';
+                }
+                if ($errors->has('estado')) {
+                    $messages[] = 'El estado es obligatorio y debe ser un valor booleano.';
+                }
+
+                return response()->json(['errors' => $messages], 400);
             }
 
             $docente->update($validator->validated());

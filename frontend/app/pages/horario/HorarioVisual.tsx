@@ -77,7 +77,7 @@ export default function HorarioVisual() {
               <td className="py-3 px-6 text-left">{horario.aula.nombre} </td>
               <td className="py-3 px-6 text-left">
                 <span
-                  className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                  className={`px-3 py-1 rounded-full text-sm font-semibold ${
                     horario.modalidad === "virtual"
                       ? "bg-blue-200 text-blue-800"
                       : "bg-green-200 text-green-800"

@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import api from "../lib/axiosConfig";
 import { Docente, DocenteResponse } from "../types";
 import { handleError } from "../utils/errorHandler";
@@ -42,6 +43,7 @@ export const fetchDocenteDetails = async (
     return response.data;
   } catch (error) {
     handleError(error);
+
     return {} as Docente;
   }
 };
@@ -98,8 +100,16 @@ export const updateDocente = async (
       email,
       estado,
     });
-  } catch (error) {
-    handleError(error);
+  } catch (error: any) {
+    if (error.response) {
+      const { status, data } = error.response;
+      const errorMessage =
+        data.message ||
+        (data.errors ? JSON.stringify(data.errors) : "Error desconocido");
+      toast.error(`Error ${status}: ${errorMessage}`);
+    } else {
+      toast.error("No se pudo conectar con el servidor");
+    }
   }
 };
 

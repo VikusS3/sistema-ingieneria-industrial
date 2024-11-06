@@ -6,6 +6,7 @@ import {
   updateDocente,
 } from "@/app/services/docenteService";
 import { toast } from "sonner";
+import { handleError } from "@/app/utils/errorHandler";
 
 export const useDocenteForm = (
   docenteId?: number,
