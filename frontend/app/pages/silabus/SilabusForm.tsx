@@ -1,6 +1,7 @@
 "use client";
 import { useSilabusForm } from "@/app/hooks/Silabus/useSilabusForm";
 import { Eye } from "lucide-react";
+import Select from "react-select";
 
 interface SilabusFormProps {
   silabusId?: number;
@@ -35,6 +36,16 @@ export default function SilabusForm({
     setPdf,
   } = useSilabusForm(silabusId, onSilabusChange, onSubmitSuccess);
 
+  const cursosOptions = cursos.map((curso) => ({
+    value: curso.id_curso,
+    label: curso.nombre,
+  }));
+
+  const docentesOptions = docentes.map((docente) => ({
+    value: docente.id_docente,
+    label: docente.nombre,
+  }));
+
   return (
     <div className="w-full ">
       <form onSubmit={handleSubmit} encType="multipart/form-data">
@@ -47,20 +58,20 @@ export default function SilabusForm({
             >
               Curso
             </label>
-            <select
-              id="id_curso"
-              name="id_curso"
-              value={id_curso}
-              onChange={(e) => setIdCurso(Number(e.target.value))}
-              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
-            >
-              <option value="">Seleccione un curso</option>
-              {cursos.map((curso) => (
-                <option key={curso.id_curso} value={curso.id_curso}>
-                  {curso.nombre}
-                </option>
-              ))}
-            </select>
+            <Select
+              options={cursosOptions}
+              value={
+                cursosOptions.find((curso) => curso.value === id_curso) || null
+              }
+              onChange={(selectedOption) =>
+                setIdCurso(selectedOption?.value ?? 0)
+              }
+              isClearable
+              placeholder="Buscar aula..."
+              className="basic-single"
+              classNamePrefix="select"
+              isLoading={loading}
+            />
           </div>
 
           {/* Campo de selección de Docente */}
@@ -71,20 +82,22 @@ export default function SilabusForm({
             >
               Docente
             </label>
-            <select
-              id="id_docente"
-              name="id_docente"
-              value={id_docente}
-              onChange={(e) => setIdDocente(Number(e.target.value))}
-              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
-            >
-              <option value="">Seleccione un docente</option>
-              {docentes.map((docente) => (
-                <option key={docente.id_docente} value={docente.id_docente}>
-                  {docente.nombre}
-                </option>
-              ))}
-            </select>
+            <Select
+              options={docentesOptions}
+              value={
+                docentesOptions.find(
+                  (docente) => docente.value === id_docente
+                ) || null
+              }
+              onChange={(selectedOption) =>
+                setIdDocente(selectedOption?.value ?? 0)
+              }
+              isClearable
+              placeholder="Buscar docente..."
+              className="basic-single"
+              classNamePrefix="select"
+              isLoading={loading}
+            />
           </div>
 
           {/* Campo de selección de Programa */}

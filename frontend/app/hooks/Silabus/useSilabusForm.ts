@@ -7,7 +7,7 @@ import {
   updateSilabusPdf,
 } from "@/app/services/silabusServices";
 import { toast } from "sonner";
-import { fetchCursos } from "@/app/services/cursosServices";
+import { fetchCursos, fetchCursosAll } from "@/app/services/cursosServices";
 import { Curso } from "@/app/types";
 import { fetchDocentesActivos } from "@/app/services/docenteService";
 import { Docente } from "@/app/types";
@@ -45,7 +45,7 @@ export const useSilabusForm = (
             fetchDocentesActivos(),
             fetchSemestres(),
             fetchProgramas(),
-            fetchCursos(),
+            fetchCursosAll(),
           ]);
         setDocentes(docentesData);
         setSemestres(semestresData);

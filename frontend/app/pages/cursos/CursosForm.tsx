@@ -143,7 +143,7 @@ export default function CursosForm({
               disabled={loading}
             >
               <option value="">Selecciona un delegado</option>
-              <option value="Sin Delegado">Sin Delegado</option>
+
               {delegados.map((delegado) => (
                 <option key={delegado.id_delegado} value={delegado.id_delegado}>
                   {delegado.nombre}
