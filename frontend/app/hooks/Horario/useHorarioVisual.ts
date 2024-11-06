@@ -4,7 +4,7 @@ import { Horario } from "@/app/types";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
-export const useHorarioVisual = () => {
+export const useHorarioVisual = (autoPaginate: boolean) => {
   const [horarios, setHorarios] = useState<Horario[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
@@ -31,7 +31,7 @@ export const useHorarioVisual = () => {
   const loadHorarios = async () => {
     const diaActual = getDay();
     try {
-      const horariosData = await fetchHorarioByDay(diaActual);
+      const horariosData = await fetchHorarioByDay(diaActual, currentPage);
       setHorarios(horariosData.data);
       setTotalPages(horariosData.last_page);
     } catch (error) {
@@ -53,28 +53,20 @@ export const useHorarioVisual = () => {
     loadHorarios();
   }, [currentPage]);
 
-  // // Función para manejar el streaming de datos
-  // useEffect(() => {
-  //   const eventSource = new EventSource(
-  //     `${api.defaults.baseURL}/horario-streaming/stream`
-  //   );
+  //funcion para cambiar de pagina automaticamente
+  useEffect(() => {
+    if (autoPaginate) {
+      const timer = setInterval(() => {
+        if (currentPage < totalPages) {
+          setCurrentPage((prevPage) => prevPage + 1);
+        } else {
+          setCurrentPage(1); // Volver a la primera página si llega al final
+        }
+      }, 5000); // Cambia de página cada 5 segundos
 
-  //   eventSource.onmessage = (event) => {
-  //     const updatedHorarios = JSON.parse(event.data);
-  //     setHorarios(updatedHorarios); // Actualiza el estado con los horarios recibidos
-  //   };
-
-  //   eventSource.onerror = (error) => {
-  //     console.error("Error en la conexión SSE:", error);
-  //     toast.error("Error en la conexión a la actualización de horarios");
-  //     eventSource.close(); // Cierra la conexión si hay un error
-  //   };
-
-  //   // Limpiar el efecto
-  //   return () => {
-  //     eventSource.close();
-  //   };
-  // }, []);
+      return () => clearInterval(timer); // Limpiar el intervalo al desmontar el componente
+    }
+  }, [autoPaginate, currentPage, totalPages]);
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);

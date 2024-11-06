@@ -114,10 +114,11 @@ export const updateHorario = async (
 };
 
 export const fetchHorarioByDay = async (
-  dia: string
+  dia: string,
+  page: number
 ): Promise<HorarioResponse> => {
   try {
-    const response = await api.get(`/horario/${dia}`);
+    const response = await api.get(`/horario/${dia}?page=${page}`);
     return response.data;
   } catch (error) {
     handleError(error);

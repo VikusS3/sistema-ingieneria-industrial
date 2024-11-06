@@ -1,11 +1,11 @@
 "use client";
 
 import HorarioSkeletonVisual from "@/app/components/horarios/HorarioSkeletonVisual";
-import { days } from "@/app/constants/days";
 import { useHorarioVisual } from "@/app/hooks/Horario/useHorarioVisual";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function HorarioVisual() {
+  const [autoPaginate, setAutoPaginate] = useState(false);
   const {
     horarios,
     loading,
@@ -14,24 +14,42 @@ export default function HorarioVisual() {
     handlePageChange,
     capitalizedDay,
     currentTime,
-  } = useHorarioVisual();
+  } = useHorarioVisual(autoPaginate);
+
+  const handleAutoPaginate = () => {
+    const newAutoPaginate = !autoPaginate;
+    setAutoPaginate(newAutoPaginate);
+  };
 
   if (loading) {
     return <HorarioSkeletonVisual />;
   }
   return (
     <div className="p-6 bg-gray-50 rounded-lg shadow-lg">
-      <h1 className="text-2xl font-bold text-gray-800 mb-6 text-center">
+      <h1 className="font-bold text-gray-800 mb-6 text-center text-5xl">
         Horario de Clases {""} {capitalizedDay}
       </h1>
-      <div className="text-right text-gray-600 mb-4 font-bold">
-        Hora Actual: <span className="text-base">{currentTime} </span>
+      <div className="flex justify-between items-center">
+        <div className="flex justify-start mb-4">
+          <label htmlFor="autoPaginate" className="mr-2">
+            Auto Paginación
+          </label>
+          <input
+            type="checkbox"
+            id="autoPaginate"
+            checked={autoPaginate}
+            onChange={handleAutoPaginate}
+          />
+        </div>
+        <div className="text-right text-gray-600 mb-4 font-semibold  text-3xl">
+          Hora Actual: <span className="font-bold">{currentTime} </span>
+        </div>
       </div>
 
       <div className="overflow-x-auto"></div>
       <table className="min-w-full bg-white rounded-lg shadow-md">
         <thead>
-          <tr className="bg-indigo-900 text-indigo-100 uppercase text-sm leading-normal">
+          <tr className="bg-indigo-900 text-indigo-100 uppercase text-lg leading-normal">
             <th className="py-3 px-6 text-left font-semibold">Hora Inicio</th>
             <th className="py-3 px-6 text-left font-semibold">Hora Fin</th>
             <th className="py-3 px-6 text-left font-semibold">Curso</th>
@@ -41,7 +59,7 @@ export default function HorarioVisual() {
             <th className="py-3 px-6 text-left font-semibold">Modalidad</th>
           </tr>
         </thead>
-        <tbody className="text-gray-700 text-sm">
+        <tbody className="text-gray-700 text-lg">
           {horarios.map((horario) => (
             <tr
               key={horario.id_horario}
