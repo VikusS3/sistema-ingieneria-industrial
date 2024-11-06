@@ -1,6 +1,7 @@
 "use client";
 import { useCursosForm } from "@/app/hooks/Cursos/useCursosForm";
 import { useEffect, useState } from "react";
+import Select from "react-select";
 
 interface CursosFormProps {
   cursoId?: number;
@@ -42,6 +43,11 @@ export default function CursosForm({
       setSecctionError(false);
     }
   }, [seccion]);
+
+  const delegadoOptions = delegados.map((delegado) => ({
+    value: delegado.id_delegado,
+    label: delegado.nombre,
+  }));
 
   return (
     <div>
@@ -131,25 +137,20 @@ export default function CursosForm({
           </div>
           <div className="flex flex-col gap-2">
             <label htmlFor="delegado">Delegado:</label>
-            <select
-              id="delegado"
-              value={id_delegado}
-              onChange={(e) => {
-                const newValue = Number(e.target.value);
-                setIdDelegado(newValue);
+            <Select
+              options={delegadoOptions}
+              value={delegadoOptions.find((d) => d.value === id_delegado)}
+              onChange={(selectedOption) => {
+                if (selectedOption) {
+                  setIdDelegado(selectedOption.value);
+                }
               }}
-              className="border border-gray-300 p-2 rounded"
-              required
-              disabled={loading}
-            >
-              <option value="">Selecciona un delegado</option>
-
-              {delegados.map((delegado) => (
-                <option key={delegado.id_delegado} value={delegado.id_delegado}>
-                  {delegado.nombre}
-                </option>
-              ))}
-            </select>
+              isDisabled={loading}
+              isClearable
+              placeholder="Seleccionar delegado"
+              className="basic-single"
+              classNamePrefix="select"
+            />
           </div>
         </div>
         <div className="flex gap-4 mt-4">

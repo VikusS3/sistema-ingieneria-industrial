@@ -32,10 +32,10 @@ class UsuarioController extends Controller
     {
         try {
             $validator = Validator::make($request->all(), [
-                'nombre' => 'required|max:50',
-                'apellido' => 'required|max:50',
+                'nombre' => 'required|max:100',
+                'apellido' => 'required|max:100',
                 'correo' => 'required|email|max:255|unique:usuarios',
-                'dni' => 'required|digits:8|unique:usuarios',
+                'dni' => 'required|digits:11|unique:usuarios',
                 'estado' => 'required|in:activo,inactivo',
                 'rol' => 'required|in:admin,usuario'
             ]);
@@ -82,7 +82,7 @@ class UsuarioController extends Controller
                 'nombre' => 'sometimes|required|max:50',
                 'apellido' => 'sometimes|required|max:50',
                 'correo' => 'sometimes|required|email|max:255|unique:usuarios,correo,' . $id . ',id_usuario',
-                'dni' => 'sometimes|required|digits:8|unique:usuarios,dni,' . $id . ',id_usuario',
+                'dni' => 'sometimes|required|digits:11|unique:usuarios,dni,' . $id . ',id_usuario',
                 'estado' => 'sometimes|required|in:activo,inactivo',
                 'rol' => 'sometimes|required|in:admin,usuario'
             ]);
@@ -137,7 +137,7 @@ class UsuarioController extends Controller
             // Verificar si el usuario está activo
             if ($usuario->estado !== 'activo') {
                 return response()->json(['error' => 'Usuario inactivo'], 403);
-            } 
+            }
 
             // Autenticar al usuario
             Auth::login($usuario);

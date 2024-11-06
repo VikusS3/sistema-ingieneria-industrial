@@ -8,7 +8,10 @@ import {
 import { toast } from "sonner";
 import { fetchProgramas } from "@/app/services/programasServices";
 import { Programa } from "@/app/types";
-import { fetchDelegados } from "@/app/services/delegadoServices";
+import {
+  fetchDelegados,
+  fetchDelegadosActivos,
+} from "@/app/services/delegadoServices";
 import { Delegado } from "@/app/types";
 
 export const useCursosForm = (
@@ -32,11 +35,10 @@ export const useCursosForm = (
       try {
         const [programasData, delegadosData] = await Promise.all([
           fetchProgramas(),
-          //cambiar a futuro
-          fetchDelegados(1),
+          fetchDelegadosActivos(),
         ]);
         setProgramas(programasData);
-        setDelegados(delegadosData.data);
+        setDelegados(delegadosData);
       } catch (error: any) {
         console.error(error);
         toast.error(error.message || "Error al cargar los datos");

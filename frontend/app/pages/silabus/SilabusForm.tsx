@@ -67,7 +67,7 @@ export default function SilabusForm({
                 setIdCurso(selectedOption?.value ?? 0)
               }
               isClearable
-              placeholder="Buscar aula..."
+              placeholder="Buscar curso..."
               className="basic-single"
               classNamePrefix="select"
               isLoading={loading}

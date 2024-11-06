@@ -93,3 +93,13 @@ export const updateDelegado = async (
     handleError(error);
   }
 };
+
+export const fetchDelegadosActivos = async (): Promise<Delegado[]> => {
+  try {
+    const response = await api.get("/delegado/activos-list");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};

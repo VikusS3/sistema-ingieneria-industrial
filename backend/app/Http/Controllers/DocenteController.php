@@ -85,7 +85,7 @@ class DocenteController extends Controller
             $validator = Validator::make($request->all(), [
                 'nombre' => 'sometimes|required|max:100',
                 'apellido' => 'sometimes|required|max:100',
-                'email' => 'sometimes|required|max:255',
+                'email' => 'sometimes|required|max:255|unique:docentes,email,' . $id . ',id_docente',
                 'biografia' => 'sometimes|required',
                 'grado_academico' => 'sometimes|required|max:20',
                 'dni' => 'sometimes|required|max:11',

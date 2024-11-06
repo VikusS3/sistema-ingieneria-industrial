@@ -127,20 +127,6 @@ export default function HorarioForm({
           </div>
           <div>
             <label className="text-sm block mb-1">Aula</label>
-            {/* <select
-              value={id_aula}
-              onChange={(e) => setIdAula(Number(e.target.value))}
-              disabled={loading}
-              required
-              className="input-primary w-full p-2 border border-gray-300 rounded"
-            >
-              <option value={0}>Seleccionar</option>
-              {aulas.map((aula) => (
-                <option key={aula.id_aula} value={aula.id_aula}>
-                  {aula.nombre}
-                </option>
-              ))}
-            </select> */}
             <Select
               options={aulaOptions}
               value={aulaOptions.find((option) => option.value === id_aula)}

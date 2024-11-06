@@ -42,6 +42,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('usuarios', UsuarioController::class);
     Route::apiResource('silabus', SilabusController::class);
     Route::apiResource('sustentaciones', SustentacionController::class);
+    Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);
+    Route::get('curso/all-cursos', [CursoController::class, 'showAll']);
+    Route::put('silabus/{id}/pdf', [SilabusController::class, 'updatePdf']);
+    Route::get('delegado/activos-list', [DelegadoController::class, 'showDelegadosActivos']);
 });
 
 Route::post('login', [UsuarioController::class, 'login']);
@@ -50,7 +54,4 @@ Route::post('login', [UsuarioController::class, 'login']);
 
 //Rutas de funciones personalizadas
 Route::get('horario/{dia?}', [HorarioController::class, 'showHorarioPublic']);
-Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);
-Route::put('silabus/{id}/pdf', [SilabusController::class, 'updatePdf']);
-Route::get('curso/all-cursos', [CursoController::class, 'showAll']);
 // Route::get('horario-streaming/stream', [HorarioController::class, 'streamHorarios']);

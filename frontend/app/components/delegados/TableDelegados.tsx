@@ -26,7 +26,11 @@ const DelegadoTable: React.FC<DelegadoTableProps> = ({
           {delegados.map((delegado) => (
             <tr
               key={delegado.id_delegado}
-              className="border-b border-gray-200 hover:bg-gray-100 transition duration-200"
+              className={`border-b border-gray-200 transition duration-200 ${
+                delegado.estado === "inactivo"
+                  ? "bg-red-200 "
+                  : "bg-gray-100 hover:bg-gray-200"
+              }`}
             >
               <td className="py-3 px-6 text-left">{delegado.nombre}</td>
               <td className="py-3 px-6 text-left">{delegado.dni}</td>
@@ -43,10 +47,14 @@ const DelegadoTable: React.FC<DelegadoTableProps> = ({
                     Editar
                   </button>
                   <button
-                    className="bg-red-500 text-white px-3 py-2 rounded-lg hover:bg-red-600 transition duration-200 flex items-center"
+                    className={`bg-red-500 text-white px-3 py-2 rounded-lg transition duration-200 flex items-center ${
+                      delegado.estado === "activo"
+                        ? "hover:bg-red-600"
+                        : "opacity-50 cursor-not-allowed"
+                    }`}
                     onClick={() => handleDelete(delegado.id_delegado)}
                   >
-                    <Trash2 className="w-4 h-4 mr-1" /> Eliminar
+                    <Trash2 className="w-4 h-4 mr-1" /> Inactivar
                   </button>
                 </div>
               </td>
