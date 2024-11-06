@@ -13,6 +13,7 @@ export default function HorarioVisual() {
     totalPages,
     handlePageChange,
     capitalizedDay,
+    date,
     currentTime,
   } = useHorarioVisual(autoPaginate);
 
@@ -26,8 +27,8 @@ export default function HorarioVisual() {
   }
   return (
     <div className="p-6 bg-gray-50 rounded-lg shadow-lg">
-      <h1 className="font-bold text-gray-800 mb-6 text-center text-5xl">
-        Horario de Clases {""} {capitalizedDay}
+      <h1 className="font-semibold text-gray-800 mb-6 text-center text-5xl">
+        Horario de Clases {""} {date}
       </h1>
       <div className="flex justify-between items-center">
         <div className="flex justify-start mb-4">
@@ -49,7 +50,7 @@ export default function HorarioVisual() {
       <div className="overflow-x-auto"></div>
       <table className="min-w-full bg-white rounded-lg shadow-md">
         <thead>
-          <tr className="bg-indigo-900 text-indigo-100 uppercase text-lg leading-normal">
+          <tr className="bg-indigo-900 text-indigo-100 uppercase text-xl leading-normal">
             <th className="py-3 px-6 text-left font-semibold">Hora Inicio</th>
             <th className="py-3 px-6 text-left font-semibold">Hora Fin</th>
             <th className="py-3 px-6 text-left font-semibold">Curso</th>
@@ -59,7 +60,7 @@ export default function HorarioVisual() {
             <th className="py-3 px-6 text-left font-semibold">Modalidad</th>
           </tr>
         </thead>
-        <tbody className="text-gray-700 text-lg">
+        <tbody className="text-gray-700 text-xl">
           {horarios.map((horario) => (
             <tr
               key={horario.id_horario}

@@ -16,6 +16,13 @@ export const useHorarioVisual = (autoPaginate: boolean) => {
   const day = days[new Date().getDay()];
   const capitalizedDay = day.charAt(0).toUpperCase() + day.slice(1);
 
+  //obtener el dia actual ejemplo 06/09/2021
+  const today = new Date();
+  const dd = String(today.getDate()).padStart(2, "0");
+  const mm = String(today.getMonth() + 1).padStart(2, "0");
+  const yyyy = today.getFullYear();
+  const date = dd + "/" + mm + "/" + yyyy;
+
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentTime(new Date().toLocaleTimeString());
@@ -62,7 +69,7 @@ export const useHorarioVisual = (autoPaginate: boolean) => {
         } else {
           setCurrentPage(1); // Volver a la primera página si llega al final
         }
-      }, 5000); // Cambia de página cada 5 segundos
+      }, 10000); // Cambia de página cada 5 segundos
 
       return () => clearInterval(timer); // Limpiar el intervalo al desmontar el componente
     }
@@ -80,5 +87,6 @@ export const useHorarioVisual = (autoPaginate: boolean) => {
     totalPages,
     currentTime,
     capitalizedDay,
+    date,
   };
 };
