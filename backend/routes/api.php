@@ -6,6 +6,7 @@ use App\Http\Controllers\DelegadoController;
 use App\Http\Controllers\DocenteController;
 use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\ProgramaController;
+use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\SemestreController;
 use App\Http\Controllers\SilabusController;
 use App\Http\Controllers\SustentacionController;
@@ -46,6 +47,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('curso/all-cursos', [CursoController::class, 'showAll']);
     Route::put('silabus/{id}/pdf', [SilabusController::class, 'updatePdf']);
     Route::get('delegado/activos-list', [DelegadoController::class, 'showDelegadosActivos']);
+
+    //Rutas para los reportes
+    Route::get('reporte/docentes-pdf', [ReporteController::class, 'obtenerReporteDocentesPdf']);
+    Route::get('reporte/docentes', [ReporteController::class, 'obtenerReporteDocentes']);
+    Route::get('reporte/docentes-activos', [ReporteController::class, 'obtenerDocentesActivos']);
+    Route::get('reporte/docentes-inactivos', [ReporteController::class, 'obtenerDocentesInactivos']);
 });
 
 Route::post('login', [UsuarioController::class, 'login']);

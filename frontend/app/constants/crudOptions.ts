@@ -9,6 +9,7 @@ import {
   Book,
   FileText,
   Speech,
+  ClipboardMinus,
 } from "lucide-react";
 
 export const crudOperations = [
@@ -21,6 +22,7 @@ export const crudOperations = [
   { icon: School, label: "Aulas", href: "/pages/aulas" },
   { icon: Book, label: "Cursos", href: "/pages/cursos" },
   { icon: FileText, label: "Silabus", href: "/pages/silabus" },
+  { icon: ClipboardMinus, label: "Reportes", href: "/pages/reportes" },
   { icon: Users, label: "Usuarios", href: "/pages/usuarios" },
 ];
 
