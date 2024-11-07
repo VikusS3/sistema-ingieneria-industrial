@@ -26,6 +26,7 @@ export const useDocenteForm = (
 
   useEffect(() => {
     if (docenteId) {
+      setLoading(true);
       const fetchDetails = async () => {
         try {
           if (docenteId) {
@@ -56,6 +57,8 @@ export const useDocenteForm = (
             error.message || "Error al cargar los detalles del docente"
           );
           handleError(error);
+        } finally {
+          setLoading(false);
         }
       };
       if (docenteId) fetchDetails();

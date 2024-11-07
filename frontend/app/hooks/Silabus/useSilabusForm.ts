@@ -7,7 +7,7 @@ import {
   updateSilabusPdf,
 } from "@/app/services/silabusServices";
 import { toast } from "sonner";
-import { fetchCursos, fetchCursosAll } from "@/app/services/cursosServices";
+import { fetchCursosAll } from "@/app/services/cursosServices";
 import { Curso } from "@/app/types";
 import { fetchDocentesActivos } from "@/app/services/docenteService";
 import { Docente } from "@/app/types";
@@ -62,6 +62,7 @@ export const useSilabusForm = (
 
   useEffect(() => {
     if (silabusId) {
+      setLoading(true);
       const fetchDetails = async () => {
         try {
           if (silabusId) {
@@ -83,6 +84,8 @@ export const useSilabusForm = (
         } catch (error) {
           console.error(error);
           toast.error("Error al cargar los datos del silabus");
+        } finally {
+          setLoading(false);
         }
       };
 

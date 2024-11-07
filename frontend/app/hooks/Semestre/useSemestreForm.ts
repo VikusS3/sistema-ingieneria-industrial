@@ -20,6 +20,7 @@ export const useSemestreForm = (
 
   useEffect(() => {
     if (semestreId) {
+      setLoading(true);
       const fetchDetails = async () => {
         try {
           if (semestreId) {
@@ -38,6 +39,8 @@ export const useSemestreForm = (
           toast.error(
             error.message || "Error al cargar los detalles del semestre"
           );
+        } finally {
+          setLoading(false);
         }
       };
       if (semestreId) fetchDetails();

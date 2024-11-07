@@ -25,6 +25,7 @@ export const useDelegadoForm = (
 
   useEffect(() => {
     if (delegadoId) {
+      setLoading(true);
       const fetchDetails = async () => {
         try {
           if (delegadoId) {
@@ -48,6 +49,8 @@ export const useDelegadoForm = (
           toast.error(
             error.message || "Error al cargar los detalles del delegado"
           );
+        } finally {
+          setLoading(false);
         }
       };
       if (delegadoId) fetchDetails();

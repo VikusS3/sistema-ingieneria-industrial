@@ -19,12 +19,24 @@ export const useAulaForm = (
 
   useEffect(() => {
     if (aulaId) {
+      setLoading(true);
       const fetchDetails = async () => {
         try {
           if (aulaId) {
             const aula = await fetchAulaDetails(aulaId);
             setNombre(aula.nombre);
             setCapacidad(aula.capacidad);
+            // toast.promise(
+            //   fetchAulaDetails(aulaId),
+            //   {
+            //     loading: "Cargando detalles del aula",
+            //     success: "Detalles del aula cargados correctamente",
+            //     error: "Error al cargar los detalles del aula",
+            //   },
+            //   {
+            //     success: "Detalles del aula cargados correctamente",
+            //   }
+            // );
           } else {
             setNombre("");
             setCapacidad(0);
@@ -32,6 +44,8 @@ export const useAulaForm = (
         } catch (error: any) {
           console.error(error);
           toast.error(error.message || "Error al cargar los detalles del aula");
+        } finally {
+          setLoading(false);
         }
       };
       //fetchDetails();

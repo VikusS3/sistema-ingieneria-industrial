@@ -145,7 +145,7 @@ export default function HorarioForm({
               onChange={(selectedOption) =>
                 setIdAula(selectedOption?.value ?? 0)
               }
-              isLoading={loading}
+              isDisabled={loading}
               isClearable
               placeholder="Buscar aula..."
               className="basic-single"
@@ -162,7 +162,7 @@ export default function HorarioForm({
               onChange={(selectedOption) =>
                 setIdCurso(selectedOption?.value ?? 0)
               }
-              isLoading={loading}
+              isDisabled={loading}
               isClearable
               placeholder="Buscar curso..."
               className="basic-single"
@@ -181,7 +181,7 @@ export default function HorarioForm({
               onChange={(selectedOption) =>
                 setIdDocente(selectedOption?.value ?? 0)
               }
-              isLoading={loading}
+              isDisabled={loading}
               isClearable
               placeholder="Buscar docente..."
               className="basic-single"
@@ -199,7 +199,7 @@ export default function HorarioForm({
               onChange={(selectedOption) =>
                 setIdSemestre(selectedOption?.value ?? 0)
               }
-              isLoading={loading}
+              isDisabled={loading}
               isClearable
               placeholder="Buscar semestre..."
               className="basic-single"

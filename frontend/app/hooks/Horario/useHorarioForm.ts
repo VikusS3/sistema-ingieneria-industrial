@@ -61,6 +61,7 @@ export const useHorarioForm = (
 
   useEffect(() => {
     if (horarioId) {
+      setLoading(true);
       const fetchDetails = async () => {
         try {
           if (horarioId) {
@@ -90,6 +91,8 @@ export const useHorarioForm = (
           toast.error(
             error.message || "Error al cargar los detalles del horario"
           );
+        } finally {
+          setLoading(false);
         }
       };
       if (horarioId) fetchDetails();

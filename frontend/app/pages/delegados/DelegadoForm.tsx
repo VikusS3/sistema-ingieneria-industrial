@@ -59,7 +59,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
           onChange={(e) => {
             const dniValue = e.target.value;
             // Validar que solo acepte números y que el máximo sean 8 dígitos
-            if (/^\d{0,8}$/.test(dniValue)) {
+            if (/^\d{0,11}$/.test(dniValue)) {
               setDni(dniValue);
             }
           }}
@@ -69,8 +69,8 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
           maxLength={11}
           placeholder="11 dígitos"
         />
-        {dni.length > 0 && dni.length < 11 && (
-          <p className="text-red-500">El DNI debe tener 11 dígitos</p>
+        {dni.length > 0 && dni.length !== 8 && dni.length !== 11 && (
+          <p className="text-red-500">El DNI debe tener 8 o 11 dígitos</p>
         )}
       </div>
 

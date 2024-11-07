@@ -44,6 +44,7 @@ export const useSustentacionesForm = (
 
   useEffect(() => {
     if (sustentacionId) {
+      setLoading(true);
       const fetchData = async () => {
         try {
           const sustentacion = await fetchSustentacionDetails(sustentacionId);
@@ -62,6 +63,8 @@ export const useSustentacionesForm = (
         } catch (error) {
           console.error(error);
           toast.error("Error al cargar los datos");
+        } finally {
+          setLoading(false);
         }
       };
       fetchData();

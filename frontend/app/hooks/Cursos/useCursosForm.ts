@@ -8,10 +8,7 @@ import {
 import { toast } from "sonner";
 import { fetchProgramas } from "@/app/services/programasServices";
 import { Programa } from "@/app/types";
-import {
-  fetchDelegados,
-  fetchDelegadosActivos,
-} from "@/app/services/delegadoServices";
+import { fetchDelegadosActivos } from "@/app/services/delegadoServices";
 import { Delegado } from "@/app/types";
 
 export const useCursosForm = (
@@ -50,6 +47,7 @@ export const useCursosForm = (
 
   useEffect(() => {
     if (cursoId) {
+      setLoading(true);
       const fetchDetails = async () => {
         try {
           if (cursoId) {
@@ -73,6 +71,8 @@ export const useCursosForm = (
           toast.error(
             error.message || "Error al cargar los detalles del curso"
           );
+        } finally {
+          setLoading(false);
         }
       };
       if (cursoId) fetchDetails();

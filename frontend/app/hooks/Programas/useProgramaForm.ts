@@ -19,6 +19,7 @@ export const useProgramaForm = (
 
   useEffect(() => {
     if (programaId) {
+      setLoading(true);
       const fetchDetails = async () => {
         try {
           if (programaId) {
@@ -36,6 +37,8 @@ export const useProgramaForm = (
           toast.error(
             error.message || "Error al cargar los detalles del programa"
           );
+        } finally {
+          setLoading(false);
         }
       };
       if (programaId) fetchDetails();

@@ -22,6 +22,7 @@ export const useUserForm = (
 
   useEffect(() => {
     if (usuarioId) {
+      setLoading(true);
       const fetchDetails = async () => {
         try {
           const usuario = await fetchUsuarioDetails(usuarioId);
@@ -36,6 +37,8 @@ export const useUserForm = (
           toast.error(
             error.message || "Error al cargar los detalles del usuario"
           );
+        } finally {
+          setLoading(false);
         }
       };
       fetchDetails();
