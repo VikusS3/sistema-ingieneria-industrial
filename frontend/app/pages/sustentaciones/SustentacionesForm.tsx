@@ -1,6 +1,11 @@
 "use client";
 import { useSustentacionesForm } from "@/app/hooks/Sustentaciones/useSustentacionesForm";
-import { useEffect, useState } from "react";
+import Select from "react-select";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { TimePicker } from "@mui/x-date-pickers/TimePicker";
+import dayjs from "dayjs";
 
 interface SustentacionesFormProps {
   sustentacionId?: number;
@@ -47,6 +52,26 @@ export default function SustentacionesForm({
     onSustentacionChange,
     onSubmitSuccess
   );
+
+  const juradoPresidenteOptions = docentes.map((docente) => ({
+    value: docente.id_docente,
+    label: docente.nombre,
+  }));
+
+  const juradoExaminador1Options = docentes.map((docente) => ({
+    value: docente.id_docente,
+    label: docente.nombre,
+  }));
+
+  const juradoExaminador2Options = docentes.map((docente) => ({
+    value: docente.id_docente,
+    label: docente.nombre,
+  }));
+
+  const asesorOptions = docentes.map((docente) => ({
+    value: docente.id_docente,
+    label: docente.nombre,
+  }));
 
   return (
     <div className="w-full">
@@ -108,63 +133,69 @@ export default function SustentacionesForm({
           </div>
           <div>
             <label className="text-sm block mb-1">Jurado Presidente</label>
-            <select
-              value={jurado_presidente}
-              onChange={(e) => setJuradoPresidente(Number(e.target.value))}
-              className="w-full border border-gray-300 rounded-md p-2"
-            >
-              <option value="">Seleccionar</option>
-              {docentes.map((docente) => (
-                <option key={docente.id_docente} value={docente.id_docente}>
-                  {docente.nombre}
-                </option>
-              ))}
-            </select>
+            <Select
+              options={juradoPresidenteOptions}
+              value={juradoPresidenteOptions.find(
+                (option) => option.value === jurado_presidente
+              )}
+              onChange={(selectedOption) =>
+                setJuradoPresidente(selectedOption?.value ?? 0)
+              }
+              isClearable
+              placeholder="Buscar docente..."
+              className="basic-single"
+              classNamePrefix="select"
+              isLoading={loading}
+            />
           </div>
           <div>
             <label className="text-sm block mb-1">Jurado Examinador 1</label>
-            <select
-              value={jurado_examinador_1}
-              onChange={(e) => setJuradoExaminador1(Number(e.target.value))}
-              className="w-full border border-gray-300 rounded-md p-2"
-            >
-              <option value="">Seleccionar</option>
-              {docentes.map((jurado) => (
-                <option key={jurado.id_docente} value={jurado.id_docente}>
-                  {jurado.nombre}
-                </option>
-              ))}
-            </select>
+            <Select
+              options={juradoExaminador1Options}
+              value={juradoExaminador1Options.find(
+                (option) => option.value === jurado_examinador_1
+              )}
+              onChange={(selectedOption) =>
+                setJuradoExaminador1(selectedOption?.value ?? 0)
+              }
+              isClearable
+              placeholder="Buscar docente..."
+              className="basic-single"
+              classNamePrefix="select"
+              isLoading={loading}
+            />
           </div>
           <div>
             <label className="text-sm block mb-1">Jurado Examinador 2</label>
-            <select
-              value={jurado_examinador_2}
-              onChange={(e) => setJuradoExaminador2(Number(e.target.value))}
-              className="w-full border border-gray-300 rounded-md p-2"
-            >
-              <option value="">Seleccionar</option>
-              {docentes.map((jurado) => (
-                <option key={jurado.id_docente} value={jurado.id_docente}>
-                  {jurado.nombre}
-                </option>
-              ))}
-            </select>
+            <Select
+              options={juradoExaminador2Options}
+              value={juradoExaminador2Options.find(
+                (option) => option.value === jurado_examinador_2
+              )}
+              onChange={(selectedOption) =>
+                setJuradoExaminador2(selectedOption?.value ?? 0)
+              }
+              isClearable
+              placeholder="Buscar docente..."
+              className="basic-single"
+              classNamePrefix="select"
+              isLoading={loading}
+            />
           </div>
           <div>
             <label className="text-sm block mb-1">Asesor</label>
-            <select
-              value={asesor}
-              onChange={(e) => setAsesor(Number(e.target.value))}
-              className="w-full border border-gray-300 rounded-md p-2"
-            >
-              <option value="">Seleccionar</option>
-              {docentes.map((asesor) => (
-                <option key={asesor.id_docente} value={asesor.id_docente}>
-                  {asesor.nombre}
-                </option>
-              ))}
-            </select>
+            <Select
+              options={asesorOptions}
+              value={asesorOptions.find((option) => option.value === asesor)}
+              onChange={(selectedOption) =>
+                setAsesor(selectedOption?.value ?? 0)
+              }
+              isClearable
+              placeholder="Buscar docente..."
+              className="basic-single"
+              classNamePrefix="select"
+              isLoading={loading}
+            />
           </div>
           <div>
             <label className="text-sm block mb-1">Día</label>
@@ -175,16 +206,19 @@ export default function SustentacionesForm({
               className="w-full border border-gray-300 rounded-md p-2"
             />
           </div>
-          <div>
-            <label className="text-sm block mb-1">Hora</label>
-            <input
-              type="time"
-              step={1}
-              value={hora}
-              onChange={(e) => setHora(e.target.value)}
-              className="w-full border border-gray-300 rounded-md p-2"
-            />
-          </div>
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <DemoContainer components={["TimePicker"]}>
+              <TimePicker
+                label="Hora"
+                value={hora ? dayjs(hora, "HH:mm:ss") : null}
+                onChange={(newValue) =>
+                  setHora(newValue ? newValue.format("HH:mm:ss") : "")
+                }
+                disabled={loading}
+              />
+            </DemoContainer>
+          </LocalizationProvider>
+
           <div>
             <label className="text-sm block mb-1">Lugar</label>
             <input

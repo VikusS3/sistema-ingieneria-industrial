@@ -85,18 +85,6 @@ export default function HorarioForm({
     <div className="w-full">
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* <div>
-            <label className="text-sm block mb-1">Hora Inicio</label>
-            <input
-              type="time"
-              step={1} // Allows only hour and minute selection
-              value={hora_inicio ? dayjs(hora_inicio, "HH:mm:ss") : null}
-              disabled={loading}
-              onChange={(e) => setHoraInicio(e.target.value)}
-              required
-              className="input-primary w-full p-2 border border-gray-300 rounded"
-            />
-          </div> */}
           <LocalizationProvider dateAdapter={AdapterDayjs}>
             <DemoContainer components={["TimePicker"]}>
               <TimePicker

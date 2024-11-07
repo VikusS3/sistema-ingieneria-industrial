@@ -98,20 +98,6 @@ export const updateSustentacion = async (
   estado: string
 ): Promise<void> => {
   try {
-    console.log({
-      nombre_sustentador,
-      grado_sustentar,
-      mencion,
-      nombre_tesis,
-      jurado_presidente,
-      jurado_examinador_1,
-      jurado_examinador_2,
-      asesor,
-      dia,
-      hora,
-      lugar,
-      estado,
-    });
     await api.put(`/sustentaciones/${sustentacionId}`, {
       nombre_sustentador,
       grado_sustentar,
@@ -126,7 +112,7 @@ export const updateSustentacion = async (
       lugar,
       estado,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     handleError(error);
   }
 };

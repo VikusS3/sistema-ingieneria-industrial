@@ -26,6 +26,7 @@
     [x] Proteger las rutas de mi API
     [x] Añadir un boton de actualizar las tablas para el usuario
     [x] Inactivar delegados pero que se muestren
+    [] Optimizar cada input de los cruds
     [] Manejo de errores personalziados
     [] Añadir un mensaje para decirle que no esta autenticado
     [] Permitir quee suba el archivo pdf del silabus
