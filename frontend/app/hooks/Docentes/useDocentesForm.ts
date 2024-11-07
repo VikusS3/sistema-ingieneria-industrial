@@ -55,6 +55,7 @@ export const useDocenteForm = (
           toast.error(
             error.message || "Error al cargar los detalles del docente"
           );
+          handleError(error);
         }
       };
       if (docenteId) fetchDetails();

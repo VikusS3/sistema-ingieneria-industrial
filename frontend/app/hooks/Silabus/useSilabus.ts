@@ -2,21 +2,18 @@ import { useEffect, useState } from "react";
 import { fetchSilabus, deleteSilabus } from "@/app/services/silabusServices";
 import { Silabus } from "@/app/types";
 import { toast } from "sonner";
+import { useCallback } from "react";
 
 export const useSilabus = (
-  shouldRefresh: boolean,
-  onSilabusChange: (id?: number) => void
+  shouldRefresh: boolean
+  // onSilabusChange: (id?: number) => void
 ) => {
   const [silabus, setSilabus] = useState<Silabus[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
-  useEffect(() => {
-    loadSilabus();
-  }, [shouldRefresh, currentPage]);
-
-  const loadSilabus = async () => {
+  const loadSilabus = useCallback(async () => {
     try {
       const silabusData = await fetchSilabus(currentPage);
       setSilabus(silabusData.data);
@@ -27,7 +24,11 @@ export const useSilabus = (
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentPage]);
+
+  useEffect(() => {
+    loadSilabus();
+  }, [shouldRefresh, loadSilabus]);
 
   const handleDelete = async (id: number) => {
     if (confirm("¿Estás seguro de eliminar este silabus?")) {
@@ -36,8 +37,8 @@ export const useSilabus = (
         setSilabus((prev) =>
           prev.filter((silabus) => silabus.id_silabus !== id)
         );
-        toast.success("Silabus eliminado correctamente");
-        onSilabusChange();
+        toast.warning("Silabus eliminado correctamente");
+        loadSilabus();
       } catch (error) {
         console.error(error);
       }

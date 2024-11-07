@@ -1,22 +1,18 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { fetchDocentes, deleteDocente } from "@/app/services/docenteService";
 import { Docente } from "@/app/types";
 import { toast } from "sonner";
 
 export const useDocentes = (
-  shouldRefresh: boolean,
-  onDocenteChange: (id?: number) => void
+  shouldRefresh: boolean
+  // onDocenteChange: (id?: number) => void
 ) => {
   const [docentes, setDocentes] = useState<Docente[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
-  useEffect(() => {
-    loadDocentes();
-  }, [shouldRefresh, currentPage]);
-
-  const loadDocentes = async () => {
+  const loadDocentes = useCallback(async () => {
     try {
       const docentesData = await fetchDocentes(currentPage);
       setDocentes(docentesData.data);
@@ -27,7 +23,11 @@ export const useDocentes = (
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentPage]);
+
+  useEffect(() => {
+    loadDocentes();
+  }, [shouldRefresh, loadDocentes]);
 
   const handleDelete = async (id: number) => {
     if (confirm("¿Estás seguro de eliminar este docente?")) {
@@ -36,8 +36,8 @@ export const useDocentes = (
         setDocentes((prev) =>
           prev.filter((docente) => docente.id_docente !== id)
         );
-        toast.success("Docente eliminado correctamente");
-        onDocenteChange();
+        toast.warning("Docente inactivado correctamente");
+        loadDocentes();
       } catch (error) {
         console.error(error);
       }

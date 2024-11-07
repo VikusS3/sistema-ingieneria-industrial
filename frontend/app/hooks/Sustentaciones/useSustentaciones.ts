@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import {
   fetchSustentaciones,
   deleteSustentacion,
@@ -8,19 +8,15 @@ import { Sustentaciones } from "@/app/types";
 import { toast } from "sonner";
 
 export const useSustentaciones = (
-  shouldRefresh: boolean,
-  onSustentacionChange: (id?: number) => void
+  shouldRefresh: boolean
+  // onSustentacionChange: (id?: number) => void
 ) => {
   const [sustentaciones, setSustentaciones] = useState<Sustentaciones[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
-  useEffect(() => {
-    loadSustentaciones();
-  }, [shouldRefresh, currentPage]);
-
-  const loadSustentaciones = async () => {
+  const loadSustentaciones = useCallback(async () => {
     try {
       const sustentacionesData = await fetchSustentaciones(currentPage);
       setSustentaciones(sustentacionesData.data);
@@ -31,7 +27,11 @@ export const useSustentaciones = (
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentPage]);
+
+  useEffect(() => {
+    loadSustentaciones();
+  }, [shouldRefresh, loadSustentaciones]);
 
   const handleDelete = async (id: number) => {
     if (confirm("¿Estás seguro de eliminar esta sustentación?")) {
@@ -40,8 +40,8 @@ export const useSustentaciones = (
         setSustentaciones((prev) =>
           prev.filter((sustentaciones) => sustentaciones.id_sustentacion !== id)
         );
-        toast.success("Sustentación eliminada correctamente");
-        onSustentacionChange();
+        toast.warning("Sustentación eliminada correctamente");
+        loadSustentaciones();
       } catch (error) {
         console.error(error);
       }

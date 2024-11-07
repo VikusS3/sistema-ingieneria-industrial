@@ -16,10 +16,7 @@ export default function ProgramaList({
   onProgramaChange,
   isModalOpen,
 }: ProgramaListProps) {
-  const { handleDelete, loading, programas } = useProgramas(
-    shouldRefresh,
-    onProgramaChange
-  );
+  const { handleDelete, loading, programas } = useProgramas(shouldRefresh);
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     programas,

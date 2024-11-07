@@ -8,7 +8,7 @@ import {
 import { toast } from "sonner";
 import { fetchAulas } from "@/app/services/aulaServices";
 import { Aula } from "@/app/types";
-import { fetchCursos, fetchCursosAll } from "@/app/services/cursosServices";
+import { fetchCursosAll } from "@/app/services/cursosServices";
 import { Curso } from "@/app/types";
 import { fetchDocentesActivos } from "@/app/services/docenteService";
 import { Docente } from "@/app/types";

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   fetchDelegados,
   deleteDelegado,
@@ -7,19 +7,15 @@ import { Delegado } from "@/app/types";
 import { toast } from "sonner";
 
 export const useDelegados = (
-  shouldRefresh: boolean,
-  onDelegadoChange: (id?: number) => void
+  shouldRefresh: boolean
+  // onDelegadoChange: (id?: number) => void
 ) => {
   const [delegados, setDelegados] = useState<Delegado[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
 
-  useEffect(() => {
-    loadDelegados();
-  }, [shouldRefresh, currentPage]);
-
-  const loadDelegados = async () => {
+  const loadDelegados = useCallback(async () => {
     try {
       const delegadosData = await fetchDelegados(currentPage);
       setDelegados(delegadosData.data);
@@ -30,7 +26,11 @@ export const useDelegados = (
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentPage]);
+
+  useEffect(() => {
+    loadDelegados();
+  }, [shouldRefresh, currentPage, loadDelegados]);
 
   const handleDelete = async (id: number) => {
     if (confirm("¿Estás seguro de eliminar este delegado?")) {
@@ -39,8 +39,8 @@ export const useDelegados = (
         setDelegados((prev) =>
           prev.filter((delegado) => delegado.id_delegado !== id)
         );
-        toast.success("Delegado eliminado correctamente");
-        onDelegadoChange();
+        toast.warning("Delegado eliminado correctamente");
+        loadDelegados();
       } catch (error) {
         console.error(error);
       }

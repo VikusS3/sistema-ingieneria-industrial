@@ -29,6 +29,7 @@
     [] Optimizar cada input de los cruds
     [] Manejo de errores personalziados
     [] Que el loading desactive los inputs hasta que cargue la info
+    [x] Que al eliminar no se habra el modal
     [] Permitir quee suba el archivo pdf del silabus
     [] Historico de datos de las tablas
     [] Añadir Reportes

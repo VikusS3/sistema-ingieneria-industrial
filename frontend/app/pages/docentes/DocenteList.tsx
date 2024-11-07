@@ -25,7 +25,7 @@ export default function DocenteList({
     currentPage,
     handlePageChange,
     totalPages,
-  } = useDocentes(shouldRefresh, onDocenteChange);
+  } = useDocentes(shouldRefresh);
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     docentes,

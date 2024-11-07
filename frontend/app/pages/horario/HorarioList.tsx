@@ -25,7 +25,7 @@ export default function HorarioList({
     handlePageChange,
     totalPages,
     currentPage,
-  } = useHorarios(shouldRefresh, onHorarioChange);
+  } = useHorarios(shouldRefresh);
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     horarios,

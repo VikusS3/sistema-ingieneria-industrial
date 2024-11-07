@@ -8,8 +8,8 @@ import {
 import { toast } from "sonner";
 
 export const useProgramas = (
-  shouldRefresh: boolean,
-  onAulaChange: (id?: number) => void
+  shouldRefresh: boolean
+  // onAulaChange: (id?: number) => void
 ) => {
   const [programas, setProgramas] = useState<Programa[]>([]);
   const [loading, setLoading] = useState(true);
@@ -37,8 +37,8 @@ export const useProgramas = (
         setProgramas((prev) =>
           prev.filter((programa) => programa.id_programa !== id)
         );
-        toast.success("Programa eliminada correctamente");
-        onAulaChange();
+        toast.warning("Programa eliminada correctamente");
+        loadProgramas();
       } catch (error) {
         console.error(error);
       }

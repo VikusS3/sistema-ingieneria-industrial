@@ -7,8 +7,8 @@ import { Semestre } from "@/app/types";
 import { toast } from "sonner";
 
 export const useSemestre = (
-  shouldRefresh: boolean,
-  onSemestreChange: (id?: number) => void
+  shouldRefresh: boolean
+  // onSemestreChange: (id?: number) => void
 ) => {
   const [semestres, setSemestres] = useState<Semestre[]>([]);
   const [loading, setLoading] = useState(true);
@@ -36,8 +36,8 @@ export const useSemestre = (
         setSemestres((prev) =>
           prev.filter((semestre) => semestre.id_semestre !== id)
         );
-        toast.success("Semestre eliminado correctamente");
-        onSemestreChange();
+        toast.warning("Semestre eliminado correctamente");
+        loadSemestres();
       } catch (error) {
         console.error(error);
       }
