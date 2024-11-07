@@ -84,6 +84,7 @@ export default function SustentacionesForm({
               value={nombre_sustentador}
               onChange={(e) => setNombreSustentador(e.target.value)}
               className="w-full border border-gray-300 rounded-md p-2"
+              required
             />
           </div>
           <div>
@@ -93,6 +94,7 @@ export default function SustentacionesForm({
               value={grado_sustentar}
               onChange={(e) => setGradoSustentar(e.target.value)}
               className="w-full border border-gray-300 rounded-md p-2"
+              required
             >
               <option value="">Seleccionar</option>
               <option value="Doctorado">Doctorado</option>
@@ -105,6 +107,7 @@ export default function SustentacionesForm({
               value={mencion}
               onChange={(e) => setMencion(e.target.value)}
               className="w-full border border-gray-300 rounded-md p-2"
+              required
             >
               <option value="">Seleccionar</option>
               <option value="Ingieneria Industrial">
@@ -129,6 +132,7 @@ export default function SustentacionesForm({
               value={nombre_tesis}
               onChange={(e) => setNombreTesis(e.target.value)}
               className="w-full border border-gray-300 rounded-md p-2"
+              required
             />
           </div>
           <div>
@@ -146,6 +150,7 @@ export default function SustentacionesForm({
               className="basic-single"
               classNamePrefix="select"
               isLoading={loading}
+              required
             />
           </div>
           <div>
@@ -163,6 +168,7 @@ export default function SustentacionesForm({
               className="basic-single"
               classNamePrefix="select"
               isLoading={loading}
+              required
             />
           </div>
           <div>
@@ -179,6 +185,7 @@ export default function SustentacionesForm({
               placeholder="Buscar docente..."
               className="basic-single"
               classNamePrefix="select"
+              required
               isLoading={loading}
             />
           </div>
@@ -195,6 +202,7 @@ export default function SustentacionesForm({
               className="basic-single"
               classNamePrefix="select"
               isLoading={loading}
+              required
             />
           </div>
           <div>
@@ -204,6 +212,7 @@ export default function SustentacionesForm({
               value={dia}
               onChange={(e) => setDia(e.target.value)}
               className="w-full border border-gray-300 rounded-md p-2"
+              required
             />
           </div>
           <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -226,6 +235,7 @@ export default function SustentacionesForm({
               value={lugar}
               onChange={(e) => setLugar(e.target.value)}
               className="w-full border border-gray-300 rounded-md p-2"
+              required
             />
           </div>
           <div>
@@ -234,6 +244,7 @@ export default function SustentacionesForm({
               value={estado}
               onChange={(e) => setEstado(e.target.value)}
               className="w-full border border-gray-300 rounded-md p-2"
+              required
             >
               <option value="">Seleccionar</option>
               <option value="Pendiente">Pendiente</option>
