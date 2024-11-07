@@ -26,7 +26,7 @@
     [x] Proteger las rutas de mi API
     [x] Añadir un boton de actualizar las tablas para el usuario
     [x] Inactivar delegados pero que se muestren
-    [] Optimizar cada input de los cruds
+    [x] Optimizar cada input de los cruds
     [] Manejo de errores personalziados
     [] Que el loading desactive los inputs hasta que cargue la info
     [x] Que al eliminar no se habra el modal
