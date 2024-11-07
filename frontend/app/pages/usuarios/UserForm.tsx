@@ -81,7 +81,7 @@ export default function UserForm({
             }
           }}
           required
-          max={8}
+          max={11}
           className="w-full p-2 border border-gray-400 rounded"
         />
         {dni.length > 0 && dni.length < 8 && (
@@ -96,6 +96,7 @@ export default function UserForm({
           onChange={(e) => setRol(e.target.value)}
           disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
+          required
         >
           <option value="">Seleccione un rol</option>
           <option value="admin">Admin</option>

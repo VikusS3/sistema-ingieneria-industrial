@@ -28,16 +28,17 @@
     [x] Inactivar delegados pero que se muestren
     [] Optimizar cada input de los cruds
     [] Manejo de errores personalziados
-    [] Añadir un mensaje para decirle que no esta autenticado
+    [] Que el loading desactive los inputs hasta que cargue la info
     [] Permitir quee suba el archivo pdf del silabus
     [] Historico de datos de las tablas
     [] Añadir Reportes
     [] Añadir Graficos de estadisticas
     [x] Añadir un paginador
+    [] Añadir un mensaje para decirle que no esta autenticado
     [] Mejorar la UI
         : Agregando mejores diseños de tablas
         : Agregando un diseño mas atractivo
-        : Agregando componentes para las fechas y horas
+        [x] Agregando componentes para las fechas y horas
 
 ### Sin mucha prioridad:
 

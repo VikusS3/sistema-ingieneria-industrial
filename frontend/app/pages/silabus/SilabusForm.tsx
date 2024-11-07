@@ -70,6 +70,7 @@ export default function SilabusForm({
               placeholder="Buscar curso..."
               className="basic-single"
               classNamePrefix="select"
+              required
               isLoading={loading}
             />
           </div>
@@ -96,6 +97,7 @@ export default function SilabusForm({
               placeholder="Buscar docente..."
               className="basic-single"
               classNamePrefix="select"
+              required
               isLoading={loading}
             />
           </div>
@@ -114,6 +116,7 @@ export default function SilabusForm({
               value={id_programa}
               onChange={(e) => setIdPrograma(Number(e.target.value))}
               className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+              required
             >
               <option value="">Seleccione un programa</option>
               {programas.map((programa) => (
@@ -138,6 +141,7 @@ export default function SilabusForm({
               value={id_semestre}
               onChange={(e) => setIdSemestre(Number(e.target.value))}
               className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+              required
             >
               <option value="">Seleccione un semestre</option>
               {semestres.map((semestre) => (
@@ -194,6 +198,7 @@ export default function SilabusForm({
               value={entregado}
               onChange={(e) => setEntregado(Number(e.target.value))}
               className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+              required
             >
               <option value="">Seleccione una opción</option>
               <option value="0">No</option>

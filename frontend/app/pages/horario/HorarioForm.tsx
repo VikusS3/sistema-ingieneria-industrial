@@ -150,6 +150,7 @@ export default function HorarioForm({
               placeholder="Buscar aula..."
               className="basic-single"
               classNamePrefix="select"
+              required
             />
           </div>
           <div>
@@ -166,6 +167,7 @@ export default function HorarioForm({
               placeholder="Buscar curso..."
               className="basic-single"
               classNamePrefix="select"
+              required
             />
           </div>
           <div>
@@ -184,6 +186,7 @@ export default function HorarioForm({
               placeholder="Buscar docente..."
               className="basic-single"
               classNamePrefix="select"
+              required
             />
           </div>
           <div>
@@ -201,6 +204,7 @@ export default function HorarioForm({
               placeholder="Buscar semestre..."
               className="basic-single"
               classNamePrefix="select"
+              required
             />
           </div>
           <div>
