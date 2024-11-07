@@ -150,6 +150,7 @@ export default function CursosForm({
               placeholder="Seleccionar delegado"
               className="basic-single"
               classNamePrefix="select"
+              required
             />
           </div>
         </div>
