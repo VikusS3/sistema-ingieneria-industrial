@@ -84,12 +84,7 @@
 
 <body>
     <!-- Encabezado con logotipo y título -->
-    <div class="header">
-        <img src="logo.png" alt="Logo de la universidad">
-        <div class="title">
-            Universidad Nacional Mayor de San Marcos
-        </div>
-    </div>
+    @include('reportes.encabezado', ['titulo' => 'Reporte de Docentes'])
 
     <h2>Reporte de Docentes</h2>
 

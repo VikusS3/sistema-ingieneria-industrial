@@ -27,12 +27,11 @@
     [x] Añadir un boton de actualizar las tablas para el usuario
     [x] Inactivar delegados pero que se muestren
     [x] Optimizar cada input de los cruds
-    [] Manejo de errores personalziados
-    [] Que el loading desactive los inputs hasta que cargue la info
     [x] Que al eliminar no se habra el modal
-    [] Permitir quee suba el archivo pdf del silabus
+    [x] Añadir Reportes
+    [x] Que el loading desactive los inputs hasta que cargue la info
+    [] Manejo de errores personalziados
     [] Historico de datos de las tablas
-    [] Añadir Reportes
     [] Añadir Graficos de estadisticas
     [x] Añadir un paginador
     [] Añadir un mensaje para decirle que no esta autenticado

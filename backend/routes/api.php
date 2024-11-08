@@ -48,11 +48,17 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('silabus/{id}/pdf', [SilabusController::class, 'updatePdf']);
     Route::get('delegado/activos-list', [DelegadoController::class, 'showDelegadosActivos']);
 
-    //Rutas para los reportes
+    //Rutas para los reportes de docentes
     Route::get('reporte/docentes-pdf', [ReporteController::class, 'obtenerReporteDocentesPdf']);
     Route::get('reporte/docentes', [ReporteController::class, 'obtenerReporteDocentes']);
     Route::get('reporte/docentes-activos', [ReporteController::class, 'obtenerDocentesActivos']);
     Route::get('reporte/docentes-inactivos', [ReporteController::class, 'obtenerDocentesInactivos']);
+
+    //Rutas para los reportes de sustentaciones
+    Route::get('reporte/sustentaciones-pdf', [ReporteController::class, 'obtenerReporteSustentacionesPdf']);
+    Route::get('reporte/sustentaciones', [ReporteController::class, 'obtenerReporteSustentaciones']);
+    Route::get('reporte/sustentaciones-pendientes', [ReporteController::class, 'obtenerSustentacionesPendientes']);
+    Route::get('reporte/sustentaciones-finalizadas', [ReporteController::class, 'obtenerSustentacionesFinalizadas']);
 });
 
 Route::post('login', [UsuarioController::class, 'login']);
