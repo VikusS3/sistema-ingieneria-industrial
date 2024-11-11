@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Docente;
+use App\Models\Silabus;
 use App\Models\Sustentaciones;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf as PDF;
@@ -87,7 +88,7 @@ class ReporteController extends Controller
         ];
 
         $pdf = PDF::loadView('reportes.sustentaciones', $data);
-        $pdf->setPaper('A5', 'landscape');  // Puede usar 'portrait' si prefieres vertical
+        // $pdf->setPaper('A4', 'landscape');  // Puede usar 'portrait' si prefieres vertical
         $pdf->set_option('isHtml5ParserEnabled', true);
         $pdf->set_option('isPhpEnabled', true);
 
@@ -115,4 +116,41 @@ class ReporteController extends Controller
     }
 
     /*Fin de los reportes que involucran a las sustentaciones */
+
+    /* ==================================================================================================== */
+
+    /*Reportes para los silabos */
+    public function obtenerReporteSilabus()
+    {
+        $reporte = Silabus::with('docente', 'programa', 'curso', 'semestre')->get();
+        if ($reporte->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron silabos'], 404);
+        }
+        return response()->json($reporte);
+    }
+
+    public function obtenerReporteSilabusEntregadosPdf()
+    {
+        $silabus = Silabus::where('entregado', 1)->get();
+        //recorrer los silabus para obtener los datos de las relaciones
+        foreach ($silabus as $silabu) {
+            $silabu->docente = $silabu->docente()->first();
+            $silabu->programa = $silabu->programa()->first();
+            $silabu->curso = $silabu->curso()->first();
+            $silabu->semestre = $silabu->semestre()->first();
+        }
+
+        $data = [
+            'title' => 'Reporte de silabus entregados',
+            'date'  => now()->format('d-m-Y'),
+            'silabus' => $silabus
+        ];
+
+        $pdf = PDF::loadView('reportes.silabus', $data);
+        // $pdf->setPaper('A4', 'landscape');  // Puede usar 'portrait' si prefieres vertical
+        $pdf->set_option('isHtml5ParserEnabled', true);
+        $pdf->set_option('isPhpEnabled', true);
+        $pdf->set_option('isRemoteEnabled', true);
+        return $pdf->download('reporte-silabus-entregados.pdf');
+    }
 }

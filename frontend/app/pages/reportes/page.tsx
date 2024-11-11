@@ -21,7 +21,7 @@ export default function Page() {
                   icon={operation.icon}
                   label={operation.label}
                   href={operation.href}
-                  className="bg-white text-black p-4 rounded-lg shadow-lg hover:bg-gray-200 transition duration-300"
+                  className="bg-white text-black p-4 rounded-lg shadow-lg transition duration-300 hover:shadow-xl"
                 />
               ))}
             </div>

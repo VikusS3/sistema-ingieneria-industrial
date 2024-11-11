@@ -114,8 +114,10 @@
 
     <!-- Pie de página -->
     <div class="footer">
-        <p>Universidad Nacional Mayor de San Marcos</p>
+        <p>Universidad Nacional Mayor de San Marcos - Facultad de Ingeniería</p>
+        <p>Unidad de Postgrado</p>
         <p>Fecha: {{ \Carbon\Carbon::now()->format('d/m/Y') }}</p>
+        <p>Reporte generado automáticamente por el sistema</p>
     </div>
 </body>
 

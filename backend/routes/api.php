@@ -59,6 +59,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('reporte/sustentaciones', [ReporteController::class, 'obtenerReporteSustentaciones']);
     Route::get('reporte/sustentaciones-pendientes', [ReporteController::class, 'obtenerSustentacionesPendientes']);
     Route::get('reporte/sustentaciones-finalizadas', [ReporteController::class, 'obtenerSustentacionesFinalizadas']);
+
+    //Rutas para los reportes de silabus
+    Route::get('reporte/silabus-pdf', [ReporteController::class, 'obtenerReporteSilabusEntregadosPdf']);
+    Route::get('reporte/silabus', [ReporteController::class, 'obtenerReporteSilabus']);
 });
 
 Route::post('login', [UsuarioController::class, 'login']);

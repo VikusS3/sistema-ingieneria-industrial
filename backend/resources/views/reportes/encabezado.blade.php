@@ -17,16 +17,16 @@
     .header-content {
         display: inline-block;
         text-align: center;
-        vertical-align: middle;
+
 
     }
 
     .left {
-        margin-right: 60px;
+        margin-right: 75px;
     }
 
     .right {
-        margin-left: 60px;
+        margin-left: 75px;
     }
 
     .logo {
@@ -37,7 +37,7 @@
 
     .logoFacultad {
         display: inline-block;
-        width: 120px;
+        width: 100px;
         height: 100px;
     }
 
@@ -68,6 +68,6 @@
     </div>
 
     <div class="right">
-        <img src="{{ public_path('images/logoFacultadPostGrado.webp') }}" alt="Logo Facultad" class="logoFacultad">
+        <img src="{{ public_path('images/logoFacultad.jpg') }}" alt="Logo Facultad" class="logoFacultad">
     </div>
 </div>

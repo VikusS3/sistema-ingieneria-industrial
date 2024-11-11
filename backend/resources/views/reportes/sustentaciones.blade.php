@@ -73,7 +73,7 @@
     @include('reportes.encabezado')
 
     <div class="main-content">
-        <p>Fecha de Generación: {{ $date }}</p>
+
 
         <div class="table-container">
             <table>
@@ -95,8 +95,8 @@
                             <td>{{ $sustentacion->grado_sustentar }}</td>
                             <td>{{ $sustentacion->mencion }}</td>
                             <td>{{ $sustentacion->nombre_tesis }}</td>
-                            <td>{{ $sustentacion->dia }}</td>
-                            <td>{{ $sustentacion->hora }}</td>
+                            <td>{{ \Carbon\Carbon::parse($sustentacion->dia)->format('d/m/Y') }}</td>
+                            <td>{{ \Carbon\Carbon::parse($sustentacion->hora)->format('H:i') }}</td>
                             <td>{{ $sustentacion->lugar }}</td>
                         </tr>
                     @endforeach
@@ -108,6 +108,8 @@
 
     <div class="footer">
         <p>Universidad Nacional Mayor de San Marcos - Facultad de Ingeniería</p>
+        <p>Unidad de Postgrado</p>
+        <p>Fecha: {{ \Carbon\Carbon::now()->format('d/m/Y') }}</p>
         <p>Reporte generado automáticamente por el sistema</p>
     </div>
 </body>

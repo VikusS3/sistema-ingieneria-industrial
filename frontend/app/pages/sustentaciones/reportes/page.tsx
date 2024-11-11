@@ -25,7 +25,7 @@ export default function DownloadButton() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-r bg-gray-100/55 p-8 text-black">
+    <div className="min-h-screen bg-gradient-to-r bg-gray-100/75 p-8 text-black">
       <div className="max-w-6xl mx-auto p-6 bg-gray-50 rounded-lg shadow-lg">
         <BackToDashboardReportes />
 
