@@ -31,7 +31,7 @@
     [x] Añadir Reportes
     [x] Que el loading desactive los inputs hasta que cargue la info
     [x] Añadir un mensaje para decirle que no esta autenticado
-    [] Manejo de errores personalziados
+    [x] Manejo de errores personalziados
     [] Historico de datos de las tablas
     [] Añadir Graficos de estadisticas
     [x] Añadir un paginador
