@@ -9,6 +9,7 @@ import { version as pdfjsVersion } from "pdfjs-dist";
 import { BackToDashboardReportes } from "@/app/components/BackToDashboardReporte";
 import ReporteButtonView from "@/app/components/reportes/ReporteButtonView";
 import ReporteButtonDownload from "@/app/components/reportes/ReporteButtonDownload";
+import { reporteButtons } from "@/app/constants/reporteOptions";
 
 export default function DownloadButton() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
@@ -35,77 +36,24 @@ export default function DownloadButton() {
         </h2>
 
         <div className="flex justify-center gap-4 mb-6 flex-wrap">
-          <ReporteButtonView
-            title="Ver Reporte de Cursos MII"
-            onClick={() => handlePreview("reporte-cursos/MII")}
-          />
+          {reporteButtons.map((button) => (
+            <>
+              <ReporteButtonView
+                title={`Ver Reporte de Cursos ${button.title}`}
+                onClick={() => handlePreview(`reporte-cursos/${button.code}`)}
+              />
 
-          <ReporteButtonDownload
-            title="Descargar Reporte de Cursos MII"
-            onClick={() =>
-              handleDownload("reporte-cursos/MII", "reporte-cursos-MII.pdf")
-            }
-          />
-
-          <ReporteButtonView
-            title="Ver Reporte de Cursos MDE"
-            onClick={() => handlePreview("reporte-cursos/MDE")}
-          />
-
-          <ReporteButtonDownload
-            title="Descargar Reporte de Cursos MDE"
-            onClick={() =>
-              handleDownload("reporte-cursos/MDE", "reporte-cursos-MDE.pdf")
-            }
-          />
-
-          <ReporteButtonView
-            title="Ver Reporte de Cursos MDS"
-            onClick={() => handlePreview("reporte-cursos/MDS")}
-          />
-
-          <ReporteButtonDownload
-            title="Descargar Reporte de Cursos MDS"
-            onClick={() =>
-              handleDownload("reporte-cursos/MDS", "reporte-cursos-MDS.pdf")
-            }
-          />
-
-          <ReporteButtonView
-            title="Ver Reporte de Cursos MPRL"
-            onClick={() => handlePreview("reporte-cursos/MPRL")}
-          />
-
-          <ReporteButtonDownload
-            title="Descargar Reporte de Cursos MPRL"
-            onClick={() =>
-              handleDownload("reporte-cursos/MPRL", "reporte-cursos-MPRL.pdf")
-            }
-          />
-
-          <ReporteButtonView
-            title="Ver Reporte de Cursos DII"
-            onClick={() => handlePreview("reporte-cursos/DII")}
-          />
-
-          <ReporteButtonDownload
-            title="Descargar Reporte de Cursos DII"
-            onClick={() =>
-              handleDownload("reporte-cursos/DII", "reporte-cursos-DII.pdf")
-            }
-          />
-
-          <ReporteButtonView
-            title="Ver Reporte de Cursos DGE"
-            onClick={() => handlePreview("reporte-cursos/DGE")}
-          />
-
-          <ReporteButtonDownload
-            title="Descargar Reporte de Cursos DGE"
-            onClick={() =>
-              handleDownload("reporte-cursos/DGE", "reporte-cursos-DGE.pdf")
-            }
-          />
+              <ReporteButtonDownload
+                title={`Descargar Reporte de Cursos ${button.title}`}
+                onClick={() =>
+                  handleDownload(
+                    `reporte-cursos/${button.code}`,
+                    `reporte-cursos-${button.code}.pdf`
+                  )
+                }
+              />
+            </>
+          ))}
         </div>
 
         {pdfUrl && (

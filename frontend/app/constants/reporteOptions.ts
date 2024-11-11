@@ -27,3 +27,12 @@ export const reporteOptions = [
   { icon: FileText, label: "Silabus", href: "/pages/silabus/reportes" },
   { icon: Users, label: "Usuarios", href: "/pages/usuarios/reportes" },
 ];
+
+export const reporteButtons = [
+  { code: "MII", title: "MII" },
+  { code: "MDE", title: "MDE" },
+  { code: "MSCM", title: "MSCM" },
+  { code: "MPRL", title: "MPRL" },
+  { code: "DII", title: "DII" },
+  { code: "DGE", title: "DGE" },
+];
