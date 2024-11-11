@@ -35,12 +35,35 @@ class DelegadoController extends Controller
                 'dni' => 'required|max:11',
                 'telefono' => 'required|max:10',
                 'semestre' => 'required|max:10',
-                'email' => 'required|max:100',
+                'email' => 'required|max:100|unique:delegados,email',
                 'estado' => 'required|string|in:activo,inactivo',
             ]);
 
+            //errores personalizados
             if ($validator->fails()) {
-                return response()->json(['errors' => $validator->errors()], 400);
+                $errors = $validator->errors();
+                $messages = [];
+
+                if ($errors->has('nombre')) {
+                    $messages[] = 'El nombre es obligatorio y no debe exceder los 100 caracteres.';
+                }
+                if ($errors->has('dni')) {
+                    $messages[] = 'El DNI es obligatorio y no debe exceder los 11 caracteres.';
+                }
+                if ($errors->has('telefono')) {
+                    $messages[] = 'El teléfono es obligatorio y no debe exceder los 10 caracteres.';
+                }
+                if ($errors->has('semestre')) {
+                    $messages[] = 'El semestre es obligatorio y no debe exceder los 10 caracteres.';
+                }
+                if ($errors->has('email')) {
+                    $messages[] = 'El email es obligatorio, no debe exceder los 100 caracteres y debe ser único.';
+                }
+                if ($errors->has('estado')) {
+                    $messages[] = 'El estado es obligatorio y debe ser activo o inactivo.';
+                }
+
+                return response()->json(['errors' => $messages], 400);
             }
 
             $delegado = Delegado::create($validator->validated());
@@ -83,12 +106,35 @@ class DelegadoController extends Controller
                 'dni' => 'sometimes|required|max:11',
                 'telefono' => 'sometimes|required|max:10',
                 'semestre' => 'sometimes|required|max:10',
-                'email' => 'sometimes|required|max:100',
+                'email' => 'sometimes|required|max:100|unique:delegados,email,' . $id . ',id_delegado',
                 'estado' => 'sometimes|required|string|in:activo,inactivo',
             ]);
 
+            //errores personalizados
             if ($validator->fails()) {
-                return response()->json(['errors' => $validator->errors()], 400);
+                $errors = $validator->errors();
+                $messages = [];
+
+                if ($errors->has('nombre')) {
+                    $messages[] = 'El nombre es obligatorio y no debe exceder los 100 caracteres.';
+                }
+                if ($errors->has('dni')) {
+                    $messages[] = 'El DNI es obligatorio y no debe exceder los 11 caracteres.';
+                }
+                if ($errors->has('telefono')) {
+                    $messages[] = 'El teléfono es obligatorio y no debe exceder los 10 caracteres.';
+                }
+                if ($errors->has('semestre')) {
+                    $messages[] = 'El semestre es obligatorio y no debe exceder los 10 caracteres.';
+                }
+                if ($errors->has('email')) {
+                    $messages[] = 'El email es obligatorio, no debe exceder los 100 caracteres y debe ser único.';
+                }
+                if ($errors->has('estado')) {
+                    $messages[] = 'El estado es obligatorio y debe ser activo o inactivo.';
+                }
+
+                return response()->json(['errors' => $messages], 400);
             }
 
             $delegado->update($validator->validated());

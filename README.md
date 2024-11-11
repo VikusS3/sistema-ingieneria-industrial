@@ -30,11 +30,11 @@
     [x] Que al eliminar no se habra el modal
     [x] Añadir Reportes
     [x] Que el loading desactive los inputs hasta que cargue la info
+    [x] Añadir un mensaje para decirle que no esta autenticado
     [] Manejo de errores personalziados
     [] Historico de datos de las tablas
     [] Añadir Graficos de estadisticas
     [x] Añadir un paginador
-    [] Añadir un mensaje para decirle que no esta autenticado
     [] Mejorar la UI
         : Agregando mejores diseños de tablas
         : Agregando un diseño mas atractivo

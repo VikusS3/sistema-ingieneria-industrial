@@ -1,4 +1,3 @@
-import { toast } from "sonner";
 import api from "../lib/axiosConfig";
 import { Docente, DocenteResponse } from "../types";
 import { handleError } from "../utils/errorHandler";
@@ -71,8 +70,17 @@ export const createDocente = async (
       email,
       estado,
     });
-  } catch (error) {
+  } catch (error: any) {
     handleError(error);
+    if (error.response) {
+      const { status, data } = error.response;
+      const errorMessage =
+        data.message ||
+        (data.errors ? JSON.stringify(data.errors) : "Error desconocido");
+      throw new Error(`Error ${errorMessage} codigo: ${status}`);
+    } else {
+      throw new Error("No se pudo conectar con el servidor");
+    }
   }
 };
 
@@ -101,14 +109,17 @@ export const updateDocente = async (
       estado,
     });
   } catch (error: any) {
+    handleError(error); // Maneja y muestra el error.
+
+    // Lanza una excepción para que `handleSubmit` lo capture y sepa que hubo un error.
     if (error.response) {
       const { status, data } = error.response;
       const errorMessage =
         data.message ||
         (data.errors ? JSON.stringify(data.errors) : "Error desconocido");
-      toast.error(`Error ${status}: ${errorMessage}`);
+      throw new Error(`Error ${errorMessage} codigo: ${status}`);
     } else {
-      toast.error("No se pudo conectar con el servidor");
+      throw new Error("No se pudo conectar con el servidor");
     }
   }
 };

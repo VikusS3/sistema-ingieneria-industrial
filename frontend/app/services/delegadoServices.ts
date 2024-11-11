@@ -66,8 +66,17 @@ export const createDelegado = async (
       email,
       estado,
     });
-  } catch (error) {
+  } catch (error: any) {
     handleError(error);
+    if (error.response) {
+      const { status, data } = error.response;
+      const errorMessage =
+        data.message ||
+        (data.errors ? JSON.stringify(data.errors) : "Error desconocido");
+      throw new Error(`Error ${errorMessage} codigo: ${status}`);
+    } else {
+      throw new Error("No se pudo conectar con el servidor");
+    }
   }
 };
 
@@ -89,8 +98,17 @@ export const updateDelegado = async (
       email,
       estado,
     });
-  } catch (error) {
+  } catch (error: any) {
     handleError(error);
+    if (error.response) {
+      const { status, data } = error.response;
+      const errorMessage =
+        data.message ||
+        (data.errors ? JSON.stringify(data.errors) : "Error desconocido");
+      throw new Error(`Error ${errorMessage} codigo: ${status}`);
+    } else {
+      throw new Error("No se pudo conectar con el servidor");
+    }
   }
 };
 

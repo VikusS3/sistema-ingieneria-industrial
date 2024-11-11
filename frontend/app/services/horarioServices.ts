@@ -79,8 +79,11 @@ export const createHorario = async (
       estado,
       modalidad,
     });
-  } catch (error) {
+  } catch (error: any) {
     handleError(error);
+    if (error.response.data.errors) {
+      throw new Error(error.response.data.errors[0].message);
+    }
   }
 };
 
@@ -108,8 +111,17 @@ export const updateHorario = async (
       estado,
       modalidad,
     });
-  } catch (error) {
+  } catch (error: any) {
     handleError(error);
+    if (error.response) {
+      const { status, data } = error.response;
+      const errorMessage =
+        data.message ||
+        (data.errors ? JSON.stringify(data.errors) : "Error desconocido");
+      throw new Error(`Error ${errorMessage} codigo: ${status}`);
+    } else {
+      throw new Error("No se pudo conectar con el servidor");
+    }
   }
 };
 

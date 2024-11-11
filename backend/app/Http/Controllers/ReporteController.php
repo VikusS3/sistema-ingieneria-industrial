@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Curso;
+use App\Models\Delegado;
 use App\Models\Docente;
+use App\Models\Programa;
 use App\Models\Silabus;
 use App\Models\Sustentaciones;
 use Illuminate\Http\Request;
@@ -152,5 +155,179 @@ class ReporteController extends Controller
         $pdf->set_option('isPhpEnabled', true);
         $pdf->set_option('isRemoteEnabled', true);
         return $pdf->download('reporte-silabus-entregados.pdf');
+    }
+
+    /*Fin de los reportes que involucran a los silabus */
+
+    /* ==================================================================================================== */
+
+    /*Reportes para los delegados */
+    public function obtenerReporteDelegados()
+    {
+        $reporte = Delegado::all();
+        if ($reporte->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron delegados'], 404);
+        }
+        return response()->json($reporte);
+    }
+
+    public function obtenerReporteDelegadosActivosPdf()
+    {
+        $delegados = Delegado::where('estado', 'activo')->get();
+        $data = [
+            'title' => 'Reporte de delegados activos',
+            'date'  => now()->format('d-m-Y'),
+            'delegados' => $delegados
+        ];
+
+        $pdf = PDF::loadView('reportes.delegados', $data);
+        // $pdf->setPaper('A4', 'landscape');  // Puede usar 'portrait' si prefieres vertical
+        $pdf->set_option('isHtml5ParserEnabled', true);
+        $pdf->set_option('isPhpEnabled', true);
+        $pdf->set_option('isRemoteEnabled', true);
+        return $pdf->download('reporte-delegados-activos.pdf');
+    }
+
+    /*Fin de los reportes que involucran a los delegados */
+
+    /* ==================================================================================================== */
+
+    /*Reportes para los cursos */
+    public function obtenerReporteCursos()
+    {
+        $reporte = Curso::with('programa', 'delegado')->get();
+        if ($reporte->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron cursos'], 404);
+        }
+        return response()->json($reporte);
+    }
+
+    // public function obtenerReporteCursosMiiPdf()
+    // {
+    //     // Obtén el programa según el código
+    //     $programa = Programa::where('codigo', 'MII')->first();
+
+
+    //     // Obtén los cursos relacionados con el programa
+    //     $reporte = Curso::with('programa', 'delegado')
+    //         ->where('id_programa', $programa->id_programa)
+    //         ->get();
+
+    //     // recorrer los cursos para obtener los datos de las relaciones
+    //     foreach ($reporte as $curso) {
+    //         $curso->programa = $curso->programa()->first();
+    //         $curso->delegado = $curso->delegado()->first();
+    //     }
+
+    //     $data = [
+    //         'title' => 'Reporte de cursos MII',
+    //         'date'  => now()->format('d-m-Y'),
+    //         'cursos' => $reporte
+    //     ];
+
+    //     $pdf = PDF::loadView('reportes.cursos-mii', $data);
+    //     // $pdf->setPaper('A4', 'landscape');  // Puede usar 'portrait' si prefieres vertical
+    //     $pdf->set_option('isHtml5ParserEnabled', true);
+    //     $pdf->set_option('isPhpEnabled', true);
+    //     $pdf->set_option('isRemoteEnabled', true);
+
+
+    //     return $pdf->download('reporte-cursos-mii.pdf');
+    // }
+
+    // public function obtenerReporteCursosMdePdf()
+    // {
+    //     // Obtén el programa según el código
+    //     $programa = Programa::where('codigo', 'MDE')->first();
+
+    //     // Obtén los cursos relacionados con el programa
+    //     $reporte = Curso::with('programa', 'delegado')
+    //         ->where('id_programa', $programa->id_programa)
+    //         ->get();
+
+    //     // recorrer los cursos para obtener los datos de las relaciones
+    //     foreach ($reporte as $curso) {
+    //         $curso->programa = $curso->programa()->first();
+    //         $curso->delegado = $curso->delegado()->first();
+    //     }
+
+    //     $data = [
+    //         'title' => 'Reporte de cursos MDE',
+    //         'date'  => now()->format('d-m-Y'),
+    //         'cursos' => $reporte
+    //     ];
+
+    //     $pdf = PDF::loadView('reportes.cursos-mde', $data);
+    //     // $pdf->setPaper('A4', 'landscape');  // Puede usar 'portrait' si prefieres vertical
+    //     $pdf->set_option('isHtml5ParserEnabled', true);
+    //     $pdf->set_option('isPhpEnabled', true);
+    //     $pdf->set_option('isRemoteEnabled', true);
+
+
+    //     return $pdf->download('reporte-cursos-mde.pdf');
+    // }
+
+    // public function obtenerReporteCursosMscmPdf()
+    // {
+    //     // Obtén el programa según el código
+    //     $programa = Programa::where('codigo', 'MSCM')->first();
+
+    //     // Obtén los cursos relacionados con el programa
+    //     $reporte = Curso::with('programa', 'delegado')
+    //         ->where('id_programa', $programa->id_programa)
+    //         ->get();
+
+    //     // recorrer los cursos para obtener los datos de las relaciones
+    //     foreach ($reporte as $curso) {
+    //         $curso->programa = $curso->programa()->first();
+    //         $curso->delegado = $curso->delegado()->first();
+    //     }
+
+    //     $data = [
+    //         'title' => 'Reporte de cursos MSCM',
+    //         'date'  => now()->format('d-m-Y'),
+    //         'cursos' => $reporte
+    //     ];
+
+    //     $pdf = PDF::loadView('reportes.cursos-mde', $data);
+    //     // $pdf->setPaper('A4', 'landscape');  // Puede usar 'portrait' si prefieres vertical
+    //     $pdf->set_option('isHtml5ParserEnabled', true);
+    //     $pdf->set_option('isPhpEnabled', true);
+    //     $pdf->set_option('isRemoteEnabled', true);
+
+    //     return $pdf->download('reporte-cursos-mscm.pdf');
+    // }
+    public function obtenerReporteCursosPdf($codigoPrograma)
+    {
+        // Obtén el programa según el código
+        $programa = Programa::where('codigo', $codigoPrograma)->first();
+
+        // Verificar si el programa existe
+        if (!$programa) {
+            return response()->json(['message' => 'Programa no encontrado'], 404);
+        }
+
+        // Obtén los cursos relacionados con el programa
+        $reporte = Curso::with('programa', 'delegado')
+            ->where('id_programa', $programa->id_programa)
+            ->get();
+
+        // Datos para la plantilla
+        $data = [
+            'title' => "Reporte de cursos {$programa->nombre}",
+            'date'  => now()->format('d-m-Y'),
+            'cursos' => $reporte,
+            'nombrePrograma' => $programa->nombre,
+        ];
+
+        // Generación del PDF usando la vista genérica
+        $pdf = PDF::loadView('reportes.cursos', $data);
+        // Configuración opcional del PDF
+        $pdf->set_option('isHtml5ParserEnabled', true);
+        $pdf->set_option('isPhpEnabled', true);
+        $pdf->set_option('isRemoteEnabled', true);
+
+        // Descargar el archivo PDF con un nombre dinámico basado en el programa
+        return $pdf->download("reporte-cursos-{$codigoPrograma}.pdf");
     }
 }

@@ -96,7 +96,7 @@
                 <th>Apellido</th>
                 <th>Correo</th>
                 <th>Teléfono</th>
-                <th>Estado</th>
+
             </tr>
         </thead>
         <tbody>
@@ -106,7 +106,7 @@
                     <td>{{ $docente->apellido }}</td>
                     <td>{{ $docente->email }}</td>
                     <td>{{ $docente->telefono }}</td>
-                    <td>{{ $docente->estado == 0 ? 'Activo' : 'Inactivo' }}</td>
+
                 </tr>
             @endforeach
         </tbody>
