@@ -98,6 +98,16 @@ export interface Sustentaciones {
   estado: string;
 }
 
+export interface GradoSustentacionesStats {
+  grado_sustentar: string;
+  total: number;
+}
+
+export interface SustentacionesAnioStats {
+  anio: number;
+  total: number;
+}
+
 export interface CursoResponse {
   current_page: number;
   data: Curso[];
@@ -388,4 +398,14 @@ interface SustentacionesTableUserProps {
   handlePageChange: (page: number) => void;
   totalPages: number;
   currentPage: number;
+}
+
+export interface ChartData {
+  labels: string[];
+  datasets: {
+    label: string;
+    data: number[];
+    backgroundColor: string[];
+    hoverBackgroundColor: string[];
+  }[];
 }

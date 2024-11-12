@@ -128,4 +128,22 @@ class SustentacionController extends Controller
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }
+
+
+    /* Funciones para obtener estadisticas */
+    public function getGradoSustentacion()
+    {
+        $data = Sustentaciones::select('grado_sustentar', Sustentaciones::raw('count(*) as total'))
+            ->groupBy('grado_sustentar')
+            ->get();
+        return response()->json($data, 200);
+    }
+
+    public function getSustentacionesAnio()
+    {
+        $data = Sustentaciones::select(Sustentaciones::raw('YEAR(dia) as anio'), Sustentaciones::raw('count(*) as total'))
+            ->groupBy(Sustentaciones::raw('YEAR(dia)'))
+            ->get();
+        return response()->json($data, 200);
+    }
 }

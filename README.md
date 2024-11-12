@@ -32,6 +32,15 @@
     [x] Que el loading desactive los inputs hasta que cargue la info
     [x] Añadir un mensaje para decirle que no esta autenticado
     [x] Manejo de errores personalziados
+    [x] Añadir un calendario para ver las sustentaciones
+    [x] Estadisticas de sustentaciones por grado
+    [x] Estadisticas de sustentacione spor año
+    [] Estadisiticas de delegados y docentes
+    [] Estadisiticas de curso por programa
+    [] Estadisiticas el total de silabus entregados, y por semestre
+    [] Añadir Skeletons a los graficos
+    [] Añadir la pagina de estadisticas y calendario para el usuario
+    [] Añadir que sea publico general
     [] Historico de datos de las tablas
     [] Añadir Graficos de estadisticas
     [x] Añadir un paginador

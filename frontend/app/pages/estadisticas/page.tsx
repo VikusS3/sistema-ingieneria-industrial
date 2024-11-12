@@ -1,7 +1,105 @@
+"use client";
+
+import { BackToDashboard } from "@/app/components/BackToDashboard";
+import GradoSustentacionesChart from "./sustentaciones/GradoSustentacionesChart";
+import { BentoBox } from "@/app/components/BentoBox";
+import {
+  LayoutGrid,
+  TrendingUp,
+  BarChart3,
+  PieChart,
+  Activity,
+  RadarIcon,
+  LineChart,
+  AreaChart,
+  BarChart2,
+} from "lucide-react";
+import SustentacionesAnioChart from "./sustentaciones/SustentacionesAnioChart";
+
 export default function Page() {
   return (
-    <div>
-      <h1>Estadisticas</h1>
+    <div className="min-h-screen bg-gray-100 p-6">
+      <header className="mb-8 flex justify-between w-full">
+        <div>
+          <div className="flex items-center gap-3">
+            <LayoutGrid className="w-8 h-8 text-indigo-600" />
+            <h1 className="text-3xl font-bold text-gray-800">
+              Dashboard de Estadísticas
+            </h1>
+          </div>
+          <p className="text-gray-600 mt-2">
+            Tus métricas y estadísticas más importantes en un solo lugar
+          </p>
+        </div>
+
+        <BackToDashboard />
+      </header>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+        <BentoBox title="Sustentacion por Grado" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <PieChart className="w-4 h-4 text-pink-500" />
+            <span className="text-sm text-gray-600">Demografia</span>
+          </div>
+          <GradoSustentacionesChart />
+        </BentoBox>
+        <BentoBox title="Sustentacione por Año" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <BarChart3 className="w-4 h-4 text-green-500" />
+            <span className="text-sm text-gray-600">Tendencia Año</span>
+          </div>
+          <SustentacionesAnioChart />
+        </BentoBox>
+
+        <BentoBox title="Delegados Semestres" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <TrendingUp className="w-4 h-4 text-blue-500" />
+            <span className="text-sm text-gray-600">Por Semestre</span>
+          </div>
+        </BentoBox>
+
+        <BentoBox title="Market Share" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <PieChart className="w-4 h-4 text-purple-500" />
+            <span className="text-sm text-gray-600">By segment</span>
+          </div>
+        </BentoBox>
+
+        <BentoBox title="Performance Metrics" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <Activity className="w-4 h-4 text-red-500" />
+            <span className="text-sm text-gray-600">Key indicators</span>
+          </div>
+        </BentoBox>
+
+        <BentoBox title="Skill Assessment" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <RadarIcon className="w-4 h-4 text-yellow-500" />
+            <span className="text-sm text-gray-600">Team capabilities</span>
+          </div>
+        </BentoBox>
+
+        <BentoBox title="Conversion Rate" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <LineChart className="w-4 h-4 text-emerald-500" />
+            <span className="text-sm text-gray-600">Daily tracking</span>
+          </div>
+        </BentoBox>
+
+        <BentoBox title="User Engagement" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <AreaChart className="w-4 h-4 text-cyan-500" />
+            <span className="text-sm text-gray-600">Interaction patterns</span>
+          </div>
+        </BentoBox>
+
+        <BentoBox title="Resource Allocation" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <BarChart2 className="w-4 h-4 text-indigo-500" />
+            <span className="text-sm text-gray-600">Department wise</span>
+          </div>
+        </BentoBox>
+      </div>
     </div>
   );
 }

@@ -1,5 +1,10 @@
 import api from "../lib/axiosConfig";
-import { Sustentaciones, SustentacionesResponse } from "../types";
+import {
+  GradoSustentacionesStats,
+  Sustentaciones,
+  SustentacionesAnioStats,
+  SustentacionesResponse,
+} from "../types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchSustentaciones = async (
@@ -114,5 +119,29 @@ export const updateSustentacion = async (
     });
   } catch (error: unknown) {
     handleError(error);
+  }
+};
+
+export const fetchSustentacionesByGradoChart = async (): Promise<
+  GradoSustentacionesStats[]
+> => {
+  try {
+    const response = await api.get(`/estadistica/sustentaciones-grado`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const fetchSustentacionesByAnio = async (): Promise<
+  SustentacionesAnioStats[]
+> => {
+  try {
+    const response = await api.get(`/estadistica/sustentaciones-anio`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
   }
 };
