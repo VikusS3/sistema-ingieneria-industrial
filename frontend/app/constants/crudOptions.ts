@@ -10,6 +10,8 @@ import {
   FileText,
   Speech,
   ClipboardMinus,
+  CalendarDays,
+  ChartArea,
 } from "lucide-react";
 
 export const crudOperations = [
@@ -23,6 +25,8 @@ export const crudOperations = [
   { icon: Book, label: "Cursos", href: "/pages/cursos" },
   { icon: FileText, label: "Silabus", href: "/pages/silabus" },
   { icon: ClipboardMinus, label: "Reportes", href: "/pages/reportes" },
+  { icon: CalendarDays, label: "Calendario", href: "/pages/calendario" },
+  { icon: ChartArea, label: "Estadisticas", href: "/pages/estadisticas" },
   { icon: Users, label: "Usuarios", href: "/pages/usuarios" },
 ];
 

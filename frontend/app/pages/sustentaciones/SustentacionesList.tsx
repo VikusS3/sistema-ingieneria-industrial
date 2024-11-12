@@ -25,7 +25,7 @@ export default function SustentacionesList({
     handlePageChange,
     totalPages,
     currentPage,
-  } = useSustentaciones(shouldRefresh, onSustentacionChange);
+  } = useSustentaciones(shouldRefresh);
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     sustentaciones,
