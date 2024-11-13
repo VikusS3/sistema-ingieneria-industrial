@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import SustentacionesAnioChart from "./sustentaciones/SustentacionesAnioChart";
 import DelegadoSemestreChart from "./delegados/DelegadosSemestreChart";
+import { CursosPorProgramaChart } from "./cursos/CursosPorProgramaChart";
 
 export default function Page() {
   return (
@@ -60,11 +61,12 @@ export default function Page() {
           <DelegadoSemestreChart />
         </BentoBox>
 
-        <BentoBox title="Market Share" className="h-[300px] ">
+        <BentoBox title="Cursos Por Programa" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
             <PieChart className="w-4 h-4 text-purple-500" />
-            <span className="text-sm text-gray-600">By segment</span>
+            <span className="text-sm text-gray-600">Por Pograma</span>
           </div>
+          <CursosPorProgramaChart />
         </BentoBox>
 
         <BentoBox title="Performance Metrics" className="h-[300px] ">

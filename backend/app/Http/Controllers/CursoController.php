@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Curso;
+use App\Models\Programa;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class CursoController extends Controller
@@ -114,13 +116,40 @@ class CursoController extends Controller
         }
     }
 
-    public function showAll(){
+    public function showAll()
+    {
         try {
             $cursos = Curso::with('programa', 'delegado')->get();
             if ($cursos->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron cursos.'], 404);
             }
             return response()->json($cursos, 200);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error al obtener los cursos.', 'error' => $e->getMessage()], 500);
+        }
+    }
+
+    /*
+        *Estadisticas de cursos
+    */
+
+    public function getCursoPorPrograma()
+    {
+        try {
+            $data = Curso::select('id_programa', DB::raw('count(*) as total'))
+                ->groupBy('id_programa')
+                ->with('programa:id_programa,codigo') // Incluye el nombre del programa
+                ->get();
+
+
+            $result = $data->map(function ($item) {
+                return [
+                    'programa' => $item->programa->codigo,
+                    'total' => $item->total
+                ];
+            });
+
+            return response()->json($result, 200);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Error al obtener los cursos.', 'error' => $e->getMessage()], 500);
         }

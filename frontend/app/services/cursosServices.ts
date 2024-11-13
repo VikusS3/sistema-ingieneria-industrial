@@ -1,5 +1,5 @@
 import api from "../lib/axiosConfig";
-import { Curso, CursoResponse } from "../types";
+import { Curso, CursoProgramaStats, CursoResponse } from "../types";
 
 import { handleError } from "../utils/errorHandler";
 
@@ -83,5 +83,17 @@ export const updateCurso = async (
     });
   } catch (error) {
     handleError(error);
+  }
+};
+
+export const fetchCursosPorPrograma = async (): Promise<
+  CursoProgramaStats[]
+> => {
+  try {
+    const response = await api.get("/estadistica/cursos-programa");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
   }
 };

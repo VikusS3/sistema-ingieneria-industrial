@@ -35,8 +35,9 @@
     [x] Añadir un calendario para ver las sustentaciones
     [x] Estadisticas de sustentaciones por grado
     [x] Estadisticas de sustentacione spor año
-    [] Estadisiticas de delegados y docentes
-    [] Estadisiticas de curso por programa
+    [x] Estadisiticas de delegados por semestre
+    [x] Estadisiticas de curso por programa
+    [] Estadisiticas de docentes
     [] Estadisiticas el total de silabus entregados, y por semestre
     [] Añadir Skeletons a los graficos
     [] Añadir la pagina de estadisticas y calendario para el usuario
