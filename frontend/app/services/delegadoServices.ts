@@ -1,5 +1,5 @@
 import api from "../lib/axiosConfig";
-import { Delegado, DelegadoResponse } from "../types";
+import { Delegado, DelegadoResponse, DelegadoSemestreStats } from "../types";
 
 import { handleError } from "../utils/errorHandler";
 
@@ -66,6 +66,7 @@ export const createDelegado = async (
       email,
       estado,
     });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     handleError(error);
     if (error.response) {
@@ -98,6 +99,7 @@ export const updateDelegado = async (
       email,
       estado,
     });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     handleError(error);
     if (error.response) {
@@ -115,6 +117,18 @@ export const updateDelegado = async (
 export const fetchDelegadosActivos = async (): Promise<Delegado[]> => {
   try {
     const response = await api.get("/delegado/activos-list");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const fetchDelegadoPorSemestre = async (): Promise<
+  DelegadoSemestreStats[]
+> => {
+  try {
+    const response = await api.get("/estadistica/delegado-semestre");
     return response.data;
   } catch (error) {
     handleError(error);

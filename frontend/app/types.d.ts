@@ -21,6 +21,11 @@ export interface Delegado {
   estado: string;
 }
 
+export interface DelegadoSemestreStats {
+  semestre: string;
+  cantidad: number;
+}
+
 export interface Semestre {
   id_semestre: number;
   nombre: string;

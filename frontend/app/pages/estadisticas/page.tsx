@@ -15,6 +15,7 @@ import {
   BarChart2,
 } from "lucide-react";
 import SustentacionesAnioChart from "./sustentaciones/SustentacionesAnioChart";
+import DelegadoSemestreChart from "./delegados/DelegadosSemestreChart";
 
 export default function Page() {
   return (
@@ -56,6 +57,7 @@ export default function Page() {
             <TrendingUp className="w-4 h-4 text-blue-500" />
             <span className="text-sm text-gray-600">Por Semestre</span>
           </div>
+          <DelegadoSemestreChart />
         </BentoBox>
 
         <BentoBox title="Market Share" className="h-[300px] ">

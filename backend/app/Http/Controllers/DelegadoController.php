@@ -174,4 +174,21 @@ class DelegadoController extends Controller
             return response()->json(['error' => 'Error al obtener los delegados activos', 'details' => $e->getMessage()], 500);
         }
     }
+
+    /*
+        Estadisticas de delegados
+    */
+
+    public function getDelegadosPorSemestre()
+    {
+        try {
+            $delegados = Delegado::select('semestre', Delegado::raw('count(*) as cantidad'))
+                ->groupBy('semestre')
+                ->orderBy('semestre', 'asc')
+                ->get();
+            return response()->json($delegados);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener las estadísticas de delegados por semestre', 'details' => $e->getMessage()], 500);
+        }
+    }
 }
