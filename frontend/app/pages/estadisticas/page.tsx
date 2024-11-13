@@ -17,6 +17,7 @@ import {
 import SustentacionesAnioChart from "./sustentaciones/SustentacionesAnioChart";
 import DelegadoSemestreChart from "./delegados/DelegadosSemestreChart";
 import { CursosPorProgramaChart } from "./cursos/CursosPorProgramaChart";
+import CursosPorDelegadosChart from "./cursos/CursosPorDelegadosChart";
 
 export default function Page() {
   return (
@@ -61,19 +62,22 @@ export default function Page() {
           <DelegadoSemestreChart />
         </BentoBox>
 
+        <BentoBox title="Delegados Por Curso" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <BarChart2 className="w-4 h-4 text-indigo-500" />
+            <span className="text-sm text-gray-600">
+              Cantidad de cursos por delegado
+            </span>
+          </div>
+          <CursosPorDelegadosChart />
+        </BentoBox>
+
         <BentoBox title="Cursos Por Programa" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
             <PieChart className="w-4 h-4 text-purple-500" />
             <span className="text-sm text-gray-600">Por Pograma</span>
           </div>
           <CursosPorProgramaChart />
-        </BentoBox>
-
-        <BentoBox title="Performance Metrics" className="h-[300px] ">
-          <div className="flex items-center gap-2 mb-2">
-            <Activity className="w-4 h-4 text-red-500" />
-            <span className="text-sm text-gray-600">Key indicators</span>
-          </div>
         </BentoBox>
 
         <BentoBox title="Skill Assessment" className="h-[300px] ">
@@ -99,7 +103,7 @@ export default function Page() {
 
         <BentoBox title="Resource Allocation" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
-            <BarChart2 className="w-4 h-4 text-indigo-500" />
+            <Activity className="w-4 h-4 text-indigo-500" />
             <span className="text-sm text-gray-600">Department wise</span>
           </div>
         </BentoBox>

@@ -72,6 +72,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Rutas para las estadisticas de cursos
     Route::get('/estadistica/cursos-programa', [CursoController::class, 'getCursoPorPrograma']);
+    Route::get('/estadistica/cursos-delegado', [CursoController::class, 'getCursoPorDelegado']);
+
+    //Rutas para las estadisticas de docentes
+    Route::get('/estadistica/docentes-grado', [DocenteController::class, 'getDocentesPorGrado']);
 });
 
 Route::post('login', [UsuarioController::class, 'login']);

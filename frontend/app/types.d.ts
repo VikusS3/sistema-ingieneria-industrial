@@ -138,6 +138,11 @@ export interface CursoProgramaStats {
   total: number;
 }
 
+export interface CursoDelegadoStats {
+  delegado: string;
+  total: number;
+}
+
 export interface SustentacionesResponse {
   current_page: number;
   data: Sustentaciones[];

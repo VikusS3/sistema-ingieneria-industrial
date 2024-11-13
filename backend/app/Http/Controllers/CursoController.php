@@ -154,4 +154,35 @@ class CursoController extends Controller
             return response()->json(['message' => 'Error al obtener los cursos.', 'error' => $e->getMessage()], 500);
         }
     }
+
+    public function getCursoPorDelegado()
+    {
+        try {
+            $data = Curso::select('id_delegado', DB::raw('count(*) as total'))
+                ->groupBy('id_delegado')
+                ->with('delegado:id_delegado,nombre')
+                ->get();
+
+            // $result = $data->map(function ($item) {
+            //     return [
+            //         'delegado' => $item->delegado->nombre,
+            //         'total' => $item->total
+            //     ];
+            // });
+            $result = $data->map(function ($item) {
+                $nombreCompleto = explode(' ', $item->delegado->nombre);
+                $primerNombre = $nombreCompleto[0];
+                $primerApellido = isset($nombreCompleto[1]) ? $nombreCompleto[1] : '';
+                $inicialApellido = $primerApellido ? substr($primerApellido, 0, 1) : '';
+                return [
+                    'delegado' => $primerNombre . ' ' . $inicialApellido,
+                    'total' => $item->total
+                ];
+            });
+
+            return response()->json($result, 200);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error al obtener los cursos.', 'error' => $e->getMessage()], 500);
+        }
+    }
 }

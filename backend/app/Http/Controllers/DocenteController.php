@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\Docente;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class DocenteController extends Controller
@@ -209,6 +210,30 @@ class DocenteController extends Controller
                 'error' => 'Error al obtener los docentes activos',
                 'details' => $e->getMessage()
             ], 500);
+        }
+    }
+
+    /**
+     ** Estadísticas de docentes
+     */
+
+    public function getDocentesPorGrado()
+    {
+        try {
+            $data = Docente::select('grado_academico', DB::raw('count(*) as total'))
+                ->groupBy('grado_academico')
+                ->get();
+
+            $result = $data->map(function ($item) {
+                return [
+                    'grado_academico' => $item->grado_academico,
+                    'total' => $item->total
+                ];
+            });
+
+            return response()->json($result, 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener las estadísticas de docentes por grado académico', 'details' => $e->getMessage()], 500);
         }
     }
 }
