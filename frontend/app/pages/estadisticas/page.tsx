@@ -18,6 +18,7 @@ import SustentacionesAnioChart from "./sustentaciones/SustentacionesAnioChart";
 import DelegadoSemestreChart from "./delegados/DelegadosSemestreChart";
 import { CursosPorProgramaChart } from "./cursos/CursosPorProgramaChart";
 import CursosPorDelegadosChart from "./cursos/CursosPorDelegadosChart";
+import { DocentePorGradoChart } from "./docentes/DocentePorGradoChart";
 
 export default function Page() {
   return (
@@ -80,11 +81,14 @@ export default function Page() {
           <CursosPorProgramaChart />
         </BentoBox>
 
-        <BentoBox title="Skill Assessment" className="h-[300px] ">
+        <BentoBox title="Docente Por Grado" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
             <RadarIcon className="w-4 h-4 text-yellow-500" />
-            <span className="text-sm text-gray-600">Team capabilities</span>
+            <span className="text-sm text-gray-600">
+              Distribucion de docentes por grado
+            </span>
           </div>
+          <DocentePorGradoChart />
         </BentoBox>
 
         <BentoBox title="Conversion Rate" className="h-[300px] ">

@@ -47,6 +47,11 @@ export interface Docente {
   estado: string;
 }
 
+export interface DocenteGradoStats {
+  grado_academico: string;
+  total: number;
+}
+
 export interface Curso {
   id_curso: number;
 

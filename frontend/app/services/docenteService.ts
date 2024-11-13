@@ -1,5 +1,5 @@
 import api from "../lib/axiosConfig";
-import { Docente, DocenteResponse } from "../types";
+import { Docente, DocenteGradoStats, DocenteResponse } from "../types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchDocentes = async (page: number): Promise<DocenteResponse> => {
@@ -70,6 +70,7 @@ export const createDocente = async (
       email,
       estado,
     });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     handleError(error);
     if (error.response) {
@@ -108,6 +109,7 @@ export const updateDocente = async (
       email,
       estado,
     });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     handleError(error); // Maneja y muestra el error.
 
@@ -129,6 +131,18 @@ export const fetchDocentesActivos = async (): Promise<Docente[]> => {
     const response = await api.get("/docente/activos-list");
     const { data } = response.data;
     return data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const fetchDocentePorGradoChart = async (): Promise<
+  DocenteGradoStats[]
+> => {
+  try {
+    const response = await api.get("/estadistica/docentes-grado");
+    return response.data;
   } catch (error) {
     handleError(error);
     return [];

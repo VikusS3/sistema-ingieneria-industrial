@@ -50,8 +50,13 @@ export default function CursosPorDelegadosChart() {
             {
               label: "Cantidad de Cursos",
               data: dataValues,
-              backgroundColor: ["#36A2EB"],
-              hoverBackgroundColor: ["#36A2EB"],
+              backgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
+              hoverBackgroundColor: [
+                "#36A2EB",
+                "#FFCE56",
+                "#FF6384",
+                "#4BC0C0",
+              ],
             },
           ],
         });
