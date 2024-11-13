@@ -19,6 +19,7 @@ import DelegadoSemestreChart from "./delegados/DelegadosSemestreChart";
 import { CursosPorProgramaChart } from "./cursos/CursosPorProgramaChart";
 import CursosPorDelegadosChart from "./cursos/CursosPorDelegadosChart";
 import { DocentePorGradoChart } from "./docentes/DocentePorGradoChart";
+import SustentacionesParticipacionesChart from "./sustentaciones/SustentacionesParticipacionesChart";
 
 export default function Page() {
   return (
@@ -96,6 +97,7 @@ export default function Page() {
             <LineChart className="w-4 h-4 text-emerald-500" />
             <span className="text-sm text-gray-600">Daily tracking</span>
           </div>
+          <SustentacionesParticipacionesChart />
         </BentoBox>
 
         <BentoBox title="User Engagement" className="h-[300px] ">

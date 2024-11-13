@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Docente;
 use App\Models\Sustentaciones;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -145,5 +146,62 @@ class SustentacionController extends Controller
             ->groupBy(Sustentaciones::raw('YEAR(dia)'))
             ->get();
         return response()->json($data, 200);
+    }
+
+    public function getParticipacionDocente()
+    {
+        try {
+            $data = Sustentaciones::select('jurado_presidente', 'jurado_examinador_1', 'jurado_examinador_2', 'asesor')
+                ->get()
+                ->flatMap(function ($sustentacion) {
+                    //? Formatear los nombres de los docentes para cada uno de los roles directamente dentro de la consulta
+                    return [
+                        ['docente_id' => $this->formatearNombre($sustentacion->jurado_presidente), 'rol' => 'Presidente'],
+                        ['docente_id' => $this->formatearNombre($sustentacion->jurado_examinador_1), 'rol' => 'Examinador 1'],
+                        ['docente_id' => $this->formatearNombre($sustentacion->jurado_examinador_2), 'rol' => 'Examinador 2'],
+                        ['docente_id' => $this->formatearNombre($sustentacion->asesor), 'rol' => 'Asesor'],
+                    ];
+                })
+                ->groupBy('docente_id') // Agrupar por docente
+                ->map(function ($roles) {
+                    return [
+                        'docente_id' => $roles->first()['docente_id'], // Nombre formateado del docente
+                        'presidente' => $roles->where('rol', 'Presidente')->count(),
+                        'examinador_1' => $roles->where('rol', 'Examinador 1')->count(),
+                        'examinador_2' => $roles->where('rol', 'Examinador 2')->count(),
+                        'asesor' => $roles->where('rol', 'Asesor')->count(),
+                    ];
+                })
+                ->values(); // Obtener los valores sin claves numéricas
+
+
+            return response()->json($data, 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
+    private function formatearNombre($docente_id)
+    {
+        // Buscar al docente por su ID
+        $docente = Docente::find($docente_id);
+
+        // Verificar si el docente existe
+        if (!$docente) {
+            return 'Desconocido'; // En caso de que el docente no exista
+        }
+
+        $nombres = explode(' ', $docente->nombre); // Obtiene el primer nombre
+        $primerNombre = $nombres[0]; // Primer nombre
+
+        // Obtiene las iniciales de los apellidos
+        $apellidos = explode(' ', $docente->apellido);
+        $iniciales = strtoupper(substr($apellidos[0], 0, 1)) . '.'; // Primera letra del primer apellido
+
+        if (count($apellidos) > 1) {
+            $iniciales .= strtoupper(substr($apellidos[1], 0, 1)) . '.'; // Primera letra del segundo apellido, si existe
+        }
+
+        return $primerNombre . ' ' . $iniciales; // Devuelve el nombre formateado
     }
 }

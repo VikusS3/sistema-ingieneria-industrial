@@ -41,12 +41,12 @@ export const DocentePorGradoChart = () => {
     const fetchData = async () => {
       try {
         const data = await fetchDocentePorGradoChart();
-        console.log(data);
+
         const labels = data.map(
           (item: { grado_academico: string }) => item.grado_academico
         );
         const dataValues = data.map((item: { total: number }) => item.total);
-        console.log(dataValues);
+
         setChartData({
           labels: labels,
           datasets: [

@@ -118,6 +118,14 @@ export interface SustentacionesAnioStats {
   total: number;
 }
 
+export interface SustentacionesDocentesStats {
+  docente_id: string;
+  presidente: number;
+  examinador_1: number;
+  examinador_2: number;
+  asesor: number;
+}
+
 export interface CursoResponse {
   current_page: number;
   data: Curso[];

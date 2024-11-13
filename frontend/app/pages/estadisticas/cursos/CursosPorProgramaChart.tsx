@@ -40,10 +40,10 @@ export const CursosPorProgramaChart = () => {
     const fetchData = async () => {
       try {
         const data = await fetchCursosPorPrograma();
-        console.log(data);
+
         const labels = data.map((item: { programa: string }) => item.programa);
         const dataValues = data.map((item: { total: number }) => item.total);
-        console.log(dataValues);
+
         setChartData({
           labels: labels,
           datasets: [

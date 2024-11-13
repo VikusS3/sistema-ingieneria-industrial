@@ -43,12 +43,12 @@ export default function DelegadoSemestreChart() {
     const fetchData = async () => {
       try {
         const data = await fetchDelegadoPorSemestre();
-        console.log(data);
+
         const labels = data.map((item: { semestre: string }) => item.semestre);
         const dataValues = data.map(
           (item: { cantidad: number }) => item.cantidad
         );
-        console.log(dataValues);
+
         setChartData({
           labels: labels,
           datasets: [
