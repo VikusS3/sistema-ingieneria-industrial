@@ -92,6 +92,11 @@ export interface Silabus {
   pdf_url?: string; // Agrega pdf_url como una propiedad opcional
 }
 
+export interface SilabusSemestreStats {
+  semestre: string;
+  cantidad: number;
+}
+
 export interface Sustentaciones {
   id_sustentacion: number;
   nombre_sustentador: string;

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\Silabus;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -152,5 +153,25 @@ class SilabusController extends Controller
         $silabus->delete();
 
         return response()->json(['message' => 'Silabus eliminado exitosamente'], 200);
+    }
+
+    /*¨
+        **Estadisitcas para los silabus
+    */
+
+    public function getEntregadosPorSemestre()
+    {
+        try {
+            $result = DB::table('silabus')
+                ->join('semestres', 'silabus.id_semestre', '=', 'semestres.id_semestre')
+                ->select('semestres.nombre as semestre', DB::raw('count(*) as cantidad'))
+                ->groupBy('semestres.nombre')
+                ->get();
+
+            return response()->json($result);
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return response()->json(['message' => 'Error al obtener las estadísticas'], 500);
+        }
     }
 }

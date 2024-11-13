@@ -1,6 +1,6 @@
 // frontend/app/services/silabusServices.ts
 import api from "../lib/axiosConfig";
-import { SilabusPdf, SilabusResponse } from "../types";
+import { SilabusPdf, SilabusResponse, SilabusSemestreStats } from "../types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchSilabus = async (page: number): Promise<SilabusResponse> => {
@@ -84,5 +84,17 @@ export const updateSilabusPdf = async (
     });
   } catch (error) {
     handleError(error);
+  }
+};
+
+export const fetchSilabusSemestre = async (): Promise<
+  SilabusSemestreStats[]
+> => {
+  try {
+    const response = await api.get("/estadistica/silabus-semestre");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
   }
 };

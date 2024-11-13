@@ -20,6 +20,7 @@ import { CursosPorProgramaChart } from "./cursos/CursosPorProgramaChart";
 import CursosPorDelegadosChart from "./cursos/CursosPorDelegadosChart";
 import { DocentePorGradoChart } from "./docentes/DocentePorGradoChart";
 import SustentacionesParticipacionesChart from "./sustentaciones/SustentacionesParticipacionesChart";
+import SilabusSemestreChart from "./silabus/SilabusSemestreChart";
 
 export default function Page() {
   return (
@@ -105,6 +106,7 @@ export default function Page() {
             <AreaChart className="w-4 h-4 text-cyan-500" />
             <span className="text-sm text-gray-600">Interaction patterns</span>
           </div>
+          <SilabusSemestreChart />
         </BentoBox>
 
         <BentoBox title="Resource Allocation" className="h-[300px] ">

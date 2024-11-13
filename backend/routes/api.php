@@ -77,6 +77,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Rutas para las estadisticas de docentes
     Route::get('/estadistica/docentes-grado', [DocenteController::class, 'getDocentesPorGrado']);
+
+    //Rutas para las estadisticas de silabus
+    Route::get('/estadistica/silabus-semestre', [SilabusController::class, 'getEntregadosPorSemestre']);
 });
 
 Route::post('login', [UsuarioController::class, 'login']);
