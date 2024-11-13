@@ -81,6 +81,10 @@ export interface Horario {
   modalidad: string;
 }
 
+export interface HorarioCargaDocenteStats {
+  docente: string;
+  total_horas: number;
+}
 export interface Silabus {
   id_silabus: number;
   docente: Docente;

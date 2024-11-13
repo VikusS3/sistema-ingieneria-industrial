@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Events\HorarioActualizado;
 use App\Models\Horario;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class HorarioController extends Controller
@@ -213,27 +214,28 @@ class HorarioController extends Controller
         }
     }
 
-    // public function streamHorarios(Request $request)
-    // {
-    //     $response = response()->stream(function () {
-    //         while (true) {
-    //             // Obtén el horario actualizado, puedes adaptar esto a tus necesidades
-    //             $horarios = Horario::with(['aula', 'docente', 'semestre', 'curso'])
-    //                 ->where('dia', now()->locale('es')->dayName)
-    //                 ->orderBy('hora_inicio', 'asc')
-    //                 ->get();
+    /*
+        Estadisitcas para el horario
+    */
 
-    //             // Envía los datos a través del stream
-    //             echo "data: " . json_encode($horarios) . "\n\n";
+    public function getCargaHorarioDocente()
+    {
+        try {
+            $data = Horario::select('id_docente', DB::raw('SUM(TIMESTAMPDIFF(HOUR, hora_inicio, hora_fin)) as total_horas'))
+                ->groupBy('id_docente')
+                ->with('docente:id_docente,nombre')
+                ->get();
 
-    //             // Limita la frecuencia de las actualizaciones
-    //             sleep(10); // Actualiza cada 10 segundos
-    //         }
-    //     });
+            $result = $data->map(function ($item) {
+                return [
+                    'docente' => $item->docente->nombre,
+                    'total_horas' => $item->total_horas,
+                ];
+            });
 
-    //     $response->headers->set('Content-Type', 'text/event-stream');
-    //     $response->headers->set('Cache-Control', 'no-cache');
-    //     $response->headers->set('Connection', 'keep-alive');
-    //     return $response;
-    // }
+            return response()->json($result, 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
 }

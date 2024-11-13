@@ -20,6 +20,7 @@ import {
   plugins,
 } from "chart.js";
 import { commonOptions } from "@/app/constants/graficos";
+import { LineChartSkeleton } from "@/app/components/skeletons/estadisticas/SkeletonsCharts";
 
 ChartJS.register(
   ArcElement,
@@ -86,10 +87,11 @@ export default function DelegadoSemestreChart() {
 
   return (
     <div className="h-48">
-      <Line
-        data={chartData || { labels: [], datasets: [] }}
-        options={lineOptions}
-      />
+      {chartData ? (
+        <Line data={chartData} options={lineOptions} />
+      ) : (
+        <LineChartSkeleton />
+      )}
     </div>
   );
 }

@@ -18,6 +18,7 @@ import {
   ChartData,
 } from "chart.js";
 import { commonOptions } from "@/app/constants/graficos";
+import { PieChartSkeleton } from "@/app/components/skeletons/estadisticas/SkeletonsCharts";
 
 ChartJS.register(
   ArcElement,
@@ -84,7 +85,7 @@ const GradoSustentacionesChart = () => {
       {chartData ? (
         <Pie data={chartData} options={pieOptions} />
       ) : (
-        <p>Cargando datos...</p>
+        <PieChartSkeleton />
       )}
     </div>
   );

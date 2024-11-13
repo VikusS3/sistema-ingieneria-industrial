@@ -38,7 +38,7 @@
     [x] Estadisiticas de delegados por semestre
     [x] Estadisiticas de curso por programa
     [x] Estadisiticas de docentes
-    [] Estadisiticas el total de silabus entregados, y por semestre
+    [x] Estadisiticas el total de silabus entregados, y por semestre
     [] Añadir Skeletons a los graficos
     [] Añadir la pagina de estadisticas y calendario para el usuario
     [] Añadir que sea publico general

@@ -19,6 +19,7 @@ import {
   plugins,
 } from "chart.js";
 import { commonOptions } from "@/app/constants/graficos";
+import { LineChartSkeleton } from "@/app/components/skeletons/estadisticas/SkeletonsCharts";
 
 ChartJS.register(
   ArcElement,
@@ -91,8 +92,12 @@ export default function SilabusSemestreChart() {
   };
 
   return (
-    <div className="chart-container">
-      {chartData && <Line data={chartData} options={lineaOptions} />}
+    <div className="h-48">
+      {chartData ? (
+        <Line data={chartData} options={lineaOptions} />
+      ) : (
+        <LineChartSkeleton />
+      )}
     </div>
   );
 }

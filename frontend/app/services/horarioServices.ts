@@ -1,5 +1,5 @@
 import api from "../lib/axiosConfig";
-import { Horario, HorarioResponse } from "../types";
+import { Horario, HorarioCargaDocenteStats, HorarioResponse } from "../types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchHorarios = async (
@@ -8,6 +8,7 @@ export const fetchHorarios = async (
   query?: string
 ): Promise<HorarioResponse> => {
   try {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const params: { [key: string]: any } = { page };
     if (searchField && query) {
       params.field = searchField;
@@ -79,6 +80,7 @@ export const createHorario = async (
       estado,
       modalidad,
     });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     handleError(error);
     if (error.response.data.errors) {
@@ -111,6 +113,7 @@ export const updateHorario = async (
       estado,
       modalidad,
     });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     handleError(error);
     if (error.response) {
@@ -149,5 +152,17 @@ export const fetchHorarioByDay = async (
       to: 0,
       total: 0,
     };
+  }
+};
+
+export const fetchCargaHorariaDocente = async (): Promise<
+  HorarioCargaDocenteStats[]
+> => {
+  try {
+    const response = await api.get("/estadistica/horarios-docente");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
   }
 };

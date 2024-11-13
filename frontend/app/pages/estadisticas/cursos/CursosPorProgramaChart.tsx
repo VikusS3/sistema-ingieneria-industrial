@@ -18,6 +18,7 @@ import {
   ChartData,
 } from "chart.js";
 import { commonOptions } from "@/app/constants/graficos";
+import { PieChartSkeleton } from "@/app/components/skeletons/estadisticas/SkeletonsCharts";
 
 ChartJS.register(
   ArcElement,
@@ -90,7 +91,11 @@ export const CursosPorProgramaChart = () => {
 
   return (
     <div className="h-48">
-      {chartData && <Pie data={chartData} options={pieOptions} />}
+      {chartData ? (
+        <Pie data={chartData} options={pieOptions} />
+      ) : (
+        <PieChartSkeleton />
+      )}
     </div>
   );
 };

@@ -21,6 +21,7 @@ import CursosPorDelegadosChart from "./cursos/CursosPorDelegadosChart";
 import { DocentePorGradoChart } from "./docentes/DocentePorGradoChart";
 import SustentacionesParticipacionesChart from "./sustentaciones/SustentacionesParticipacionesChart";
 import SilabusSemestreChart from "./silabus/SilabusSemestreChart";
+import CargaHorarioDocenteChart from "./horario/CargaHorarioDocenteChart";
 
 export default function Page() {
   return (
@@ -93,27 +94,34 @@ export default function Page() {
           <DocentePorGradoChart />
         </BentoBox>
 
-        <BentoBox title="Conversion Rate" className="h-[300px] ">
+        <BentoBox title="Participacion Docente" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
             <LineChart className="w-4 h-4 text-emerald-500" />
-            <span className="text-sm text-gray-600">Daily tracking</span>
+            <span className="text-sm text-gray-600">
+              Participacion en sustentaciones por docente
+            </span>
           </div>
           <SustentacionesParticipacionesChart />
         </BentoBox>
 
-        <BentoBox title="User Engagement" className="h-[300px] ">
+        <BentoBox title="Silabus Por Semestre" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
             <AreaChart className="w-4 h-4 text-cyan-500" />
-            <span className="text-sm text-gray-600">Interaction patterns</span>
+            <span className="text-sm text-gray-600">
+              Cantidad de silabus por semestre
+            </span>
           </div>
           <SilabusSemestreChart />
         </BentoBox>
 
-        <BentoBox title="Resource Allocation" className="h-[300px] ">
+        <BentoBox title="Carga Horaria" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
             <Activity className="w-4 h-4 text-indigo-500" />
-            <span className="text-sm text-gray-600">Department wise</span>
+            <span className="text-sm text-gray-600">
+              Horas de trabajo por docente
+            </span>
           </div>
+          <CargaHorarioDocenteChart />
         </BentoBox>
       </div>
     </div>

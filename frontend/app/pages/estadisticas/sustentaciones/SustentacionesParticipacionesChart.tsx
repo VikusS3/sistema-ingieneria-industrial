@@ -19,6 +19,7 @@ import {
   plugins,
 } from "chart.js";
 import { commonOptions } from "@/app/constants/graficos";
+import { BarChartSkeleton } from "@/app/components/skeletons/estadisticas/SkeletonsCharts";
 
 ChartJS.register(
   ArcElement,
@@ -117,7 +118,11 @@ export default function SustentacionesParticipacionesChart() {
   };
   return (
     <div className="h-48">
-      {chartData && <Bar data={chartData} options={barOptions} />}
+      {chartData ? (
+        <Bar data={chartData} options={barOptions} />
+      ) : (
+        <BarChartSkeleton />
+      )}
     </div>
   );
 }
