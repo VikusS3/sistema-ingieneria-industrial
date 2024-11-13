@@ -39,7 +39,7 @@
     [x] Estadisiticas de curso por programa
     [x] Estadisiticas de docentes
     [x] Estadisiticas el total de silabus entregados, y por semestre
-    [] Añadir Skeletons a los graficos
+    [x] Añadir Skeletons a los graficos
     [] Añadir la pagina de estadisticas y calendario para el usuario
     [] Añadir que sea publico general
     [] Historico de datos de las tablas
