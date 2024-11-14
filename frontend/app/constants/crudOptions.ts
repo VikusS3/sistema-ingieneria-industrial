@@ -46,6 +46,16 @@ export const visualOptions = [
   },
   { icon: Sun, label: "Semestres", href: "/pages/semestres/usuario/" },
   { icon: School, label: "Aulas", href: "/pages/aulas/usuario/" },
+  {
+    icon: CalendarDays,
+    label: "Calendario de Sustentaciones",
+    href: "/pages/calendario/usuario/",
+  },
   { icon: Book, label: "Cursos", href: "/pages/cursos/usuario/" },
   { icon: FileText, label: "Silabus", href: "/pages/silabus/usuario/" },
+  {
+    icon: ChartArea,
+    label: "Estadisticas",
+    href: "/pages/estadisticas/usuario",
+  },
 ];
