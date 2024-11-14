@@ -1,0 +1,9 @@
+import Login from "@/app/components/login";
+
+export default function Page() {
+  return (
+    <div className="w-full h-screen flex items-center justify-center">
+      <Login />
+    </div>
+  );
+}

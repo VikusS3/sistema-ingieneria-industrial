@@ -43,7 +43,7 @@
     [x] Añadir la pagina de estadisticas y calendario para el usuario
     [] Añadir que sea publico general
     [] Historico de datos de las tablas
-    [] Añadir Graficos de estadisticas
+    [x] Añadir Graficos de estadisticas
     [x] Añadir un paginador
     [] Mejorar la UI
         : Agregando mejores diseños de tablas

@@ -2,13 +2,11 @@
 
 import { useState } from "react";
 import useAuth from "../hooks/Auth/useAuth";
-import { useRouter } from "next/navigation";
 
 export default function Login() {
   const [dni, setDni] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuth();
-  const router = useRouter();
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -16,9 +14,7 @@ export default function Login() {
     await login(dni);
     setIsLoading(false);
   };
-  const handleClickHorario = () => {
-    router.push("/pages/visual/");
-  };
+
   return (
     <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
       <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">
@@ -51,12 +47,6 @@ export default function Login() {
         </button>
         {/*link solo para ver el horario carpeta visual*/}
       </form>
-      <button
-        onClick={handleClickHorario}
-        className="w-full bg-blue-500 mt-5 text-white py-2 px-4 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 flex items-center justify-center"
-      >
-        Ver Horario
-      </button>
     </div>
   );
 }
