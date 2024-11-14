@@ -86,7 +86,7 @@ export default function Home() {
 
       {/* Footer */}
       <div className="absolute bottom-0 text-black/85 text-sm">
-        © 2024 Universidad Nacional Mayor de San Marcos
+        © {new Date().getFullYear()} Universidad Nacional Mayor de San Marcos
       </div>
     </div>
   );
