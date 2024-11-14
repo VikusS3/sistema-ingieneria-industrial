@@ -51,6 +51,12 @@ export default function Calendario({
         eventClick={(info) => {
           handleClickedSustentacion(info.event.extendedProps.id);
         }}
+        slotLabelFormat={{
+          hour: "numeric",
+          minute: "2-digit",
+          omitZeroMinute: false,
+          meridiem: "short",
+        }}
       />
 
       <ModalCalendar

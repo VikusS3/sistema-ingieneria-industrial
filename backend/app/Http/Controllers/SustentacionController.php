@@ -130,6 +130,16 @@ class SustentacionController extends Controller
         }
     }
 
+    public function getSustentacionesPublic()
+    {
+        $sustentaciones = Sustentaciones::with('jurado_presidente', 'jurado_examinador_1', 'jurado_examinador_2', 'asesor')->get();
+        if ($sustentaciones->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron sustentaciones'], 404);
+        }
+
+        return response()->json($sustentaciones, 200);
+    }
+
 
     /* Funciones para obtener estadisticas */
     public function getGradoSustentacion()

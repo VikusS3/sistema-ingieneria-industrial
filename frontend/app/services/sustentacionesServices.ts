@@ -34,6 +34,16 @@ export const fetchSustentaciones = async (
   }
 };
 
+export const fetchSustentacionAll = async (): Promise<Sustentaciones[]> => {
+  try {
+    const response = await api.get(`/sustentacion/all`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
 export const deleteSustentacion = async (id: number): Promise<void> => {
   try {
     await api.delete(`/sustentaciones/${id}`);

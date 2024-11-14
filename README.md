@@ -41,7 +41,7 @@
     [x] Estadisiticas el total de silabus entregados, y por semestre
     [x] Añadir Skeletons a los graficos
     [x] Añadir la pagina de estadisticas y calendario para el usuario
-    [] Añadir que sea publico general
+    [x] Añadir que sea publico general el calendario
     [] Historico de datos de las tablas
     [x] Añadir Graficos de estadisticas
     [x] Añadir un paginador
