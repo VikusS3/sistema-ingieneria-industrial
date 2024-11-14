@@ -56,6 +56,7 @@ export default function Calendario({
           minute: "2-digit",
           omitZeroMinute: false,
           meridiem: "short",
+          hour12: true,
         }}
       />
 
