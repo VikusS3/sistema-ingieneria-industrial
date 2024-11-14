@@ -42,7 +42,6 @@
     [x] Añadir Skeletons a los graficos
     [x] Añadir la pagina de estadisticas y calendario para el usuario
     [x] Añadir que sea publico general el calendario
-    [] Historico de datos de las tablas
     [x] Añadir Graficos de estadisticas
     [x] Añadir un paginador
     [] Mejorar la UI
@@ -52,6 +51,7 @@
 
 ### Sin mucha prioridad:
 
+    [] Historico de datos de las tablas
     [] optimizar las llamadas a la api
     [] Que permita actualizar el silabus
     [x] Cambiar el boton de cancelar de los form o que cierre el modal directamente agregnado otro

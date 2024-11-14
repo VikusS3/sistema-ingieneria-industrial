@@ -24,7 +24,7 @@ export default function DelegadoList({
     currentPage,
     handlePageChange,
     totalPages,
-  } = useDelegados(shouldRefresh, onDelegadoChange);
+  } = useDelegados(shouldRefresh);
   const { filteredData, setQuery, setSearchField } = useFilter(
     delegados,
     "nombre"

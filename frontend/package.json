@@ -35,6 +35,7 @@
     "sonner": "^1.5.0"
   },
   "devDependencies": {
+    "@ljharb/tsconfig": "^0.2.0",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
