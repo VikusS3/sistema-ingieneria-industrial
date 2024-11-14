@@ -20,14 +20,21 @@ export default function Home() {
     router.push("/pages/visual/sustentaciones/");
   };
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-900 via-blue-800 to-blue-900 flex flex-col items-center justify-center p-4">
+    <div
+      className="min-h-screen bg-gradient-to-b from-blue-900 via-blue-800 to-blue-900 flex flex-col items-center justify-center p-4"
+      style={{
+        backgroundImage: "url('/ingieneria-industrial.webp')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
       {/* Main Content Container */}
       <div className="max-w-3xl w-full text-center space-y-8">
         {/* Logo and Text Section */}
         <div className="space-y-6">
           <div
             className="bg-white p-2 rounded-full w-56 h-56 mx-auto flex
-           justify-center items-center shadow-xl"
+         justify-center items-center shadow-xl"
           >
             <Image
               src="/logo.webp"
@@ -40,10 +47,10 @@ export default function Home() {
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-white text-4xl font-bold tracking-tight">
+            <h1 className="text-black text-4xl font-bold tracking-tight">
               Universidad Nacional Mayor de San Marcos
             </h1>
-            <h2 className="text-blue-200 text-xl font-medium">
+            <h2 className="text-zlate-800 text-xl font-medium">
               Facultad de Ingeniería Industrial - Unidad de Posgrado
             </h2>
           </div>
@@ -78,7 +85,7 @@ export default function Home() {
       </div>
 
       {/* Footer */}
-      <div className="absolute bottom-4 text-blue-200 text-sm">
+      <div className="absolute bottom-0 text-black/85 text-sm">
         © 2024 Universidad Nacional Mayor de San Marcos
       </div>
     </div>
