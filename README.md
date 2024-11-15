@@ -44,13 +44,19 @@
     [x] Añadir que sea publico general el calendario
     [x] Añadir Graficos de estadisticas
     [x] Añadir un paginador
+    [x] Añadir un panel para las estadisticas
+    [x] Cambiar a post graduandose, grado a obtener, Titulo Tesis, quitar jurado
+    [x] que solo sea por finalizado
+    [x] QUE LOS REPORTES DE PDF LOS TITULOS EN MAYUSCULAS
+    [x] Añadir SweetAlert para el inicio de sesion y para el mensaje de eliminacion
+    [] Optimzar el sistema
+
+### Sin mucha prioridad:
+
     [] Mejorar la UI
         : Agregando mejores diseños de tablas
         : Agregando un diseño mas atractivo
         [x] Agregando componentes para las fechas y horas
-
-### Sin mucha prioridad:
-
     [] Historico de datos de las tablas
     [] optimizar las llamadas a la api
     [] Que permita actualizar el silabus
