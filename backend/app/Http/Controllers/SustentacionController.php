@@ -201,7 +201,10 @@ class SustentacionController extends Controller
             return 'Desconocido'; // En caso de que el docente no exista
         }
 
-        $nombres = explode(' ', $docente->nombre); // Obtiene el primer nombre
+        // Eliminar prefijos Dr. o Mg. del nombre
+        $nombre = preg_replace('/^(Dr\.|Mg\.)\s*/', '', $docente->nombre);
+
+        $nombres = explode(' ', $nombre); // Obtiene el primer nombre
         $primerNombre = $nombres[0]; // Primer nombre
 
         // Obtiene las iniciales de los apellidos

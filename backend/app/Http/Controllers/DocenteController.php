@@ -38,7 +38,7 @@ class DocenteController extends Controller
                 'email' => 'required|max:255|unique:docentes',
                 'biografia' => 'required',
                 'grado_academico' => 'required|max:20',
-                'dni' => 'required|max:11',
+                'dni' => 'required|max:11|unique:docentes',
                 'telefono' => 'required|max:10',
                 'cumpleanios' => 'required|date',
                 'estado' => 'required|boolean',
@@ -123,7 +123,7 @@ class DocenteController extends Controller
                 'email' => 'sometimes|required|max:255|unique:docentes,email,' . $id . ',id_docente',
                 'biografia' => 'sometimes|required',
                 'grado_academico' => 'sometimes|required|max:20',
-                'dni' => 'sometimes|required|max:11',
+                'dni' => 'sometimes|required|max:11|unique:docentes,dni,' . $id . ',id_docente',
                 'telefono' => 'sometimes|required|max:10',
                 'cumpleanios' => 'sometimes|required|date',
                 'estado' => 'sometimes|required|boolean',
@@ -149,7 +149,7 @@ class DocenteController extends Controller
                     $messages[] = 'El grado académico es obligatorio y no debe exceder los 20 caracteres.';
                 }
                 if ($errors->has('dni')) {
-                    $messages[] = 'El DNI es obligatorio y no debe exceder los 11 caracteres.';
+                    $messages[] = 'El DNI es obligatorio y no debe exceder los 11 caracteres y debe ser único.';
                 }
                 if ($errors->has('telefono')) {
                     $messages[] = 'El teléfono es obligatorio y no debe exceder los 10 caracteres.';

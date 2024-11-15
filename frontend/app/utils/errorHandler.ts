@@ -2,10 +2,24 @@
 export const handleError = (error: any): Error => {
   if (error.response) {
     const { status, data } = error.response;
-    // Si hay múltiples errores, puedes concatenarlos en un solo mensaje.
-    const errorMessage =
-      data.message ||
-      (data.errors ? JSON.stringify(data.errors) : "Error desconocido");
+
+    let errorMessage = "Error desconocido";
+    if (data.error) {
+      errorMessage = data.error; // Captura el mensaje de error del backend si está presente
+    } else if (data.errors) {
+      errorMessage = Array.isArray(data.errors)
+        ? data.errors.join(", ")
+        : JSON.stringify(data.errors);
+    } else if (data.message) {
+      errorMessage = data.message;
+    }
+
+    // Manejo de errores específicos por código de estado
+    if (status === 409) {
+      console.error("Conflicto:", errorMessage);
+      alert(errorMessage);
+      return new Error(`Conflicto: ${errorMessage}`);
+    }
 
     console.error(`Error ${status}:`, errorMessage);
     return new Error(`Error ${status}: ${errorMessage}`);

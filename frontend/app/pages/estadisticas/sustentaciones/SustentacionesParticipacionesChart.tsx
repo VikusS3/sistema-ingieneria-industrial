@@ -43,7 +43,6 @@ export default function SustentacionesParticipacionesChart() {
     const fetchData = async () => {
       try {
         const data = await fetchParticipacionDocentes();
-
         const labels = data.map(
           (item: { docente_id: string }) => item.docente_id
         );

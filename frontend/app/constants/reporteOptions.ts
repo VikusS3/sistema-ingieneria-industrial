@@ -1,18 +1,7 @@
-import {
-  Users,
-  Calendar,
-  GraduationCap,
-  UserCheck,
-  BookOpen,
-  Sun,
-  School,
-  Book,
-  FileText,
-  Speech,
-} from "lucide-react";
+import { GraduationCap, UserCheck, Book, FileText, Speech } from "lucide-react";
 
 export const reporteOptions = [
-  { icon: Calendar, label: "Horario", href: "/pages/horario/reportes" },
+  // { icon: Calendar, label: "Horario", href: "/pages/horario/reportes" },
   {
     icon: Speech,
     label: "Sustentaciones",
@@ -20,12 +9,12 @@ export const reporteOptions = [
   },
   { icon: GraduationCap, label: "Docentes", href: "/pages/docentes/reportes" },
   { icon: UserCheck, label: "Delegados", href: "/pages/delegados/reportes" },
-  { icon: BookOpen, label: "Programas", href: "/pages/programas/reportes" },
-  { icon: Sun, label: "Semestres", href: "/pages/semestres/reportes" },
-  { icon: School, label: "Aulas", href: "/pages/aulas/reportes" },
+  // { icon: BookOpen, label: "Programas", href: "/pages/programas/reportes" },
+  // { icon: Sun, label: "Semestres", href: "/pages/semestres/reportes" },
+  // { icon: School, label: "Aulas", href: "/pages/aulas/reportes" },
   { icon: Book, label: "Cursos", href: "/pages/cursos/reportes" },
   { icon: FileText, label: "Silabus", href: "/pages/silabus/reportes" },
-  { icon: Users, label: "Usuarios", href: "/pages/usuarios/reportes" },
+  // { icon: Users, label: "Usuarios", href: "/pages/usuarios/reportes" },
 ];
 
 export const reporteButtons = [

@@ -53,47 +53,26 @@ class HorarioController extends Controller
 
         // Si la validación falla mostrar errores personalizados
         if ($validateData->fails()) {
-            $errors = $validateData->errors();
-            $messages = [];
-
-            if ($errors->has('dia')) {
-                $messages[] = 'El día es obligatorio y debe ser Lunes, Martes, Miércoles, Jueves, Viernes, Sábado o Domingo.';
-            }
-            if ($errors->has('hora_inicio')) {
-                $messages[] = 'La hora de inicio es obligatoria y debe tener el formato HH:MM:SS y ser menor a la hora de fin.';
-            }
-            if ($errors->has('hora_fin')) {
-                $messages[] = 'La hora de fin es obligatoria y debe tener el formato HH:MM:SS y ser mayor a la hora de inicio.';
-            }
-            if ($errors->has('id_aula')) {
-                $messages[] = 'El id del aula es obligatorio y debe ser un número entero.';
-            }
-            if ($errors->has('id_curso')) {
-                $messages[] = 'El id del curso es obligatorio y debe ser un número entero.';
-            }
-            if ($errors->has('id_docente')) {
-                $messages[] = 'El id del docente es obligatorio y debe ser un número entero.';
-            }
-            if ($errors->has('id_semestre')) {
-                $messages[] = 'El id del semestre es obligatorio y debe ser un número entero.';
-            }
-            if ($errors->has('estado')) {
-                $messages[] = 'El estado es obligatorio y debe ser pendiente, en curso o finalizado.';
-            }
-            if ($errors->has('modalidad')) {
-                $messages[] = 'La modalidad es obligatoria y debe ser presencial o virtual.';
-            }
-
-            return response()->json(['errors' => $messages], 400);
+            $errors = $validateData->errors()->all();
+            return response()->json(['errors' => $errors], 400);
         }
 
 
         try {
             $horario = Horario::create($validateData->validate());
-
             return response()->json($horario, 201);
+        } catch (\Illuminate\Database\QueryException $e) {
+            // Verificar si la excepción es causada por la restricción única
+            if ($e->getCode() == "23000") { // Código SQLSTATE para errores de restricción
+                return response()->json([
+                    'error' => 'Ya existe un horario para la misma aula, día, y hora dentro del mismo semestre.'
+                ], 409); // Código HTTP 409 para conflictos
+            }
+
+            // Devolver otros errores de base de datos genéricos
+            return response()->json(['error' => 'Error al guardar el horario. Por favor, inténtelo de nuevo.'], 500);
         } catch (\Exception $e) {
-            return response()->json(['error' => $e->getMessage()], 500);
+            return response()->json(['error' => 'Ocurrió un error inesperado.'], 500);
         }
     }
 
@@ -169,10 +148,19 @@ class HorarioController extends Controller
 
         try {
             $horario->update($validateData->validate());
+            return response()->json($horario, 201);
+        } catch (\Illuminate\Database\QueryException $e) {
+            // Verificar si la excepción es causada por la restricción única
+            if ($e->getCode() == "23000") { // Código SQLSTATE para errores de restricción
+                return response()->json([
+                    'error' => 'Ya existe un horario para la misma aula, día, y hora dentro del mismo semestre.'
+                ], 409); // Código HTTP 409 para conflictos
+            }
 
-            return response()->json($horario, 200);
+            // Devolver otros errores de base de datos genéricos
+            return response()->json(['error' => 'Error al guardar el horario. Por favor, inténtelo de nuevo.'], 500);
         } catch (\Exception $e) {
-            return response()->json(['error' => $e->getMessage()], 500);
+            return response()->json(['error' => 'Ocurrió un error inesperado.'], 500);
         }
     }
 

@@ -16,7 +16,6 @@ import {
 
 export const crudOperations = [
   { icon: Calendar, label: "Horario", href: "/pages/horario" },
-  { icon: Speech, label: "Sustentaciones", href: "/pages/sustentaciones" },
   { icon: GraduationCap, label: "Docentes", href: "/pages/docentes" },
   { icon: UserCheck, label: "Delegados", href: "/pages/delegados" },
   { icon: BookOpen, label: "Programas", href: "/pages/programas" },
@@ -24,13 +23,14 @@ export const crudOperations = [
   { icon: School, label: "Aulas", href: "/pages/aulas" },
   { icon: Book, label: "Cursos", href: "/pages/cursos" },
   { icon: FileText, label: "Silabus", href: "/pages/silabus" },
-  { icon: ClipboardMinus, label: "Reportes", href: "/pages/reportes" },
+  { icon: Speech, label: "Sustentaciones", href: "/pages/sustentaciones" },
   {
     icon: CalendarDays,
     label: "Calendario de Sustentaciones",
     href: "/pages/calendario",
   },
   { icon: ChartArea, label: "Estadisticas", href: "/pages/estadisticas" },
+  { icon: ClipboardMinus, label: "Reportes", href: "/pages/reportes" },
   { icon: Users, label: "Usuarios", href: "/pages/usuarios" },
 ];
 

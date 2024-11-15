@@ -148,6 +148,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
             disabled={loading}
             onChange={(e) => setEmail(e.target.value)}
             required
+            pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
             className="w-full p-2 border border-gray-400 rounded"
           />
         </div>

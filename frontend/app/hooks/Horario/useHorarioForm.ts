@@ -153,7 +153,7 @@ export const useHorarioForm = (
       setModalidad("");
     } catch (error: any) {
       console.error(error);
-      toast.error(error.message || "Error al guardar el horario");
+      toast.error("Error al guardar el horario");
     } finally {
       setLoading(false);
     }
