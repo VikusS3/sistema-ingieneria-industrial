@@ -5,12 +5,15 @@ import api from "@/app/lib/axiosConfig";
 import { handleError } from "@/app/utils/errorHandler"; // Si tienes un manejador de errores
 import { toast } from "sonner";
 import { Usuario } from "@/app/types";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
 
 const useAuth = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [loading, setLoading] = useState(true);
   const [usuarioData, setUsuarioData] = useState<Usuario | null>(null);
   const router = useRouter();
+  const MySwal = withReactContent(Swal);
 
   useEffect(() => {
     const storedUsuario = localStorage.getItem("usuario");
@@ -31,8 +34,15 @@ const useAuth = () => {
       const usuarioData = response.data.usuario;
       setUsuarioData(usuarioData);
 
-      //Regidir a su pagina correspondiente segun su rol
+      // Mostrar mensaje de éxito con SweetAlert
+      MySwal.fire({
+        title: "¡Bienvenido!",
+        text: "Has iniciado sesión correctamente.",
+        icon: "success",
+        confirmButtonText: "Aceptar",
+      });
 
+      // Redirigir a su página correspondiente según su rol
       if (usuarioData.rol === "admin") router.push("/pages/dashboard");
       else if (usuarioData.rol === "usuario")
         router.push("/pages/dashboard/usuario");
