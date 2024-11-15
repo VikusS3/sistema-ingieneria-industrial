@@ -11,10 +11,10 @@ export default function ReporteButtonDownload({
 }: ReporteButtonProps) {
   return (
     <button
-      className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white font-semibold rounded hover:bg-green-700 transition text-xs"
+      className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white font-medium rounded-md shadow hover:bg-green-700 transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-opacity-75 text-sm"
       onClick={onClick}
     >
-      <DownloadIcon className="w-5 h-5" />
+      <DownloadIcon className="w-4 h-4" />
       {title}
     </button>
   );

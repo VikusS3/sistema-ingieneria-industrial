@@ -19,6 +19,7 @@
             color: #555;
             text-align: center;
             margin-top: -10px;
+            text-transform: uppercase
         }
 
         .table-container {
@@ -73,7 +74,7 @@
     @include('reportes.encabezado')
 
     <div class="main-content">
-
+        <h1 class="report-title">Reporte de Sustentaciones</h1>
 
         <div class="table-container">
             <table>

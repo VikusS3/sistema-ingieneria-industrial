@@ -35,24 +35,31 @@ export default function DownloadButton() {
           Reporte de Cursos
         </h2>
 
-        <div className="flex justify-center gap-4 mb-6 flex-wrap">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {reporteButtons.map((button) => (
-            <>
-              <ReporteButtonView
-                title={`Ver Reporte de Cursos ${button.title}`}
-                onClick={() => handlePreview(`reporte-cursos/${button.code}`)}
-              />
-
-              <ReporteButtonDownload
-                title={`Descargar Reporte de Cursos ${button.title}`}
-                onClick={() =>
-                  handleDownload(
-                    `reporte-cursos/${button.code}`,
-                    `reporte-cursos-${button.code}.pdf`
-                  )
-                }
-              />
-            </>
+            <div
+              key={button.code}
+              className="p-4 border rounded-lg shadow-md flex flex-col items-center bg-gray-100"
+            >
+              <h3 className="text-lg font-semibold text-gray-700 mb-4">
+                {button.title}
+              </h3>
+              <div className="flex gap-2">
+                <ReporteButtonView
+                  title="Ver Reporte"
+                  onClick={() => handlePreview(`reporte-cursos/${button.code}`)}
+                />
+                <ReporteButtonDownload
+                  title="Descargar"
+                  onClick={() =>
+                    handleDownload(
+                      `reporte-cursos/${button.code}`,
+                      `reporte-cursos-${button.code}.pdf`
+                    )
+                  }
+                />
+              </div>
+            </div>
           ))}
         </div>
 

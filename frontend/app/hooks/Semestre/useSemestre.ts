@@ -5,6 +5,8 @@ import {
 } from "@/app/services/semestreServices";
 import { Semestre } from "@/app/types";
 import { toast } from "sonner";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
 
 export const useSemestre = (
   shouldRefresh: boolean
@@ -12,6 +14,7 @@ export const useSemestre = (
 ) => {
   const [semestres, setSemestres] = useState<Semestre[]>([]);
   const [loading, setLoading] = useState(true);
+  const MySwal = withReactContent(Swal);
 
   useEffect(() => {
     loadSemestres();
@@ -30,18 +33,27 @@ export const useSemestre = (
   };
 
   const handleDelete = async (id: number) => {
-    if (confirm("¿Estás seguro de eliminar este semestre?")) {
-      try {
-        await deleteSemestre(id);
-        setSemestres((prev) =>
-          prev.filter((semestre) => semestre.id_semestre !== id)
-        );
-        toast.warning("Semestre eliminado correctamente");
-        loadSemestres();
-      } catch (error) {
-        console.error(error);
+    MySwal.fire({
+      title: "¿Estás seguro de eliminar este semestre?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Sí, eliminar",
+      cancelButtonText: "Cancelar",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          await deleteSemestre(id);
+          setSemestres((prev) =>
+            prev.filter((semestre) => semestre.id_semestre !== id)
+          );
+          toast.warning("Semestre eliminado correctamente");
+          loadSemestres();
+        } catch (error) {
+          console.error(error);
+          toast.error("No se pudo eliminar el semestre");
+        }
       }
-    }
+    });
   };
 
   return { semestres, loading, handleDelete };

@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { fetchDocentes, deleteDocente } from "@/app/services/docenteService";
 import { Docente } from "@/app/types";
 import { toast } from "sonner";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
 
 export const useDocentes = (
   shouldRefresh: boolean
@@ -11,7 +13,7 @@ export const useDocentes = (
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-
+  const MySwal = withReactContent(Swal);
   const loadDocentes = useCallback(async () => {
     try {
       const docentesData = await fetchDocentes(currentPage);
@@ -30,18 +32,27 @@ export const useDocentes = (
   }, [shouldRefresh, loadDocentes]);
 
   const handleDelete = async (id: number) => {
-    if (confirm("¿Estás seguro de eliminar este docente?")) {
-      try {
-        await deleteDocente(id);
-        setDocentes((prev) =>
-          prev.filter((docente) => docente.id_docente !== id)
-        );
-        toast.warning("Docente inactivado correctamente");
-        loadDocentes();
-      } catch (error) {
-        console.error(error);
+    MySwal.fire({
+      title: "¿Estás seguro de eliminar este docente?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Sí, eliminar",
+      cancelButtonText: "Cancelar",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          await deleteDocente(id);
+          setDocentes((prev) =>
+            prev.filter((docente) => docente.id_docente !== id)
+          );
+          toast.warning("Docente eliminado correctamente");
+          loadDocentes();
+        } catch (error) {
+          console.error(error);
+          toast.error("No se pudo eliminar el docente");
+        }
       }
-    }
+    });
   };
 
   const handlePageChange = (page: number) => {

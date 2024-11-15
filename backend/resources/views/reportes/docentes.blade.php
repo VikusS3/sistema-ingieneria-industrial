@@ -86,7 +86,7 @@
     <!-- Encabezado con logotipo y título -->
     @include('reportes.encabezado', ['titulo' => 'Reporte de Docentes'])
 
-    <h2>Reporte de Docentes</h2>
+    <h2>REPORTE DE DOCENTES</h2>
 
     <!-- Tabla de docentes -->
     <table>

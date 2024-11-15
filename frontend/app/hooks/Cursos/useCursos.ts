@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { fetchCursos, deleteCurso } from "@/app/services/cursosServices";
 import { Curso } from "@/app/types";
 import { toast } from "sonner";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
 
 export const useCursos = (
   shouldRefresh: boolean
@@ -11,7 +13,7 @@ export const useCursos = (
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-
+  const MySwal = withReactContent(Swal);
   const loadCursos = useCallback(async () => {
     try {
       const cursosData = await fetchCursos(currentPage);
@@ -30,17 +32,25 @@ export const useCursos = (
   }, [shouldRefresh, loadCursos]);
 
   const handleDelete = async (id: number) => {
-    if (confirm("¿Estás seguro de eliminar este curso?")) {
-      try {
-        await deleteCurso(id);
-        setCursos((prev) => prev.filter((curso) => curso.id_curso !== id));
-        toast.warning("Curso eliminado correctamente");
-        loadCursos();
-      } catch (error) {
-        console.error(error);
-        toast.error("No se pudo eliminar el curso");
+    MySwal.fire({
+      title: "¿Estás seguro de eliminar este curso?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Sí, eliminar",
+      cancelButtonText: "Cancelar",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          await deleteCurso(id);
+          setCursos((prev) => prev.filter((curso) => curso.id_curso !== id));
+          toast.warning("Curso eliminado correctamente");
+          loadCursos();
+        } catch (error) {
+          console.error(error);
+          toast.error("No se pudo eliminar el curso");
+        }
       }
-    }
+    });
   };
 
   const handlePageChange = (page: number) => {

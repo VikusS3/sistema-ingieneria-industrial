@@ -3,6 +3,8 @@ import { fetchUsuarios, deleteUsuario } from "@/app/services/usuarioServices";
 
 import { Usuario } from "@/app/types";
 import { toast } from "sonner";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
 
 export const useUsuarios = (
   shouldRefresh: boolean
@@ -10,6 +12,7 @@ export const useUsuarios = (
 ) => {
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
   const [loading, setLoading] = useState(true);
+  const MySwal = withReactContent(Swal);
 
   useEffect(() => {
     loadUsuarios();
@@ -28,18 +31,27 @@ export const useUsuarios = (
   };
 
   const handleDelete = async (id: number) => {
-    if (confirm("¿Estás seguro de eliminar este usuario?")) {
-      try {
-        await deleteUsuario(id);
-        setUsuarios((prev) =>
-          prev.filter((usuario) => usuario.id_usuario !== id)
-        );
-        toast.warning("Usuario eliminado correctamente");
-        loadUsuarios();
-      } catch (error) {
-        console.error(error);
+    MySwal.fire({
+      title: "¿Estás seguro de eliminar este usuario?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Sí, eliminar",
+      cancelButtonText: "Cancelar",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          await deleteUsuario(id);
+          setUsuarios((prev) =>
+            prev.filter((usuario) => usuario.id_usuario !== id)
+          );
+          toast.warning("Usuario eliminado correctamente");
+          loadUsuarios();
+        } catch (error) {
+          console.error(error);
+          toast.error("No se pudo eliminar el usuario");
+        }
       }
-    }
+    });
   };
 
   return { usuarios, loading, handleDelete };

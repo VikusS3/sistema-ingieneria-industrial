@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { fetchHorarios, deleteHorario } from "@/app/services/horarioServices";
 import { Horario } from "@/app/types";
 import { toast } from "sonner";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
 
 export const useHorarios = (
   shouldRefresh: boolean
@@ -13,6 +15,7 @@ export const useHorarios = (
   const [totalPages, setTotalPages] = useState(1);
   const [searchField, setSearchField] = useState<string | undefined>();
   const [query, setQuery] = useState<string | undefined>();
+  const MySwal = withReactContent(Swal);
 
   const loadHorarios = useCallback(async () => {
     try {
@@ -32,17 +35,27 @@ export const useHorarios = (
   }, [shouldRefresh, currentPage, searchField, query, loadHorarios]);
 
   const handleDelete = async (id: number) => {
-    if (confirm("¿Estás seguro de eliminar este horario?")) {
-      try {
-        await deleteHorario(id);
-        setHorarios((prev) =>
-          prev.filter((horario) => horario.id_horario !== id)
-        );
-        toast.warning("Horario eliminado correctamente");
-      } catch (error) {
-        console.error(error);
+    MySwal.fire({
+      title: "¿Estás seguro de eliminar este horario?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Sí, eliminar",
+      cancelButtonText: "Cancelar",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          await deleteHorario(id);
+          setHorarios((prev) =>
+            prev.filter((horario) => horario.id_horario !== id)
+          );
+          toast.warning("Horario eliminado correctamente");
+          loadHorarios();
+        } catch (error) {
+          console.error(error);
+          toast.error("No se pudo eliminar el horario");
+        }
       }
-    }
+    });
   };
 
   const handlePageChange = (page: number) => {

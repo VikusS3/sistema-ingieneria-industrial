@@ -18,6 +18,7 @@
             color: #555;
             text-align: center;
             margin-top: -10px;
+            text-transform: uppercase
         }
 
         .table-container {

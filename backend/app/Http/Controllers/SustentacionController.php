@@ -145,6 +145,7 @@ class SustentacionController extends Controller
     public function getGradoSustentacion()
     {
         $data = Sustentaciones::select('grado_sustentar', Sustentaciones::raw('count(*) as total'))
+            ->where('estado', 'Finalizado')
             ->groupBy('grado_sustentar')
             ->get();
         return response()->json($data, 200);
@@ -153,6 +154,7 @@ class SustentacionController extends Controller
     public function getSustentacionesAnio()
     {
         $data = Sustentaciones::select(Sustentaciones::raw('YEAR(dia) as anio'), Sustentaciones::raw('count(*) as total'))
+            ->where('estado', 'Finalizado')
             ->groupBy(Sustentaciones::raw('YEAR(dia)'))
             ->get();
         return response()->json($data, 200);

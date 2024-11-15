@@ -5,6 +5,8 @@ import {
 } from "@/app/services/delegadoServices";
 import { Delegado } from "@/app/types";
 import { toast } from "sonner";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
 
 export const useDelegados = (
   shouldRefresh: boolean
@@ -14,7 +16,7 @@ export const useDelegados = (
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
-
+  const MySwal = withReactContent(Swal);
   const loadDelegados = useCallback(async () => {
     try {
       const delegadosData = await fetchDelegados(currentPage);
@@ -33,18 +35,27 @@ export const useDelegados = (
   }, [shouldRefresh, currentPage, loadDelegados]);
 
   const handleDelete = async (id: number) => {
-    if (confirm("¿Estás seguro de eliminar este delegado?")) {
-      try {
-        await deleteDelegado(id);
-        setDelegados((prev) =>
-          prev.filter((delegado) => delegado.id_delegado !== id)
-        );
-        toast.warning("Delegado eliminado correctamente");
-        loadDelegados();
-      } catch (error) {
-        console.error(error);
+    MySwal.fire({
+      title: "¿Estás seguro de eliminar este delegado?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Sí, eliminar",
+      cancelButtonText: "Cancelar",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          await deleteDelegado(id);
+          setDelegados((prev) =>
+            prev.filter((delegado) => delegado.id_delegado !== id)
+          );
+          toast.warning("Delegado eliminado correctamente");
+          loadDelegados();
+        } catch (error) {
+          console.error(error);
+          toast.error("No se pudo eliminar el delegado");
+        }
       }
-    }
+    });
   };
 
   const handlePageChange = (page: number) => {
