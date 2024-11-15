@@ -29,7 +29,7 @@ export const crudOperations = [
     label: "Calendario de Sustentaciones",
     href: "/pages/calendario",
   },
-  { icon: ChartArea, label: "Estadisticas", href: "/pages/estadisticas" },
+  // { icon: ChartArea, label: "Estadisticas", href: "/pages/estadisticas" },
   { icon: ClipboardMinus, label: "Reportes", href: "/pages/reportes" },
   { icon: Users, label: "Usuarios", href: "/pages/usuarios" },
 ];

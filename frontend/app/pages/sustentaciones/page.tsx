@@ -6,9 +6,11 @@ import useModal from "@/app/hooks/Modal/useModal";
 import AuthGuard from "@/app/components/AuthGuard";
 import SustentacionesList from "./SustentacionesList";
 import SustentacionesForm from "./SustentacionesForm";
+import { useRouter } from "next/navigation";
 
 export default function Page() {
   const [shouldFetch, setShouldFetch] = useState(false);
+  const router = useRouter();
   const {
     isModalOpen,
     handleChange,
@@ -17,6 +19,10 @@ export default function Page() {
     onSubmitSuccess,
     itemId: sustentacionId,
   } = useModal(setShouldFetch);
+
+  const handleEstadisticPage = () => {
+    router.push("./estadisticas/sustentaciones");
+  };
 
   return (
     <AuthGuard>
@@ -29,12 +35,21 @@ export default function Page() {
             <h1 className="text-2xl font-bold mb-6">
               Gestión de Sustentaciones
             </h1>
-            <button
-              onClick={openModal}
-              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-            >
-              Agregar Sustentación
-            </button>
+            <div className="flex gap-2">
+              <button
+                onClick={handleEstadisticPage}
+                className="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600"
+              >
+                Ver Estadisticas
+              </button>
+
+              <button
+                onClick={openModal}
+                className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+              >
+                Agregar Sustentación
+              </button>
+            </div>
           </div>
 
           <Modal

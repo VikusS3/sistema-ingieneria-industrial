@@ -6,9 +6,11 @@ import { BackToDashboard } from "@/app/components/BackToDashboard";
 import Modal from "@/app/components/Modal";
 import useModal from "@/app/hooks/Modal/useModal";
 import AuthGuard from "@/app/components/AuthGuard";
+import { useRouter } from "next/navigation";
 
 export default function Page() {
   const [shouldFetch, setShouldFetch] = useState(false);
+  const router = useRouter();
   const {
     isModalOpen,
     handleChange,
@@ -18,6 +20,9 @@ export default function Page() {
     itemId: silabusId,
   } = useModal(setShouldFetch);
 
+  const handleEstadisticPage = () => {
+    router.push("./estadisticas/silabus");
+  };
   return (
     <AuthGuard>
       <div className="min-h-screen bg-gray-200 p-8 ">
@@ -27,12 +32,20 @@ export default function Page() {
           </div>
           <div className="flex justify-between items-center mb-6">
             <h1 className="text-2xl font-bold mb-6">Gestión de Sílabos</h1>
-            <button
-              onClick={openModal}
-              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-            >
-              Agregar Sílabo
-            </button>
+            <div className="flex gap-2">
+              <button
+                onClick={handleEstadisticPage}
+                className="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600"
+              >
+                Ver Estadisticas
+              </button>
+              <button
+                onClick={openModal}
+                className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+              >
+                Agregar Sílabo
+              </button>
+            </div>
           </div>
 
           <Modal
