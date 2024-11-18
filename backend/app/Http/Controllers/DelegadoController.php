@@ -32,7 +32,7 @@ class DelegadoController extends Controller
         try {
             $validator = Validator::make($request->all(), [
                 'nombre' => 'required|max:100',
-                'dni' => 'required|max:11',
+                'dni' => 'required|max:11 | unique:delegados',
                 'telefono' => 'required|max:10',
                 'semestre' => 'required|max:10',
                 'email' => 'required|max:100|unique:delegados,email',
@@ -48,7 +48,7 @@ class DelegadoController extends Controller
                     $messages[] = 'El nombre es obligatorio y no debe exceder los 100 caracteres.';
                 }
                 if ($errors->has('dni')) {
-                    $messages[] = 'El DNI es obligatorio y no debe exceder los 11 caracteres.';
+                    $messages[] = 'El DNI es obligatorio y no debe exceder los 11 caracteres y debe ser único.';
                 }
                 if ($errors->has('telefono')) {
                     $messages[] = 'El teléfono es obligatorio y no debe exceder los 10 caracteres.';
@@ -103,7 +103,7 @@ class DelegadoController extends Controller
 
             $validator = Validator::make($request->all(), [
                 'nombre' => 'sometimes|required|max:100',
-                'dni' => 'sometimes|required|max:11',
+                'dni' => 'sometimes|required|max:11|unique:delegados,dni,' . $id . ',id_delegado',
                 'telefono' => 'sometimes|required|max:10',
                 'semestre' => 'sometimes|required|max:10',
                 'email' => 'sometimes|required|max:100|unique:delegados,email,' . $id . ',id_delegado',
@@ -119,7 +119,7 @@ class DelegadoController extends Controller
                     $messages[] = 'El nombre es obligatorio y no debe exceder los 100 caracteres.';
                 }
                 if ($errors->has('dni')) {
-                    $messages[] = 'El DNI es obligatorio y no debe exceder los 11 caracteres.';
+                    $messages[] = 'El DNI es obligatorio y no debe exceder los 11 caracteres y debe ser único.';
                 }
                 if ($errors->has('telefono')) {
                     $messages[] = 'El teléfono es obligatorio y no debe exceder los 10 caracteres.';

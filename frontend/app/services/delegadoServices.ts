@@ -107,7 +107,7 @@ export const updateDelegado = async (
       const errorMessage =
         data.message ||
         (data.errors ? JSON.stringify(data.errors) : "Error desconocido");
-      throw new Error(`Error ${errorMessage} codigo: ${status}`);
+      throw new Error(`Error ${errorMessage} codigo de error: ${status}`);
     } else {
       throw new Error("No se pudo conectar con el servidor");
     }

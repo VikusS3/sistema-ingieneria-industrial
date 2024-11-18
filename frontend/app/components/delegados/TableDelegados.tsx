@@ -1,5 +1,5 @@
 import { DelegadoTableProps } from "@/app/types";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, ShieldBan } from "lucide-react";
 
 const DelegadoTable: React.FC<DelegadoTableProps> = ({
   delegados,
@@ -54,7 +54,7 @@ const DelegadoTable: React.FC<DelegadoTableProps> = ({
                     }`}
                     onClick={() => handleDelete(delegado.id_delegado)}
                   >
-                    <Trash2 className="w-4 h-4 mr-1" /> Inactivar
+                    <ShieldBan className="w-4 h-4 mr-1" /> Inactivar
                   </button>
                 </div>
               </td>

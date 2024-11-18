@@ -36,10 +36,10 @@ export const useDelegados = (
 
   const handleDelete = async (id: number) => {
     MySwal.fire({
-      title: "¿Estás seguro de eliminar este delegado?",
+      title: "¿Estás seguro de inactivar este delegado?",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonText: "Sí, eliminar",
+      confirmButtonText: "Sí, inactivar",
       cancelButtonText: "Cancelar",
     }).then(async (result) => {
       if (result.isConfirmed) {
@@ -48,7 +48,7 @@ export const useDelegados = (
           setDelegados((prev) =>
             prev.filter((delegado) => delegado.id_delegado !== id)
           );
-          toast.warning("Delegado eliminado correctamente");
+          toast.warning("Delegado inactivado correctamente");
           loadDelegados();
         } catch (error) {
           console.error(error);
