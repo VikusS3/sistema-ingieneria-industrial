@@ -173,7 +173,7 @@ class CursoController extends Controller
                 $nombreCompleto = explode(' ', $item->delegado->nombre);
                 $primerNombre = $nombreCompleto[0];
                 $primerApellido = isset($nombreCompleto[1]) ? $nombreCompleto[1] : '';
-                $inicialApellido = $primerApellido ? substr($primerApellido, 0, 1) : '';
+                $inicialApellido = $primerApellido ? substr($primerApellido, 0, 1) . '.' : '';
                 return [
                     'delegado' => $primerNombre . ' ' . $inicialApellido,
                     'total' => $item->total
