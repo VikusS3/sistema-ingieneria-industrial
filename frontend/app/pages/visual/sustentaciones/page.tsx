@@ -14,7 +14,7 @@ export default function Page() {
         border-2 border-gray-200 rounded-lg shadow-lg
       "
       >
-        <CalendarioPublic shouldRefresh={false} />;
+        <CalendarioPublic shouldRefresh={false} />
       </div>
     </div>
   );

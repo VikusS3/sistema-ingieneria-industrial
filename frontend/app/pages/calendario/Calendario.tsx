@@ -33,7 +33,11 @@ export default function Calendario({
             id: sustentacion.id_sustentacion,
             tema: sustentacion.nombre_tesis,
             lugar: sustentacion.lugar,
+            hora: sustentacion.hora,
           },
+          display: "block",
+          backgroundColor: "#3182ce",
+          borderColor: "#3182ce",
         }))}
         headerToolbar={{
           left: "prev,next today",
@@ -51,6 +55,13 @@ export default function Calendario({
         eventClick={(info) => {
           handleClickedSustentacion(info.event.extendedProps.id);
         }}
+        eventContent={(arg) => (
+          <div>
+            <strong>{arg.event.title}</strong>
+            <br />
+            <span className="text-xs">{arg.event.extendedProps.lugar}</span>
+          </div>
+        )}
         slotLabelFormat={{
           hour: "numeric",
           minute: "2-digit",
@@ -86,7 +97,7 @@ export default function Calendario({
               }
             </p>
             <p className="mb-1">
-              <strong>Grado Sustentar</strong>{" "}
+              <strong>Grado Sustentar:</strong>{" "}
               {
                 sustentaciones.find(
                   (s) => s.id_sustentacion === selectedSustentacion
@@ -101,7 +112,7 @@ export default function Calendario({
                 )?.mencion
               }
             </p>
-            <p>
+            <p className="mb-1">
               <strong>Lugar:</strong>{" "}
               {
                 sustentaciones.find(
@@ -109,8 +120,8 @@ export default function Calendario({
                 )?.lugar
               }
             </p>
-            <p>
-              <strong>Hora</strong>{" "}
+            <p className="mb-1">
+              <strong>Hora:</strong>{" "}
               {
                 sustentaciones.find(
                   (s) => s.id_sustentacion === selectedSustentacion

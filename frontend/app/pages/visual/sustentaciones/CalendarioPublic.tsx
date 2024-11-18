@@ -35,6 +35,8 @@ export default function CalendarioPublic({
             tema: sustentacion.nombre_tesis,
             lugar: sustentacion.lugar,
           },
+          display: "block",
+          backgroundColor: "#3182ce",
         }))}
         headerToolbar={{
           left: "prev,next today",
@@ -111,7 +113,7 @@ export default function CalendarioPublic({
                 )?.mencion
               }
             </p>
-            <p>
+            <p className="mb-1">
               <strong>Lugar:</strong>{" "}
               {
                 sustentaciones.find(
@@ -119,7 +121,7 @@ export default function CalendarioPublic({
                 )?.lugar
               }
             </p>
-            <p>
+            <p className="mb-1">
               <strong>Hora:</strong>{" "}
               {
                 sustentaciones.find(
