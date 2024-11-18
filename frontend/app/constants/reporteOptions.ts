@@ -21,7 +21,7 @@ export const reporteButtons = [
   { code: "MII", title: "MII" },
   { code: "MDE", title: "MDE" },
   { code: "MSCM", title: "MSCM" },
-  { code: "MPRL", title: "MPRL" },
+  { code: "MPRLA", title: "MPRLA" },
   { code: "DII", title: "DII" },
   { code: "DGE", title: "DGE" },
 ];
