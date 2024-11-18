@@ -12,7 +12,7 @@ export const TableHorario: React.FC<HorarioTableProps> = ({
   return (
     <div className="overflow-x-auto">
       <table className="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
-        <thead className="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+        <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
           <tr>
             <th className="py-3 px-6 text-left">Hora Inicio</th>
             <th className="py-3 px-6 text-left">Hora Fin</th>
