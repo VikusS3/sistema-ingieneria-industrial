@@ -81,6 +81,14 @@ export const TableHorario: React.FC<HorarioTableProps> = ({
           </button>
         ))}
       </div>
+
+      <footer
+        className="
+      bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
+      "
+      >
+        *Si escribes en el buscador y no ves info asegurate de ver cada pagina
+      </footer>
     </div>
   );
 };
