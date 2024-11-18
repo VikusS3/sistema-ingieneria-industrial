@@ -11,7 +11,7 @@ const CursosTableUser: React.FC<CursosTableUserProps> = ({
   return (
     <div className="overflow-x-auto">
       <table className="min-w-full bg-white border border-gray-300 rounded-lg shadow-md">
-        <thead className="bg-gray-300 text-gray-600 uppercase text-sm leading-normal">
+        <thead className="bg-purple text-white uppercase text-sm leading-normal">
           <tr>
             <th className="py-3 px-6 text-left">Nombre</th>
             <th className="py-3 px-6 text-left">Ciclo</th>
@@ -59,6 +59,13 @@ const CursosTableUser: React.FC<CursosTableUserProps> = ({
           </button>
         ))}
       </div>
+      <footer
+        className="
+      bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
+      "
+      >
+        *Si escribes en el buscador y no ves info asegurate de ver cada pagina
+      </footer>
     </div>
   );
 };
