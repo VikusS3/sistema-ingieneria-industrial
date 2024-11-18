@@ -151,6 +151,15 @@ class SustentacionController extends Controller
         return response()->json($data, 200);
     }
 
+    public function getMenciones()
+    {
+        $data = Sustentaciones::select('mencion', Sustentaciones::raw('count(*) as total'))
+            ->where('estado', 'Finalizado')
+            ->groupBy('mencion')
+            ->get();
+        return response()->json($data, 200);
+    }
+
     public function getSustentacionesAnio()
     {
         $data = Sustentaciones::select(Sustentaciones::raw('YEAR(dia) as anio'), Sustentaciones::raw('count(*) as total'))

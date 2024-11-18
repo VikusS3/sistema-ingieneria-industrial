@@ -6,6 +6,7 @@ import { LayoutGrid, BarChart3, PieChart, LineChart } from "lucide-react";
 import GradoSustentacionesChart from "./GradoSustentacionesChart";
 import SustentacionesAnioChart from "./SustentacionesAnioChart";
 import SustentacionesParticipacionesChart from "./SustentacionesParticipacionesChart";
+import { MencionSustentacionesChart } from "./MencionSustentacionesChar";
 
 export default function Page() {
   return (
@@ -30,14 +31,20 @@ export default function Page() {
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
-        <BentoBox title="Sustentacion por Grado" className="h-[300px] ">
+        <BentoBox
+          title="Sustentacion por Grado Finalizadas"
+          className="h-[300px] "
+        >
           <div className="flex items-center gap-2 mb-2">
             <PieChart className="w-4 h-4 text-pink-500" />
             <span className="text-sm text-gray-600">Demografia</span>
           </div>
           <GradoSustentacionesChart />
         </BentoBox>
-        <BentoBox title="Sustentacione por Año" className="h-[300px] ">
+        <BentoBox
+          title="Sustentacione por Año Finalizadas"
+          className="h-[300px] "
+        >
           <div className="flex items-center gap-2 mb-2">
             <BarChart3 className="w-4 h-4 text-green-500" />
             <span className="text-sm text-gray-600">Tendencia Año</span>
@@ -45,6 +52,16 @@ export default function Page() {
           <SustentacionesAnioChart />
         </BentoBox>
 
+        <BentoBox
+          title="Sustentaciones por Mención Finalizadas"
+          className="h-[300px] "
+        >
+          <div className="flex items-center gap-2 mb-2">
+            <PieChart className="w-4 h-4 text-blue-500" />
+            <span className="text-sm text-gray-600">Menciones</span>
+          </div>
+          <MencionSustentacionesChart />
+        </BentoBox>
         <BentoBox title="Participacion Docente" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
             <LineChart className="w-4 h-4 text-emerald-500" />

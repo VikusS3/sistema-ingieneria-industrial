@@ -66,6 +66,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Rutas para las estadisticas sustentaciones
     Route::get('estadistica/sustentaciones-grado', [SustentacionController::class, 'getGradoSustentacion']);
+    Route::get('estadistica/sustentaciones-menciones', [SustentacionController::class, 'getMenciones']);
     Route::get('estadistica/sustentaciones-anio', [SustentacionController::class, 'getSustentacionesAnio']);
     Route::get('estadistica/sustentaciones-participaciones', [SustentacionController::class, 'getParticipacionDocente']);
 

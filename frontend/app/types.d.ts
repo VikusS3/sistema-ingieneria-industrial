@@ -122,6 +122,11 @@ export interface GradoSustentacionesStats {
   total: number;
 }
 
+export interface SustentacionesMencionStats {
+  mencion: string;
+  total: number;
+}
+
 export interface SustentacionesAnioStats {
   anio: number;
   total: number;

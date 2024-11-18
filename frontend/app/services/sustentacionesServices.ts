@@ -4,6 +4,7 @@ import {
   Sustentaciones,
   SustentacionesAnioStats,
   SustentacionesDocentesStats,
+  SustentacionesMencionStats,
   SustentacionesResponse,
 } from "../types";
 import { handleError } from "../utils/errorHandler";
@@ -138,6 +139,18 @@ export const fetchSustentacionesByGradoChart = async (): Promise<
 > => {
   try {
     const response = await api.get(`/estadistica/sustentaciones-grado`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const fetchSustentacionesByMencion = async (): Promise<
+  SustentacionesMencionStats[]
+> => {
+  try {
+    const response = await api.get(`/estadistica/sustentaciones-menciones`);
     return response.data;
   } catch (error) {
     handleError(error);
