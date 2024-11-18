@@ -2,6 +2,7 @@
 
 import HorarioSkeletonVisual from "@/app/components/horarios/HorarioSkeletonVisual";
 import { useHorarioVisual } from "@/app/hooks/Horario/useHorarioVisual";
+import Image from "next/image";
 import { useState } from "react";
 
 export default function HorarioVisual() {
@@ -26,9 +27,19 @@ export default function HorarioVisual() {
   }
   return (
     <div className="p-6 bg-gray-50 rounded-lg shadow-lg">
-      <h1 className="font-semibold text-gray-800 mb-6 text-center text-3xl md:text-5xl">
-        Horario de Clases {""} {date}
-      </h1>
+      <div className="flex flex-row justify-start items-start w-full">
+        <Image
+          src="/logoPost.webp"
+          alt="Horario de Clases"
+          width={100}
+          height={100}
+          className="mx-auto"
+        />
+        <h1 className="font-semibold mr-20 w-full text-gray-800 mb-6 text-center text-3xl md:text-5xl">
+          Horario de Clases {""} {date}
+        </h1>
+      </div>
+
       <div className="flex flex-col md:flex-row justify-between items-center">
         <div className="flex justify-start mb-4 md:mb-0">
           <label htmlFor="autoPaginate" className="mr-2">
