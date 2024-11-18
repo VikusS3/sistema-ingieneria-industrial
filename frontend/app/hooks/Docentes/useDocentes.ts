@@ -56,7 +56,6 @@ export const useDocentes = (
   };
 
   const handlePageChange = (page: number) => {
-    console.log("page", page);
     setCurrentPage(page);
   };
 

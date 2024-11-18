@@ -59,7 +59,6 @@ export const useHorarios = (
   };
 
   const handlePageChange = (page: number) => {
-    console.log("page", page);
     setCurrentPage(page);
   };
 
