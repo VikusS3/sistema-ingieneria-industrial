@@ -25,7 +25,7 @@ export default function CursosList({
     currentPage,
     handlePageChange,
     totalPages,
-  } = useCursos(shouldRefresh, onCursoChange);
+  } = useCursos(shouldRefresh);
 
   const { filteredData, setSearchField, setQuery } = useFilter(
     cursos,
