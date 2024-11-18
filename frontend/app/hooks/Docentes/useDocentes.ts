@@ -33,10 +33,10 @@ export const useDocentes = (
 
   const handleDelete = async (id: number) => {
     MySwal.fire({
-      title: "¿Estás seguro de eliminar este docente?",
+      title: "¿Estás seguro de inactivar a este docente?",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonText: "Sí, eliminar",
+      confirmButtonText: "Sí, inactivar",
       cancelButtonText: "Cancelar",
     }).then(async (result) => {
       if (result.isConfirmed) {
@@ -45,11 +45,11 @@ export const useDocentes = (
           setDocentes((prev) =>
             prev.filter((docente) => docente.id_docente !== id)
           );
-          toast.warning("Docente eliminado correctamente");
+          toast.warning("Docente inactivado correctamente");
           loadDocentes();
         } catch (error) {
           console.error(error);
-          toast.error("No se pudo eliminar el docente");
+          toast.error("No se pudo inactivar el docente");
         }
       }
     });
