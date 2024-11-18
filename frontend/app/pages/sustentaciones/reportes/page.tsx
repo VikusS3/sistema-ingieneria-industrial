@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { fetchPDFPreview, downloadPDF } from "@/app/lib/axiosConfig";
 import { Worker, Viewer } from "@react-pdf-viewer/core";
 import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
@@ -8,21 +8,49 @@ import "@react-pdf-viewer/core/lib/styles/index.css";
 import "@react-pdf-viewer/default-layout/lib/styles/index.css";
 import { version as pdfjsVersion } from "pdfjs-dist";
 import { BackToDashboardReportes } from "@/app/components/BackToDashboardReporte";
+import { reporteSustentacionesButtons } from "@/app/constants/reporteOptions";
+import ReporteButtonView from "@/app/components/reportes/ReporteButtonView";
+import ReporteButtonDownload from "@/app/components/reportes/ReporteButtonDownload";
 
 export default function DownloadButton() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const defaultLayout = defaultLayoutPlugin();
 
-  const handleDownload = () => {
-    downloadPDF("reporte/sustentaciones-pdf", "reporte-sustentaciones.pdf");
-  };
+  const handleDownload = useCallback((endpoint: string, filename: string) => {
+    downloadPDF(endpoint, filename);
+  }, []);
 
-  const handlePreview = async () => {
-    const url = await fetchPDFPreview("reporte/sustentaciones-pdf");
+  const handlePreview = useCallback(async (endpoint: string) => {
+    const url = await fetchPDFPreview(endpoint);
     if (url) {
       setPdfUrl(url);
     }
-  };
+  }, []);
+
+  // const handleDownload = () => {
+  //   downloadPDF("reporte/sustentaciones-pdf", "reporte-sustentaciones.pdf");
+  // };
+
+  // const handlePreview = async () => {
+  //   const url = await fetchPDFPreview("reporte/sustentaciones-pdf");
+  //   if (url) {
+  //     setPdfUrl(url);
+  //   }
+  // };
+
+  // const handleDownloadSustentacionesFinalizadas = () => {
+  //   downloadPDF(
+  //     "reporte/sustentaciones-finalizadas",
+  //     "reporte-sustentaciones-finalizadas.pdf"
+  //   );
+  // };
+
+  // const handlePreviewSustentacionesFinalizadas = async () => {
+  //   const url = await fetchPDFPreview("reporte/sustentaciones-finalizadas");
+  //   if (url) {
+  //     setPdfUrl(url);
+  //   }
+  // };
 
   return (
     <div className="min-h-screen bg-gradient-to-r bg-gray-100/75 p-8 text-black">
@@ -33,22 +61,32 @@ export default function DownloadButton() {
           Reporte de Sustentaciones
         </h2>
 
-        <div className="flex justify-center gap-4 mb-6">
-          <button
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white font-semibold rounded hover:bg-blue-700 transition"
-            onClick={handlePreview}
-          >
-            <Eye className="w-5 h-5" />
-            Ver Reporte de Sustentaciones
-          </button>
-
-          <button
-            className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white font-semibold rounded hover:bg-green-700 transition"
-            onClick={handleDownload}
-          >
-            <DownloadIcon className="w-5 h-5" />
-            Descargar Reporte de Sustentaciones
-          </button>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {reporteSustentacionesButtons.map((button) => (
+            <div
+              key={button.code}
+              className="p-4 border rounded-lg shadow-md flex flex-col items-center bg-gray-100"
+            >
+              <h3 className="text-lg font-semibold text-gray-700 mb-4">
+                {button.title}
+              </h3>
+              <div className="flex gap-2">
+                <ReporteButtonView
+                  title="Ver Reporte"
+                  onClick={() => handlePreview(`reporte/${button.code}`)}
+                />
+                <ReporteButtonDownload
+                  title="Descargar"
+                  onClick={() =>
+                    handleDownload(
+                      `reporte/${button.code}`,
+                      `reporte-${button.code}.pdf`
+                    )
+                  }
+                />
+              </div>
+            </div>
+          ))}
         </div>
 
         {pdfUrl && (

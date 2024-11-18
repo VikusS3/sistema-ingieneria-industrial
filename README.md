@@ -50,8 +50,8 @@
     [x] QUE LOS REPORTES DE PDF LOS TITULOS EN MAYUSCULAS
     [x] Añadir SweetAlert para el inicio de sesion y para el mensaje de eliminacion
     [x] Poner que se selecione "En curso "  por defecto
-    [] Estadistivca por mencion
-    [] cambiar los nombres
+    [x] Estadistivca por mencion
+    [x] cambiar los nombres
     [] Optimzar el sistema
 
 ### Sin mucha prioridad:

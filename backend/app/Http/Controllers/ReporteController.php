@@ -98,24 +98,54 @@ class ReporteController extends Controller
         return $pdf->download('reporte-sustentaciones.pdf');
     }
 
-    public function obtenerSustentacionesPendientes()
+    public function obtenerSustentacionesPendientesPdf()
     {
         $reporte = Sustentaciones::where('estado', 'Pendiente')->get();
         if ($reporte->isEmpty()) {
             return response()->json(['message' => 'No se encontraron sustentaciones aprobadas'], 404);
         }
 
-        return response()->json($reporte);
+        foreach ($reporte as $sustentacion) {
+            $sustentacion->jurado_presidente = $sustentacion->jurado_presidente()->first();
+            $sustentacion->jurado_examinador_1 = $sustentacion->jurado_examinador_1()->first();
+            $sustentacion->jurado_examinador_2 = $sustentacion->jurado_examinador_2()->first();
+            $sustentacion->asesor = $sustentacion->asesor()->first();
+        }
+
+        $data = [
+            'title' => 'Reporte de sustentaciones pendientes',
+            'date'  => now()->format('d-m-Y'),
+            'sustentaciones' => $reporte
+        ];
+
+        $pdf = PDF::loadView('reportes.sustentaciones', $data);
+
+        return $pdf->download('reporte-sustentaciones-pendientes.pdf');
     }
 
-    public function obtenerSustentacionesFinalizadas()
+    public function obtenerSustentacionesFinalizadasPdf()
     {
         $reporte = Sustentaciones::where('estado', 'Finalizado')->get();
         if ($reporte->isEmpty()) {
             return response()->json(['message' => 'No se encontraron sustentaciones finalizadas'], 404);
         }
 
-        return response()->json($reporte);
+        foreach ($reporte as $sustentacion) {
+            $sustentacion->jurado_presidente = $sustentacion->jurado_presidente()->first();
+            $sustentacion->jurado_examinador_1 = $sustentacion->jurado_examinador_1()->first();
+            $sustentacion->jurado_examinador_2 = $sustentacion->jurado_examinador_2()->first();
+            $sustentacion->asesor = $sustentacion->asesor()->first();
+        }
+
+        $data = [
+            'title' => 'Reporte de sustentaciones finalizadas',
+            'date'  => now()->format('d-m-Y'),
+            'sustentaciones' => $reporte
+        ];
+
+        $pdf = PDF::loadView('reportes.sustentaciones', $data);
+
+        return $pdf->download('reporte-sustentaciones-finalizadas.pdf');
     }
 
     /*Fin de los reportes que involucran a las sustentaciones */

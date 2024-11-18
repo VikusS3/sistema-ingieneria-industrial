@@ -151,7 +151,7 @@ export default function SustentacionesForm({
               }
               isClearable
               placeholder="Buscar docente..."
-              className="basic-single"
+              className="basic-single z-10"
               classNamePrefix="select"
               isDisabled={loading}
               required
@@ -169,7 +169,7 @@ export default function SustentacionesForm({
               }
               isClearable
               placeholder="Buscar docente..."
-              className="basic-single"
+              className="basic-single z-10"
               classNamePrefix="select"
               isDisabled={loading}
               required
@@ -187,7 +187,7 @@ export default function SustentacionesForm({
               }
               isClearable
               placeholder="Buscar docente..."
-              className="basic-single"
+              className="basic-single z-10"
               classNamePrefix="select"
               required
               isDisabled={loading}
@@ -203,7 +203,7 @@ export default function SustentacionesForm({
               }
               isClearable
               placeholder="Buscar docente..."
-              className="basic-single"
+              className="basic-single z-10"
               classNamePrefix="select"
               isDisabled={loading}
               required

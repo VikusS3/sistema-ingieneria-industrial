@@ -57,7 +57,9 @@ export const TableSustentaciones: React.FC<SustentacionesTableProps> = ({
               <td className="py-3 px-6 text-left">
                 {sustentacion.asesor.nombre}
               </td>
-              <td className="py-3 px-6 text-left">{sustentacion.dia}</td>
+              <td className="py-3 px-6 text-left">
+                {new Date(sustentacion.dia).toLocaleDateString()}
+              </td>
               <td className="py-3 px-6 text-left">{sustentacion.hora}</td>
               <td className="py-3 px-6 text-left">{sustentacion.lugar}</td>
               <td className="py-3 px-6 text-left">{sustentacion.estado}</td>

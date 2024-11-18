@@ -25,3 +25,9 @@ export const reporteButtons = [
   { code: "DII", title: "DII" },
   { code: "DGE", title: "DGE" },
 ];
+
+export const reporteSustentacionesButtons = [
+  { code: "sustentaciones-pdf", title: "Sustentaciones" },
+  { code: "sustentaciones-finalizadas", title: "Sustentaciones Realizadas" },
+  { code: "sustentaciones-pendientes", title: "Sustentaciones Pendientes" },
+];
