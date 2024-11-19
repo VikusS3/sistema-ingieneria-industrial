@@ -1,4 +1,11 @@
-import { GraduationCap, UserCheck, Book, FileText, Speech } from "lucide-react";
+import {
+  GraduationCap,
+  UserCheck,
+  Book,
+  FileText,
+  Speech,
+  Ticket,
+} from "lucide-react";
 
 export const reporteOptions = [
   // { icon: Calendar, label: "Horario", href: "/pages/horario/reportes" },
@@ -14,6 +21,7 @@ export const reporteOptions = [
   // { icon: School, label: "Aulas", href: "/pages/aulas/reportes" },
   { icon: Book, label: "Cursos", href: "/pages/cursos/reportes" },
   { icon: FileText, label: "Silabus", href: "/pages/silabus/reportes" },
+  { icon: Ticket, label: "Eventos", href: "/pages/eventos/reportes" },
   // { icon: Users, label: "Usuarios", href: "/pages/usuarios/reportes" },
 ];
 

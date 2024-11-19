@@ -87,7 +87,8 @@ export const TableEventos: React.FC<EventosTableProps> = ({
       bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
       "
       >
-        *Si escribes en el buscador y no ves info asegurate de ver cada pagina
+        *Si escribes en el buscador y no ves info asegurate de ver cada pagina,
+        El formato para buscar una fecha es YYYY-MM-DD ejem: 2022-12-31 *
       </footer>
     </div>
   );

@@ -62,6 +62,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/reporte-cursos/{codigoPrograma}', [ReporteController::class, 'obtenerReporteCursosPdf']);
     Route::get('reporte/cursos', [ReporteController::class, 'obtenerReporteCursos']);
 
+    //Rutas para el reporte de eventos
+    Route::get('reporte/eventos-pdf', [ReporteController::class, 'obtenerReporteEventosPdf']);
+    //ruta para obtener los eventos segun el mes y año
+    Route::get('/reporte-eventos/{mes}/{año}', [ReporteController::class, 'obtenerEventosPorMesyAño']);
+
+
+
+
     /*
         Rutas para las estadisticas 
     */

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Curso;
 use App\Models\Delegado;
 use App\Models\Docente;
+use App\Models\Eventos;
 use App\Models\Programa;
 use App\Models\Silabus;
 use App\Models\Sustentaciones;
@@ -264,5 +265,42 @@ class ReporteController extends Controller
 
         // Descargar el archivo PDF con un nombre dinámico basado en el programa
         return $pdf->download("reporte-cursos-{$codigoPrograma}.pdf");
+    }
+
+    /*Report de Eventos */
+    public function obtenerReporteEventosPdf()
+    {
+        $data = [
+            'title' => 'Reporte de eventos',
+            'date'  => now()->format('d-m-Y'),
+            'eventos' => Eventos::all()
+        ];
+
+        $pdf = PDF::loadView('reportes.eventos', $data);
+
+        return $pdf->download('reporte-eventos.pdf');
+    }
+
+    public function obtenerEventosPorMesyAño($mes, $año)
+    {
+        $eventos = Eventos::whereMonth('dia', $mes)
+            ->whereYear('dia', $año)
+            ->get();
+
+        if ($eventos->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron eventos para el mes y año indicados'], 404);
+        }
+
+        $data = [
+            'title' => 'Reporte de eventos',
+            'date'  => now()->format('d-m-Y'),
+            'mes' => $mes,
+            'año' => $año,
+            'eventos' => $eventos
+        ];
+
+        $pdf = PDF::loadView('reportes.eventosMY', $data);
+
+        return $pdf->download("reporte-eventos-{$mes}-{$año}.pdf");
     }
 }

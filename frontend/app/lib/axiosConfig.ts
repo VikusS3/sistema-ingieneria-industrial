@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import axios from "axios";
 
 const api = axios.create({
@@ -58,9 +59,27 @@ export const fetchPDFPreview = async (url: string) => {
     // Crear URL para el archivo PDF y devolverla para mostrarla en el visor
     const pdfUrl = window.URL.createObjectURL(new Blob([response.data]));
     return pdfUrl;
-  } catch (error) {
-    console.error("Error al obtener el PDF para vista previa:", error);
-    return null;
+  } catch (error: any) {
+    if (error.response) {
+      // El servidor respondió con un código de error (ej. 404, 500, etc.)
+      return {
+        message: error.response.data?.message || "Error desconocido",
+        status: error.response.status,
+      };
+    } else if (error.request) {
+      // No se recibió respuesta del servidor
+      return {
+        message:
+          "No se pudo establecer conexión con el servidor. Verifica tu conexión.",
+        status: 0,
+      };
+    } else {
+      // Otro tipo de error
+      return {
+        message: "Ocurrió un error inesperado. Por favor, intenta de nuevo.",
+        status: 0,
+      };
+    }
   }
 };
 
