@@ -95,6 +95,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Rutas para las estadisticas de horarios
     Route::get('/estadistica/horarios-docente', [HorarioController::class, 'getCargaHorarioDocente']);
+
+    //Rutas para las estadisticas de eventos
+    Route::get('/estadistica/eventos-tipo', [EventoController::class, 'getEventosByTipo']);
+    Route::get('/estadistica/eventos-anio', [EventoController::class, 'getEventosByAnio']);
+    Route::get('/estadistica/eventos-mes', [EventoController::class, 'getEventosByMonth']);
 });
 
 Route::post('login', [UsuarioController::class, 'login']);

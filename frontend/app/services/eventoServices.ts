@@ -1,6 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import api from "../lib/axiosConfig";
-import { EventosResponse, Eventos } from "../types";
+import {
+  EventosResponse,
+  Eventos,
+  EventosTipoStats,
+  EventosAnioStats,
+  EventosMesStats,
+} from "../types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchEventos = async (page: number): Promise<EventosResponse> => {
@@ -116,5 +122,36 @@ export const updateEvento = async (
     } else {
       throw new Error("No se pudo conectar con el servidor");
     }
+  }
+};
+
+// Funciones para obtener estadisticas
+export const getEventosByTipoChart = async (): Promise<EventosTipoStats[]> => {
+  try {
+    const response = await api.get("/estadistica/eventos-tipo");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [] as EventosTipoStats[];
+  }
+};
+
+export const getEventoByAnioChart = async (): Promise<EventosAnioStats[]> => {
+  try {
+    const response = await api.get("/estadistica/eventos-anio");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [] as EventosAnioStats[];
+  }
+};
+
+export const getEventoByMonthChart = async (): Promise<EventosMesStats[]> => {
+  try {
+    const response = await api.get("/estadistica/eventos-mes");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [] as EventosMesStats[];
   }
 };

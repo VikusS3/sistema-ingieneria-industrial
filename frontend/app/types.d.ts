@@ -107,6 +107,22 @@ export interface Eventos {
   detalles: string;
   estado: string;
 }
+
+export interface EventosTipoStats {
+  tipo: string;
+  total: number;
+}
+
+export interface EventosAnioStats {
+  anio: number;
+  total: number;
+}
+
+export interface EventosMesStats {
+  mes: number;
+  total: number;
+  mes_nombre: string;
+}
 export interface SilabusSemestreStats {
   semestre: string;
   cantidad: number;

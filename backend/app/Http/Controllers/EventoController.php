@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Eventos;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class EventoController extends Controller
@@ -124,6 +125,72 @@ class EventoController extends Controller
             return response()->json('Evento eliminado');
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al eliminar el evento', 'details' => $e->getMessage()], 500);
+        }
+    }
+
+    /*Estadisticas de Eventos */
+    public function getEventosByTipo()
+    {
+        try {
+            $eventos = Eventos::select('tipo', DB::raw('count(*) as total'))
+                ->groupBy('tipo')
+                ->get();
+            return response()->json($eventos);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener las estadisticas de eventos', 'details' => $e->getMessage()], 500);
+        }
+    }
+
+    public function getEventosByAnio()
+    {
+        try {
+            $eventos = Eventos::select(DB::raw('YEAR(dia) as anio'), DB::raw('count(*) as total'))
+                ->groupBy('anio')
+                ->get();
+            return response()->json($eventos);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener las estadisticas de eventos', 'details' => $e->getMessage()], 500);
+        }
+    }
+
+    // public function getEventosByMonth()
+    // {
+    //     try {
+    //         $eventos = Eventos::select(DB::raw('MONTH(dia) as mes'), DB::raw('count(*) as total'))
+    //             ->groupBy('mes')
+    //             ->get();
+    //         return response()->json($eventos);
+    //     } catch (\Exception $e) {
+    //         return response()->json(['error' => 'Error al obtener las estadisticas de eventos', 'details' => $e->getMessage()], 500);
+    //     }
+    // }
+    public function getEventosByMonth()
+    {
+        try {
+            $eventos = Eventos::select(DB::raw('MONTH(dia) as mes'), DB::raw('count(*) as total'))
+                ->groupBy('mes')
+                ->get()
+                ->map(function ($evento) {
+                    $meses = [
+                        1 => 'Enero',
+                        2 => 'Febrero',
+                        3 => 'Marzo',
+                        4 => 'Abril',
+                        5 => 'Mayo',
+                        6 => 'Junio',
+                        7 => 'Julio',
+                        8 => 'Agosto',
+                        9 => 'Septiembre',
+                        10 => 'Octubre',
+                        11 => 'Noviembre',
+                        12 => 'Diciembre'
+                    ];
+                    $evento->mes_nombre = $meses[$evento->mes];
+                    return $evento;
+                });
+            return response()->json($eventos);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener las estadisticas de eventos', 'details' => $e->getMessage()], 500);
         }
     }
 }
