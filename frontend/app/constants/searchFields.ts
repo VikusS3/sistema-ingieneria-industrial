@@ -82,3 +82,12 @@ export const searchFieldsSustentaciones = [
   { label: "Lugar", value: "lugar" },
   { label: "Estado", value: "estado" },
 ];
+
+export const searchFieldEventos = [
+  { label: "Tipo", value: "tipo" },
+  { label: "Nombre", value: "nombre" },
+  { label: "Dia", value: "dia" },
+  { label: "Hora", value: "hora" },
+  { label: "Lugar", value: "lugar" },
+  { label: "Estado", value: "estado" },
+];

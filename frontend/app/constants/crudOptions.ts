@@ -12,6 +12,7 @@ import {
   ClipboardMinus,
   CalendarDays,
   ChartArea,
+  Tickets,
 } from "lucide-react";
 
 export const crudOperations = [
@@ -24,6 +25,7 @@ export const crudOperations = [
   { icon: Book, label: "Cursos", href: "/pages/cursos" },
   { icon: FileText, label: "Silabus", href: "/pages/silabus" },
   { icon: Speech, label: "Sustentaciones", href: "/pages/sustentaciones" },
+  { icon: Tickets, label: "Eventos", href: "/pages/eventos" },
   {
     icon: CalendarDays,
     label: "Calendario de Sustentaciones",
@@ -39,6 +41,7 @@ export const visualOptions = [
   { icon: GraduationCap, label: "Docentes", href: "/pages/docentes/usuario/" },
   { icon: UserCheck, label: "Delegados", href: "/pages/delegados/usuario/" },
   { icon: BookOpen, label: "Programas", href: "/pages/programas/usuario/" },
+  { icon: Tickets, label: "Eventos", href: "/pages/eventos/usuario/" },
   {
     icon: Speech,
     label: "Sustentaciones",

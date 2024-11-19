@@ -96,6 +96,17 @@ export interface Silabus {
   pdf_url?: string; // Agrega pdf_url como una propiedad opcional
 }
 
+export interface Eventos {
+  id_evento: number;
+  tipo: string;
+  nombre: string;
+  dia: string;
+  hora: string;
+  lugar: string;
+  ponentes: string;
+  detalles: string;
+  estado: string;
+}
 export interface SilabusSemestreStats {
   semestre: string;
   cantidad: number;
@@ -293,6 +304,26 @@ export interface DelegadoResponse {
   total: number;
 }
 
+export interface EventosResponse {
+  current_page: number;
+  data: Eventos[];
+  first_page_url: string;
+  from: number;
+  last_page: number;
+  last_page_url: string;
+  links: Array<{
+    url: string | null;
+    label: string;
+    active: boolean;
+  }>;
+  next_page_url: string | null;
+  path: string;
+  per_page: number;
+  prev_page_url: string | null;
+  to: number;
+  total: number;
+}
+
 export interface Usuario {
   id_usuario: number;
   nombre: string;
@@ -381,6 +412,22 @@ interface SustentacionesTableProps {
 
 interface DelegadoTableUserProps {
   delegados: Delegado[];
+  handlePageChange: (page: number) => void;
+  totalPages: number;
+  currentPage: number;
+}
+
+interface EventosTableProps {
+  eventos: Eventos[];
+  onEventoChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+  handlePageChange: (page: number) => void;
+  totalPages: number;
+  currentPage: number;
+}
+
+interface EventosTableUserProps {
+  eventos: Eventos[];
   handlePageChange: (page: number) => void;
   totalPages: number;
   currentPage: number;

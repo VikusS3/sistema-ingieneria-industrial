@@ -4,6 +4,7 @@ use App\Http\Controllers\AulaController;
 use App\Http\Controllers\CursoController;
 use App\Http\Controllers\DelegadoController;
 use App\Http\Controllers\DocenteController;
+use App\Http\Controllers\EventoController;
 use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\ProgramaController;
 use App\Http\Controllers\ReporteController;
@@ -31,6 +32,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('usuarios', UsuarioController::class);
     Route::apiResource('silabus', SilabusController::class);
     Route::apiResource('sustentaciones', SustentacionController::class);
+    Route::apiResource('eventos', EventoController::class);
 
     Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);
     Route::get('curso/all-cursos', [CursoController::class, 'showAll']);
