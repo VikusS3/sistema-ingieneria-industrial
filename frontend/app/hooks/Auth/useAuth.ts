@@ -62,10 +62,21 @@ const useAuth = () => {
   };
 
   const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("usuario");
-    setIsAuthenticated(false);
-    router.push("/");
+    MySwal.fire({
+      title: "¿Estás seguro?",
+      text: "¿Quieres cerrar sesión?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Sí, cerrar sesión",
+      cancelButtonText: "Cancelar",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("usuario");
+        setIsAuthenticated(false);
+        router.push("/");
+      }
+    });
   };
 
   return { isAuthenticated, loading, login, logout, usuarioData };
