@@ -22,7 +22,8 @@ export default function EventosSwiper() {
   const onNavButtonClick = useCallback((emblaApi: EmblaCarouselType) => {
     const autoplay = emblaApi?.plugins()?.autoplay;
     if (!autoplay) return;
-
+    //cuanto tiempo se muestra cada slide
+    autoplay.options = { ...autoplay.options, delay: 5000 };
     const resetOrStop =
       autoplay.options.stopOnInteraction === false
         ? autoplay.reset
@@ -49,17 +50,21 @@ export default function EventosSwiper() {
               key={evento.id_evento}
               className="flex-[0_0_100%] px-4 " // Flex item con ancho completo en móvil, 50% en sm, 33.33% en md, 25% en lg
             >
-              <div className="bg-white rounded-lg shadow-lg p-6 transition-transform transform hover:scale-105 text-center">
-                <h2 className="text-2xl font-bold mb-2 text-gray-800">
+              <div className="bg-zinc-900/95 border-2 border-white border-dashed rounded-lg shadow-lg p-6  text-center">
+                <h2 className="text-2xl font-bold mb-2 text-white">
                   {evento.nombre}
                 </h2>
 
-                <div className="text-gray-800">
+                <div className="text-zinc-200/90">
+                  <p className="mb-1">
+                    <strong>Ponentes:</strong> {evento.ponentes}
+                  </p>
                   <p className="mb-1">
                     <strong>Lugar:</strong> {evento.lugar}
                   </p>
-                  <p className="mb-1">
-                    <strong>Día:</strong> {evento.dia}
+                  <p className="mb-1 text-orange-500">
+                    <strong>Día:</strong>{" "}
+                    {new Date(evento.dia).toLocaleDateString()}
                   </p>
                   <p>
                     <strong>Hora:</strong> {evento.hora}
@@ -76,12 +81,12 @@ export default function EventosSwiper() {
         <PrevButton
           onClick={onPrevButtonClick}
           disabled={prevBtnDisabled}
-          className="bg-blue-500 text-white p-2 rounded-full hover:bg-blue-600"
+          className="bg-black text-white p-2 rounded-full hover:bg-blue-600 border border-white"
         />
         <NextButton
           onClick={onNextButtonClick}
           disabled={nextBtnDisabled}
-          className="bg-blue-500 text-white p-2 rounded-full hover:bg-blue-600"
+          className="bg-black text-white p-2 rounded-full hover:bg-blue-600 border border-white"
         />
       </div>
     </div>
