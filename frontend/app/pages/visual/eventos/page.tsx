@@ -17,7 +17,7 @@ export default function Page() {
       >
         Próximos Eventos
       </h1>
-      <div className="w-full md:w-[38rem] flex h-auto justify-center gap-5 mt-5 px-4">
+      <div className="w-full md:w-[40rem] flex h-auto justify-center gap-5 mt-5 px-4">
         <EventosSwiper />
       </div>
     </div>

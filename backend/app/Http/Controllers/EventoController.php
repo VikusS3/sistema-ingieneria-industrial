@@ -33,7 +33,7 @@ class EventoController extends Controller
         try {
             $validateData = Validator::make($request->all(), [
                 'tipo' => 'required|max:50',
-                'nombre' => 'required|max:50',
+                'nombre' => 'required|max:100',
                 'dia' => 'required|date',
                 'hora' => 'required|date_format:H:i:s',
                 'lugar' => 'required|max:100',
@@ -86,7 +86,7 @@ class EventoController extends Controller
 
             $validateData = Validator::make($request->all(), [
                 'tipo' => 'required|max:50',
-                'nombre' => 'required|max:50',
+                'nombre' => 'required|max:100',
                 'dia' => 'required|date',
                 'hora' => 'required|date_format:H:i:s',
                 'lugar' => 'required|max:100',
@@ -157,13 +157,19 @@ class EventoController extends Controller
     public function getEventosPublic()
     {
         try {
-            $eventos = Eventos::where('estado', 'Activo')->orderBy('dia', 'asc')->get();
+            $currentMonth = date('m');
+            $currentYear = date('Y');
+            $eventos = Eventos::whereYear('dia', $currentYear)
+                ->whereMonth('dia', $currentMonth)
+                ->where('estado', 'Activo')
+                ->orderBy('dia', 'asc')
+                ->get();
             if ($eventos->isEmpty()) {
-                return response()->json(['message' => 'No se encontraron eventos'], 404);
+                return response()->json(['message' => 'No se encontraron eventos para el mes y año actual'], 404);
             }
             return response()->json($eventos);
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Error al obtener los eventos', 'details' => $e->getMessage()], 500);
+            return response()->json(['error' => 'Error al obtener los eventos del mes y año actual', 'details' => $e->getMessage()], 500);
         }
     }
 
