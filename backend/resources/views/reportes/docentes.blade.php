@@ -96,18 +96,18 @@
                 <th>Apellido</th>
                 <th>Correo</th>
                 <th>Teléfono</th>
-
+                <th>Grado</th>
             </tr>
         </thead>
         <tbody>
             @foreach ($docentes as $docente)
-                <tr>
-                    <td>{{ $docente->nombre }}</td>
-                    <td>{{ $docente->apellido }}</td>
-                    <td>{{ $docente->email }}</td>
-                    <td>{{ $docente->telefono }}</td>
-
-                </tr>
+            <tr>
+                <td>{{ $docente->nombre }}</td>
+                <td>{{ $docente->apellido }}</td>
+                <td>{{ $docente->email }}</td>
+                <td>{{ $docente->telefono }}</td>
+                <td>{{ $docente->grado_academico }}</td>
+            </tr>
             @endforeach
         </tbody>
     </table>
