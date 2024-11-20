@@ -1,6 +1,6 @@
 // hooks/useAuth.tsx
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import api from "@/app/lib/axiosConfig";
 import { handleError } from "@/app/utils/errorHandler"; // Si tienes un manejador de errores
 import { toast } from "sonner";
@@ -13,16 +13,25 @@ const useAuth = () => {
   const [loading, setLoading] = useState(true);
   const [usuarioData, setUsuarioData] = useState<Usuario | null>(null);
   const router = useRouter();
+  const pathname = usePathname();
   const MySwal = withReactContent(Swal);
 
   useEffect(() => {
     const storedUsuario = localStorage.getItem("usuario");
-    if (storedUsuario) {
+    const storedToken = localStorage.getItem("token");
+
+    if (storedUsuario && storedToken) {
       setIsAuthenticated(true);
       setUsuarioData(JSON.parse(storedUsuario));
     }
+
+    // Redirige fuera del login si intenta acceder estando autenticado
+    if (pathname === "/" && storedUsuario) {
+      router.replace("/pages/dashboard");
+    }
+
     setLoading(false);
-  }, []);
+  }, [router]);
 
   const login = async (dni: string) => {
     try {

@@ -63,7 +63,7 @@ export default function Home() {
             label="Iniciar Sesión"
           />
 
-          <CustomButton
+          {/* <CustomButton
             onClick={handleClickSustentaciones}
             icon={<Calendar />}
             label="Sustentaciones"
@@ -73,7 +73,7 @@ export default function Home() {
             onClick={handleClickEventos}
             icon={<Clock />}
             label="Eventos"
-          />
+          /> */}
 
           <CustomButton
             onClick={handleClickHorario}
