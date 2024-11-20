@@ -60,7 +60,7 @@
         : Agregando mejores diseños de tablas
         : Agregando un diseño mas atractivo
         [x] Agregando componentes para las fechas y horas
-    [] Historico de datos de las tablas
+    [x] Historico de datos de las tablas
     [] optimizar las llamadas a la api
     [] Que permita actualizar el silabus
     [x] Cambiar el boton de cancelar de los form o que cierre el modal directamente agregnado otro
