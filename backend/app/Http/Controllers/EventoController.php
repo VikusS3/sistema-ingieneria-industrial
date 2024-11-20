@@ -153,17 +153,20 @@ class EventoController extends Controller
         }
     }
 
-    // public function getEventosByMonth()
-    // {
-    //     try {
-    //         $eventos = Eventos::select(DB::raw('MONTH(dia) as mes'), DB::raw('count(*) as total'))
-    //             ->groupBy('mes')
-    //             ->get();
-    //         return response()->json($eventos);
-    //     } catch (\Exception $e) {
-    //         return response()->json(['error' => 'Error al obtener las estadisticas de eventos', 'details' => $e->getMessage()], 500);
-    //     }
-    // }
+
+    public function getEventosPublic()
+    {
+        try {
+            $eventos = Eventos::where('estado', 'Activo')->orderBy('dia', 'asc')->get();
+            if ($eventos->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron eventos'], 404);
+            }
+            return response()->json($eventos);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener los eventos', 'details' => $e->getMessage()], 500);
+        }
+    }
+
     public function getEventosByMonth()
     {
         try {

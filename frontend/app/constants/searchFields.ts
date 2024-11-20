@@ -88,6 +88,4 @@ export const searchFieldEventos = [
   { label: "Nombre", value: "nombre" },
   { label: "Dia", value: "dia" },
   { label: "Hora", value: "hora" },
-  { label: "Lugar", value: "lugar" },
-  { label: "Estado", value: "estado" },
 ];

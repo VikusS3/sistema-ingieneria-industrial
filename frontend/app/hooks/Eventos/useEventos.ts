@@ -31,10 +31,10 @@ export const useEventos = (shouldRefresh: boolean) => {
 
   const handleDelete = async (id: number) => {
     MySwal.fire({
-      title: "¿Estás seguro de eliminar este evento?",
+      title: "¿Estás seguro de terminar este evento?",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonText: "Sí, eliminar",
+      confirmButtonText: "Sí, terminar",
       cancelButtonText: "Cancelar",
     }).then(async (result) => {
       if (result.isConfirmed) {

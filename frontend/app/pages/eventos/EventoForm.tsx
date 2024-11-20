@@ -65,12 +65,12 @@ export const EventoForm = ({
             className="w-full p-2 border border-gray-400 rounded"
           >
             <option value="">Seleccione un tipo</option>
-            <option value="conferencias">Conferencias</option>
-            <option value="webinar">Webinar</option>
-            <option value="seminario">Seminario</option>
-            <option value="coloquio">Coloquio</option>
-            <option value="charlas informativas">Charlas Informativas</option>
-            <option value="capacitación">Capacitación</option>
+            <option value="Conferencia">Conferencia</option>
+            <option value="Webinar">Webinar</option>
+            <option value="Seminario">Seminario</option>
+            <option value="Coloquio">Coloquio</option>
+            <option value="Charlas Informativas">Charlas Informativas</option>
+            <option value="Capacitación">Capacitación</option>
           </select>
         </div>
       </div>
@@ -166,7 +166,7 @@ export const EventoForm = ({
           className="bg-red-500 text-white p-2 rounded"
           disabled={loading}
         >
-          Cancelar
+          Limpiar
         </button>
       </div>
     </form>

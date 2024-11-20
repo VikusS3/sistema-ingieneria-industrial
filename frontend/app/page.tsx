@@ -4,21 +4,20 @@ import { Calendar, LogIn, Clock } from "lucide-react";
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import CustomButton from "./components/ButonPage";
 
 export default function Home() {
   const router = useRouter();
 
-  const handleClickHorario = () => {
-    router.push("/pages/visual/");
+  const handleNavigation = (path: string) => {
+    router.push(path);
   };
 
-  const handleClickLogin = () => {
-    router.push("/pages/login/");
-  };
-
-  const handleClickSustentaciones = () => {
-    router.push("/pages/visual/sustentaciones/");
-  };
+  const handleClickHorario = () => handleNavigation("/pages/visual/");
+  const handleClickLogin = () => handleNavigation("/pages/login/");
+  const handleClickSustentaciones = () =>
+    handleNavigation("/pages/visual/sustentaciones/");
+  const handleClickEventos = () => handleNavigation("/pages/visual/eventos/");
   return (
     <div
       className="min-h-screen bg-gradient-to-b from-blue-900 via-blue-800 to-blue-900 flex flex-col items-center justify-center p-4"
@@ -58,29 +57,29 @@ export default function Home() {
 
         {/* Buttons Section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl mx-auto px-4">
-          <button
+          <CustomButton
             onClick={handleClickLogin}
-            className="flex items-center justify-center gap-2 bg-white hover:bg-blue-50 text-blue-900 px-6 py-3 rounded-lg font-semibold transition-all shadow-lg hover:shadow-xl group"
-          >
-            <LogIn className="w-5 h-5 transition-transform group-hover:-translate-y-0.5" />
-            <span>Login</span>
-          </button>
+            icon={<LogIn />}
+            label="Iniciar Sesión"
+          />
 
-          <button
+          <CustomButton
             onClick={handleClickSustentaciones}
-            className="flex items-center justify-center gap-2 bg-white hover:bg-blue-50 text-blue-900 px-6 py-3 rounded-lg font-semibold transition-all shadow-lg hover:shadow-xl group"
-          >
-            <Calendar className="w-5 h-5 transition-transform group-hover:-translate-y-0.5" />
-            <span>Sustentaciones</span>
-          </button>
+            icon={<Calendar />}
+            label="Sustentaciones"
+          />
 
-          <button
+          <CustomButton
+            onClick={handleClickEventos}
+            icon={<Clock />}
+            label="Eventos"
+          />
+
+          <CustomButton
             onClick={handleClickHorario}
-            className="flex items-center justify-center gap-2 bg-white hover:bg-blue-50 text-blue-900 px-6 py-3 rounded-lg font-semibold transition-all shadow-lg hover:shadow-xl group"
-          >
-            <Clock className="w-5 h-5 transition-transform group-hover:-translate-y-0.5" />
-            <span>Horario</span>
-          </button>
+            icon={<Clock />}
+            label="Horario"
+          />
         </div>
       </div>
 

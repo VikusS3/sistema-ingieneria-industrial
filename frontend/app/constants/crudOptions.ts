@@ -31,6 +31,11 @@ export const crudOperations = [
     label: "Calendario de Sustentaciones",
     href: "/pages/calendario",
   },
+  {
+    icon: CalendarDays,
+    label: "Calendario de Eventos",
+    href: "/pages/calendarioEventos",
+  },
   // { icon: ChartArea, label: "Estadisticas", href: "/pages/estadisticas" },
   { icon: ClipboardMinus, label: "Reportes", href: "/pages/reportes" },
   { icon: Users, label: "Usuarios", href: "/pages/usuarios" },
@@ -53,6 +58,11 @@ export const visualOptions = [
     icon: CalendarDays,
     label: "Calendario de Sustentaciones",
     href: "/pages/calendario/usuario/",
+  },
+  {
+    icon: CalendarDays,
+    label: "Calendario de Eventos",
+    href: "/pages/calendarioEventos/usuario",
   },
   { icon: Book, label: "Cursos", href: "/pages/cursos/usuario/" },
   { icon: FileText, label: "Silabus", href: "/pages/silabus/usuario/" },

@@ -23,6 +23,9 @@ import SilabusSemestreChart from "../silabus/SilabusSemestreChart";
 import CargaHorarioDocenteChart from "../horario/CargaHorarioDocenteChart";
 import GradoSustentacionesChart from "../sustentaciones/GradoSustentacionesChart";
 import { MencionSustentacionesChart } from "../sustentaciones/MencionSustentacionesChar";
+import { EventoPorAnioChart } from "../eventos/EventoPorAnioChart";
+import { EventoPorMesChart } from "../eventos/EventoPorMesChart";
+import { EventoPorTipoChart } from "../eventos/EventoPorTipoChart";
 
 export default function Page() {
   return (
@@ -139,6 +142,27 @@ export default function Page() {
             <span className="text-sm text-gray-600">Menciones</span>
           </div>
           <MencionSustentacionesChart />
+        </BentoBox>
+        <BentoBox title="Eventos por Tipo de Evento" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <PieChart className="w-4 h-4 text-blue-500" />
+            <span className="text-sm text-gray-600">Menciones</span>
+          </div>
+          <EventoPorTipoChart />
+        </BentoBox>
+        <BentoBox title="Eventos por Mes" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <PieChart className="w-4 h-4 text-blue-500" />
+            <span className="text-sm text-gray-600">Menciones</span>
+          </div>
+          <EventoPorMesChart />
+        </BentoBox>
+        <BentoBox title="Eventos por Año" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <PieChart className="w-4 h-4 text-blue-500" />
+            <span className="text-sm text-gray-600">Eventos</span>
+          </div>
+          <EventoPorAnioChart />
         </BentoBox>
       </div>
     </div>

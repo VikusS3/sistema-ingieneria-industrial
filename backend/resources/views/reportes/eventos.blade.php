@@ -79,24 +79,24 @@
         <table>
             <thead>
                 <tr>
-                    <th>Tipo</th>
+                    <th>Evento</th>
                     <th>Nombre</th>
                     <th>Fecha</th>
                     <th>Ubicación</th>
                     <th>Ponentes</th>
-                    <th>Descripción</th>
+
                 </tr>
             </thead>
             <tbody>
                 @foreach ($eventos as $evento)
-                    <tr>
-                        <td>{{ $evento->tipo }}</td>
-                        <td>{{ $evento->nombre }}</td>
-                        <td>{{ \Carbon\Carbon::parse($evento->fecha)->format('d/m/Y') }}</td>
-                        <td>{{ $evento->lugar }}</td>
-                        <td>{{ $evento->ponentes }}</td>
-                        <td>{{ $evento->detalles }}</td>
-                    </tr>
+                <tr>
+                    <td>{{ $evento->tipo }}</td>
+                    <td>{{ $evento->nombre }}</td>
+                    <td>{{ \Carbon\Carbon::parse($evento->dia)->format('d/m/Y') }}</td>
+                    <td>{{ $evento->lugar }}</td>
+                    <td>{{ $evento->ponentes }}</td>
+
+                </tr>
                 @endforeach
             </tbody>
         </table>
