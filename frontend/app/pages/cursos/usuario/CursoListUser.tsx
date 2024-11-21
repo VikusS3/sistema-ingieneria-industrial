@@ -14,13 +14,10 @@ interface CursosListProps {
   onCursoChange: (id?: number) => void;
 }
 
-export default function CursoListUser({
-  shouldRefresh,
-  onCursoChange,
-}: CursosListProps) {
+export default function CursoListUser({ shouldRefresh }: CursosListProps) {
   const [refreshKey, setRefreshKey] = useState(0);
   const { cursos, loading, currentPage, handlePageChange, totalPages } =
-    useCursos(refreshKey > 0 || shouldRefresh, onCursoChange);
+    useCursos(refreshKey > 0 || shouldRefresh);
   const { filteredData, setSearchField, setQuery } = useFilter(
     cursos,
     "nombre",

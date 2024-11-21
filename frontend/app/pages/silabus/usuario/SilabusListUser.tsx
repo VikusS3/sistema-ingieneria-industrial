@@ -17,12 +17,12 @@ interface SilabusListUserProps {
 
 export default function SilabusListUser({
   shouldRefresh,
-  onSilabusChange,
+
   isModalOpen,
 }: SilabusListUserProps) {
   const [refreshKey, setRefreshKey] = useState(0);
   const { loading, silabus, handlePageChange, totalPages, currentPage } =
-    useSilabus(refreshKey > 0 || shouldRefresh, onSilabusChange);
+    useSilabus(refreshKey > 0 || shouldRefresh);
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     silabus,

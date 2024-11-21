@@ -13,11 +13,8 @@ interface AulaListProps {
   onAulaChange: (id?: number) => void;
 }
 
-export default function AulaListUser({
-  shouldRefresh,
-  onAulaChange,
-}: AulaListProps) {
-  const { aulas, loading } = useAulas(shouldRefresh, onAulaChange);
+export default function AulaListUser({ shouldRefresh }: AulaListProps) {
+  const { aulas, loading } = useAulas(shouldRefresh);
 
   const { filteredData, setSearchField, setQuery } = useFilter(aulas, "nombre");
 

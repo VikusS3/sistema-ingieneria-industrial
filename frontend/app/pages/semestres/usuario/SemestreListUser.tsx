@@ -1,7 +1,7 @@
 "use client";
 
 import SearchBar from "@/app/components/SearchBar";
-import SemestreCard from "@/app/components/semestres/SemestreCard";
+
 import SemestreCardUser from "@/app/components/semestres/SemestreCardUser";
 import SkeletonSemestre from "@/app/components/skeletons/SkeletonSemestre";
 import { searchFieldsSemestres } from "@/app/constants/searchFields";
@@ -13,14 +13,8 @@ interface SemestreListProps {
   onSemestreChange: (id?: number) => void;
 }
 
-export default function SemestreListUser({
-  shouldRefresh,
-  onSemestreChange,
-}: SemestreListProps) {
-  const { semestres, loading, handleDelete } = useSemestre(
-    shouldRefresh,
-    onSemestreChange
-  );
+export default function SemestreListUser({ shouldRefresh }: SemestreListProps) {
+  const { semestres, loading } = useSemestre(shouldRefresh);
 
   const { setQuery, filteredData, setSearchField } = useFilter(
     semestres,

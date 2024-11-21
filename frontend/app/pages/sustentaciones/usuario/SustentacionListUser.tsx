@@ -16,12 +16,12 @@ interface SustentacionListProps {
 
 export default function SustentacionListUser({
   shouldRefresh,
-  onSustentacionChange,
+
   isModalOpen,
 }: SustentacionListProps) {
   const [refreshKey, setRefreshKey] = useState(0);
   const { sustentaciones, loading, handlePageChange, totalPages, currentPage } =
-    useSustentaciones(refreshKey > 0 || shouldRefresh, onSustentacionChange);
+    useSustentaciones(refreshKey > 0 || shouldRefresh);
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     sustentaciones,
