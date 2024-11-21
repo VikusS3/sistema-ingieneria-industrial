@@ -207,6 +207,48 @@ class ReporteController extends Controller
         return $pdf->download('reporte-silabus-entregados.pdf');
     }
 
+
+    public function obtenerSilabusEntregadosPorPrograma($codigoPrograma)
+    {
+        // Buscar el programa por su nombre
+        $programa = Programa::where('codigo', $codigoPrograma)->first();
+
+        if (!$programa) {
+            return response()->json(['message' => 'Programa no encontrado'], 404);
+        }
+
+        // Obtener los silabus entregados para ese programa
+        $silabus = Silabus::where('entregado', 1)
+            ->where('id_programa', $programa->id_programa) // Ahora usamos el ID del programa
+            ->get();
+
+        // Recorrer los silabus para obtener los datos de las relaciones
+        foreach ($silabus as $silabu) {
+            $silabu->docente = $silabu->docente()->first();
+            $silabu->programa = $silabu->programa()->first();
+            $silabu->curso = $silabu->curso()->first();
+            $silabu->semestre = $silabu->semestre()->first();
+        }
+
+        // Preparar los datos para el reporte
+        $data = [
+            'title' => "Reporte de silabus entregados para el programa {$programa->nombre}",
+            'date'  => now()->format('d-m-Y'),
+            'silabus' => $silabus,
+            'nombrePrograma' => $programa->nombre,
+        ];
+
+        // Generar el PDF
+        $pdf = PDF::loadView('reportes.silabusPrograma', $data);
+        // $pdf->setPaper('A4', 'landscape');  // Puede usar 'portrait' si prefieres vertical
+        $pdf->set_option('isHtml5ParserEnabled', true);
+        $pdf->set_option('isPhpEnabled', true);
+        $pdf->set_option('isRemoteEnabled', true);
+
+        return $pdf->download("reporte-silabus-entregados-{$programa->nombre}.pdf");
+    }
+
+
     /*Fin de los reportes que involucran a los silabus */
 
     /* ==================================================================================================== */

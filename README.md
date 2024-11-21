@@ -53,10 +53,10 @@
     [x] Estadistivca por mencion
     [x] cambiar los nombres
     [] Optimzar el sistema :
+        [x] Reporte de docentes por grado academico
+        [x] Reporte de silabus por programa
+        [x] Cambiar el reporte de cursos
         [] Que permita poner la opcion NO en el silabus o directamente desabilitar el select
-        [] Cambiar el reporte de cursos
-        [] Reporte de silabus por programa
-        [] Reporte de docentes por grado academico
 
 ### Sin mucha prioridad:
 
