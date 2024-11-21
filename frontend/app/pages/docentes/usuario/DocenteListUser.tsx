@@ -17,12 +17,12 @@ interface DocenteListProps {
 
 export default function DocenteListUser({
   shouldRefresh,
-  onDocenteChange,
+
   isModalOpen,
 }: DocenteListProps) {
   const [refreshKey, setRefreshKey] = useState(0);
   const { docentes, loading, currentPage, handlePageChange, totalPages } =
-    useDocentes(refreshKey > 0 || shouldRefresh, onDocenteChange);
+    useDocentes(refreshKey > 0 || shouldRefresh);
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     docentes,

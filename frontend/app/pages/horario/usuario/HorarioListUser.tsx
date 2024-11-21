@@ -1,5 +1,5 @@
 "use client";
-import { TableHorario } from "@/app/components/horarios/TableHorario";
+
 import { TableHorarioUser } from "@/app/components/horarios/TableHorarioUser";
 import SearchBar from "@/app/components/SearchBar";
 import SkeletonHorario from "@/app/components/skeletons/SkeletonHorario";
@@ -18,11 +18,11 @@ interface HorarioListProps {
 
 export default function HorarioListUser({
   shouldRefresh,
-  onHorarioChange,
+  isModalOpen,
 }: HorarioListProps) {
   const [refreshKey, setRefreshKey] = useState(0);
   const { loading, horarios, currentPage, handlePageChange, totalPages } =
-    useHorarios(refreshKey > 0, onHorarioChange);
+    useHorarios(refreshKey > 0 || shouldRefresh);
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     horarios,
@@ -34,7 +34,7 @@ export default function HorarioListUser({
     setRefreshKey((prev) => prev + 1);
   };
 
-  if (loading) {
+  if (loading && !isModalOpen) {
     return <SkeletonHorario />;
   }
   return (

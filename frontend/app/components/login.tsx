@@ -1,16 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import useAuth from "../hooks/Auth/useAuth";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 
 export default function Login() {
   const [dni, setDni] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const { login, isAuthenticated } = useAuth();
-
-  const router = useRouter();
+  const { login } = useAuth();
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -18,12 +15,6 @@ export default function Login() {
     await login(dni);
     setIsLoading(false);
   };
-
-  useEffect(() => {
-    if (isAuthenticated) {
-      router.push("/pages/dashboard");
-    }
-  }, [isAuthenticated]);
 
   return (
     <div className="flex justify-center items-center flex-col gap-5 w-full">

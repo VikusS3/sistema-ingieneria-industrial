@@ -25,12 +25,14 @@ export const TableEventosUser: React.FC<EventosTableUserProps> = ({
             <tr
               key={evento.id_evento}
               className={`border-b border-gray-300 transition duration-200 ${
-                !evento.estado ? "hover:bg-gray-200" : "bg-red-200 "
+                evento.estado === "Activo" ? "hover:bg-gray-200" : "bg-red-200 "
               }`}
             >
               <td className="py-3 px-6 text-left">{evento.tipo}</td>
               <td className="py-3 px-6 text-left">{evento.nombre}</td>
-              <td className="py-3 px-6 text-left">{evento.dia}</td>
+              <td className="py-3 px-6 text-left">
+                {new Date(evento.dia).toLocaleDateString()}
+              </td>
               <td className="py-3 px-6 text-left">{evento.hora}</td>
               <td className="py-3 px-6 text-left">{evento.lugar}</td>
               <td className="py-3 px-6 text-left">{evento.detalles}</td>
@@ -60,7 +62,7 @@ export const TableEventosUser: React.FC<EventosTableUserProps> = ({
         bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
         "
       >
-        {`Total de eventos: ${eventos.length}`}
+        Los eventos marcados en rojo ya han finalizado
       </footer>
     </div>
   );

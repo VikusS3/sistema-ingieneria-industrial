@@ -25,13 +25,13 @@ const useAuth = () => {
       setUsuarioData(JSON.parse(storedUsuario));
     }
 
-    // Redirige fuera del login si intenta acceder estando autenticado
+    // Si ya está autenticado y en la página de login, redirigir a dashboard segun
     if (pathname === "/" && storedUsuario) {
       router.replace("/pages/dashboard");
     }
 
     setLoading(false);
-  }, [router]);
+  }, [router, pathname]); // Asegurarse de que se actualice cuando cambie pathname
 
   const login = async (dni: string) => {
     try {

@@ -15,11 +15,10 @@ interface DelegadoListUserProps {
 
 export default function DelegadoListUser({
   shouldRefresh,
-  onDelegadoChange,
 }: DelegadoListUserProps) {
   const [refreshKey, setRefreshKey] = useState(0);
   const { delegados, loading, currentPage, handlePageChange, totalPages } =
-    useDelegados(refreshKey > 0 || shouldRefresh, onDelegadoChange);
+    useDelegados(refreshKey > 0 || shouldRefresh);
   const { filteredData, setQuery, setSearchField } = useFilter(
     delegados,
     "nombre"
