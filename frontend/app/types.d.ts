@@ -128,6 +128,11 @@ export interface SilabusSemestreStats {
   cantidad: number;
 }
 
+export interface SIlabusProgramaStats {
+  programa: string;
+  cantidad: number;
+}
+
 export interface Sustentaciones {
   id_sustentacion: number;
   nombre_sustentador: string;

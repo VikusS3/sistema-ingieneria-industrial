@@ -95,6 +95,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Rutas para las estadisticas de silabus
     Route::get('/estadistica/silabus-semestre', [SilabusController::class, 'getEntregadosPorSemestre']);
+    Route::get('/estadistica/silabus-programa', [SilabusController::class, 'getEntregadosPorPrograma']);
 
     //Rutas para las estadisticas de horarios
     Route::get('/estadistica/horarios-docente', [HorarioController::class, 'getCargaHorarioDocente']);

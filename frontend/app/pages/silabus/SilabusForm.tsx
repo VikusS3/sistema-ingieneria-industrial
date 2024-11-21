@@ -201,7 +201,7 @@ export default function SilabusForm({
               required
             >
               <option value="">Seleccione una opción</option>
-              <option value="0">No</option>
+
               <option value="1">Sí</option>
             </select>
           </div>

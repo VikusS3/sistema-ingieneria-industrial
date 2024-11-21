@@ -174,4 +174,21 @@ class SilabusController extends Controller
             return response()->json(['message' => 'Error al obtener las estadísticas'], 500);
         }
     }
+
+
+    public function getEntregadosPorPrograma()
+    {
+        try {
+            $result = DB::table('silabus')
+                ->join('programas', 'silabus.id_programa', '=', 'programas.id_programa')
+                ->select('programas.codigo as programa', DB::raw('count(*) as cantidad'))
+                ->groupBy('programas.codigo')
+                ->get();
+
+            return response()->json($result);
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return response()->json(['message' => 'Error al obtener las estadísticas'], 500);
+        }
+    }
 }

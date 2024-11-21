@@ -56,7 +56,8 @@
         [x] Reporte de docentes por grado academico
         [x] Reporte de silabus por programa
         [x] Cambiar el reporte de cursos
-        [] Que permita poner la opcion NO en el silabus o directamente desabilitar el select
+        [] Estadisticas de silabus por programa
+        [x] Que permita poner la opcion NO en el silabus o directamente desabilitar el select
 
 ### Sin mucha prioridad:
 

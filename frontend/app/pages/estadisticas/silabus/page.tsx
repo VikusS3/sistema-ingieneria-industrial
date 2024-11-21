@@ -1,9 +1,10 @@
 "use client";
 
 import { BentoBox } from "@/app/components/BentoBox";
-import { LayoutGrid, AreaChart } from "lucide-react";
+import { LayoutGrid, AreaChart, PieChart } from "lucide-react";
 import SilabusSemestreChart from "./SilabusSemestreChart";
 import { BackButton } from "@/app/components/BackButton";
+import SilabusProgramaChart from "./SilabusProgramaChart";
 
 export default function Page() {
   return (
@@ -33,6 +34,15 @@ export default function Page() {
             </span>
           </div>
           <SilabusSemestreChart />
+        </BentoBox>
+        <BentoBox title="Silabus Por Programa" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <PieChart className="w-4 h-4 text-cyan-500" />
+            <span className="text-sm text-gray-600">
+              Cantidad de silabus por programa
+            </span>
+          </div>
+          <SilabusProgramaChart />
         </BentoBox>
       </div>
     </div>
