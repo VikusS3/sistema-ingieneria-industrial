@@ -52,7 +52,11 @@
     [x] Poner que se selecione "En curso "  por defecto
     [x] Estadistivca por mencion
     [x] cambiar los nombres
-    [] Optimzar el sistema
+    [] Optimzar el sistema :
+        [] Que permita poner la opcion NO en el silabus o directamente desabilitar el select
+        [] Cambiar el reporte de cursos
+        [] Reporte de silabus por programa
+        [] Reporte de docentes por grado academico
 
 ### Sin mucha prioridad:
 

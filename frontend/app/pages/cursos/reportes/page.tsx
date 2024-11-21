@@ -21,8 +21,10 @@ export default function DownloadButton() {
 
   const handlePreview = useCallback(async (endpoint: string) => {
     const url = await fetchPDFPreview(endpoint);
-    if (url) {
+    if (typeof url === "string") {
       setPdfUrl(url);
+    } else {
+      console.error("Failed to fetch PDF preview:", url);
     }
   }, []);
 

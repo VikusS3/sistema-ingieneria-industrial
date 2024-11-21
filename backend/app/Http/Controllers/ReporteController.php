@@ -61,6 +61,25 @@ class ReporteController extends Controller
         return response()->json($reporte);
     }
 
+    public function obtenerDocentesPorGrado($grado)
+    {
+        $reporte = Docente::where('grado_academico', $grado)->get();
+        if ($reporte->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron docentes con el grado indicado'], 404);
+        }
+
+        $data = [
+            'title' => 'Reporte de docentes por grado',
+            'date'  => now()->format('d-m-Y'),
+            'grado' => $grado,
+            'docentes' => $reporte
+        ];
+
+        $pdf = PDF::loadView('reportes.docentesGrado', $data);
+
+        return $pdf->download("reporte-docentes-{$grado}.pdf");
+    }
+
     /*Fin de los reportes que involucran a los docentes */
 
     /* ==================================================================================================== */

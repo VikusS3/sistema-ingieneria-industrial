@@ -78,22 +78,21 @@
         <table>
             <thead>
                 <tr>
+                    <th>Programa</th>
                     <th>Nombre</th>
                     <th>Ciclo</th>
                     <th>Sección</th>
-                    <th>Créditos</th>
-                    <th>Programa</th>
+
                     <th>Delegado</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach ($cursos as $curso)
                     <tr>
+                        <td>{{ $curso->programa->codigo ?? 'n/a' }}</td>
                         <td>{{ $curso->nombre }}</td>
                         <td>{{ $curso->ciclo }}</td>
                         <td>{{ $curso->seccion }}</td>
-                        <td>{{ $curso->creditaje }}</td>
-                        <td>{{ $curso->programa->codigo ?? 'n/a' }}</td>
                         <td>{{ $curso->delegado->nombre ?? 'n/a' }}</td>
                     </tr>
                 @endforeach
