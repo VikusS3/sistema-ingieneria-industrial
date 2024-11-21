@@ -27,6 +27,22 @@ export default function DownloadButton() {
     }
   };
 
+  const handleDownloadSilabusNoEntregados = () => {
+    downloadPDF(
+      "reporte/silabus-no-entregados",
+      "reporte-silabus-no-entregados.pdf"
+    );
+  };
+
+  const handlePreviewSilabusNoEntregados = useCallback(async () => {
+    const url = await fetchPDFPreview("reporte/silabus-no-entregados");
+    if (typeof url === "string") {
+      setPdfUrl(url);
+    } else {
+      console.error("Failed to fetch PDF preview:", url);
+    }
+  }, []);
+
   const handlePreviewSilabusPorgrama = useCallback(async (codigo: string) => {
     const url = await fetchPDFPreview(`reporte/silabus-programa/${codigo}`);
     if (typeof url === "string") {
@@ -53,14 +69,31 @@ export default function DownloadButton() {
                 onClick={handlePreview}
               >
                 <Eye className="w-5 h-5" />
-                Ver Reporte de Silabus
+                Ver Reporte de Silabus Entregados
               </button>
               <button
                 className="flex items-center gap-2 px-4 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition"
                 onClick={handleDownload}
               >
                 <DownloadIcon className="w-5 h-5" />
-                Descargar Reporte de Sustentaciones
+                Descargar Reporte de Silabus Entregados
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-4 mt-6">
+              <button
+                className="flex items-center gap-2 px-4 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition"
+                onClick={handlePreviewSilabusNoEntregados}
+              >
+                <Eye className="w-5 h-5" />
+                Ver Reporte de Silabus No Entregados
+              </button>
+              <button
+                className="flex items-center gap-2 px-4 py-3 bg-yellow-600 text-white font-semibold rounded-lg hover:bg-yellow-700 transition"
+                onClick={handleDownloadSilabusNoEntregados}
+              >
+                <DownloadIcon className="w-5 h-5" />
+                Descargar Reporte de Silabus No Entregados
               </button>
             </div>
           </div>

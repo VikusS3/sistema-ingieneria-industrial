@@ -25,7 +25,7 @@ export default function SilabusList({
     handlePageChange,
     totalPages,
     currentPage,
-  } = useSilabus(shouldRefresh, onSilabusChange);
+  } = useSilabus(shouldRefresh);
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     silabus,

@@ -86,6 +86,11 @@ export const TableSilabus: React.FC<SilabusTableProps> = ({
           </button>
         ))}
       </div>
+
+      <footer className="mt-4 text-sm text-gray-600 text-center">
+        Si se quiere actualizar el silabus una vez que este como NO, se debe
+        crear un nuevo silabus y eliminar el anterior.
+      </footer>
     </div>
   );
 };

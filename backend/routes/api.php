@@ -54,6 +54,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Rutas para los reportes de silabus
     Route::get('reporte/silabus-pdf', [ReporteController::class, 'obtenerReporteSilabusEntregadosPdf']);
+    Route::get('reporte/silabus-no-entregados', [ReporteController::class, 'obtenerSilabusNoEntregados']);
     Route::get('reporte/silabus', [ReporteController::class, 'obtenerReporteSilabus']);
     Route::get('/reporte/silabus-programa/{codigoPrograma}', [ReporteController::class, 'obtenerSilabusEntregadosPorPrograma']);
 

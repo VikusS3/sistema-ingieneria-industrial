@@ -182,6 +182,31 @@ class ReporteController extends Controller
         return response()->json($reporte);
     }
 
+    public function obtenerSilabusNoEntregados()
+    {
+        $silabus = Silabus::where('entregado', 0)->get();
+        //recorrer los silabus para obtener los datos de las relaciones
+        foreach ($silabus as $silabu) {
+            $silabu->docente = $silabu->docente()->first();
+            $silabu->programa = $silabu->programa()->first();
+            $silabu->curso = $silabu->curso()->first();
+            $silabu->semestre = $silabu->semestre()->first();
+        }
+
+        $data = [
+            'title' => 'Reporte de silabus no entregados',
+            'date'  => now()->format('d-m-Y'),
+            'silabus' => $silabus
+        ];
+
+        $pdf = PDF::loadView('reportes.silabus', $data);
+        // $pdf->setPaper('A4', 'landscape');  // Puede usar 'portrait' si prefieres vertical
+        $pdf->set_option('isHtml5ParserEnabled', true);
+        $pdf->set_option('isPhpEnabled', true);
+        $pdf->set_option('isRemoteEnabled', true);
+        return $pdf->download('reporte-silabus-no-entregados.pdf');
+    }
+
     public function obtenerReporteSilabusEntregadosPdf()
     {
         $silabus = Silabus::where('entregado', 1)->get();

@@ -52,12 +52,12 @@ class SilabusController extends Controller
             'id_programa' => 'required|exists:programas,id_programa',
             'id_curso' => 'required|exists:cursos,id_curso',
             'id_semestre' => 'required|exists:semestres,id_semestre',
-            'pdf' => 'required|file|mimes:pdf|max:2048', // Máximo de 2 MB
+            'pdf' => 'file|mimes:pdf|max:2048', // Máximo de 2 MB
             'entregado' => 'boolean',
         ]);
 
         // Guardar el archivo PDF
-        $path = $request->file('pdf')->store('silabus', 'public');
+        $path = $request->file('pdf') ? $request->file('pdf')->store('silabus', 'public') : '';
 
         $silabu = Silabus::create([
             'id_docente' => $request->id_docente,
@@ -71,7 +71,7 @@ class SilabusController extends Controller
         return response()->json([
             'message' => 'Silabus creado exitosamente',
             'data' => $silabu,
-            'pdf_url' => asset('storage/' . $silabu->pdf_path),
+            'pdf_url' => $path ? asset('storage/' . $path) : '',
         ], 201);
     }
 

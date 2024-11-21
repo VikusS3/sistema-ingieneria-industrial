@@ -96,8 +96,8 @@
 
                         <td>{{ $silabu->programa->nombre ?? 'N/A' }}</td>
                         <td>{{ $silabu->curso->ciclo }}</td>
-                        <td>{{ $silabu->docente->nombre ?? 'N/A' }}</td>
                         <td>{{ $silabu->curso->nombre ?? 'N/A' }}</td>
+                        <td>{{ $silabu->docente->nombre ?? 'N/A' }}</td>
                         <td>{{ $silabu->semestre->nombre ?? 'N/A' }}</td>
                         <td>{{ $silabu->entregado ? 'Sí' : 'No' }}</td>
 
