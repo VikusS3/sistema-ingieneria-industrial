@@ -81,9 +81,10 @@
         <table>
             <thead>
                 <tr>
-                    <th>Docente</th>
-                    <th>Programa</th>
+                    <th>Porgrama</th>
+                    <th>Ciclo</th>
                     <th>Curso</th>
+                    <th>Docente</th>
                     <th>Semestre</th>
                     <th>Entregado</th>
 
@@ -92,8 +93,10 @@
             <tbody>
                 @foreach ($silabus as $silabu)
                     <tr>
+
+                        <td>{{ $silabu->programa->nombre ?? 'N/A' }}</td>
+                        <td>{{ $silabu->curso->ciclo }}</td>
                         <td>{{ $silabu->docente->nombre ?? 'N/A' }}</td>
-                        <td>{{ $silabu->programa->codigo ?? 'N/A' }}</td>
                         <td>{{ $silabu->curso->nombre ?? 'N/A' }}</td>
                         <td>{{ $silabu->semestre->nombre ?? 'N/A' }}</td>
                         <td>{{ $silabu->entregado ? 'Sí' : 'No' }}</td>
