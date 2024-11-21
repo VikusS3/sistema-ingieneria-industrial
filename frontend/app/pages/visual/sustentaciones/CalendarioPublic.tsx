@@ -57,10 +57,15 @@ export default function CalendarioPublic({
         height={"700px"}
         contentHeight={"700px"}
         eventContent={(arg) => (
-          <div>
+          <div
+            style={{
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+            }}
+          >
             <strong>{arg.event.title}</strong>
-            <br />
-            <span className="text-xs">{arg.event.extendedProps.tema}</span>
+            <p>{arg.event.extendedProps.hora}</p>
           </div>
         )}
         slotLabelFormat={{

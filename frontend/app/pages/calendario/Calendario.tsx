@@ -56,10 +56,15 @@ export default function Calendario({
           handleClickedSustentacion(info.event.extendedProps.id);
         }}
         eventContent={(arg) => (
-          <div>
+          <div
+            style={{
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+            }}
+          >
             <strong>{arg.event.title}</strong>
-            <br />
-            <span className="text-xs">{arg.event.extendedProps.lugar}</span>
+            <p>{arg.event.extendedProps.hora}</p>
           </div>
         )}
         slotLabelFormat={{

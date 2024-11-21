@@ -53,9 +53,14 @@ export default function CalendarioEventos({
           handleClickedEvento(info.event.extendedProps.id);
         }}
         eventContent={(arg) => (
-          <div>
+          <div
+            style={{
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+            }}
+          >
             <strong>{arg.event.title}</strong>
-
             <p>{arg.event.extendedProps.hora}</p>
           </div>
         )}
