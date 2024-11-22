@@ -355,6 +355,41 @@ export interface Usuario {
   estado: string;
 }
 
+export interface MesaDeAyuda {
+  id_mesa_de_ayuda: number;
+  nombres_apellidos: string;
+  correo: string;
+  numero_celular: string;
+  codigo: string;
+  tipo_usuario: string;
+  tema: string;
+  descripcion: string;
+  prioridad: string;
+  fecha_hora_registro: string;
+  fecha_hora_atencion: string;
+  atendido_por: string;
+}
+
+export interface MesaDeAyudaResponse {
+  current_page: number;
+  data: MesaDeAyuda[];
+  first_page_url: string;
+  from: number;
+  last_page: number;
+  last_page_url: string;
+  links: Array<{
+    url: string | null;
+    label: string;
+    active: boolean;
+  }>;
+  next_page_url: string | null;
+  path: string;
+  per_page: number;
+  prev_page_url: string | null;
+  to: number;
+  total: number;
+}
+
 interface UserCardProps {
   usuario: Usuario;
   onUserChange: (id: number) => void;
@@ -399,6 +434,22 @@ interface CursosTableProps {
 
 interface CursosTableUserProps {
   cursos: Curso[];
+  handlePageChange: (page: number) => void;
+  totalPages: number;
+  currentPage: number;
+}
+
+interface MesaDeAyudaTableProps {
+  mesaDeAyuda: MesaDeAyuda[];
+  onMesaDeAyudaChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+  handlePageChange: (page: number) => void;
+  totalPages: number;
+  currentPage: number;
+}
+
+interface MesaDeAyudaTableUserProps {
+  mesaDeAyuda: MesaDeAyuda[];
   handlePageChange: (page: number) => void;
   totalPages: number;
   currentPage: number;

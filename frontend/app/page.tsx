@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, LogIn, Clock } from "lucide-react";
+import { Calendar, LogIn, Clock, BadgeHelp } from "lucide-react";
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -18,6 +18,9 @@ export default function Home() {
   const handleClickSustentaciones = () =>
     handleNavigation("/pages/visual/sustentaciones/");
   const handleClickEventos = () => handleNavigation("/pages/visual/eventos/");
+
+  const handleClickMesasDeAyuda = () =>
+    handleNavigation("/pages/visual/mesaDeAyuda/");
   return (
     <div
       className="min-h-screen bg-gradient-to-b from-blue-900 via-blue-800 to-blue-900 flex flex-col items-center justify-center p-4"
@@ -79,6 +82,12 @@ export default function Home() {
             onClick={handleClickHorario}
             icon={<Clock />}
             label="Horario"
+          />
+
+          <CustomButton
+            onClick={handleClickMesasDeAyuda}
+            icon={<BadgeHelp />}
+            label="Mesa de Ayuda"
           />
         </div>
       </div>

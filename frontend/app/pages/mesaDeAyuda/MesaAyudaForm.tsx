@@ -1,0 +1,207 @@
+"use client";
+import { useMesaAyudaForm } from "@/app/hooks/MesaAyuda/useMesaAyudaForm";
+
+interface MesaAyudaFormProps {
+  mesaDeAyudaId?: number; // Para distinguir entre crear y editar
+  onMesaDeAyudaChange?: (id?: number) => void; // Prop para notificar al padre que se cambió el docente
+  onSubmitSuccess?: () => void; // Prop para notificar al padre que se guardó el docente
+  editableFields?: string[]; // Lista de campos editables
+}
+
+export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
+  mesaDeAyudaId,
+  onMesaDeAyudaChange,
+  onSubmitSuccess,
+  editableFields = [], // Lista de campos editables
+}) => {
+  const {
+    nombresApellidos,
+    correo,
+    numeroCelular,
+    tipoUsuario,
+    tema,
+    descripcion,
+    prioridad,
+    fechaHoraAtencion,
+    atendidoPor,
+    fechaHoraRegistro,
+    setFechaHoraRegistro,
+    handleCancel,
+    handleSubmit,
+    setNombresApellidos,
+    setCorreo,
+    setNumeroCelular,
+    setTipoUsuario,
+    setTema,
+    setDescripcion,
+    setPrioridad,
+    setFechaHoraAtencion,
+    setAtendidoPor,
+    loading,
+  } = useMesaAyudaForm(mesaDeAyudaId, onMesaDeAyudaChange, onSubmitSuccess);
+
+  // Helper para verificar si un campo es editable
+  const isEditable = (fieldName: string) => editableFields.includes(fieldName);
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="nombresApellidos">Nombres y Apellidos</label>
+          <input
+            type="text"
+            id="nombresApellidos"
+            value={nombresApellidos}
+            onChange={(e) => setNombresApellidos(e.target.value)}
+            required
+            disabled={!isEditable("nombresApellidos") || loading}
+            className="w-full p-2 border border-gray-400 rounded"
+          />
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="correo">Correo</label>
+          <input
+            type="email"
+            id="correo"
+            value={correo}
+            onChange={(e) => setCorreo(e.target.value)}
+            required
+            disabled={!isEditable("correo") || loading}
+            className="w-full p-2 border border-gray-400 rounded"
+          />
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="numeroCelular">Celular</label>
+          <input
+            type="text"
+            id="numeroCelular"
+            value={numeroCelular}
+            onChange={(e) => setNumeroCelular(e.target.value)}
+            required
+            pattern="^\d{9}$"
+            maxLength={9}
+            disabled={!isEditable("numeroCelular") || loading}
+            className="w-full p-2 border border-gray-400 rounded"
+          />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="tipoUsuario">Tipo de Usuario</label>
+          <select
+            id="tipoUsuario"
+            value={tipoUsuario}
+            onChange={(e) => setTipoUsuario(e.target.value)}
+            required
+            disabled={!isEditable("tipoUsuario") || loading}
+            className="w-full p-2 border border-gray-400 rounded"
+          >
+            <option value="docente">Docente</option>
+            <option value="alumno">Alumno</option>
+          </select>
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="tema">Tema</label>
+          <input
+            type="text"
+            id="tema"
+            value={tema}
+            onChange={(e) => setTema(e.target.value)}
+            required
+            disabled={!isEditable("tema") || loading}
+            className="w-full p-2 border border-gray-400 rounded"
+          />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="prioridad">Prioridad</label>
+
+          <select
+            id="prioridad"
+            value={prioridad}
+            onChange={(e) => setPrioridad(e.target.value)}
+            required
+            disabled={!isEditable("prioridad") || loading}
+            className="w-full p-2 border border-gray-400 rounded"
+          >
+            <option value="baja">Baja</option>
+            <option value="media">Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </div>
+
+        {isEditable("fechaHoraRegistro") && (
+          <div className="flex flex-col gap-2">
+            <label htmlFor="fechaHoraRegistro">Fecha y Hora de Registro</label>
+            <input
+              type="text"
+              id="fechaHoraRegistro"
+              value={fechaHoraRegistro || new Date().toLocaleString()}
+              onChange={(e) => setFechaHoraRegistro(e.target.value)}
+              required
+              disabled={!isEditable("fechaHoraRegistro") || loading}
+              className="w-full p-2 border border-gray-400 rounded"
+            />
+          </div>
+        )}
+
+        {isEditable("fechaHoraAtencion") && (
+          <div className="flex flex-col gap-2">
+            <label htmlFor="fechaHoraAtencion">Fecha y Hora de Atención</label>
+            <input
+              type="text"
+              id="fechaHoraAtencion"
+              value={fechaHoraAtencion || new Date().toLocaleString()}
+              onChange={(e) => setFechaHoraAtencion(e.target.value)}
+              required
+              disabled={!isEditable("fechaHoraAtencion") || loading}
+              className="w-full p-2 border border-gray-400 rounded"
+            />
+          </div>
+        )}
+        {isEditable("atendidoPor") && (
+          <div className="flex flex-col gap-2">
+            <label htmlFor="atendidoPor">Atendido Por</label>
+            <input
+              type="text"
+              id="atendidoPor"
+              value={atendidoPor}
+              onChange={(e) => setAtendidoPor(e.target.value)}
+              required
+              disabled={!isEditable("atendidoPor") || loading}
+              className="w-full p-2 border border-gray-400 rounded"
+            />
+          </div>
+        )}
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="descripcion">Descripción</label>
+          <textarea
+            id="descripcion"
+            value={descripcion}
+            onChange={(e) => setDescripcion(e.target.value)}
+            required
+            disabled={!isEditable("descripcion") || loading}
+            className="w-full p-2 border border-gray-400 rounded"
+          />
+        </div>
+      </div>
+      <div className="flex gap-4">
+        <button
+          type="submit"
+          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+          disabled={loading}
+        >
+          Guardar
+        </button>
+        <button
+          type="button"
+          onClick={handleCancel}
+          className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+          disabled={loading}
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  );
+};

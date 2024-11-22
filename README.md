@@ -52,6 +52,13 @@
     [x] Poner que se selecione "En curso "  por defecto
     [x] Estadistivca por mencion
     [x] cambiar los nombres
+    [x] Crear la mesa de ayuda
+    [] Agregar el campo informe tecnico para el administrador
+    [] Que solo sea alumno el la opcion de usuario
+    [] No mostrar la fecha y hora de registro
+    [] Cambiar el nombre de descripcion a Descipcion de problema
+    [] Mostrarle los datos registrados para que el usario sepa que su solicitud se mando correctamente
+    [] que el que atiende ponga la califcacion
     [] Optimzar el sistema :
         [x] Reporte de docentes por grado academico
         [x] Reporte de silabus por programa

@@ -89,3 +89,17 @@ export const searchFieldEventos = [
   { label: "Dia", value: "dia" },
   { label: "Hora", value: "hora" },
 ];
+
+export const searchFieldsMesaDeAyuda = [
+  { label: "Nombres y Apellidos", value: "nombres_apellidos" },
+  { label: "Correo", value: "correo" },
+  { label: "Celular", value: "numero_celular" },
+  { label: "Codigo", value: "codigo" },
+  { label: "Usuario", value: "tipo_usuario" },
+  { label: "Tema", value: "tema" },
+  { label: "Prioridad", value: "prioridad" },
+  { label: "Estado", value: "estado" },
+  { label: "Fecha", value: "fecha" },
+  { label: "Hora", value: "hora" },
+  { label: "Descripcion", value: "descripcion" },
+];
