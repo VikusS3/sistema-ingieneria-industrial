@@ -31,7 +31,9 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
           {mesaDeAyuda.map((mesaAyuda) => (
             <tr
               key={mesaAyuda.id_mesa_de_ayuda}
-              className={`border-b border-gray-300 transition duration-200 hover:bg-gray-100`}
+              className={`border-b border-gray-300 transition duration-200  ${
+                mesaAyuda.estado === "abierto" ? "bg-green-100" : "bg-red-100"
+              }`}
             >
               <td className="py-3 px-6 text-left">
                 {mesaAyuda.nombres_apellidos}
@@ -96,6 +98,18 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
           </button>
         ))}
       </div>
+
+      <footer className="bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600">
+        <div className="flex justify-center space-x-4 mb-2">
+          <span className="bg-green-500 text-white px-3 py-1 rounded-full">
+            Atendidos
+          </span>
+          <span className="bg-red-500 text-white px-3 py-1 rounded-full">
+            Cerrados
+          </span>
+        </div>
+        *Si buscas un registros asegurate de verificar cada pagina
+      </footer>
     </div>
   );
 };

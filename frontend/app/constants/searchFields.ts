@@ -99,7 +99,7 @@ export const searchFieldsMesaDeAyuda = [
   { label: "Tema", value: "tema" },
   { label: "Prioridad", value: "prioridad" },
   { label: "Estado", value: "estado" },
-  { label: "Fecha", value: "fecha" },
-  { label: "Hora", value: "hora" },
+  { label: "Atendido Por", value: "atendido_por" },
+  { label: "Hora de Atencion", value: "fecha_hora_atencion" },
   { label: "Descripcion", value: "descripcion" },
 ];

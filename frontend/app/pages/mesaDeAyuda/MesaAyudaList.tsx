@@ -6,6 +6,8 @@ import SearchBar from "@/app/components/SearchBar";
 import { searchFieldsMesaDeAyuda } from "@/app/constants/searchFields";
 import { useMesaAyuda } from "@/app/hooks/MesaAyuda/useMesaAyuda";
 import useFilter from "@/app/hooks/Filtros/useFilter";
+import { useState } from "react";
+import { RefreshCcw } from "lucide-react";
 
 interface MesaAyudaListProps {
   shouldRefresh: boolean;
@@ -18,6 +20,7 @@ export default function MesaAyudaList({
   onMesaAyudaChange,
   isModalOpen,
 }: MesaAyudaListProps) {
+  const [refreshKey, setRefreshKey] = useState(0);
   const {
     mesaAyuda,
     loading,
@@ -25,12 +28,16 @@ export default function MesaAyudaList({
     currentPage,
     handlePageChange,
     totalPages,
-  } = useMesaAyuda(shouldRefresh);
+  } = useMesaAyuda(shouldRefresh || refreshKey > 0);
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     mesaAyuda,
     "nombres_apellidos"
   );
+
+  const handleRefresh = () => {
+    setRefreshKey((prev) => prev + 1);
+  };
 
   if (loading && !isModalOpen) {
     return <p>Cargando...</p>;
@@ -47,6 +54,14 @@ export default function MesaAyudaList({
           setQuery(searchQuery);
         }}
       />
+      <div className=" mb-4  ">
+        <button
+          onClick={handleRefresh}
+          className="flex items-center px-4 py-2 gap-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition duration-200"
+        >
+          <RefreshCcw size={16} />
+        </button>
+      </div>
       <TableMesaAyuda
         mesaDeAyuda={filteredData}
         onMesaDeAyudaChange={onMesaAyudaChange}

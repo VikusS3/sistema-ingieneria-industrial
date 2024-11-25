@@ -73,4 +73,9 @@ export const visualOptions = [
     label: "Estadisticas",
     href: "/pages/estadisticas/usuario",
   },
+  {
+    icon: HelpCircleIcon,
+    label: "Mesa de Ayuda",
+    href: "/pages/mesaDeAyuda/usuario",
+  },
 ];
