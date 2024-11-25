@@ -393,6 +393,21 @@ export interface MesaDeAyudaResponse {
   total: number;
 }
 
+export interface MesaDeAyudaEstadoStats {
+  estado: string;
+  total: number;
+}
+
+export interface MesaDeAyudaPrioridadStats {
+  prioridad: string;
+  total: number;
+}
+
+export interface MesaDeAyudaTecnicoStats {
+  atendido_por: string;
+  total: number;
+}
+
 interface UserCardProps {
   usuario: Usuario;
   onUserChange: (id: number) => void;

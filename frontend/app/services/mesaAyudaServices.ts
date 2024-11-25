@@ -1,5 +1,11 @@
 import api from "../lib/axiosConfig";
-import { MesaDeAyuda, MesaDeAyudaResponse } from "../types";
+import {
+  MesaDeAyuda,
+  MesaDeAyudaEstadoStats,
+  MesaDeAyudaPrioridadStats,
+  MesaDeAyudaResponse,
+  MesaDeAyudaTecnicoStats,
+} from "../types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchMesaDeAyuda = async (
@@ -71,5 +77,41 @@ export const updateMesaDeAyuda = async (
   } catch (error) {
     handleError(error);
     throw error;
+  }
+};
+
+export const fetchMesaDeAyudaByEstado = async (): Promise<
+  MesaDeAyudaEstadoStats[]
+> => {
+  try {
+    const response = await api.get(`estadistica/mesa-de-ayuda-estado`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const fetchMesaDeAyudaByPrioridad = async (): Promise<
+  MesaDeAyudaPrioridadStats[]
+> => {
+  try {
+    const response = await api.get(`estadistica/mesa-de-ayuda-prioridad`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const fetchMesaDeAyudaByTecnico = async (): Promise<
+  MesaDeAyudaTecnicoStats[]
+> => {
+  try {
+    const response = await api.get(`estadistica/mesa-de-ayuda-tecnico`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
   }
 };

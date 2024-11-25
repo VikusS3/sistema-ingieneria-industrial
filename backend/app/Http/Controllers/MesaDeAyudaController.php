@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\MesaDeAyuda;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class MesaDeAyudaController extends Controller
@@ -103,6 +104,46 @@ class MesaDeAyudaController extends Controller
             return response()->json('Solicitud eliminada', 200);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al eliminar la solicitud', 'details' => $e->getMessage()], 500);
+        }
+    }
+
+    /* Estadisticas */
+
+    public function getSolicitudesPorEstado()
+    {
+        try {
+            $solicitudesPorEstado = MesaDeAyuda::select('estado', DB::raw('count(*) as total'))
+                ->groupBy('estado')
+                ->get();
+            return response()->json($solicitudesPorEstado);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener las estadísticas', 'details' => $e->getMessage()], 500);
+        }
+    }
+
+
+    public function getSolicitudesPorPrioridad()
+    {
+        try {
+            $solicitudesPorPrioridad = MesaDeAyuda::select('prioridad', DB::raw('count(*) as total'))
+                ->groupBy('prioridad')
+                ->get();
+            return response()->json($solicitudesPorPrioridad);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener las estadísticas', 'details' => $e->getMessage()], 500);
+        }
+    }
+
+    public function getSolictudesPorTecnico()
+    {
+        try {
+            $solicitudesPorTecnico = MesaDeAyuda::select('atendido_por', DB::raw('count(*) as total'))
+                ->where('estado', 'cerrado')
+                ->groupBy('atendido_por')
+                ->get();
+            return response()->json($solicitudesPorTecnico);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener las estadísticas', 'details' => $e->getMessage()], 500);
         }
     }
 }

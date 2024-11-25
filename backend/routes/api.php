@@ -110,6 +110,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/estadistica/eventos-tipo', [EventoController::class, 'getEventosByTipo']);
     Route::get('/estadistica/eventos-anio', [EventoController::class, 'getEventosByAnio']);
     Route::get('/estadistica/eventos-mes', [EventoController::class, 'getEventosByMonth']);
+
+    //Rutas para las estadisticas de Mesa de Ayuda
+    Route::get('/estadistica/mesa-de-ayuda-estado', [MesaDeAyudaController::class, 'getSolicitudesPorEstado']);
+    Route::get('/estadistica/mesa-de-ayuda-prioridad', [MesaDeAyudaController::class, 'getSolicitudesPorPrioridad']);
+    Route::get('/estadistica/mesa-de-ayuda-tecnico', [MesaDeAyudaController::class, 'getSolictudesPorTecnico']);
+    Route::get('/estadistica/mesa-de-ayuda-solicitudes', [MesaDeAyudaController::class, 'getSolicitudesPorMes']);
+    Route::get('/estadistica/mesa-de-ayuda-solicitudes-anio', [MesaDeAyudaController::class, 'getSolicitudesPorAnio']);
 });
 
 Route::post('login', [UsuarioController::class, 'login']);

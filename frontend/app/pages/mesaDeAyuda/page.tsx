@@ -22,7 +22,7 @@ export default function Page() {
   } = useModal(setShouldFetch);
 
   const handleEstadisticPage = () => {
-    router.push("./estadisticas/mesaAyuda");
+    router.push("./estadisticas/mesaDeAyuda");
   };
 
   return (
