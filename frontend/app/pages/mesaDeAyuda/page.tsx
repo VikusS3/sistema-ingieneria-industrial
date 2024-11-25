@@ -15,7 +15,7 @@ export default function Page() {
   const {
     isModalOpen,
     handleChange,
-    openModal,
+
     closeModal,
     onSubmitSuccess,
     itemId: mesaAyudaId,
@@ -61,6 +61,9 @@ export default function Page() {
                 "tema",
                 "descripcion",
                 "prioridad",
+                "estado",
+                "calificacion",
+                "informacionDeTecnico",
               ]}
             />
           </Modal>

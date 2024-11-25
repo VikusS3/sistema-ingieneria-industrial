@@ -368,6 +368,9 @@ export interface MesaDeAyuda {
   fecha_hora_registro: string;
   fecha_hora_atencion: string;
   atendido_por: string;
+  informacion_de_tecnico: string;
+  calificacion: string;
+  estado: string;
 }
 
 export interface MesaDeAyudaResponse {

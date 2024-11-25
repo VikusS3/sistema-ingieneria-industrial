@@ -28,7 +28,7 @@ class MesaDeAyudaController extends Controller
         try {
             $validateData = Validator::make($request->all(), [
                 'nombres_apellidos' => 'required|max:255|string',
-                'correo' => 'required|email|unique:mesa_de_ayuda',
+                'correo' => 'required|email|max:255',
                 'numero_celular' => 'required|max:9',
                 'tipo_usuario' => 'required|in:docente,alumno',
                 'tema' => 'required|max:150',
@@ -70,11 +70,15 @@ class MesaDeAyudaController extends Controller
             }
 
             $validateData = Validator::make($request->all(), [
-                'fecha_hora_atencion' => 'nullable|date', // Fecha y hora de atención opcional
+                'fecha_hora_atencion' => 'nullable|date_format:Y-m-d H:i:s',
+                // Fecha y hora de atención
                 'atendido_por' => 'nullable|string|max:255', // Nombre de quien atendió
                 'tema' => 'sometimes|string|max:255', // Tema de la solicitud
                 'descripcion' => 'sometimes|string', // Descripción de la solicitud
                 'prioridad' => 'sometimes|in:alta,media,baja', // Nivel de prioridad
+                'informacion_de_tecnico' => 'nullable|string', // Información del técnico
+                'calificacion' => 'nullable|string', // Calificación de la atención
+                'estado' => 'nullable|in:abierto,cerrado', // Estado de la solicitud
             ]);
 
             if ($validateData->fails()) {

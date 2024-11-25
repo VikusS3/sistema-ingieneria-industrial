@@ -6,6 +6,7 @@ interface MesaAyudaFormProps {
   onMesaDeAyudaChange?: (id?: number) => void; // Prop para notificar al padre que se cambió el docente
   onSubmitSuccess?: () => void; // Prop para notificar al padre que se guardó el docente
   editableFields?: string[]; // Lista de campos editables
+  className?: string;
 }
 
 export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
@@ -13,6 +14,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
   onMesaDeAyudaChange,
   onSubmitSuccess,
   editableFields = [], // Lista de campos editables
+  className,
 }) => {
   const {
     nombresApellidos,
@@ -25,6 +27,12 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
     fechaHoraAtencion,
     atendidoPor,
     fechaHoraRegistro,
+    calificacion,
+    informacion_de_tecnico,
+    estado,
+    setEstado,
+    setInformacionDeTecnico,
+    setCalificacion,
     setFechaHoraRegistro,
     handleCancel,
     handleSubmit,
@@ -44,7 +52,10 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
   const isEditable = (fieldName: string) => editableFields.includes(fieldName);
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form
+      onSubmit={handleSubmit}
+      className={`flex flex-col gap-4 ${className}`}
+    >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="flex flex-col gap-2">
           <label htmlFor="nombresApellidos">Nombres y Apellidos</label>
@@ -95,7 +106,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
             disabled={!isEditable("tipoUsuario") || loading}
             className="w-full p-2 border border-gray-400 rounded"
           >
-            <option value="docente">Docente</option>
+            <option value="">Seleccione una opcion</option>
             <option value="alumno">Alumno</option>
           </select>
         </div>
@@ -123,6 +134,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
             disabled={!isEditable("prioridad") || loading}
             className="w-full p-2 border border-gray-400 rounded"
           >
+            <option value="">Seleccione una opción</option>
             <option value="baja">Baja</option>
             <option value="media">Media</option>
             <option value="alta">Alta</option>
@@ -173,8 +185,63 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
           </div>
         )}
 
+        {isEditable("estado") && (
+          <div className="flex flex-col gap-2">
+            <label htmlFor="estado">Estado</label>
+            <select
+              id="estado"
+              value={estado}
+              onChange={(e) => setEstado(e.target.value)}
+              required
+              disabled={!isEditable("estado") || loading}
+              className="w-full p-2 border border-gray-400 rounded"
+            >
+              <option value="abierto">Abierto</option>
+              <option value="cerrado">Cerrado</option>
+            </select>
+          </div>
+        )}
+
+        {isEditable("calificacion") && (
+          <div className="flex flex-col gap-2">
+            <label htmlFor="calificacion">Calificación</label>
+            <select
+              id="calificacion"
+              value={calificacion}
+              onChange={(e) => setCalificacion(e.target.value)}
+              required
+              disabled={!isEditable("calificacion") || loading}
+              className="w-full p-2 border border-gray-400 rounded"
+            >
+              <option value="">Seleccione una opción</option>
+              <option value="satisfecho">Satisfecho</option>
+              <option value="insatisfecho">Insatisfecho</option>
+              <option value="totalmente satisfecho">
+                Totalmente Satisfecho
+              </option>
+              <option value="totalmente insatisfecho">
+                Totalmente Insatisfecho
+              </option>
+            </select>
+          </div>
+        )}
+
+        {isEditable("informacionDeTecnico") && (
+          <div className="flex flex-col gap-2">
+            <label htmlFor="informacionDeTecnico">Información de Técnico</label>
+            <textarea
+              id="informacionDeTecnico"
+              value={informacion_de_tecnico}
+              onChange={(e) => setInformacionDeTecnico(e.target.value)}
+              required
+              disabled={!isEditable("informacionDeTecnico") || loading}
+              className="w-full p-2 border border-gray-400 rounded"
+            />
+          </div>
+        )}
+
         <div className="flex flex-col gap-2">
-          <label htmlFor="descripcion">Descripción</label>
+          <label htmlFor="descripcion">Descripción del Problema</label>
           <textarea
             id="descripcion"
             value={descripcion}
@@ -191,7 +258,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
           className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
           disabled={loading}
         >
-          Guardar
+          {loading ? "Guardando..." : "Guardar"}
         </button>
         <button
           type="button"

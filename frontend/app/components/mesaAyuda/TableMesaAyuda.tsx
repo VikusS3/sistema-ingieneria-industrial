@@ -17,8 +17,8 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
             <th className="py-3 px-6 text-left">Nombres Y Apellidos</th>
             <th className="py-3 px-6 text-left">Correo</th>
             <th className="py-3 px-6 text-left">Celular</th>
-            <th className="py-3 px-6 text-left">Codigo</th>
-            <th className="py-3 px-6 text-left">Tipo Usuario</th>
+            {/* <th className="py-3 px-6 text-left">Codigo</th> */}
+            {/* <th className="py-3 px-6 text-left">Tipo Usuario</th> */}
             <th className="py-3 px-6 text-left">Tema</th>
             <th className="py-3 px-6 text-center">Prioridad</th>
             <th className="py-3 px-6 text-center">Hora Registro</th>
@@ -40,8 +40,8 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
               <td className="py-3 px-6 text-left">
                 {mesaAyuda.numero_celular}
               </td>
-              <td className="py-3 px-6 text-left">{mesaAyuda.codigo}</td>
-              <td className="py-3 px-6 text-left">{mesaAyuda.tipo_usuario}</td>
+              {/* <td className="py-3 px-6 text-left">{mesaAyuda.codigo}</td> */}
+              {/* <td className="py-3 px-6 text-left">{mesaAyuda.tipo_usuario}</td> */}
               <td className="py-3 px-6 text-left">{mesaAyuda.tema}</td>
               <td className="py-3 px-6 text-center">{mesaAyuda.prioridad}</td>
 
@@ -80,6 +80,22 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
           ))}
         </tbody>
       </table>
+      <div className="mt-4 flex justify-center space-x-2">
+        {Array.from({ length: totalPages }, (_, index) => (
+          <button
+            key={index + 1}
+            onClick={() => handlePageChange(index + 1)}
+            className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out 
+        ${
+          currentPage === index + 1
+            ? "bg-blue-600 text-white shadow-md"
+            : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
+        }`}
+          >
+            {index + 1}
+          </button>
+        ))}
+      </div>
     </div>
   );
 };

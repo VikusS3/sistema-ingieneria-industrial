@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
 import { useEffect, useState } from "react";
 
 import { toast } from "sonner";
@@ -24,8 +26,16 @@ export const useMesaAyudaForm = (
   const [prioridad, setPrioridad] = useState("");
   const [fechaHoraRegistro, setFechaHoraRegistro] = useState("");
   const [fechaHoraAtencion, setFechaHoraAtencion] = useState("");
+
   const [atendidoPor, setAtendidoPor] = useState("");
+  const [calificacion, setCalificacion] = useState("");
+  const [informacion_de_tecnico, setInformacionDeTecnico] = useState("");
+  const [estado, setEstado] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const [solicitudDetails, setSolicitudDetails] = useState<
+    Partial<MesaDeAyuda>
+  >({});
 
   useEffect(() => {
     if (mesaDeAyudaId) {
@@ -43,6 +53,9 @@ export const useMesaAyudaForm = (
           setFechaHoraRegistro(mesaDeAyuda.fecha_hora_registro);
           setFechaHoraAtencion(mesaDeAyuda.fecha_hora_atencion);
           setAtendidoPor(mesaDeAyuda.atendido_por);
+          setCalificacion(mesaDeAyuda.calificacion);
+          setInformacionDeTecnico(mesaDeAyuda.informacion_de_tecnico);
+          setEstado(mesaDeAyuda.estado);
         } catch (error: any) {
           console.error(error);
           toast.error(
@@ -82,6 +95,9 @@ export const useMesaAyudaForm = (
         prioridad: prioridad,
         fecha_hora_atencion: fechaHoraAtencion,
         atendido_por: atendidoPor,
+        informacion_de_tecnico: informacion_de_tecnico,
+        calificacion: calificacion,
+        estado: estado,
       };
 
       if (mesaDeAyudaId) {
@@ -95,16 +111,37 @@ export const useMesaAyudaForm = (
           tema: tema || "",
           descripcion: descripcion || "",
           prioridad: prioridad || "",
-          fecha_hora_atencion: fechaHoraAtencion || "",
-          fecha_hora_registro: "", // Asegúrate de pasar la fecha de registro si es necesario
+          fecha_hora_atencion:
+            fechaHoraAtencion ||
+            new Date().toISOString().slice(0, 19).replace("T", " "),
+          fecha_hora_registro: "",
           atendido_por: atendidoPor || "",
-          codigo: "", // Asegúrate de pasar el código si es necesario
+          codigo: "",
+          informacion_de_tecnico: informacion_de_tecnico || "",
+          calificacion: calificacion || "",
+          estado: estado || "",
         });
+
         toast.success("Solicitud actualizada correctamente");
       } else {
         // Create logic
         await createMesaDeAyuda(data);
-        toast.success("Solicitud creada correctamente");
+        setSolicitudDetails(data);
+
+        //que el toast dure 8 segundos
+        toast.info(
+          `Solicitud enviada correctamente, en breve nos pondremos en contacto con usted.
+          Nombre: ${nombresApellidos}
+          Correo: ${correo}
+          Número de Celular: ${numeroCelular}
+          Tipo de Usuario: ${tipoUsuario}
+          Tema: ${tema}
+          Descripción: ${descripcion}
+          `,
+          {
+            duration: 10000,
+          }
+        );
       }
 
       if (onSubmitSuccess) onSubmitSuccess();
@@ -165,6 +202,14 @@ export const useMesaAyudaForm = (
     setAtendidoPor,
     fechaHoraRegistro,
     setFechaHoraRegistro,
+    calificacion,
+    setCalificacion,
+    informacion_de_tecnico,
+    setInformacionDeTecnico,
+    estado,
+    setEstado,
+    solicitudDetails,
+    setSolicitudDetails,
     handleSubmit,
     loading,
     handleCancel,

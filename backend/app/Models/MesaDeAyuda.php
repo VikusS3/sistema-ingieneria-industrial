@@ -24,7 +24,10 @@ class MesaDeAyuda extends Model
         'descripcion',
         'prioridad',
         'fecha_hora_atencion',
-        'atendido_por'
+        'atendido_por',
+        'informacion_de_tecnico',
+        'calificacion',
+        'estado',
     ];
 
     protected static function boot()
