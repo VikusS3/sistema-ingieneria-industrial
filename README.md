@@ -59,7 +59,8 @@
     [x] Cambiar el nombre de descripcion a Descipcion de problema
     [x] Mostrarle los datos registrados para que el usario sepa que su solicitud se mando correctamente
     [x] que el que atiende ponga la califcacion
-    [] Pagina de mesa de ayuda para el usuario
+    [x] Pagina de mesa de ayuda para el usuario
+    [] Añadir reportes y estadisticas para la mesa de ayuda
     [] Optimzar el sistema :
         [x] Reporte de docentes por grado academico
         [x] Reporte de silabus por programa

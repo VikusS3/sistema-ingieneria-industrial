@@ -1,0 +1,80 @@
+"use client";
+import { useCallback, useState } from "react";
+import { fetchPDFPreview, downloadPDF } from "@/app/lib/axiosConfig";
+import { Worker, Viewer } from "@react-pdf-viewer/core";
+import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
+import "@react-pdf-viewer/core/lib/styles/index.css";
+import "@react-pdf-viewer/default-layout/lib/styles/index.css";
+import { version as pdfjsVersion } from "pdfjs-dist";
+import { BackToDashboardReportes } from "@/app/components/BackToDashboardReporte";
+import ReporteButtonView from "@/app/components/reportes/ReporteButtonView";
+import ReporteButtonDownload from "@/app/components/reportes/ReporteButtonDownload";
+import { reporteMesaDeAyudaButtons } from "@/app/constants/reporteOptions";
+
+export default function DownloadButton() {
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+  const defaultLayout = defaultLayoutPlugin();
+
+  const handleDownload = useCallback((endpoint: string, filename: string) => {
+    downloadPDF(endpoint, filename);
+  }, []);
+
+  const handlePreview = useCallback(async (endpoint: string) => {
+    const url = await fetchPDFPreview(endpoint);
+    if (typeof url === "string") {
+      setPdfUrl(url);
+    } else {
+      console.error("Failed to fetch PDF preview:", url);
+    }
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-r bg-gray-100/75 p-8 text-black">
+      <div className="max-w-6xl mx-auto p-6 bg-gray-50 rounded-lg shadow-lg">
+        <BackToDashboardReportes />
+
+        <h2 className="text-2xl font-bold text-gray-700 mb-6 text-center">
+          Reporte de Cursos
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {reporteMesaDeAyudaButtons.map((button) => (
+            <div
+              key={button.code}
+              className="p-4 border rounded-lg shadow-md flex flex-col items-center bg-gray-100"
+            >
+              <h3 className="text-lg font-semibold text-gray-700 mb-4">
+                {button.title}
+              </h3>
+              <div className="flex gap-2">
+                <ReporteButtonView
+                  title="Ver Reporte"
+                  onClick={() => handlePreview(`reporte-mesa/${button.code}`)}
+                />
+                <ReporteButtonDownload
+                  title="Descargar"
+                  onClick={() =>
+                    handleDownload(
+                      `reporte-mesa/${button.code}`,
+                      `reporte-mesa-${button.code}.pdf`
+                    )
+                  }
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {pdfUrl && (
+          <div className="mt-6">
+            <Worker
+              workerUrl={`//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsVersion}/pdf.worker.min.js`}
+            >
+              <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
+            </Worker>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -5,6 +5,7 @@ import {
   FileText,
   Speech,
   Ticket,
+  HelpCircleIcon,
 } from "lucide-react";
 
 export const reporteOptions = [
@@ -22,6 +23,11 @@ export const reporteOptions = [
   { icon: Book, label: "Cursos", href: "/pages/cursos/reportes" },
   { icon: FileText, label: "Silabus", href: "/pages/silabus/reportes" },
   { icon: Ticket, label: "Eventos", href: "/pages/eventos/reportes" },
+  {
+    icon: HelpCircleIcon,
+    label: "Mesa de Ayuda",
+    href: "/pages/mesaDeAyuda/reportes",
+  },
   // { icon: Users, label: "Usuarios", href: "/pages/usuarios/reportes" },
 ];
 
@@ -32,6 +38,11 @@ export const reporteButtons = [
   { code: "MPRLA", title: "MPRLA" },
   { code: "DII", title: "DII" },
   { code: "DGE", title: "DGE" },
+];
+
+export const reporteMesaDeAyudaButtons = [
+  { code: "mesa-de-ayuda-solicitudes-abiertas", title: "Solicitudes Abiertas" },
+  { code: "mesa-de-ayuda-solicitudes-cerradas", title: "Solicitudes Cerradas" },
 ];
 
 export const reporteSustentacionesButtons = [
