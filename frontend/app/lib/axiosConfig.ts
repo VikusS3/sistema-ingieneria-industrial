@@ -83,4 +83,43 @@ export const fetchPDFPreview = async (url: string) => {
   }
 };
 
+export const uploadExcel = async (url: string, file: File) => {
+  try {
+    const formData = new FormData();
+    const token = localStorage.getItem("token");
+    formData.append("archivo", file);
+
+    const response = await api.post(
+      `http://localhost:8000/api/${url} `,
+      formData,
+      {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    return response;
+  } catch (error: any) {
+    if (error.response) {
+      return {
+        message: error.response.data?.message || "Error desconocido",
+        status: error.response.status,
+      };
+    } else if (error.request) {
+      return {
+        message:
+          "No se pudo establecer conexión con el servidor. Verifica tu conexión.",
+        status: 0,
+      };
+    } else {
+      return {
+        message: "Ocurrió un error inesperado. Por favor, intenta de nuevo.",
+        status: 0,
+      };
+    }
+  }
+};
+
 export default api;

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AlumnosInscritosController;
 use App\Http\Controllers\AulaController;
 use App\Http\Controllers\CursoController;
 use App\Http\Controllers\DelegadoController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\SemestreController;
 use App\Http\Controllers\SilabusController;
 use App\Http\Controllers\SustentacionController;
+use App\Http\Controllers\TestController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -119,6 +121,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/estadistica/mesa-de-ayuda-tecnico', [MesaDeAyudaController::class, 'getSolictudesPorTecnico']);
     Route::get('/estadistica/mesa-de-ayuda-solicitudes-mes', [MesaDeAyudaController::class, 'getSolicitudesPorMes']);
     Route::get('/estadistica/mesa-de-ayuda-solicitudes-anio', [MesaDeAyudaController::class, 'getSolicitudesPorAnio']);
+
+
+
+    //ruta para subida de archivos
+    Route::post('/test/importar', [TestController::class, 'importar']);
+    Route::post('/importar/alumnos-inscritos', [AlumnosInscritosController::class, 'importar']);
 });
 
 Route::post('login', [UsuarioController::class, 'login']);

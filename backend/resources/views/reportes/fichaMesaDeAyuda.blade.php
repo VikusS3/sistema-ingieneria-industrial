@@ -85,6 +85,11 @@
     @include('reportes.encabezado')
     <div class="header-1">
         <h1>Ficha Técnica de Solicitud</h1>
+        <span>
+            <strong>
+                Codigo de Solicitud: {{ $solicitud->codigo }}
+            </strong>
+        </span>
     </div>
 
     <div class="container">
@@ -126,6 +131,10 @@
                 <tr>
                     <th>Prioridad</th>
                     <td>{{ $solicitud->prioridad }}</td>
+                </tr>
+                <tr>
+                    <th>Fecha de Registro</th>
+                    <td>{{ $solicitud->created_at }}</td>
                 </tr>
                 <tr>
                     <th>Fecha y Hora de Atención</th>

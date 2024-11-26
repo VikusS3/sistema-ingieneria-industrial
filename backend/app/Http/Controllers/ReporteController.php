@@ -474,7 +474,7 @@ class ReporteController extends Controller
         ];
 
         $pdf = PDF::loadView('reportes.fichaMesaDeAyuda', $data);
-
+        $pdf->setPaper('A4', 'portrait');
 
         return $pdf->download("solicitud-mesa-de-ayuda-{$id}.pdf");
     }

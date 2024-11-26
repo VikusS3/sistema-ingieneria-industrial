@@ -62,6 +62,7 @@
     [x] Pagina de mesa de ayuda para el usuario
     [x] Añadir reportes y estadisticas para la mesa de ayuda
     [] Optimzar el sistema :
+
         [x] Reporte de docentes por grado academico
         [x] Reporte de silabus por programa
         [x] Cambiar el reporte de cursos
@@ -81,3 +82,5 @@
     [x] Corregir el cuando se elimina se habre el modal
     [x] Cambiar el tipo de buscador segun el campo a buscar
     [] Que al buscar si tiene paginas, que las quite segun el los resultados
+
+### QUITAR LA EXTENSION=ZIP de php.ini

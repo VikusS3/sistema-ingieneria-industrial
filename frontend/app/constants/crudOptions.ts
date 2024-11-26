@@ -14,6 +14,7 @@ import {
   ChartArea,
   Tickets,
   HelpCircleIcon,
+  PencilRuler,
 } from "lucide-react";
 
 export const crudOperations = [
@@ -40,6 +41,7 @@ export const crudOperations = [
   // { icon: ChartArea, label: "Estadisticas", href: "/pages/estadisticas" },
   { icon: ClipboardMinus, label: "Reportes", href: "/pages/reportes" },
   { icon: HelpCircleIcon, label: "Mesa de Ayuda", href: "/pages/mesaDeAyuda" },
+  { icon: PencilRuler, label: "Postulantes", href: "/pages/postulantes" },
   { icon: Users, label: "Usuarios", href: "/pages/usuarios" },
 ];
 
