@@ -433,4 +433,29 @@ class ReporteController extends Controller
 
         return $pdf->download('reporte-mesa-de-ayuda-cerradas.pdf');
     }
+
+
+    public function getSolicitudesMesaDeAyudaMesyAñoPdf($mes, $año)
+    {
+        $solicitudes = MesaDeAyuda::whereMonth('created_at', $mes)
+            ->whereYear('created_at', $año)
+            ->get();
+
+        if ($solicitudes->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron solicitudes de mesa de ayuda para el mes y año indicados'], 404);
+        }
+
+        $data = [
+            'title' => 'Reporte de solicitudes de mesa de ayuda',
+            'date'  => now()->format('d-m-Y'),
+            'mes' => $mes,
+            'año' => $año,
+            'solicitudes' => $solicitudes
+        ];
+
+        $pdf = PDF::loadView('reportes.mesaDeAyudaMY', $data);
+        $pdf->setPaper('A4', 'landscape');
+
+        return $pdf->download("reporte-mesa-de-ayuda-{$mes}-{$año}.pdf");
+    }
 }

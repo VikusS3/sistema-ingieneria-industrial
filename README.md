@@ -60,7 +60,7 @@
     [x] Mostrarle los datos registrados para que el usario sepa que su solicitud se mando correctamente
     [x] que el que atiende ponga la califcacion
     [x] Pagina de mesa de ayuda para el usuario
-    [] Añadir reportes y estadisticas para la mesa de ayuda
+    [x] Añadir reportes y estadisticas para la mesa de ayuda
     [] Optimzar el sistema :
         [x] Reporte de docentes por grado academico
         [x] Reporte de silabus por programa

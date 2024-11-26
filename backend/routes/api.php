@@ -77,6 +77,7 @@ Route::middleware('auth:sanctum')->group(function () {
     //Rutas para los reportes de Mesa de Ayuda
     Route::get('reporte-mesa/mesa-de-ayuda-solicitudes-abiertas', [ReporteController::class, 'getSolicitudesMesaDeAyudaAbiertasPdf']);
     Route::get('reporte-mesa/mesa-de-ayuda-solicitudes-cerradas', [ReporteController::class, 'getSolicitudesMesaDeAyudaCerradasPdf']);
+    Route::get('reporte-mesa/{mes}/{año}', [ReporteController::class, 'getSolicitudesMesaDeAyudaMesyAñoPdf']);
 
 
     /*
@@ -115,7 +116,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/estadistica/mesa-de-ayuda-estado', [MesaDeAyudaController::class, 'getSolicitudesPorEstado']);
     Route::get('/estadistica/mesa-de-ayuda-prioridad', [MesaDeAyudaController::class, 'getSolicitudesPorPrioridad']);
     Route::get('/estadistica/mesa-de-ayuda-tecnico', [MesaDeAyudaController::class, 'getSolictudesPorTecnico']);
-    Route::get('/estadistica/mesa-de-ayuda-solicitudes', [MesaDeAyudaController::class, 'getSolicitudesPorMes']);
+    Route::get('/estadistica/mesa-de-ayuda-solicitudes-mes', [MesaDeAyudaController::class, 'getSolicitudesPorMes']);
     Route::get('/estadistica/mesa-de-ayuda-solicitudes-anio', [MesaDeAyudaController::class, 'getSolicitudesPorAnio']);
 });
 
