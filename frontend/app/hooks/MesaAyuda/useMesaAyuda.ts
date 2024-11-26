@@ -7,6 +7,7 @@ import { MesaDeAyuda } from "@/app/types";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
+import { downloadPDF } from "@/app/lib/axiosConfig";
 
 export const useMesaAyuda = (
   shouldRefresh: boolean
@@ -16,7 +17,9 @@ export const useMesaAyuda = (
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  //const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const MySwal = withReactContent(Swal);
+
   const loadMesaAyuda = useCallback(async () => {
     try {
       const mesaAyudaData = await fetchMesaDeAyuda(currentPage);
@@ -58,6 +61,18 @@ export const useMesaAyuda = (
     });
   };
 
+  const handleDownloadFichaTecnica = async (id: number) => {
+    try {
+      downloadPDF(
+        `reporte-mesa-ft/ficha-tecnica/${id}`,
+        `ficha-tecnica-${id}.pdf`
+      );
+    } catch (error) {
+      console.error(error);
+      toast.error("No se pudo descargar la ficha técnica");
+    }
+  };
+
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
   };
@@ -69,5 +84,6 @@ export const useMesaAyuda = (
     totalPages,
     handleDelete,
     handlePageChange,
+    handleDownloadFichaTecnica,
   };
 };

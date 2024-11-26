@@ -78,6 +78,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('reporte-mesa/mesa-de-ayuda-solicitudes-abiertas', [ReporteController::class, 'getSolicitudesMesaDeAyudaAbiertasPdf']);
     Route::get('reporte-mesa/mesa-de-ayuda-solicitudes-cerradas', [ReporteController::class, 'getSolicitudesMesaDeAyudaCerradasPdf']);
     Route::get('reporte-mesa/{mes}/{año}', [ReporteController::class, 'getSolicitudesMesaDeAyudaMesyAñoPdf']);
+    Route::get('reporte-mesa-ft/ficha-tecnica/{id}', [ReporteController::class, 'getSolicitudFichaTecnicaPdf']);
 
 
     /*

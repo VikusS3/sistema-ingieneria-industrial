@@ -462,6 +462,7 @@ interface MesaDeAyudaTableProps {
   onMesaDeAyudaChange: (id: number) => void;
   handleDelete: (id: number) => void;
   handlePageChange: (page: number) => void;
+  handleDownloadFichaTecnica: (id: number) => void;
   totalPages: number;
   currentPage: number;
 }

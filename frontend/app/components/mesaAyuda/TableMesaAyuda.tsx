@@ -1,4 +1,4 @@
-import { Pencil, Trash2 } from "lucide-react";
+import { Download, Pencil, Trash2 } from "lucide-react";
 import { MesaDeAyudaTableProps } from "@/app/types";
 
 export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
@@ -8,6 +8,7 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
   currentPage,
   handlePageChange,
   totalPages,
+  handleDownloadFichaTecnica,
 }) => {
   return (
     <div className="overflow-x-auto">
@@ -59,7 +60,7 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
                   : "No registrado"}
               </td>
               <td className="py-3 px-6 text-center">
-                <div className="flex items-center justify-center space-x-3">
+                <div className="flex items-center justify-center space-x-2">
                   <button
                     className="bg-blue-500 text-white px-3 py-2 rounded-lg hover:bg-blue-600 transition duration-200 flex items-center"
                     onClick={() =>
@@ -75,6 +76,16 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
                   >
                     <Trash2 className="w-4 h-4 mr-1" /> {/* Icono de basura */}
                     Eliminar
+                  </button>
+                  <button
+                    className="bg-green-500 text-white px-3 py-2 rounded-lg hover:bg-green-600 transition duration-200 flex items-center"
+                    onClick={() =>
+                      handleDownloadFichaTecnica(mesaAyuda.id_mesa_de_ayuda)
+                    }
+                  >
+                    <Download className="w-4 h-4 mr-1" />{" "}
+                    {/* Icono de descarga */}
+                    F.técnica
                   </button>
                 </div>
               </td>

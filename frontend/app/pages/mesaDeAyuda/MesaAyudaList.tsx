@@ -28,6 +28,7 @@ export default function MesaAyudaList({
     currentPage,
     handlePageChange,
     totalPages,
+    handleDownloadFichaTecnica,
   } = useMesaAyuda(shouldRefresh || refreshKey > 0);
 
   const { setSearchField, setQuery, filteredData } = useFilter(
@@ -69,6 +70,7 @@ export default function MesaAyudaList({
         currentPage={currentPage}
         totalPages={totalPages}
         handlePageChange={handlePageChange}
+        handleDownloadFichaTecnica={handleDownloadFichaTecnica}
       />
     </div>
   );

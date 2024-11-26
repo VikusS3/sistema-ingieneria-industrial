@@ -1,6 +1,6 @@
 <style>
     .header {
-        margin-bottom: 20px;
+        margin-bottom: 15px;
         width: 100%;
         text-align: center;
     }

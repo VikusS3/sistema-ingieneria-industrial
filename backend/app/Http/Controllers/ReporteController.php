@@ -458,4 +458,24 @@ class ReporteController extends Controller
 
         return $pdf->download("reporte-mesa-de-ayuda-{$mes}-{$año}.pdf");
     }
+
+
+    public function getSolicitudFichaTecnicaPdf($id)
+    {
+        $solicitud = MesaDeAyuda::find($id);
+        if (!$solicitud) {
+            return response()->json(['message' => 'No se encontró la solicitud de mesa de ayuda'], 404);
+        }
+
+        $data = [
+            'title' => 'Solicitud de mesa de ayuda',
+            'date'  => now()->format('d-m-Y'),
+            'solicitud' => $solicitud
+        ];
+
+        $pdf = PDF::loadView('reportes.fichaMesaDeAyuda', $data);
+
+
+        return $pdf->download("solicitud-mesa-de-ayuda-{$id}.pdf");
+    }
 }

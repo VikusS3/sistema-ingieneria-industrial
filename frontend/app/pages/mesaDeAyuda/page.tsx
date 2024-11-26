@@ -15,7 +15,6 @@ export default function Page() {
   const {
     isModalOpen,
     handleChange,
-
     closeModal,
     onSubmitSuccess,
     itemId: mesaAyudaId,
