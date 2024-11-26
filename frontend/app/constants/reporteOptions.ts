@@ -41,8 +41,11 @@ export const reporteButtons = [
 ];
 
 export const reporteMesaDeAyudaButtons = [
-  { code: "mesa-de-ayuda-solicitudes-abiertas", title: "Solicitudes Abiertas" },
-  { code: "mesa-de-ayuda-solicitudes-cerradas", title: "Solicitudes Cerradas" },
+  { code: "mesa-de-ayuda-solicitudes-abiertas", title: "Solicitudes Nuevas" },
+  {
+    code: "mesa-de-ayuda-solicitudes-cerradas",
+    title: "Solicitudes Atentidas",
+  },
 ];
 
 export const reporteSustentacionesButtons = [

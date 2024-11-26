@@ -1,7 +1,7 @@
 export default function SkeletonUser() {
   return (
     <div>
-      <h2 className="text-xl font-bold mb-4">Lista de Aulas</h2>
+      <h2 className="text-xl font-bold mb-4">Lista de Usuarios</h2>
       <ul className="flex flex-row gap-10 justify-center items-center">
         {Array(4) // Número de placeholders (skeletons) que quieres mostrar
           .fill("")

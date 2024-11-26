@@ -27,6 +27,9 @@ import { EventoPorAnioChart } from "../eventos/EventoPorAnioChart";
 import { EventoPorMesChart } from "../eventos/EventoPorMesChart";
 import { EventoPorTipoChart } from "../eventos/EventoPorTipoChart";
 import SilabusProgramaChart from "../silabus/SilabusProgramaChart";
+import MesaDeAyudaEstadoChart from "../mesaDeAyuda/MesaDeAyudaEstadoChart";
+import MesaDeAyudaPrioridadChart from "../mesaDeAyuda/MesaDeAyudaPrioridadChart";
+import MesaDeAyudaTecnicoChart from "../mesaDeAyuda/MesaDeAyudaTecnicoStats";
 
 export default function Page() {
   return (
@@ -173,6 +176,33 @@ export default function Page() {
             </span>
           </div>
           <SilabusProgramaChart />
+        </BentoBox>
+        <BentoBox title="Cantidad de Solicitudes" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <BarChart2 className="w-4 h-4 text-purple-500" />
+            <span className="text-sm text-gray-600">
+              Cantidad de solicitudes por estado
+            </span>
+          </div>
+          <MesaDeAyudaEstadoChart />
+        </BentoBox>
+        <BentoBox title="Solicitudes por Prioridad" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <PieChart className="w-4 h-4 text-purple-500" />
+            <span className="text-sm text-gray-600">
+              Cantidad de solicitudes por prioridad
+            </span>
+          </div>
+          <MesaDeAyudaPrioridadChart />
+        </BentoBox>
+        <BentoBox title="Solicitudes antentidas Por" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <BarChart2 className="w-4 h-4 text-purple-500" />
+            <span className="text-sm text-gray-600">
+              Cantidad de solicitudes atendidas por técnico
+            </span>
+          </div>
+          <MesaDeAyudaTecnicoChart />
         </BentoBox>
       </div>
     </div>

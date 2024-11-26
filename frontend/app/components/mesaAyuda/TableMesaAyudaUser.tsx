@@ -74,8 +74,9 @@ export const TableMesaAyudaUser: React.FC<MesaDeAyudaTableUserProps> = ({
         bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
         "
       >
-        Los registros en gris están cerrados, los registros en verde aun no han
-        sido atendidos.
+        <span className="inline-block bg-green-500 text-white px-2 py-1 rounded-full">
+          Nuevas Solicitudes
+        </span>
       </footer>
     </div>
   );

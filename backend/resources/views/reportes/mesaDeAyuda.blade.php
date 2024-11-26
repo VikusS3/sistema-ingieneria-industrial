@@ -73,7 +73,7 @@
     <!-- Encabezado del reporte -->
     @include('reportes.encabezado')
 
-    <div class="report-title">Reporte de Mesa de Ayuda Solicitudes Abiertas</div>
+    <div class="report-title">Reporte de Mesa de Ayuda Solicitudes Nuevas</div>
 
     <div class="table-container">
         <table>

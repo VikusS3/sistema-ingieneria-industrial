@@ -53,7 +53,7 @@ export default function MesaDeAyudaTecnicoChart() {
           labels: labels,
           datasets: [
             {
-              label: "Cantidad de Tickets",
+              label: "Cantidad de Solicitudes",
               data: dataValues,
               backgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
               hoverBackgroundColor: [

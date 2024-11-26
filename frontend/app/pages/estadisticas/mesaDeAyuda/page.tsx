@@ -46,7 +46,7 @@ export default function Page() {
         </BentoBox>
         <BentoBox title="Solicitudes antentidas Por" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
-            <PieChart className="w-4 h-4 text-purple-500" />
+            <BarChart2 className="w-4 h-4 text-purple-500" />
             <span className="text-sm text-gray-600">
               Cantidad de solicitudes atendidas por técnico
             </span>
