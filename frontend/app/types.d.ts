@@ -44,6 +44,7 @@ export interface Docente {
   telefono: string;
   cumpleanios: string;
   email: string;
+  contrato: string;
   estado: string;
 }
 

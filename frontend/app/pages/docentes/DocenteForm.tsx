@@ -22,6 +22,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
     telefono,
     cumpleanios,
     email,
+    contrato,
     estado,
     handleCancel,
     handleSubmit,
@@ -34,6 +35,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
     setTelefono,
     setCumpleanios,
     setEmail,
+    setContrato,
     setEstado,
   } = useDocenteForm(docenteId, onDocenteChange, onSubmitSuccess);
 
@@ -151,6 +153,24 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
             pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
             className="w-full p-2 border border-gray-400 rounded"
           />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="contrato">Contrato</label>
+          <select
+            id="contrato"
+            required
+            value={contrato}
+            disabled={loading}
+            onChange={(e) => setContrato(e.target.value)}
+            className="w-full p-2 border border-gray-400 rounded"
+          >
+            <option value="" disabled>
+              Selecciona un tipo de contrato
+            </option>
+            <option value="Contratado">Contratado</option>
+            <option value="Planta">Planta</option>
+          </select>
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="estado">Estado</label>

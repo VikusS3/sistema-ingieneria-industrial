@@ -61,6 +61,11 @@
     [x] que el que atiende ponga la califcacion
     [x] Pagina de mesa de ayuda para el usuario
     [x] Añadir reportes y estadisticas para la mesa de ayuda
+    [x] Quitar descripcion y informacion del tecnico del reporte de mesa de aydua
+    [x] Solo los atentidos que salgan su ficha tecnica
+    [x] Mostrar los datos del excel subido
+    [x] Agregar un campo a la tabla docente que sea "tipo de contrato" solo dos valores -> Contratado, Planta. HACER REPORTE Y ESTADISCTICAS
+    [] Reporte de ingresande solo los campos necesarios nombre, correo y celular, dni
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico
@@ -81,6 +86,7 @@
     [x] Cambiar el boton de cancelar de los form o que cierre el modal directamente agregnado otro
     [x] Corregir el cuando se elimina se habre el modal
     [x] Cambiar el tipo de buscador segun el campo a buscar
+    [] Lograr que cuando se suba el archivo se recarga la lista
     [] Que al buscar si tiene paginas, que las quite segun el los resultados
 
 ### QUITAR LA EXTENSION=ZIP de php.ini

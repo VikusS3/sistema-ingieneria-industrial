@@ -41,6 +41,7 @@ class DocenteController extends Controller
                 'dni' => 'required|max:11|unique:docentes',
                 'telefono' => 'required|max:10',
                 'cumpleanios' => 'required|date',
+                'contrato' => 'required|max:100|in:Contratado,Planta',
                 'estado' => 'required|boolean',
             ]);
 
@@ -75,6 +76,9 @@ class DocenteController extends Controller
                 }
                 if ($errors->has('estado')) {
                     $messages[] = 'El estado es obligatorio y debe ser un valor booleano.';
+                }
+                if ($errors->has('contrato')) {
+                    $messages[] = 'El contrato es obligatorio y debe ser uno de los valores: Contratado, Planta.';
                 }
 
                 return response()->json(['errors' => $messages], 400);
@@ -126,6 +130,7 @@ class DocenteController extends Controller
                 'dni' => 'sometimes|required|max:11|unique:docentes,dni,' . $id . ',id_docente',
                 'telefono' => 'sometimes|required|max:10',
                 'cumpleanios' => 'sometimes|required|date',
+                'contrato' => 'sometimes|required|max:100|in:Contratado,Planta',
                 'estado' => 'sometimes|required|boolean',
             ]);
 
@@ -159,6 +164,9 @@ class DocenteController extends Controller
                 }
                 if ($errors->has('estado')) {
                     $messages[] = 'El estado es obligatorio y debe ser un valor booleano.';
+                }
+                if ($errors->has('contrato')) {
+                    $messages[] = 'El contrato es obligatorio y debe ser uno de los valores: Contratado, Planta.';
                 }
 
                 return response()->json(['errors' => $messages], 400);

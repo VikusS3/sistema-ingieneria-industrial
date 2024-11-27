@@ -17,6 +17,7 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
             <th className="py-3 px-6 text-left">Nombre</th>
             <th className="py-3 px-6 text-left">Apellido</th>
             <th className="py-3 px-6 text-left">Email</th>
+            <th className="py-3 px-6 text-left">Contrato</th>
             <th className="py-3 px-6 text-left">Dni</th>
             <th className="py-3 px-6 text-left">Grado Academico</th>
             <th className="py-3 px-6 text-left">Cumpleaños</th>
@@ -35,6 +36,7 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
               <td className="py-3 px-6 text-left">{docente.nombre}</td>
               <td className="py-3 px-6 text-left">{docente.apellido}</td>
               <td className="py-3 px-6 text-left">{docente.email}</td>
+              <td className="py-3 px-6 text-left">{docente.contrato}</td>
               <td className="py-3 px-6 text-left">{docente.dni}</td>
 
               <td className="py-3 px-6 text-left">{docente.grado_academico}</td>

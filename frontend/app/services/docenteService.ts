@@ -56,6 +56,7 @@ export const createDocente = async (
   telefono: string,
   cumpleanios: string,
   email: string,
+  contrato: string,
   estado: string
 ): Promise<void> => {
   try {
@@ -68,6 +69,7 @@ export const createDocente = async (
       telefono,
       cumpleanios,
       email,
+      contrato,
       estado,
     });
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -95,6 +97,7 @@ export const updateDocente = async (
   telefono: string,
   cumpleanios: string,
   email: string,
+  contrato: string,
   estado: string
 ): Promise<void> => {
   try {
@@ -107,6 +110,7 @@ export const updateDocente = async (
       telefono,
       cumpleanios,
       email,
+      contrato,
       estado,
     });
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

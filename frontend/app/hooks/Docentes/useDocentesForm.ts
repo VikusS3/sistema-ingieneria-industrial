@@ -21,6 +21,7 @@ export const useDocenteForm = (
   const [telefono, setTelefono] = useState("");
   const [cumpleanios, setCumpleanios] = useState("");
   const [email, setEmail] = useState("");
+  const [contrato, setContrato] = useState("");
   const [estado, setEstado] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -39,6 +40,7 @@ export const useDocenteForm = (
             setTelefono(docente.telefono);
             setCumpleanios(docente.cumpleanios);
             setEmail(docente.email);
+            setContrato(docente.contrato);
             setEstado(docente.estado);
           } else {
             setNombre("");
@@ -90,6 +92,7 @@ export const useDocenteForm = (
           telefono,
           cumpleanios,
           email,
+          contrato,
           estado
         );
         toast.success("Docente actualizado correctamente");
@@ -103,6 +106,7 @@ export const useDocenteForm = (
           telefono,
           cumpleanios,
           email,
+          contrato,
           estado
         );
         toast.success("Docente creado correctamente");
@@ -155,6 +159,8 @@ export const useDocenteForm = (
     setCumpleanios,
     email,
     setEmail,
+    contrato,
+    setContrato,
     estado,
     setEstado,
     handleSubmit,

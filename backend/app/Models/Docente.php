@@ -22,6 +22,7 @@ class Docente extends Model
         'telefono',
         'cumpleanios',
         'email',
+        'contrato',
         'estado'
     ];
 }
