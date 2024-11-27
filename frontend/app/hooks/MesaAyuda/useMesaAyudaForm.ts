@@ -101,7 +101,25 @@ export const useMesaAyudaForm = (
       };
 
       if (mesaDeAyudaId) {
-        // Update logic
+        const obtenerFechaHoraPeruana = () => {
+          const fechaActual = new Date().toLocaleString("es-PE", {
+            timeZone: "America/Lima",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false, // Formato 24 horas
+          });
+
+          // Formatear fecha y hora
+          const [fecha, hora] = fechaActual.replace(/,/g, "").split(" ");
+          const [dia, mes, anio] = fecha.split("/");
+
+          return `${anio}-${mes}-${dia} ${hora}`;
+        };
+
         await updateMesaDeAyuda({
           id_mesa_de_ayuda: mesaDeAyudaId,
           nombres_apellidos: nombresApellidos || "",
@@ -111,9 +129,7 @@ export const useMesaAyudaForm = (
           tema: tema || "",
           descripcion: descripcion || "",
           prioridad: prioridad || "",
-          fecha_hora_atencion:
-            fechaHoraAtencion ||
-            new Date().toISOString().slice(0, 19).replace("T", " "),
+          fecha_hora_atencion: fechaHoraAtencion || obtenerFechaHoraPeruana(),
           fecha_hora_registro: "",
           atendido_por: atendidoPor || "",
           codigo: "",
@@ -121,7 +137,6 @@ export const useMesaAyudaForm = (
           calificacion: calificacion || "",
           estado: estado || "",
         });
-
         toast.success("Solicitud actualizada correctamente");
       } else {
         // Create logic

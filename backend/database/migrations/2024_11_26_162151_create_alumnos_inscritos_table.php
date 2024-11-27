@@ -18,10 +18,10 @@ return new class extends Migration
             $table->string('apellido_paterno')->nullable();
             $table->string('apellido_materno')->nullable();
             $table->string('nombres')->nullable();
-            $table->integer('nro_documento')->nullable();
-            $table->integer('nro_secuencia')->nullable();
-            $table->integer('telefono_fijo')->nullable();
-            $table->integer('telefono_celular')->nullable();
+            $table->string('nro_documento')->nullable();
+            $table->string('nro_secuencia')->nullable();
+            $table->string('telefono_fijo')->nullable();
+            $table->string('telefono_celular')->nullable();
             $table->string('correo_electronico')->nullable();
             $table->string('fecha_nacimiento')->nullable();
             $table->string('pais')->nullable();

@@ -1,34 +1,36 @@
 "use client";
-import React, { useState } from "react";
-import { uploadExcel } from "@/app/lib/axiosConfig";
+
+import { usePostulantes } from "@/app/hooks/Postulantes/usePostulantes";
 
 const SubirArchivo: React.FC = () => {
-  const [file, setFile] = useState<File | null>(null);
+  // const [file, setFile] = useState<File | null>(null);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      setFile(e.target.files[0]);
-    }
-  };
+  // const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   if (e.target.files) {
+  //     setFile(e.target.files[0]);
+  //   }
+  // };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  // const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  //   e.preventDefault();
 
-    if (file) {
-      const response = await uploadExcel("importar/alumnos-inscritos", file);
+  //   if (file) {
+  //     const response = await uploadExcel("importar/alumnos-inscritos", file);
 
-      if (response.status === 200) {
-        alert("Archivo subido correctamente");
-      } else {
-        if ("message" in response) {
-          alert(response.message);
-          console.error(response.message);
-        } else {
-          alert("Error al subir el archivo");
-        }
-      }
-    }
-  };
+  //     if (response.status === 200) {
+  //       alert("Archivo subido correctamente");
+  //     } else {
+  //       if ("message" in response) {
+  //         alert(response.message);
+  //         console.error(response.message);
+  //       } else {
+  //         alert("Error al subir el archivo");
+  //       }
+  //     }
+  //   }
+  // };
+
+  const { handleFileChange, handleSubmit } = usePostulantes();
 
   return (
     <form onSubmit={handleSubmit}>

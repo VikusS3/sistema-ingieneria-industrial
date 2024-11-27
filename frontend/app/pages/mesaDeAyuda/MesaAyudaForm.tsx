@@ -1,5 +1,6 @@
 "use client";
 import { useMesaAyudaForm } from "@/app/hooks/MesaAyuda/useMesaAyudaForm";
+import { useEffect, useState } from "react";
 
 interface MesaAyudaFormProps {
   mesaDeAyudaId?: number; // Para distinguir entre crear y editar
@@ -50,6 +51,28 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
 
   // Helper para verificar si un campo es editable
   const isEditable = (fieldName: string) => editableFields.includes(fieldName);
+
+  //un useEffect que transforme la fechaHoraAtencion en hora peruana
+  useEffect(() => {
+    // Obtener la fecha y hora en la zona horaria de Perú
+    const fechaActual = new Date().toLocaleString("es-PE", {
+      timeZone: "America/Lima",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false, // Formato 24 horas
+    });
+
+    // Formatear a 'YYYY-MM-DD HH:mm:ss'
+    const [fecha, hora] = fechaActual.replace(/,/g, "").split(" ");
+    const [dia, mes, anio] = fecha.split("/");
+    const fechaHoraPeruana = `${anio}-${mes}-${dia} ${hora}`;
+
+    setFechaHoraAtencion(fechaHoraPeruana);
+  }, []);
 
   return (
     <form
@@ -162,7 +185,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
             <input
               type="text"
               id="fechaHoraAtencion"
-              value={fechaHoraAtencion || new Date().toLocaleString()}
+              value={fechaHoraAtencion}
               onChange={(e) => setFechaHoraAtencion(e.target.value)}
               required
               disabled={!isEditable("fechaHoraAtencion") || loading}

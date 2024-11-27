@@ -29,7 +29,7 @@ export default function MesaAyudaList({
     handlePageChange,
     totalPages,
     handleDownloadFichaTecnica,
-  } = useMesaAyuda(shouldRefresh || refreshKey > 0);
+  } = useMesaAyuda(shouldRefresh);
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     mesaAyuda,

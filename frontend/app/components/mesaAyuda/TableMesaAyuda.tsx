@@ -77,16 +77,18 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
                     <Trash2 className="w-4 h-4 mr-1" /> {/* Icono de basura */}
                     Eliminar
                   </button>
-                  <button
-                    className="bg-green-500 text-white px-3 py-2 rounded-lg hover:bg-green-600 transition duration-200 flex items-center"
-                    onClick={() =>
-                      handleDownloadFichaTecnica(mesaAyuda.id_mesa_de_ayuda)
-                    }
-                  >
-                    <Download className="w-4 h-4 mr-1" />{" "}
-                    {/* Icono de descarga */}
-                    F.técnica
-                  </button>
+                  {mesaAyuda.estado === "cerrado" && (
+                    <button
+                      className="bg-green-500 text-white px-3 py-2 rounded-lg hover:bg-green-600 transition duration-200 flex items-center"
+                      onClick={() =>
+                        handleDownloadFichaTecnica(mesaAyuda.id_mesa_de_ayuda)
+                      }
+                    >
+                      <Download className="w-4 h-4 mr-1" />{" "}
+                      {/* Icono de descarga */}
+                      F.técnica
+                    </button>
+                  )}
                 </div>
               </td>
             </tr>
@@ -113,10 +115,10 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
       <footer className="bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600">
         <div className="flex justify-center space-x-4 mb-2">
           <span className="bg-green-500 text-white px-3 py-1 rounded-full">
-            Atendidos
+            Nuevas Solicitudes
           </span>
           <span className="bg-red-500 text-white px-3 py-1 rounded-full">
-            Cerrados
+            Solicitudes Cerradas
           </span>
         </div>
         *Si buscas un registros asegurate de verificar cada pagina
