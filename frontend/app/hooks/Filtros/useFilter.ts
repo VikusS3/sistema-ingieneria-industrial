@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 export default function useFilter<T>(
-  data: T[],
+  data: T[] = [],
   initialField: keyof T | string,
   relatedFields?: { [key: string]: (item: T) => string }
 ) {

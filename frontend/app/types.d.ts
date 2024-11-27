@@ -47,6 +47,60 @@ export interface Docente {
   estado: string;
 }
 
+export interface AlumnosInscritos {
+  id: number;
+  nro: number;
+  facultad: string | null;
+  programa: string;
+  codigo_postulante: number;
+  apellido_paterno: string;
+  apellido_materno: string;
+  nombres: string;
+  nro_documento: string;
+  nro_secuencia: string;
+  telefono_fijo: string;
+  telefono_celular: string;
+  correo_electronico: string;
+  fecha_nacimiento: string; // formato ISO "YYYY-MM-DD"
+  pais: string;
+  sexo: string;
+  estado_civil: string;
+  domicilio: string;
+  bachiller: string;
+  universidad_bachiller: string;
+  año_bachiller: string; // puede ser string o número según cómo lo manejes
+  magister: string | null;
+  universidad_magister: string | null;
+  año_magister: string; // "0" o string similar
+  centro_laboral: string;
+  cargo_actual: string;
+  año_cargo: string; // puede ser string o número según cómo lo manejes
+  fecha_hora_inscripcion: string; // formato ISO "YYYY-MM-DD HH:mm:ss"
+  ap_casada: string;
+  discapacidad: string;
+  tipo_discapacidad: string | null;
+}
+
+export interface AlumnosInscritosResponse {
+  current_page: number;
+  data: AlumnosInscritos[];
+  first_page_url: string;
+  from: number;
+  last_page: number;
+  last_page_url: string;
+  links: Array<{
+    url: string | null;
+    label: string;
+    active: boolean;
+  }>;
+  next_page_url: string | null;
+  path: string;
+  per_page: number;
+  prev_page_url: string | null;
+  to: number;
+  total: number;
+}
+
 export interface DocenteGradoStats {
   grado_academico: string;
   total: number;
@@ -531,6 +585,13 @@ interface DocenteTableProps {
   totalPages: number;
   currentPage: number;
   handlePageChange: (page: number) => void;
+}
+
+interface AlumnosInscritosTableProps {
+  alumnosInscritos: AlumnosInscritos[];
+  handlePageChange: (page: number) => void;
+  totalPages: number;
+  currentPage: number;
 }
 
 interface DocenteTableUserProps {

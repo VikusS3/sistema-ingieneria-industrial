@@ -8,6 +8,7 @@ import { useMesaAyuda } from "@/app/hooks/MesaAyuda/useMesaAyuda";
 import useFilter from "@/app/hooks/Filtros/useFilter";
 import { useState } from "react";
 import { RefreshCcw } from "lucide-react";
+import SkeletonMesaDeAyuda from "@/app/components/skeletons/SkeletonMesaDeAyuda";
 
 interface MesaAyudaListProps {
   shouldRefresh: boolean;
@@ -41,7 +42,7 @@ export default function MesaAyudaList({
   };
 
   if (loading && !isModalOpen) {
-    return <p>Cargando...</p>;
+    return <SkeletonMesaDeAyuda />;
   }
 
   return (

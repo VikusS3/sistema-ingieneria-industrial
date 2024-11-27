@@ -37,6 +37,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('sustentaciones', SustentacionController::class);
     Route::apiResource('eventos', EventoController::class);
     Route::apiResource('mesa-de-ayuda', MesaDeAyudaController::class);
+    Route::apiResource('alumnos-inscritos', AlumnosInscritosController::class);
 
     Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);
     Route::get('curso/all-cursos', [CursoController::class, 'showAll']);
