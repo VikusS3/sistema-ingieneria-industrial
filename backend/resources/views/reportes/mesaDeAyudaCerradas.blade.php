@@ -85,35 +85,28 @@
                     <th>Código</th>
                     <th>Tipo de Usuario</th>
                     <th>Tema</th>
-                    <th>Descripción</th>
                     <th>Prioridad</th>
                     <th>Fecha y Hora de Registro</th>
                     <th>Fecha y Hora de Atención</th>
                     <th>Atendido Por</th>
-                    <th>Información del Técnico</th>
                     <th>Calificación</th>
-                    <th>Estado</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach ($solicitudes as $solicitud)
-                    <tr>
-                        <td>{{ $solicitud->nombres_apellidos }}</td>
-                        <td>{{ $solicitud->correo }}</td>
-                        <td>{{ $solicitud->numero_celular }}</td>
-                        <td>{{ $solicitud->codigo }}</td>
-                        <td>{{ $solicitud->tipo_usuario }}</td>
-                        <td>{{ $solicitud->tema }}</td>
-                        <td>{{ $solicitud->descripcion }}</td>
-                        <td>{{ $solicitud->prioridad }}</td>
-                        <td>{{ $solicitud->fecha_hora_registro }}</td>
-                        <td>{{ $solicitud->fecha_hora_atencion }}</td>
-                        <td>{{ $solicitud->atendido_por }}</td>
-                        <td>{{ $solicitud->informacion_de_tecnico }}</td>
-                        <td>{{ $solicitud->calificacion }}</td>
-
-                        <td>{{ $solicitud->estado }}</td>
-                    </tr>
+                <tr>
+                    <td>{{ $solicitud->nombres_apellidos }}</td>
+                    <td>{{ $solicitud->correo }}</td>
+                    <td>{{ $solicitud->numero_celular }}</td>
+                    <td>{{ $solicitud->codigo }}</td>
+                    <td>{{ $solicitud->tipo_usuario }}</td>
+                    <td>{{ $solicitud->tema }}</td>
+                    <td>{{ $solicitud->prioridad }}</td>
+                    <td>{{ $solicitud->fecha_hora_registro }}</td>
+                    <td>{{ $solicitud->fecha_hora_atencion }}</td>
+                    <td>{{ $solicitud->atendido_por }}</td>
+                    <td>{{ $solicitud->calificacion }}</td>
+                </tr>
                 @endforeach
             </tbody>
         </table>

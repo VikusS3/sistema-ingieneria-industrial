@@ -398,9 +398,6 @@ class ReporteController extends Controller
     public function getSolicitudesMesaDeAyudaAbiertasPdf()
     {
         $solicitudes = MesaDeAyuda::where('estado', 'abierto')->get();
-        if ($solicitudes->isEmpty()) {
-            return response()->json(['message' => 'No se encontraron solicitudes de mesa de ayuda abiertas'], 404);
-        }
 
         $data = [
             'title' => 'Reporte de solicitudes de mesa de ayuda abiertas',
@@ -411,16 +408,12 @@ class ReporteController extends Controller
         $pdf = PDF::loadView('reportes.mesaDeAyuda', $data);
         $pdf->setPaper('A4', 'landscape');
 
-
         return $pdf->download('reporte-mesa-de-ayuda-abiertas.pdf');
     }
 
     public function getSolicitudesMesaDeAyudaCerradasPdf()
     {
         $solicitudes = MesaDeAyuda::where('estado', 'cerrado')->get();
-        if ($solicitudes->isEmpty()) {
-            return response()->json(['message' => 'No se encontraron solicitudes de mesa de ayuda cerradas'], 404);
-        }
 
         $data = [
             'title' => 'Reporte de solicitudes de mesa de ayuda cerradas',
@@ -441,9 +434,6 @@ class ReporteController extends Controller
             ->whereYear('created_at', $año)
             ->get();
 
-        if ($solicitudes->isEmpty()) {
-            return response()->json(['message' => 'No se encontraron solicitudes de mesa de ayuda para el mes y año indicados'], 404);
-        }
 
         $data = [
             'title' => 'Reporte de solicitudes de mesa de ayuda',

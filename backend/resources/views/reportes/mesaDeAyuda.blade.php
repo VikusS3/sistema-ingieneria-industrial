@@ -85,26 +85,25 @@
                     <th>Código</th>
                     <th>Tipo de Usuario</th>
                     <th>Tema</th>
-                    <th>Descripción</th>
                     <th>Prioridad</th>
                     <th>Fecha y Hora de Registro</th>
-                    <th>Estado</th>
+
                 </tr>
             </thead>
             <tbody>
                 @foreach ($solicitudes as $solicitud)
-                    <tr>
-                        <td>{{ $solicitud->nombres_apellidos }}</td>
-                        <td>{{ $solicitud->correo }}</td>
-                        <td>{{ $solicitud->numero_celular }}</td>
-                        <td>{{ $solicitud->codigo }}</td>
-                        <td>{{ $solicitud->tipo_usuario }}</td>
-                        <td>{{ $solicitud->tema }}</td>
-                        <td>{{ $solicitud->descripcion }}</td>
-                        <td>{{ $solicitud->prioridad }}</td>
-                        <td>{{ $solicitud->created_at }}</td>
-                        <td>{{ $solicitud->estado }}</td>
-                    </tr>
+                <tr>
+                    <td>{{ $solicitud->nombres_apellidos }}</td>
+                    <td>{{ $solicitud->correo }}</td>
+                    <td>{{ $solicitud->numero_celular }}</td>
+                    <td>{{ $solicitud->codigo }}</td>
+                    <td>{{ $solicitud->tipo_usuario }}</td>
+                    <td>{{ $solicitud->tema }}</td>
+
+                    <td>{{ $solicitud->prioridad }}</td>
+                    <td>{{ $solicitud->created_at }}</td>
+
+                </tr>
                 @endforeach
             </tbody>
         </table>
