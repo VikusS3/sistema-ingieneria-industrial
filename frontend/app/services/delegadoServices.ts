@@ -29,6 +29,16 @@ export const fetchDelegados = async (
   }
 };
 
+export const fetchDelegadosForUser = async (): Promise<Delegado[]> => {
+  try {
+    const response = await api.get("/delegado/list-delegados");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
 export const deleteDelegado = async (id: number): Promise<void> => {
   try {
     await api.delete(`/delegados/${id}`);

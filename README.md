@@ -65,13 +65,13 @@
     [x] Solo los atentidos que salgan su ficha tecnica
     [x] Mostrar los datos del excel subido
     [x] Agregar un campo a la tabla docente que sea "tipo de contrato" solo dos valores -> Contratado, Planta. HACER REPORTE Y ESTADISCTICAS
-    [] Reporte de ingresande solo los campos necesarios nombre, correo y celular, dni
+    [x] Reporte de ingresande solo los campos necesarios nombre, correo y celular, dni
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico
         [x] Reporte de silabus por programa
         [x] Cambiar el reporte de cursos
-        [] Estadisticas de silabus por programa
+        [x] Estadisticas de silabus por programa
         [x] Que permita poner la opcion NO en el silabus o directamente desabilitar el select
 
 ### Sin mucha prioridad:

@@ -563,9 +563,9 @@ interface SustentacionesTableProps {
 
 interface DelegadoTableUserProps {
   delegados: Delegado[];
-  handlePageChange: (page: number) => void;
-  totalPages: number;
-  currentPage: number;
+  //handlePageChange: (page: number) => void;
+  // totalPages: number;
+  // currentPage: number;
 }
 
 interface EventosTableProps {

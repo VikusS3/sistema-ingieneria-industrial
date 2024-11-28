@@ -24,6 +24,19 @@ class DelegadoController extends Controller
         }
     }
 
+    public function getDelegadosForUser()
+    {
+        try {
+            $delegados = Delegado::all();
+            if ($delegados->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron delegados activos'], 404);
+            }
+            return response()->json($delegados);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener los delegados activos', 'details' => $e->getMessage()], 500);
+        }
+    }
+
     /**
      * Store a newly created resource in storage.
      */

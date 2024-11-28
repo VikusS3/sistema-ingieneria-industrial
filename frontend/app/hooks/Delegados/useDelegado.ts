@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   fetchDelegados,
   deleteDelegado,
+  fetchDelegadosForUser,
 } from "@/app/services/delegadoServices";
 import { Delegado } from "@/app/types";
 import { toast } from "sonner";
@@ -13,10 +14,12 @@ export const useDelegados = (
   // onDelegadoChange: (id?: number) => void
 ) => {
   const [delegados, setDelegados] = useState<Delegado[]>([]);
+  const [delegadosForUser, setDelegadosForUser] = useState<Delegado[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const MySwal = withReactContent(Swal);
+
   const loadDelegados = useCallback(async () => {
     try {
       const delegadosData = await fetchDelegados(currentPage);
@@ -30,9 +33,22 @@ export const useDelegados = (
     }
   }, [currentPage]);
 
+  const loadDelegadosForUser = useCallback(async () => {
+    try {
+      const delegadosData = await fetchDelegadosForUser();
+      setDelegadosForUser(delegadosData);
+    } catch (error) {
+      console.error(error);
+      toast.error("No se pudieron cargar los delegados");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     loadDelegados();
-  }, [shouldRefresh, currentPage, loadDelegados]);
+    loadDelegadosForUser();
+  }, [shouldRefresh, currentPage, loadDelegados, loadDelegadosForUser]);
 
   const handleDelete = async (id: number) => {
     MySwal.fire({
@@ -45,11 +61,16 @@ export const useDelegados = (
       if (result.isConfirmed) {
         try {
           await deleteDelegado(id);
-          setDelegados((prev) =>
-            prev.filter((delegado) => delegado.id_delegado !== id)
-          );
-          toast.warning("Delegado inactivado correctamente");
           loadDelegados();
+          setDelegados((prev) =>
+            prev.map((delegado) =>
+              delegado.id_delegado === id
+                ? { ...delegado, estado: "inactivo" } // Cambiar el estado localmente
+                : delegado
+            )
+          );
+
+          toast.warning("Delegado inactivado correctamente");
         } catch (error) {
           console.error(error);
           toast.error("No se pudo eliminar el delegado");
@@ -64,6 +85,7 @@ export const useDelegados = (
 
   return {
     delegados,
+    delegadosForUser,
     loading,
     handleDelete,
     handlePageChange,

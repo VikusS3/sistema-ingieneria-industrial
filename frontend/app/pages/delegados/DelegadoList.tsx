@@ -18,12 +18,12 @@ export default function DelegadoList({
   isModalOpen,
 }: DelegadoListProps) {
   const {
-    delegados,
     loading,
     handleDelete,
     currentPage,
     handlePageChange,
     totalPages,
+    delegados,
   } = useDelegados(shouldRefresh);
   const { filteredData, setQuery, setSearchField } = useFilter(
     delegados,
