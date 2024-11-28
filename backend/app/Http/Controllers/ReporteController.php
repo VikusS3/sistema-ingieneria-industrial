@@ -505,10 +505,12 @@ class ReporteController extends Controller
             return response()->json(['message' => 'No se encontraron alumnos inscritos'], 404);
         }
 
+        $cantidad = $alumnos->count();
 
         $data = [
             'title' => 'Reporte de alumnos inscritos',
             'date'  => now()->format('d-m-Y'),
+            'cantidad' => $cantidad,
             'alumnos' =>  $alumnos
         ];
 

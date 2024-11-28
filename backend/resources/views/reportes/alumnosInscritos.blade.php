@@ -103,9 +103,15 @@
                 @endforeach
             </tbody>
         </table>
+
+    </div>
+
+    <div class="record-count" style="text-align: right; margin-top: 10px; font-size: 30px; color: #555;">
+        <p><strong>Cantidad de Alumnos Inscritos:</strong> {{ $cantidad }}</p>
     </div>
 
     <div class="footer">
+
         <p>Universidad Nacional Mayor de San Marcos - Facultad de Ingeniería</p>
         <p>Unidad de Postgrado</p>
         <p>Fecha: {{ \Carbon\Carbon::now()->format('d/m/Y') }}</p>
