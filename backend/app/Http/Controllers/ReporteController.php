@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AlumnosInscritos;
 use App\Models\Curso;
 use App\Models\Delegado;
 use App\Models\Docente;
@@ -486,5 +487,33 @@ class ReporteController extends Controller
         $pdf->setPaper('A4', 'portrait');
 
         return $pdf->download("solicitud-mesa-de-ayuda-{$id}.pdf");
+    }
+
+
+
+    /*Fin de los reportes que involucran a los mesa de ayuda */
+
+    /* ==================================================================================================== */
+
+
+    /*Reportes para los alumnos inscritos */
+
+    public function obtenerAlumnosInscritosPdf()
+    {
+        $alumnos = AlumnosInscritos::all();
+        if ($alumnos->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron alumnos inscritos'], 404);
+        }
+
+
+        $data = [
+            'title' => 'Reporte de alumnos inscritos',
+            'date'  => now()->format('d-m-Y'),
+            'alumnos' =>  $alumnos
+        ];
+
+        $pdf = PDF::loadView('reportes.alumnosInscritos', $data);
+
+        return $pdf->download('reporte-alumnos.pdf');
     }
 }

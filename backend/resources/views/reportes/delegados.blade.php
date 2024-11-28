@@ -84,7 +84,7 @@
 
                     <th>Nombre</th>
                     <th>Dni</th>
-                    <th>Correo Electrónico</th>
+
                     <th>Teléfono</th>
                     <th>Email</th>
                 </tr>
@@ -95,7 +95,7 @@
 
                         <td>{{ $delegado->nombre }}</td>
                         <td>{{ $delegado->dni }}</td>
-                        <td>{{ $delegado->email }}</td>
+
                         <td>{{ $delegado->telefono }}</td>
                         <td>{{ $delegado->email }}</td>
                     </tr>

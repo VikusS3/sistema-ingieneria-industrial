@@ -18,9 +18,12 @@ export default function DownloadButton() {
   };
 
   const handlePreview = async () => {
-    const url = await fetchPDFPreview("reporte/delegados-pdf");
-    if (url) {
-      setPdfUrl(url);
+    const result = await fetchPDFPreview("reporte/delegados-pdf");
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
     }
   };
 

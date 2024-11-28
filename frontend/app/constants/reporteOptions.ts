@@ -6,6 +6,7 @@ import {
   Speech,
   Ticket,
   HelpCircleIcon,
+  PersonStanding,
 } from "lucide-react";
 
 export const reporteOptions = [
@@ -27,6 +28,11 @@ export const reporteOptions = [
     icon: HelpCircleIcon,
     label: "Mesa de Ayuda",
     href: "/pages/mesaDeAyuda/reportes",
+  },
+  {
+    icon: PersonStanding,
+    label: "Alumnos Inscritos",
+    href: "/pages/postulantes/reportes",
   },
   // { icon: Users, label: "Usuarios", href: "/pages/usuarios/reportes" },
 ];
