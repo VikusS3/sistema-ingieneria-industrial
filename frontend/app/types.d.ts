@@ -107,6 +107,11 @@ export interface DocenteGradoStats {
   total: number;
 }
 
+export interface DocenteContratoStats {
+  contrato: string;
+  total: number;
+}
+
 export interface Curso {
   id_curso: number;
 

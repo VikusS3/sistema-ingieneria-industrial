@@ -1,10 +1,11 @@
 "use client";
 
 import { BentoBox } from "@/app/components/BentoBox";
-import { LayoutGrid, Activity, RadarIcon } from "lucide-react";
+import { LayoutGrid, Activity, RadarIcon, PieChart } from "lucide-react";
 import { DocentePorGradoChart } from "./DocentePorGradoChart";
 import CargaHorarioDocenteChart from "../horario/CargaHorarioDocenteChart";
 import { BackButton } from "@/app/components/BackButton";
+import { DocentePorContratoChart } from "./DocentePorContratoChart";
 
 export default function Page() {
   return (
@@ -44,6 +45,16 @@ export default function Page() {
             </span>
           </div>
           <CargaHorarioDocenteChart />
+        </BentoBox>
+
+        <BentoBox title="Docente Por Contrato" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <PieChart className="w-4 h-4 text-blue-500" />
+            <span className="text-sm text-gray-600">
+              Distribucion de docentes por contrato
+            </span>
+          </div>
+          <DocentePorContratoChart />
         </BentoBox>
       </div>
     </div>

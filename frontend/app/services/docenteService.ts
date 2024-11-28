@@ -1,5 +1,10 @@
 import api from "../lib/axiosConfig";
-import { Docente, DocenteGradoStats, DocenteResponse } from "../types";
+import {
+  Docente,
+  DocenteGradoStats,
+  DocenteResponse,
+  DocenteContratoStats,
+} from "../types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchDocentes = async (page: number): Promise<DocenteResponse> => {
@@ -146,6 +151,18 @@ export const fetchDocentePorGradoChart = async (): Promise<
 > => {
   try {
     const response = await api.get("/estadistica/docentes-grado");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const fetchDocentePorContratoChart = async (): Promise<
+  DocenteContratoStats[]
+> => {
+  try {
+    const response = await api.get("/estadistica/docentes-contrato");
     return response.data;
   } catch (error) {
     handleError(error);

@@ -81,6 +81,25 @@ class ReporteController extends Controller
         return $pdf->download("reporte-docentes-{$grado}.pdf");
     }
 
+    public function obtenerDocentesPorContratoPdf($contrato)
+    {
+        $reporte = Docente::where('contrato', $contrato)->get();
+        if ($reporte->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron docentes con el contrato indicado'], 404);
+        }
+
+        $data = [
+            'title' => 'Reporte de docentes por contrato',
+            'date'  => now()->format('d-m-Y'),
+            'contrato' => $contrato,
+            'docentes' => $reporte
+        ];
+
+        $pdf = PDF::loadView('reportes.docentesContrato', $data);
+
+        return $pdf->download("reporte-docentes-{$contrato}.pdf");
+    }
+
     /*Fin de los reportes que involucran a los docentes */
 
     /* ==================================================================================================== */

@@ -50,6 +50,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('reporte/docentes-activos', [ReporteController::class, 'obtenerDocentesActivos']);
     Route::get('reporte/docentes-inactivos', [ReporteController::class, 'obtenerDocentesInactivos']);
     Route::get('reporte/docentes-grado/{grado}', [ReporteController::class, 'obtenerDocentesPorGrado']);
+    Route::get('reporte/docentes-contrato/{contrato}', [ReporteController::class, 'obtenerDocentesPorContratoPdf']);
 
     //Rutas para los reportes de sustentaciones
     Route::get('reporte/sustentaciones-pdf', [ReporteController::class, 'obtenerReporteSustentacionesPdf']);
@@ -103,6 +104,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Rutas para las estadisticas de docentes
     Route::get('/estadistica/docentes-grado', [DocenteController::class, 'getDocentesPorGrado']);
+    Route::get('/estadistica/docentes-contrato', [DocenteController::class, 'getDocentesPorContrato']);
 
     //Rutas para las estadisticas de silabus
     Route::get('/estadistica/silabus-semestre', [SilabusController::class, 'getEntregadosPorSemestre']);

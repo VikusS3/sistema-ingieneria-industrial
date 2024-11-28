@@ -244,4 +244,24 @@ class DocenteController extends Controller
             return response()->json(['error' => 'Error al obtener las estadísticas de docentes por grado académico', 'details' => $e->getMessage()], 500);
         }
     }
+
+    public function getDocentesPorContrato()
+    {
+        try {
+            $data = Docente::select('contrato', DB::raw('count(*) as total'))
+                ->groupBy('contrato')
+                ->get();
+
+            $result = $data->map(function ($item) {
+                return [
+                    'contrato' => $item->contrato,
+                    'total' => $item->total
+                ];
+            });
+
+            return response()->json($result, 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener las estadísticas de docentes por contrato', 'details' => $e->getMessage()], 500);
+        }
+    }
 }
