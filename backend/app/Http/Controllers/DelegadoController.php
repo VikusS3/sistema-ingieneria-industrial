@@ -27,7 +27,7 @@ class DelegadoController extends Controller
     public function getDelegadosForUser()
     {
         try {
-            $delegados = Delegado::all();
+            $delegados = Delegado::where('estado', 'activo')->get();
             if ($delegados->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron delegados activos'], 404);
             }
