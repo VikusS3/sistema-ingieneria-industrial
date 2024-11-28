@@ -68,6 +68,12 @@ export const visualOptions = [
     label: "Calendario de Eventos",
     href: "/pages/calendarioEventos/usuario",
   },
+
+  {
+    icon: PencilRuler,
+    label: "Postulantes",
+    href: "/pages/postulantes/usuario",
+  },
   { icon: Book, label: "Cursos", href: "/pages/cursos/usuario/" },
   { icon: FileText, label: "Silabus", href: "/pages/silabus/usuario/" },
   {
