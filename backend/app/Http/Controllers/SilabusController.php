@@ -15,7 +15,7 @@ class SilabusController extends Controller
     // Obtener todos los silabus
     public function index()
     {
-        $silabus = Silabus::with('docente', 'programa', 'curso', 'semestre')->paginate(5);
+        $silabus = Silabus::with('docente', 'programa', 'curso', 'semestre')->orderBy('created_at', 'desc')->paginate(5);
         if ($silabus->isEmpty()) {
             return response()->json(['message' => 'No se encontraron silabus.'], 404);
         }

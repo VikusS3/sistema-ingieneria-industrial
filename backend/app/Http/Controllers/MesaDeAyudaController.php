@@ -13,7 +13,7 @@ class MesaDeAyudaController extends Controller
     public function index()
     {
         try {
-            $mesaDeAyuda = MesaDeAyuda::orderBy('estado', 'asc')->paginate(8);
+            $mesaDeAyuda = MesaDeAyuda::orderBy('estado', 'asc')->orderBy('created_at', 'desc')->paginate(8);
             if ($mesaDeAyuda->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron solicitudes'], 404);
             }

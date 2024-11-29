@@ -15,7 +15,7 @@ class AulaController extends Controller
     public function index()
     {
         try {
-            $aulas = Aula::all();
+            $aulas = Aula::orderBy('nombre', 'asc')->get();
             if ($aulas->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron aulas'], 404);
             }

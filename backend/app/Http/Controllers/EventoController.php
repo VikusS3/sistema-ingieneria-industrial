@@ -15,7 +15,7 @@ class EventoController extends Controller
     public function index()
     {
         try {
-            $eventos = Eventos::orderBy('estado', 'asc')->paginate(8);
+            $eventos = Eventos::orderBy('estado', 'asc')->orderBy('created_at', 'desc')->paginate(8);
             if ($eventos->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron eventos'], 404);
             }

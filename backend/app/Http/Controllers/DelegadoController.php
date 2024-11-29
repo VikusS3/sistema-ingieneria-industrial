@@ -14,7 +14,7 @@ class DelegadoController extends Controller
     public function index()
     {
         try {
-            $delegados = Delegado::orderBy('estado', 'asc')->paginate(8);
+            $delegados = Delegado::orderBy('estado', 'asc')->orderBy('created_at', 'desc')->paginate(8);
             if ($delegados->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron delegados activos'], 404);
             }

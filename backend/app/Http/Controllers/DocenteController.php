@@ -16,7 +16,7 @@ class DocenteController extends Controller
     public function index()
     {
         try {
-            $docentes = Docente::orderBy('estado', 'asc')->paginate(8);
+            $docentes = Docente::orderBy('estado', 'asc')->orderBy('created_at', 'desc')->paginate(8);
             if ($docentes->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron docentes'], 404);
             }
