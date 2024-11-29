@@ -470,9 +470,11 @@ class ReporteController extends Controller
     }
 
 
-    public function getSolicitudFichaTecnicaPdf($id)
+    //!se cambio del campo id al campo nombres_apellidos
+
+    public function getSolicitudFichaTecnicaPdf($nombres_apellidos)
     {
-        $solicitud = MesaDeAyuda::find($id);
+        $solicitud = MesaDeAyuda::where('nombres_apellidos', $nombres_apellidos)->first();
         if (!$solicitud) {
             return response()->json(['message' => 'No se encontró la solicitud de mesa de ayuda'], 404);
         }
@@ -486,7 +488,7 @@ class ReporteController extends Controller
         $pdf = PDF::loadView('reportes.fichaMesaDeAyuda', $data);
         $pdf->setPaper('A4', 'portrait');
 
-        return $pdf->download("solicitud-mesa-de-ayuda-{$id}.pdf");
+        return $pdf->download("solicitud-mesa-de-ayuda-{$nombres_apellidos}.pdf");
     }
 
 

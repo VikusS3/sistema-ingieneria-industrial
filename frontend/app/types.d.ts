@@ -522,7 +522,8 @@ interface MesaDeAyudaTableProps {
   onMesaDeAyudaChange: (id: number) => void;
   handleDelete: (id: number) => void;
   handlePageChange: (page: number) => void;
-  handleDownloadFichaTecnica: (id: number) => void;
+  //! se cambio el tipo de parametro de la funcion handleDownloadFichaTecnica
+  handleDownloadFichaTecnica: (nombres_apellidos: string) => void;
   totalPages: number;
   currentPage: number;
 }

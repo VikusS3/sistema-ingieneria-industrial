@@ -1,6 +1,6 @@
 "use client";
 import { useMesaAyudaForm } from "@/app/hooks/MesaAyuda/useMesaAyudaForm";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 interface MesaAyudaFormProps {
   mesaDeAyudaId?: number; // Para distinguir entre crear y editar
@@ -72,7 +72,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
     const fechaHoraPeruana = `${anio}-${mes}-${dia} ${hora}`;
 
     setFechaHoraAtencion(fechaHoraPeruana);
-  }, []);
+  }, [setFechaHoraAtencion]);
 
   return (
     <form
@@ -90,6 +90,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
             required
             disabled={!isEditable("nombresApellidos") || loading}
             className="w-full p-2 border border-gray-400 rounded"
+            autoComplete="off"
           />
         </div>
         <div className="flex flex-col gap-2">
@@ -102,6 +103,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
             required
             disabled={!isEditable("correo") || loading}
             className="w-full p-2 border border-gray-400 rounded"
+            autoComplete="off"
           />
         </div>
         <div className="flex flex-col gap-2">
@@ -116,6 +118,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
             maxLength={9}
             disabled={!isEditable("numeroCelular") || loading}
             className="w-full p-2 border border-gray-400 rounded"
+            autoComplete="off"
           />
         </div>
 
@@ -143,6 +146,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
             required
             disabled={!isEditable("tema") || loading}
             className="w-full p-2 border border-gray-400 rounded"
+            autoComplete="off"
           />
         </div>
 

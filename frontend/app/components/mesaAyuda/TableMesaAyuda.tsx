@@ -78,10 +78,11 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
                     Eliminar
                   </button>
                   {mesaAyuda.estado === "cerrado" && (
+                    //! se cambio la propiedad de id_mesa_de_ayuda por nombres_apellidos
                     <button
                       className="bg-green-500 text-white px-3 py-2 rounded-lg hover:bg-green-600 transition duration-200 flex items-center"
                       onClick={() =>
-                        handleDownloadFichaTecnica(mesaAyuda.id_mesa_de_ayuda)
+                        handleDownloadFichaTecnica(mesaAyuda.nombres_apellidos)
                       }
                     >
                       <Download className="w-4 h-4 mr-1" />{" "}

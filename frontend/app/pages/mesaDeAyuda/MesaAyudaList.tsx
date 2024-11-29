@@ -6,7 +6,7 @@ import SearchBar from "@/app/components/SearchBar";
 import { searchFieldsMesaDeAyuda } from "@/app/constants/searchFields";
 import { useMesaAyuda } from "@/app/hooks/MesaAyuda/useMesaAyuda";
 import useFilter from "@/app/hooks/Filtros/useFilter";
-import { useState } from "react";
+
 import { RefreshCcw } from "lucide-react";
 import SkeletonMesaDeAyuda from "@/app/components/skeletons/SkeletonMesaDeAyuda";
 
@@ -21,7 +21,6 @@ export default function MesaAyudaList({
   onMesaAyudaChange,
   isModalOpen,
 }: MesaAyudaListProps) {
-  const [refreshKey, setRefreshKey] = useState(0);
   const {
     mesaAyuda,
     loading,
@@ -38,7 +37,7 @@ export default function MesaAyudaList({
   );
 
   const handleRefresh = () => {
-    setRefreshKey((prev) => prev + 1);
+    window.location.reload();
   };
 
   if (loading && !isModalOpen) {

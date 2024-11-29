@@ -76,9 +76,9 @@
 
 ### Sin mucha prioridad:
 
-    [] Mejorar la UI
-        : Agregando mejores diseños de tablas
-        : Agregando un diseño mas atractivo
+    [x] Mejorar la UI
+        [x] Agregando mejores diseños de tablas
+        [x] Agregando un diseño mas atractivo
         [x] Agregando componentes para las fechas y horas
     [x] Historico de datos de las tablas
     [] optimizar las llamadas a la api

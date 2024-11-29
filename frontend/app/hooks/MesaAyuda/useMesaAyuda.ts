@@ -61,11 +61,12 @@ export const useMesaAyuda = (
     });
   };
 
-  const handleDownloadFichaTecnica = async (id: number) => {
+  //! se le pasa el nombre y apellido del docente para descargar la ficha técnica
+  const handleDownloadFichaTecnica = async (nombres_apellidos: string) => {
     try {
       downloadPDF(
-        `reporte-mesa-ft/ficha-tecnica/${id}`,
-        `ficha-tecnica-${id}.pdf`
+        `reporte-mesa-ft/ficha-tecnica/${nombres_apellidos}`,
+        `ficha-tecnica-${nombres_apellidos}.pdf`
       );
     } catch (error) {
       console.error(error);
