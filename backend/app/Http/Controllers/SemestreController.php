@@ -14,7 +14,7 @@ class SemestreController extends Controller
     public function index()
     {
         try {
-            $semestres = Semestre::all();
+            $semestres = Semestre::orderBy('nombre', 'asc')->get();
             if ($semestres->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron semestres'], 404);
             }

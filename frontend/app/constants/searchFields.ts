@@ -51,7 +51,7 @@ export const searchFieldsHorarios = [
   { label: "Curso", value: "curso" },
   { label: "Docente", value: "docente" },
   { label: "Semestre", value: "semestre" },
-  { label: "Estado", value: "estado" },
+  // { label: "Estado", value: "estado" },
   { label: "Modalidad", value: "modalidad" },
 ];
 
@@ -94,14 +94,14 @@ export const searchFieldsMesaDeAyuda = [
   { label: "Nombres y Apellidos", value: "nombres_apellidos" },
   { label: "Correo", value: "correo" },
   { label: "Celular", value: "numero_celular" },
-  { label: "Codigo", value: "codigo" },
-  { label: "Usuario", value: "tipo_usuario" },
+  // { label: "Codigo", value: "codigo" },
+  // { label: "Usuario", value: "tipo_usuario" },
   { label: "Tema", value: "tema" },
   { label: "Prioridad", value: "prioridad" },
-  { label: "Estado", value: "estado" },
+  // { label: "Estado", value: "estado" },
   { label: "Atendido Por", value: "atendido_por" },
-  { label: "Hora de Atencion", value: "fecha_hora_atencion" },
-  { label: "Descripcion", value: "descripcion" },
+  // { label: "Hora de Atencion", value: "fecha_hora_atencion" },
+  // { label: "Descripcion", value: "descripcion" },
 ];
 
 export const searchFieldsAlumnosInscritos = [
