@@ -14,7 +14,7 @@ export const useDelegados = (
   // onDelegadoChange: (id?: number) => void
 ) => {
   const [delegados, setDelegados] = useState<Delegado[]>([]);
-  const [delegadosForUser, setDelegadosForUser] = useState<Delegado[]>([]);
+
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
@@ -33,22 +33,9 @@ export const useDelegados = (
     }
   }, [currentPage]);
 
-  const loadDelegadosForUser = useCallback(async () => {
-    try {
-      const delegadosData = await fetchDelegadosForUser();
-      setDelegadosForUser(delegadosData);
-    } catch (error) {
-      console.error(error);
-      toast.error("No se pudieron cargar los delegados");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
     loadDelegados();
-    loadDelegadosForUser();
-  }, [shouldRefresh, currentPage, loadDelegados, loadDelegadosForUser]);
+  }, [shouldRefresh, currentPage, loadDelegados]);
 
   const handleDelete = async (id: number) => {
     MySwal.fire({
@@ -85,11 +72,36 @@ export const useDelegados = (
 
   return {
     delegados,
-    delegadosForUser,
     loading,
     handleDelete,
     handlePageChange,
     totalPages,
     currentPage,
+  };
+};
+
+export const useDelegadosForUser = (shouldRefresh: boolean) => {
+  const [delegadosForUser, setDelegadosForUser] = useState<Delegado[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const loadDelegadosForUser = useCallback(async () => {
+    try {
+      const delegadosData = await fetchDelegadosForUser();
+      setDelegadosForUser(delegadosData);
+    } catch (error) {
+      console.error(error);
+      toast.error("No se pudieron cargar los delegados");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadDelegadosForUser();
+  }, [shouldRefresh, loadDelegadosForUser]);
+
+  return {
+    delegadosForUser,
+    loading,
   };
 };

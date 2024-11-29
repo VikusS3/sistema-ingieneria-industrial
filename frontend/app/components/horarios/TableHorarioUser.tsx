@@ -1,69 +1,55 @@
 import { HorarioTableUserProps } from "@/app/types";
+import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { esES } from "@mui/x-data-grid/locales";
+
+const columns: GridColDef[] = [
+  { field: "id", headerName: "ID", hideable: true, width: 50 },
+  { field: "hora_inicio", headerName: "Hora Inicio", width: 150 },
+  { field: "hora_fin", headerName: "Hora Fin", width: 150 },
+  { field: "dia", headerName: "Día", width: 100 },
+  { field: "id_aula", headerName: "Aula", width: 100 },
+  { field: "id_curso", headerName: "Curso", width: 100 },
+  { field: "id_docente", headerName: "Docente", width: 100 },
+  { field: "id_semestre", headerName: "Semestre", width: 100 },
+  { field: "estado", headerName: "Estado", width: 100 },
+  { field: "modalidad", headerName: "Modalidad", width: 150 },
+];
 
 export const TableHorarioUser: React.FC<HorarioTableUserProps> = ({
   horarios,
-  currentPage,
-  totalPages,
-  handlePageChange,
 }) => {
+  const rows = horarios.map((horario, index) => ({
+    id: index + 1,
+    hora_inicio: horario.hora_inicio,
+    hora_fin: horario.hora_fin,
+    dia: horario.dia,
+    id_aula: horario.aula.nombre,
+    id_curso: horario.curso.nombre,
+    id_docente: horario.docente.nombre,
+    id_semestre: horario.semestre.nombre,
+    estado: horario.estado,
+    modalidad: horario.modalidad,
+  }));
+
+  //crea una funcion para que si el nombre es en_curso del estado sea En Curso
+  rows.forEach((row) => {
+    if (row.estado === "en_curso") {
+      row.estado = "En Curso";
+    }
+  });
+
   return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full bg-white border border-gray-300 rounded-lg shadow-md">
-        <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
-          <tr>
-            <th className="py-3 px-6 text-left">Hora Inicio</th>
-            <th className="py-3 px-6 text-left">Hora Fin</th>
-            <th className="py-3 px-6 text-left">Dia</th>
-            <th className="py-3 px-6 text-left">Aula</th>
-            <th className="py-3 px-6 text-left">Curso</th>
-            <th className="py-3 px-6 text-left">Docente</th>
-            <th className="py-3 px-6 text-left">Semestre</th>
-            <th className="py-3 px-6 text-left">Estado</th>
-            <th className="py-3 px-6 text-left">Modalidad</th>
-          </tr>
-        </thead>
-        <tbody className="text-gray-600 text-sm font-light">
-          {horarios.map((horario) => (
-            <tr
-              key={horario.id_horario}
-              className="border-b border-gray-300 hover:bg-gray-200 transition duration-200"
-            >
-              <td className="py-3 px-6 text-left">{horario.hora_inicio}</td>
-              <td className="py-3 px-6 text-left">{horario.hora_fin}</td>
-              <td className="py-3 px-6 text-left">{horario.dia}</td>
-              <td className="py-3 px-6 text-left">{horario.aula.nombre}</td>
-              <td className="py-3 px-6 text-left">{horario.curso.nombre}</td>
-              <td className="py-3 px-6 text-left">{horario.docente.nombre}</td>
-              <td className="py-3 px-6 text-left">{horario.semestre.nombre}</td>
-              <td className="py-3 px-6 text-left">{horario.estado}</td>
-              <td className="py-3 px-6 text-left">{horario.modalidad}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="mt-4 flex justify-center space-x-2">
-        {Array.from({ length: totalPages }, (_, index) => (
-          <button
-            key={index + 1}
-            onClick={() => handlePageChange(index + 1)}
-            className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out 
-        ${
-          currentPage === index + 1
-            ? "bg-blue-600 text-white shadow-md"
-            : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
-        }`}
-          >
-            {index + 1}
-          </button>
-        ))}
-      </div>
-      <footer
-        className="
-      bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
-      "
-      >
-        *Si escribes en el buscador y no ves info asegurate de ver cada pagina
-      </footer>
+    <div style={{ height: 400, width: "100%" }}>
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        initialState={{
+          pagination: { paginationModel: { pageSize: 5, page: 0 } },
+        }}
+        pageSizeOptions={[5, 10, 20]}
+        pagination
+        localeText={esES.components.MuiDataGrid.defaultProps.localeText}
+      />
     </div>
   );
 };

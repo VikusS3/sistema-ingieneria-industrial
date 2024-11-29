@@ -4,7 +4,7 @@ import { TableDocentesUser } from "@/app/components/docentes/TableDocenteUser";
 import SearchBar from "@/app/components/SearchBar";
 import SkeletonDocentes from "@/app/components/skeletons/SkeletonDocentes";
 import { searchFieldsDocentes } from "@/app/constants/searchFields";
-import { useDocentes } from "@/app/hooks/Docentes/useDocentes";
+import { useDocentesForUser } from "@/app/hooks/Docentes/useDocentes";
 import useFilter from "@/app/hooks/Filtros/useFilter";
 import { RefreshCcw } from "lucide-react";
 import { useState } from "react";
@@ -21,11 +21,12 @@ export default function DocenteListUser({
   isModalOpen,
 }: DocenteListProps) {
   const [refreshKey, setRefreshKey] = useState(0);
-  const { docentes, loading, currentPage, handlePageChange, totalPages } =
-    useDocentes(refreshKey > 0 || shouldRefresh);
+  const { docentesForUsers, loading } = useDocentesForUser(
+    refreshKey > 0 || shouldRefresh
+  );
 
   const { setSearchField, setQuery, filteredData } = useFilter(
-    docentes,
+    docentesForUsers,
     "nombre"
   );
 
@@ -40,7 +41,7 @@ export default function DocenteListUser({
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
       <h2 className="text-2xl font-bold text-gray-800 mb-6">
-        Lista de Docentes
+        Lista de Docente
       </h2>
 
       <div className="mb-4">
@@ -64,9 +65,9 @@ export default function DocenteListUser({
 
       <TableDocentesUser
         docentes={filteredData}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        handlePageChange={handlePageChange}
+        // currentPage={currentPage}
+        // totalPages={totalPages}
+        // handlePageChange={handlePageChange}
       />
     </div>
   );

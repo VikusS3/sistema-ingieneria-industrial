@@ -34,6 +34,23 @@ class HorarioController extends Controller
         return response()->json($horarios, 200);
     }
 
+    public function getHorarioForUser()
+    {
+        try {
+            $horarios = Horario::with(['aula', 'docente', 'semestre', 'curso'])
+                ->orderBy('hora_inicio', 'asc')
+                ->get();
+
+            if ($horarios->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron horarios.'], 404);
+            }
+
+            return response()->json($horarios, 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
     /**
      * Store a newly created resource in storage.
      */

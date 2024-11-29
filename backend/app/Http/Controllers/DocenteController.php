@@ -26,6 +26,20 @@ class DocenteController extends Controller
         }
     }
 
+
+    public function getDocentesForUser()
+    {
+        try {
+            $docentes = Docente::orderBy('estado', 'asc')->orderBy('created_at', 'desc')->get();
+            if ($docentes->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron docentes'], 404);
+            }
+            return response()->json($docentes);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener los docentes', 'details' => $e->getMessage()], 500);
+        }
+    }
+
     /**
      * Store a newly created resource in storage.
      */

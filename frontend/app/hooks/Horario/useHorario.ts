@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-import { fetchHorarios, deleteHorario } from "@/app/services/horarioServices";
+import {
+  fetchHorarios,
+  deleteHorario,
+  fetchHorarioForUser,
+} from "@/app/services/horarioServices";
 import { Horario } from "@/app/types";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
@@ -72,5 +76,31 @@ export const useHorarios = (
     setSearchField,
     totalPages,
     currentPage,
+  };
+};
+
+export const useHorariosForUser = (shouldRefresh: boolean) => {
+  const [horariosForUser, setHorariosForUser] = useState<Horario[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const loadHorariosForUser = useCallback(async () => {
+    try {
+      const horariosData = await fetchHorarioForUser();
+      setHorariosForUser(horariosData);
+    } catch (error) {
+      console.error(error);
+      toast.error("No se pudieron cargar los horarios");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadHorariosForUser();
+  }, [shouldRefresh, loadHorariosForUser]);
+
+  return {
+    horariosForUser,
+    loading,
   };
 };

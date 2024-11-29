@@ -37,6 +37,16 @@ export const fetchHorarios = async (
   }
 };
 
+export const fetchHorarioForUser = async (): Promise<Horario[]> => {
+  try {
+    const response = await api.get("/horario/list-horarios");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
 export const deleteHorario = async (id: number): Promise<void> => {
   try {
     await api.delete(`/horarios/${id}`);

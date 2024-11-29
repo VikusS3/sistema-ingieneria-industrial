@@ -3,7 +3,7 @@ import DelegadoTableUser from "@/app/components/delegados/TableDelagadosUser";
 import SearchBar from "@/app/components/SearchBar";
 import SkeletonDelegadoList from "@/app/components/skeletons/SkeletonDelegadoList";
 import { searchFieldDelegados } from "@/app/constants/searchFields";
-import { useDelegados } from "@/app/hooks/Delegados/useDelegado";
+import { useDelegadosForUser } from "@/app/hooks/Delegados/useDelegado";
 import useFilter from "@/app/hooks/Filtros/useFilter";
 import { RefreshCcw } from "lucide-react";
 import { useState } from "react";
@@ -17,7 +17,7 @@ export default function DelegadoListUser({
   shouldRefresh,
 }: DelegadoListUserProps) {
   const [refreshKey, setRefreshKey] = useState(0);
-  const { delegadosForUser, loading } = useDelegados(
+  const { delegadosForUser, loading } = useDelegadosForUser(
     refreshKey > 0 || shouldRefresh
   );
   const { filteredData, setQuery, setSearchField } = useFilter(

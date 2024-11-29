@@ -603,9 +603,9 @@ interface AlumnosInscritosTableProps {
 
 interface DocenteTableUserProps {
   docentes: Docente[];
-  handlePageChange: (page: number) => void;
-  totalPages: number;
-  currentPage: number;
+  // handlePageChange: (page: number) => void;
+  // totalPages: number;
+  // currentPage: number;
 }
 
 interface HorarioTableProps {
@@ -628,9 +628,9 @@ interface SilabusTableProps {
 
 interface HorarioTableUserProps {
   horarios: Horario[];
-  handlePageChange: (page: number) => void;
-  totalPages: number;
-  currentPage: number;
+  // handlePageChange: (page: number) => void;
+  // totalPages: number;
+  // currentPage: number;
 }
 
 interface SilabusTableUserProps {

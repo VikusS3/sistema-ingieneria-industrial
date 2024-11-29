@@ -136,6 +136,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //rutas para las tablas para los usuarios
     Route::get('delegado/list-delegados', [DelegadoController::class, 'getDelegadosForUser']);
+    Route::get('horario/list-horarios', [HorarioController::class, 'getHorarioForUser']);
+    Route::get('docente/list-docentes', [DocenteController::class, 'getDocentesForUser']);
 });
 
 Route::post('login', [UsuarioController::class, 'login']);

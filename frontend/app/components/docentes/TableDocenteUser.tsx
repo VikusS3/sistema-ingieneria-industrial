@@ -1,66 +1,64 @@
 import { DocenteTableUserProps } from "@/app/types";
+import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { esES } from "@mui/x-data-grid/locales";
 
+const columns: GridColDef[] = [
+  { field: "nombre", headerName: "Nombre", width: 150 },
+  { field: "apellido", headerName: "Apellido", width: 150 },
+
+  { field: "dni", headerName: "DNI", width: 130 },
+  { field: "grado_academico", headerName: "Grado Académico", width: 180 },
+  { field: "telefono", headerName: "Teléfono", width: 130 },
+  { field: "cumpleanios", headerName: "Cumpleaños", width: 130 },
+  { field: "email", headerName: "Email", width: 200 },
+  { field: "contrato", headerName: "Contrato", width: 130 },
+];
 export const TableDocentesUser: React.FC<DocenteTableUserProps> = ({
   docentes,
-  currentPage,
-  totalPages,
-  handlePageChange,
 }) => {
-  return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full bg-white border border-gray-300 rounded-lg shadow-md">
-        <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
-          <tr>
-            <th className="py-3 px-6 text-left">Nombre</th>
-            <th className="py-3 px-6 text-left">Apellido</th>
-            <th className="py-3 px-6 text-left">Email</th>
-            <th className="py-3 px-6 text-left">Dni</th>
-            <th className="py-3 px-6 text-left">Grado Academico</th>
-            <th className="py-3 px-6 text-left">Cumpleaños</th>
-            <th className="py-3 px-6 text-center">Telefono</th>
-          </tr>
-        </thead>
-        <tbody className="text-gray-600 text-sm font-light">
-          {docentes.map((docente) => (
-            <tr
-              key={docente.id_docente}
-              className="border-b border-gray-300 hover:bg-gray-200 transition duration-200"
-            >
-              <td className="py-3 px-6 text-left">{docente.nombre}</td>
-              <td className="py-3 px-6 text-left">{docente.apellido}</td>
-              <td className="py-3 px-6 text-left">{docente.email}</td>
-              <td className="py-3 px-6 text-left">{docente.dni}</td>
+  const rows = docentes.map((docente, index) => ({
+    id: index + 1,
+    nombre: docente.nombre,
+    apellido: docente.apellido,
+    biografia: docente.biografia,
+    dni: docente.dni,
+    grado_academico: docente.grado_academico,
+    telefono: docente.telefono,
+    cumpleanios: docente.cumpleanios,
+    email: docente.email,
+    contrato: docente.contrato,
+    estado: docente.estado,
+  }));
 
-              <td className="py-3 px-6 text-left">{docente.grado_academico}</td>
-              <td className="py-3 px-6 text-left">{docente.cumpleanios}</td>
-              <td className="py-3 px-6 text-center">{docente.telefono}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="mt-4 flex justify-center space-x-2">
-        {Array.from({ length: totalPages }, (_, index) => (
-          <button
-            key={index + 1}
-            onClick={() => handlePageChange(index + 1)}
-            className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out 
-        ${
-          currentPage === index + 1
-            ? "bg-blue-600 text-white shadow-md"
-            : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
-        }`}
-          >
-            {index + 1}
-          </button>
-        ))}
-      </div>
-      <footer
-        className="
-      bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
-      "
-      >
-        *Si escribes en el buscador y no ves info asegurate de ver cada pagina
-      </footer>
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const getRowClassForDocente = (params: any) => {
+    return params.row.estado === 0 ? "active-row" : "inactive-row";
+  };
+  return (
+    <div style={{ height: 550, width: "100%" }}>
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        initialState={{
+          pagination: { paginationModel: { pageSize: 8, page: 0 } },
+        }}
+        getRowClassName={getRowClassForDocente}
+        sx={{
+          "& .active-row": {
+            backgroundColor: "#fdfdfd", // Verde para filas activas
+          },
+          "& .inactive-row": {
+            backgroundColor: "#ffe0e0", // Rojo para filas inactivas
+            "&:hover": {
+              backgroundColor: "#ffe0e0", // Evita que el hover cambie el color
+              cursor: "not-allowed", // Cambia el cursor para indicar que está deshabilitado
+            },
+          },
+        }}
+        pageSizeOptions={[8, 16, 24]}
+        pagination
+        localeText={esES.components.MuiDataGrid.defaultProps.localeText}
+      />
     </div>
   );
 };

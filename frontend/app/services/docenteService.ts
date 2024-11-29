@@ -31,6 +31,16 @@ export const fetchDocentes = async (page: number): Promise<DocenteResponse> => {
   }
 };
 
+export const fetchDocentesForUsers = async (): Promise<Docente[]> => {
+  try {
+    const response = await api.get("docente/list-docentes");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
 export const deleteDocente = async (id: number): Promise<void> => {
   try {
     await api.delete(`/docentes/${id}`);
