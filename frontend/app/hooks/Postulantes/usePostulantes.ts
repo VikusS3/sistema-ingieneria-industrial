@@ -49,28 +49,28 @@ export const usePostulantes = () => {
     []
   );
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  // const [currentPage, setCurrentPage] = useState(1);
+  // const [totalPages, setTotalPages] = useState(1);
 
   const loadAlumnosInscritos = useCallback(async () => {
     try {
-      const alumnosInscritosData = await fetchAlumnosInscritos(currentPage);
-      setAlumnosInscritos(alumnosInscritosData.data);
-      setTotalPages(alumnosInscritosData.last_page);
+      const alumnosInscritosData = await fetchAlumnosInscritos();
+      setAlumnosInscritos(alumnosInscritosData);
+      // setTotalPages(alumnosInscritosData.last_page);
     } catch (error) {
       console.error(error);
     } finally {
       setLoading(false);
     }
-  }, [currentPage]);
+  }, []);
 
   useEffect(() => {
     loadAlumnosInscritos();
   }, [loadAlumnosInscritos]);
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
+  // const handlePageChange = (page: number) => {
+  //   setCurrentPage(page);
+  // };
 
   return {
     handleFileChange: (e: React.ChangeEvent<HTMLInputElement>) =>
@@ -79,8 +79,8 @@ export const usePostulantes = () => {
       handleSubmit(e, file, loadAlumnosInscritos),
     alumnosInscritos,
     loading,
-    totalPages,
-    currentPage,
-    handlePageChange,
+    // totalPages,
+    // currentPage,
+    // handlePageChange,
   };
 };

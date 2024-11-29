@@ -1,10 +1,11 @@
 "use client";
-import { TableAlumnosInscritos } from "@/app/components/alumnosInscritos/TableAlumnosInscritos";
+
 import SearchBar from "@/app/components/SearchBar";
 import { usePostulantes } from "@/app/hooks/Postulantes/usePostulantes";
 import useFilter from "@/app/hooks/Filtros/useFilter";
 import { searchFieldsAlumnosInscritos } from "@/app/constants/searchFields";
 import TableSkeletonAlumnosInscritos from "@/app/components/skeletons/SkeletonAlumnosInscritos";
+import PostulantesTable from "@/app/components/alumnosInscritos/TableAlumnosInscritosUser";
 
 interface AlumnosInscritosListProps {
   shouldRefresh: boolean;
@@ -14,12 +15,13 @@ export default function AlumnosInscritosList({}: AlumnosInscritosListProps) {
   const {
     alumnosInscritos,
     loading,
-    currentPage,
-    totalPages,
-    handlePageChange,
+    // currentPage,
+    // totalPages,
+    // handlePageChange,
   } = usePostulantes();
+  const validData = Array.isArray(alumnosInscritos) ? alumnosInscritos : [];
   const { setSearchField, setQuery, filteredData } = useFilter(
-    alumnosInscritos,
+    validData,
     "nro_documento"
   );
 
@@ -38,12 +40,14 @@ export default function AlumnosInscritosList({}: AlumnosInscritosListProps) {
           setQuery(searchQuery);
         }}
       />
-      <TableAlumnosInscritos
+      {/* <TableAlumnosInscritos
         alumnosInscritos={filteredData}
         currentPage={currentPage}
         totalPages={totalPages}
         handlePageChange={handlePageChange}
-      />
+      /> */}
+
+      <PostulantesTable alumnosInscritos={filteredData} />
     </div>
   );
 }

@@ -2,9 +2,9 @@ import { AlumnosInscritosTableProps } from "@/app/types";
 
 export const TableAlumnosInscritos: React.FC<AlumnosInscritosTableProps> = ({
   alumnosInscritos,
-  handlePageChange,
-  totalPages,
-  currentPage,
+  // handlePageChange,
+  // totalPages,
+  // currentPage,
 }) => {
   return (
     <div className="overflow-x-auto">
@@ -284,7 +284,7 @@ export const TableAlumnosInscritos: React.FC<AlumnosInscritosTableProps> = ({
           <tr>
             <td colSpan={30} className="px-6 py-3">
               <div className="flex justify-start gap-5 items-center">
-                <button
+                {/* <button
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 1}
                   className="px-4 py-2 bg-gray-300 text-gray-700 rounded disabled:opacity-50"
@@ -300,7 +300,7 @@ export const TableAlumnosInscritos: React.FC<AlumnosInscritosTableProps> = ({
                   className="px-4 py-2 bg-gray-300 text-gray-700 rounded disabled:opacity-50"
                 >
                   Siguiente
-                </button>
+                </button> */}
               </div>
             </td>
           </tr>

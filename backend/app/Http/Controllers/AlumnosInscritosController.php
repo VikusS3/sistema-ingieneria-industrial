@@ -27,7 +27,7 @@ class AlumnosInscritosController extends Controller
     public function index()
     {
         //paginado de 10 en 10
-        $alumnosInscritos = AlumnosInscritos::paginate(10);
+        $alumnosInscritos = AlumnosInscritos::all();
 
         if ($alumnosInscritos->isEmpty()) {
             return response()->json(['message' => 'No hay alumnos inscritos.']);

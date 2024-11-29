@@ -596,9 +596,9 @@ interface DocenteTableProps {
 
 interface AlumnosInscritosTableProps {
   alumnosInscritos: AlumnosInscritos[];
-  handlePageChange: (page: number) => void;
-  totalPages: number;
-  currentPage: number;
+  // handlePageChange: (page: number) => void;
+  // totalPages: number;
+  // currentPage: number;
 }
 
 interface DocenteTableUserProps {
