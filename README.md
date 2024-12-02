@@ -68,7 +68,7 @@
     [x] Reporte de ingresande solo los campos necesarios nombre, correo y celular, dni
     [x] que no actualize cuando se cambia de pagina
     [x] que inicie con mayuscula el mes del calendario y ajustar su titulo
-    [] identificar que tipo de reporete es en sustentaciones
+    [x] identificar que tipo de reporete es en sustentaciones
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico
