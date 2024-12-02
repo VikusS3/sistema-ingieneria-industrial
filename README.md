@@ -69,6 +69,7 @@
     [x] que no actualize cuando se cambia de pagina
     [x] que inicie con mayuscula el mes del calendario y ajustar su titulo
     [x] identificar que tipo de reporete es en sustentaciones
+    [] Manejar mas roles
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico
