@@ -67,7 +67,7 @@
     [x] Agregar un campo a la tabla docente que sea "tipo de contrato" solo dos valores -> Contratado, Planta. HACER REPORTE Y ESTADISCTICAS
     [x] Reporte de ingresande solo los campos necesarios nombre, correo y celular, dni
     [x] que no actualize cuando se cambia de pagina
-    [] que inicie con mayuscula el mes del calendario y ajustar su titulo
+    [x] que inicie con mayuscula el mes del calendario y ajustar su titulo
     [] identificar que tipo de reporete es en sustentaciones
     [] Optimzar el sistema :
 
@@ -91,5 +91,6 @@
     [x] Cambiar el tipo de buscador segun el campo a buscar
     [] Lograr que cuando se suba el archivo se recarga la lista
     [] Que al buscar si tiene paginas, que las quite segun el los resultados
+    [] Buscar una manera de almacenar la cantidad de registros segun se suba el archivo
 
 ### QUITAR LA EXTENSION=ZIP de php.ini

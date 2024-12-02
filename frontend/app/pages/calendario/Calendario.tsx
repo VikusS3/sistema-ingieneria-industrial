@@ -22,8 +22,8 @@ export default function Calendario({
     setIsModalOpen(true);
   };
   return (
-    <div>
-      <h1>
+    <div className="container mx-auto p-4">
+      <h1 className="text-3xl font-bold mb-4 text-center">
         Calendario de Sustentaciones de Tesis -{" "}
         {new Date().getFullYear().toString()}
       </h1>

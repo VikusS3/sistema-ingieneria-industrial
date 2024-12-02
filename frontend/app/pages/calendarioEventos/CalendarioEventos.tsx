@@ -20,8 +20,10 @@ export default function CalendarioEventos({
     setIsModalOpen(true);
   };
   return (
-    <div>
-      <h1>Calendario de Eventos - {new Date().getFullYear().toString()}</h1>
+    <div className="container mx-auto p-4">
+      <h1 className="text-3xl font-bold mb-4 text-center">
+        Calendario de Eventos - {new Date().getFullYear().toString()}
+      </h1>
       <FullCalendar
         plugins={[dayGridPlugin, timeGridPlugin]}
         initialView="dayGridMonth"
@@ -49,6 +51,10 @@ export default function CalendarioEventos({
           day: "Día",
         }}
         locale="es"
+        titleFormat={{
+          year: "numeric",
+          month: "long", // Muestra el nombre completo del mes en mayúscula inicial
+        }}
         viewClassNames={["bg-white"]}
         eventClick={(info) => {
           handleClickedEvento(info.event.extendedProps.id);
@@ -73,6 +79,7 @@ export default function CalendarioEventos({
           hour12: true,
         }}
       />
+      ;
       <ModalCalendar
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
