@@ -66,6 +66,9 @@
     [x] Mostrar los datos del excel subido
     [x] Agregar un campo a la tabla docente que sea "tipo de contrato" solo dos valores -> Contratado, Planta. HACER REPORTE Y ESTADISCTICAS
     [x] Reporte de ingresande solo los campos necesarios nombre, correo y celular, dni
+    [x] que no actualize cuando se cambia de pagina
+    [] que inicie con mayuscula el mes del calendario y ajustar su titulo
+    [] identificar que tipo de reporete es en sustentaciones
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico

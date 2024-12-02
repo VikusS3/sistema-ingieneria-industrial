@@ -194,6 +194,7 @@ export const useMesaAyudaForm = (
     setFechaHoraAtencion("");
     setAtendidoPor("");
     if (onMesaDeAyudaChange) onMesaDeAyudaChange();
+    if (onSubmitSuccess) onSubmitSuccess();
   };
 
   return {

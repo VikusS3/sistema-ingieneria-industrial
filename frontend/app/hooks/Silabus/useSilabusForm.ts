@@ -136,6 +136,7 @@ export const useSilabusForm = (
     setPdf(null);
     setEntregado(0);
     onSilabusChange?.();
+    if (onSubmitSuccess) onSubmitSuccess();
   };
 
   return {

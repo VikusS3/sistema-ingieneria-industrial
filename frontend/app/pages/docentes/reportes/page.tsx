@@ -127,23 +127,22 @@ export default function DownloadButton() {
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Vista previa del PDF */}
-      {pdfUrl && (
-        <div className="bg-white border border-gray-200 rounded-lg shadow p-4 mt-6">
-          <h3 className="text-lg font-medium text-gray-600 mb-4 text-center">
-            Vista Previa del Reporte de Docentes
-          </h3>
-          <div className="h-[750px]">
-            <Worker
-              workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjsVersion}/build/pdf.worker.min.js`}
-            >
-              <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
-            </Worker>
+        {pdfUrl && (
+          <div className="bg-white border w-full border-gray-200 rounded-lg shadow p-4 mt-6">
+            <h3 className="text-lg font-medium text-gray-600 mb-4 text-center">
+              Vista Previa del Reporte de Docentes
+            </h3>
+            <div className="h-[750px]">
+              <Worker
+                workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjsVersion}/build/pdf.worker.min.js`}
+              >
+                <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
+              </Worker>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

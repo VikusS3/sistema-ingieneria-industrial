@@ -82,7 +82,7 @@
             <thead>
                 <tr>
 
-                    <th>Nombre</th>
+                    <th>Nombres</th>
                     <th>Dni</th>
 
                     <th>Teléfono</th>
@@ -91,14 +91,14 @@
             </thead>
             <tbody>
                 @foreach ($delegados as $delegado)
-                    <tr>
+                <tr>
 
-                        <td>{{ $delegado->nombre }}</td>
-                        <td>{{ $delegado->dni }}</td>
+                    <td>{{ $delegado->nombre }}</td>
+                    <td>{{ $delegado->dni }}</td>
 
-                        <td>{{ $delegado->telefono }}</td>
-                        <td>{{ $delegado->email }}</td>
-                    </tr>
+                    <td>{{ $delegado->telefono }}</td>
+                    <td>{{ $delegado->email }}</td>
+                </tr>
                 @endforeach
             </tbody>
         </table>

@@ -138,6 +138,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('delegado/list-delegados', [DelegadoController::class, 'getDelegadosForUser']);
     Route::get('horario/list-horarios', [HorarioController::class, 'getHorarioForUser']);
     Route::get('docente/list-docentes', [DocenteController::class, 'getDocentesForUser']);
+    Route::get('evento/list-eventos', [EventoController::class, 'getEventosForUser']);
+    Route::get('curso/list-cursos', [CursoController::class, 'getCursoForUser']);
+    Route::get('silabu/list-silabus', [SilabusController::class, 'getSilabusForUser']);
 });
 
 Route::post('login', [UsuarioController::class, 'login']);

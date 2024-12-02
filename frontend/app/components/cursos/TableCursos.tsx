@@ -16,11 +16,11 @@ const CursosTable: React.FC<CursosTableProps> = ({
       <table className="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
         <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
           <tr>
-            <th className="py-3 px-6 text-left">Nombre</th>
+            <th className="py-3 px-6 text-left">Programa</th>
+            <th className="py-3 px-6 text-left">Curso</th>
             <th className="py-3 px-6 text-left">Ciclo</th>
             <th className="py-3 px-6 text-left">Sección</th>
-            <th className="py-3 px-6 text-left">Creditaje</th>
-            <th className="py-3 px-6 text-left">Programa</th>
+            <th className="py-3 px-6 text-left">Créditos</th>
             <th className="py-3 px-6 text-left">Delegado</th>
             <th className="py-3 px-6 text-center">Acciones</th>
           </tr>
@@ -31,15 +31,15 @@ const CursosTable: React.FC<CursosTableProps> = ({
               key={curso.id_curso}
               className="border-b border-gray-200 hover:bg-gray-100 transition-colors duration-200"
             >
+              <td className="py-3 px-6 text-left">
+                {curso.programa?.nombre || "N/A"}
+              </td>
               <td className="py-3 px-6 text-left font-medium">
                 {curso.nombre}
               </td>
               <td className="py-3 px-6 text-left">{curso.ciclo}</td>
               <td className="py-3 px-6 text-left">{curso.seccion}</td>
               <td className="py-3 px-6 text-left">{curso.creditaje}</td>
-              <td className="py-3 px-6 text-left">
-                {curso.programa?.nombre || "N/A"}
-              </td>
               <td className="py-3 px-6 text-left">
                 {curso.delegado?.nombre || "N/A"}
               </td>
@@ -87,7 +87,8 @@ const CursosTable: React.FC<CursosTableProps> = ({
       bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
       "
       >
-        *Si escribes en el buscador y no ves info asegurate de ver cada pagina
+        *Si escribes en el buscador y no visualizas la informacíon asegurate de
+        ver cada página.
       </footer>
     </div>
   );

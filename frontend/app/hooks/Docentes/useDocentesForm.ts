@@ -140,6 +140,7 @@ export const useDocenteForm = (
     setEmail("");
     setEstado("");
     if (onDocenteChange) onDocenteChange();
+    if (onSubmitSuccess) onSubmitSuccess();
   };
 
   return {

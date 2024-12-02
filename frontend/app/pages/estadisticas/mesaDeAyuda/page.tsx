@@ -5,6 +5,7 @@ import MesaDeAyudaEstadoChart from "./MesaDeAyudaEstadoChart";
 import { BackButton } from "@/app/components/BackButton";
 import MesaDeAyudaPrioridadChart from "./MesaDeAyudaPrioridadChart";
 import MesaDeAyudaTecnicoChart from "./MesaDeAyudaTecnicoStats";
+import MesaDeAyudaPorMesChart from "./MesaDeAyudaPorMesChart";
 
 export default function Page() {
   return (
@@ -52,6 +53,15 @@ export default function Page() {
             </span>
           </div>
           <MesaDeAyudaTecnicoChart />
+        </BentoBox>
+        <BentoBox title="Solicitudes antentidas Por" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <BarChart2 className="w-4 h-4 text-purple-500" />
+            <span className="text-sm text-gray-600">
+              Cantidad de solicitudes atendidas por mes
+            </span>
+          </div>
+          <MesaDeAyudaPorMesChart />
         </BentoBox>
       </div>
     </div>

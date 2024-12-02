@@ -3,7 +3,7 @@ import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 
 const columns: GridColDef[] = [
-  { field: "id", headerName: "ID", hideable: true, width: 50 },
+  // { field: "id", headerName: "ID", hideable: true, width: 50 },
   { field: "hora_inicio", headerName: "Hora Inicio", width: 150 },
   { field: "hora_fin", headerName: "Hora Fin", width: 150 },
   { field: "dia", headerName: "Día", width: 100 },
@@ -44,9 +44,9 @@ export const TableHorarioUser: React.FC<HorarioTableUserProps> = ({
         rows={rows}
         columns={columns}
         initialState={{
-          pagination: { paginationModel: { pageSize: 5, page: 0 } },
+          pagination: { paginationModel: { pageSize: 8, page: 0 } },
         }}
-        pageSizeOptions={[5, 10, 20]}
+        pageSizeOptions={[8, 16, 24]}
         pagination
         localeText={esES.components.MuiDataGrid.defaultProps.localeText}
       />

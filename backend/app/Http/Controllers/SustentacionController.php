@@ -16,7 +16,7 @@ class SustentacionController extends Controller
      */
     public function index()
     {
-        $sustentaciones = Sustentaciones::with('jurado_presidente', 'jurado_examinador_1', 'jurado_examinador_2', 'asesor')->orderBy('created_at', 'desc')->paginate(6);
+        $sustentaciones = Sustentaciones::with('jurado_presidente', 'jurado_examinador_1', 'jurado_examinador_2', 'asesor')->orderBy('created_at', 'desc')->orderBy('estado', 'desc')->paginate(6);
         if ($sustentaciones->isEmpty()) {
             return response()->json(['message' => 'No se encontraron sustentaciones'], 404);
         }

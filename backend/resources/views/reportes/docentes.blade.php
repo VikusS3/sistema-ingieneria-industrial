@@ -38,37 +38,49 @@
         h2 {
             text-align: center;
             font-size: 24px;
-            color: #4CAF50;
+            color: #000;
             margin-bottom: 10px;
         }
 
         /* Estilo de la tabla */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 16px
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 10px;
+            page-break-inside: auto;
         }
 
-        th,
-        td {
-            padding: 12px;
-            border: 1px solid #ddd;
-        }
-
-        th {
-            background-color: #4CAF50;
+        thead {
+            background-color: #09032e;
             color: white;
-            font-weight: normal;
-            text-align: left;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+
+        td,
+        th {
+            border: 1px solid #000;
+            padding: 5px;
+            font-size: 10px;
+            text-align: center;
         }
 
         tr:nth-child(even) {
-            background-color: #f9f9f9;
+            background-color: #f7f7f7;
         }
 
         tr:hover {
             background-color: #f1f1f1;
         }
+
 
         /* Estilo del pie de página */
         .footer {
@@ -89,7 +101,7 @@
     <h2>REPORTE DE DOCENTES</h2>
 
     <!-- Tabla de docentes -->
-    <table>
+    <table class="table-container">
         <thead>
             <tr>
                 <th>Nombre</th>

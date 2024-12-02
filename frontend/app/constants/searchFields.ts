@@ -9,11 +9,10 @@ export const searchFieldsDocentes = [
 ];
 
 export const searchFieldDelegados = [
-  { label: "Nombre", value: "nombre" },
+  { label: "Nombres", value: "nombre" },
   { label: "Dni", value: "dni" },
-  { label: "Telefono", value: "telefono" },
+
   { label: "Semestre", value: "semestre" },
-  { label: "Email", value: "email" },
 ];
 
 export const searchFieldsUsuarios = [
@@ -69,18 +68,14 @@ export const searchFieldsProgramas = [
 ];
 
 export const searchFieldsSustentaciones = [
-  { label: "Post Graduandose", value: "nombre_sustentador" },
+  { label: "Post Graduando", value: "nombre_sustentador" },
   { label: "Grado a Obtener", value: "grado_sustentar" },
-  { label: "Mencion", value: "mencion" },
+  { label: "Mención", value: "mencion" },
   { label: "Nombre Tesis", value: "nombre_tesis" },
-  { label: "Presidente", value: "jurado_presidente" },
-  { label: "Examinador 1", value: "jurado_examinador_1" },
-  { label: "Examinador 2", value: "jurado_examinador_2" },
-  { label: "Asesor", value: "asesor" },
+
   { label: "Dia", value: "dia" },
   { label: "Hora", value: "hora" },
   { label: "Lugar", value: "lugar" },
-  { label: "Estado", value: "estado" },
 ];
 
 export const searchFieldEventos = [

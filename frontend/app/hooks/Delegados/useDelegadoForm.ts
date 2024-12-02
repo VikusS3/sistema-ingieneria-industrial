@@ -117,6 +117,7 @@ export const useDelegadoForm = (
     setSemestre("");
     setEmail("");
     if (onDelegadoChange) onDelegadoChange();
+    if (onSubmitSuccess) onSubmitSuccess();
   };
 
   return {

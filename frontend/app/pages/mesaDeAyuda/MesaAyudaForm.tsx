@@ -137,7 +137,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
           </select>
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="tema">Tema</label>
+          <label htmlFor="tema">Asunto de Solicitud</label>
           <input
             type="text"
             id="tema"
@@ -193,6 +193,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
               onChange={(e) => setFechaHoraAtencion(e.target.value)}
               required
               disabled={!isEditable("fechaHoraAtencion") || loading}
+              readOnly
               className="w-full p-2 border border-gray-400 rounded"
             />
           </div>
@@ -252,9 +253,10 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
             </select>
           </div>
         )}
-
+      </div>
+      <div>
         {isEditable("informacionDeTecnico") && (
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 w-full">
             <label htmlFor="informacionDeTecnico">Información de Técnico</label>
             <textarea
               id="informacionDeTecnico"
@@ -279,6 +281,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
           />
         </div>
       </div>
+
       <div className="flex gap-4">
         <button
           type="submit"
@@ -293,7 +296,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
           className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
           disabled={loading}
         >
-          Limpiar
+          Cancelar
         </button>
       </div>
     </form>

@@ -1,69 +1,61 @@
 import { EventosTableUserProps } from "@/app/types";
+import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { esES } from "@mui/x-data-grid/locales";
+
+const columns: GridColDef[] = [
+  { field: "tipo", headerName: "Tipo", width: 150 },
+  { field: "nombre", headerName: "Nombre", width: 150 },
+  { field: "dia", headerName: "Día", width: 110 },
+  { field: "hora", headerName: "Hora", width: 110 },
+  { field: "lugar", headerName: "Lugar", width: 150 },
+  { field: "ponentes", headerName: "Ponentes", width: 150 },
+  { field: "detalles", headerName: "Detalles", width: 200 },
+  { field: "estado", headerName: "Estado", width: 110 },
+];
 
 export const TableEventosUser: React.FC<EventosTableUserProps> = ({
   eventos,
-  currentPage,
-  totalPages,
-  handlePageChange,
 }) => {
+  const rows = eventos.map((evento) => ({
+    id: evento.id_evento,
+    tipo: evento.tipo,
+    nombre: evento.nombre,
+    dia: evento.dia,
+    hora: evento.hora,
+    lugar: evento.lugar,
+    ponentes: evento.ponentes,
+    detalles: evento.detalles,
+    estado: evento.estado,
+  }));
+
+  const getRowClassForEvento = (params: any) => {
+    return params.row.estado === "Activo" ? "active-row" : "inactive-row";
+  };
   return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full bg-white border border-gray-300 rounded-lg shadow-md">
-        <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
-          <tr>
-            <th className="py-3 px-6 text-left">Tipo</th>
-            <th className="py-3 px-6 text-left">Nombre</th>
-            <th className="py-3 px-6 text-left">Fecha</th>
-            <th className="py-3 px-6 text-left">Hora</th>
-            <th className="py-3 px-6 text-left">Lugar</th>
-            <th className="py-3 px-6 text-left">Descripcion</th>
-            <th className="py-3 px-6 text-left">Ponentes</th>
-          </tr>
-        </thead>
-        <tbody className="text-gray-600 text-sm font-light">
-          {eventos.map((evento) => (
-            <tr
-              key={evento.id_evento}
-              className={`border-b border-gray-300 transition duration-200 ${
-                evento.estado === "Activo" ? "hover:bg-gray-200" : "bg-red-200 "
-              }`}
-            >
-              <td className="py-3 px-6 text-left">{evento.tipo}</td>
-              <td className="py-3 px-6 text-left">{evento.nombre}</td>
-              <td className="py-3 px-6 text-left">
-                {new Date(evento.dia).toLocaleDateString()}
-              </td>
-              <td className="py-3 px-6 text-left">{evento.hora}</td>
-              <td className="py-3 px-6 text-left">{evento.lugar}</td>
-              <td className="py-3 px-6 text-left">{evento.detalles}</td>
-              <td className="py-3 px-6 text-left">{evento.ponentes}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="mt-4 flex justify-center space-x-2">
-        {Array.from({ length: totalPages }, (_, index) => (
-          <button
-            key={index + 1}
-            onClick={() => handlePageChange(index + 1)}
-            className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out
-            ${
-              currentPage === index + 1
-                ? "bg-blue-600 text-white shadow-md"
-                : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
-            }`}
-          >
-            {index + 1}
-          </button>
-        ))}
-      </div>
-      <footer
-        className="
-        bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
-        "
-      >
-        Los eventos marcados en rojo ya han finalizado
-      </footer>
+    <div style={{ height: 400, width: "100%" }}>
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        initialState={{
+          pagination: { paginationModel: { pageSize: 5, page: 0 } },
+        }}
+        getRowClassName={getRowClassForEvento}
+        sx={{
+          "& .active-row": {
+            backgroundColor: "#fdfdfd", // Verde para filas activas
+          },
+          "& .inactive-row": {
+            backgroundColor: "#ffe0e0", // Rojo para filas inactivas
+            "&:hover": {
+              backgroundColor: "#ffe0e0", // Evita que el hover cambie el color
+              cursor: "not-allowed", // Cambia el cursor para indicar que está deshabilitado
+            },
+          },
+        }}
+        pageSizeOptions={[5, 10, 20]}
+        pagination
+        localeText={esES.components.MuiDataGrid.defaultProps.localeText}
+      />
     </div>
   );
 };

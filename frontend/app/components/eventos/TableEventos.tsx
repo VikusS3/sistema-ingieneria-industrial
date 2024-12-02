@@ -14,12 +14,12 @@ export const TableEventos: React.FC<EventosTableProps> = ({
       <table className="min-w-full bg-white border border-gray-300 rounded-lg shadow-md">
         <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
           <tr>
-            <th className="py-3 px-6 text-left">Tipo</th>
+            <th className="py-3 px-6 text-left">Evento</th>
             <th className="py-3 px-6 text-left">Nombre</th>
             <th className="py-3 px-6 text-left">Fecha</th>
             <th className="py-3 px-6 text-left">Hora</th>
             <th className="py-3 px-6 text-left">Lugar</th>
-            <th className="py-3 px-6 text-left">Descripcion</th>
+            <th className="py-3 px-6 text-left">Descripción</th>
             <th className="py-3 px-6 text-left">Ponentes</th>
             <th className="py-3 px-6 text-center">Acciones</th>
           </tr>
@@ -87,8 +87,9 @@ export const TableEventos: React.FC<EventosTableProps> = ({
       bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
       "
       >
-        *Si escribes en el buscador y no ves info asegurate de ver cada pagina,
-        El formato para buscar una fecha es YYYY-MM-DD ejem: 2022-12-31 *
+        *Si escribes en el buscador y no ves la información asegurate de ver
+        cada página, El formato para buscar una fecha es YYYY-MM-DD ejem:
+        2022-12-31 *
       </footer>
     </div>
   );

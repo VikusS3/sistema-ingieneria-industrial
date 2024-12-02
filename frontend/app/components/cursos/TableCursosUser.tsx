@@ -1,71 +1,51 @@
 // CursosTable.tsx
-
+import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { esES } from "@mui/x-data-grid/locales";
 import { CursosTableUserProps } from "@/app/types";
 
-const CursosTableUser: React.FC<CursosTableUserProps> = ({
-  cursos,
-  currentPage,
-  handlePageChange,
-  totalPages,
-}) => {
+const columns: GridColDef[] = [
+  { field: "nombre", headerName: "Nombre", width: 250 },
+  { field: "ciclo", headerName: "Ciclo", width: 110 },
+  { field: "seccion", headerName: "Sección", width: 110 },
+  { field: "creditaje", headerName: "Creditaje", width: 130 },
+  { field: "id_programa", headerName: "ID Programa", width: 130 },
+  { field: "id_delegado", headerName: "ID Delegado", width: 120 },
+];
+
+const CursosTableUser: React.FC<CursosTableUserProps> = ({ cursos }) => {
+  const rows = cursos.map((curso) => ({
+    id: curso.id_curso,
+    nombre: curso.nombre,
+    ciclo: curso.ciclo,
+    seccion: curso.seccion,
+    creditaje: curso.creditaje,
+    id_programa: curso.programa.nombre,
+    id_delegado: curso.delegado.nombre,
+  }));
   return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full bg-white border border-gray-300 rounded-lg shadow-md">
-        <thead className="bg-purple text-white uppercase text-sm leading-normal">
-          <tr>
-            <th className="py-3 px-6 text-left">Nombre</th>
-            <th className="py-3 px-6 text-left">Ciclo</th>
-            <th className="py-3 px-6 text-left">Sección</th>
-            <th className="py-3 px-6 text-left">Creditaje</th>
-            <th className="py-3 px-6 text-left">Programa</th>
-            <th className="py-3 px-6 text-left">Delegado</th>
-          </tr>
-        </thead>
-        <tbody className="text-gray-600 text-sm font-light">
-          {cursos.map((curso) => (
-            <tr
-              key={curso.id_curso}
-              className="border-b border-gray-300 hover:bg-gray-200 transition-colors duration-200"
-            >
-              <td className="py-3 px-6 text-left font-medium">
-                {curso.nombre}
-              </td>
-              <td className="py-3 px-6 text-left">{curso.ciclo}</td>
-              <td className="py-3 px-6 text-left">{curso.seccion}</td>
-              <td className="py-3 px-6 text-left">{curso.creditaje}</td>
-              <td className="py-3 px-6 text-left">
-                {curso.programa?.nombre || "N/A"}
-              </td>
-              <td className="py-3 px-6 text-left">
-                {curso.delegado?.nombre || "N/A"}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="mt-4 flex justify-center space-x-2">
-        {Array.from({ length: totalPages }, (_, index) => (
-          <button
-            key={index + 1}
-            onClick={() => handlePageChange(index + 1)}
-            className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out 
-        ${
-          currentPage === index + 1
-            ? "bg-blue-600 text-white shadow-md"
-            : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
-        }`}
-          >
-            {index + 1}
-          </button>
-        ))}
-      </div>
-      <footer
-        className="
-      bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
-      "
-      >
-        *Si escribes en el buscador y no ves info asegurate de ver cada pagina
-      </footer>
+    <div style={{ height: 450, width: "100%" }}>
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        initialState={{
+          pagination: { paginationModel: { pageSize: 8, page: 0 } },
+        }}
+        sx={{
+          "& .active-row": {
+            backgroundColor: "#fdfdfd", // Verde para filas activas
+          },
+          "& .inactive-row": {
+            backgroundColor: "#ffe0e0", // Rojo para filas inactivas
+            "&:hover": {
+              backgroundColor: "#ffe0e0", // Evita que el hover cambie el color
+              cursor: "not-allowed", // Cambia el cursor para indicar que está deshabilitado
+            },
+          },
+        }}
+        pageSizeOptions={[8, 16, 24]}
+        pagination
+        localeText={esES.components.MuiDataGrid.defaultProps.localeText}
+      />
     </div>
   );
 };

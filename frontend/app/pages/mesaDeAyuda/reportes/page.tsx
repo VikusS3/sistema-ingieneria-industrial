@@ -92,7 +92,7 @@ export default function DownloadButton() {
         <BackToDashboardReportes />
 
         <h2 className="text-2xl font-bold text-gray-700 mb-6 text-center">
-          Reporte de Cursos
+          Reporte de Mesa de Ayuda
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

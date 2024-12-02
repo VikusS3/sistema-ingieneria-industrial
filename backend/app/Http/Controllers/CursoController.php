@@ -26,6 +26,19 @@ class CursoController extends Controller
         }
     }
 
+    public function getCursoForUser()
+    {
+        try {
+            $cursos = Curso::with('programa', 'delegado')->orderBy('created_at', 'desc')->get();
+            if ($cursos->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron cursos.'], 404);
+            }
+            return response()->json($cursos, 200);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error al obtener los cursos.', 'error' => $e->getMessage()], 500);
+        }
+    }
+
     /**
      * Store a newly created resource in storage.
      */

@@ -23,6 +23,10 @@ export default function Calendario({
   };
   return (
     <div>
+      <h1>
+        Calendario de Sustentaciones de Tesis -{" "}
+        {new Date().getFullYear().toString()}
+      </h1>
       <FullCalendar
         plugins={[dayGridPlugin, timeGridPlugin]}
         initialView="dayGridMonth"
@@ -102,7 +106,7 @@ export default function Calendario({
               }
             </p>
             <p className="mb-1">
-              <strong>Grado Sustentar:</strong>{" "}
+              <strong>Grado a Obtener:</strong>{" "}
               {
                 sustentaciones.find(
                   (s) => s.id_sustentacion === selectedSustentacion

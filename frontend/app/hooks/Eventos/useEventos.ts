@@ -1,5 +1,9 @@
 import { useCallback, useState, useEffect } from "react";
-import { fetchEventos, deleteEvento } from "@/app/services/eventoServices";
+import {
+  fetchEventos,
+  deleteEvento,
+  fetchEventosForUser,
+} from "@/app/services/eventoServices";
 import { Eventos } from "@/app/types";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
@@ -64,5 +68,31 @@ export const useEventos = (shouldRefresh: boolean) => {
     totalPages,
     handleDelete,
     handlePageChange,
+  };
+};
+
+export const useEventosForUser = (shouldRefresh: boolean) => {
+  const [eventosForUser, seteventosForUser] = useState<Eventos[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const loadEventosForUser = useCallback(async () => {
+    try {
+      const eventosData = await fetchEventosForUser();
+      seteventosForUser(eventosData);
+    } catch (error) {
+      console.error(error);
+      toast.error("No se pudieron cargar los docentes");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadEventosForUser();
+  }, [shouldRefresh, loadEventosForUser]);
+
+  return {
+    eventosForUser,
+    loading,
   };
 };

@@ -3,7 +3,8 @@ import { TableEventosUser } from "@/app/components/eventos/TableEventosUser";
 import SearchBar from "@/app/components/SearchBar";
 import SkeletonEventos from "@/app/components/skeletons/SkeletonEventos";
 import { searchFieldEventos } from "@/app/constants/searchFields";
-import { useEventos } from "@/app/hooks/Eventos/useEventos";
+import { useEventosForUser } from "@/app/hooks/Eventos/useEventos";
+import { useEventosPublic } from "@/app/hooks/Eventos/useEventosPublic";
 import useFilter from "@/app/hooks/Filtros/useFilter";
 import { RefreshCcw } from "lucide-react";
 import { useState } from "react";
@@ -15,11 +16,10 @@ interface EventoListProps {
 }
 export default function EventoListUser({ shouldRefresh }: EventoListProps) {
   const [refreshKey, setRefreshKey] = useState(0);
-  const { eventos, loading, currentPage, handlePageChange, totalPages } =
-    useEventos(refreshKey > 0 || shouldRefresh);
+  const { eventosForUser, loading } = useEventosForUser(shouldRefresh);
 
   const { setSearchField, setQuery, filteredData } = useFilter(
-    eventos,
+    eventosForUser,
     "nombre"
   );
 
@@ -57,9 +57,9 @@ export default function EventoListUser({ shouldRefresh }: EventoListProps) {
 
       <TableEventosUser
         eventos={filteredData}
-        currentPage={currentPage}
-        handlePageChange={handlePageChange}
-        totalPages={totalPages}
+        // currentPage={currentPage}
+        // handlePageChange={handlePageChange}
+        // totalPages={totalPages}
       />
     </div>
   );

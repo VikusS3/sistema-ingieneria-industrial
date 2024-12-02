@@ -29,6 +29,22 @@ class SilabusController extends Controller
         ]);
     }
 
+    public function getSilabusForUser()
+    {
+        $silabus = Silabus::with('docente', 'programa', 'curso', 'semestre')->orderBy('created_at', 'desc')->get();
+        if ($silabus->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron silabus.'], 404);
+        }
+        $silabus->transform(function ($silabu) {
+            $silabu->pdf_url = asset('storage/' . $silabu->pdf_path);
+            return $silabu;
+        });
+
+        return response()->json([
+            'data' => $silabus,
+        ]);
+    }
+
     // Obtener un silabus por ID
     public function show($id)
     {

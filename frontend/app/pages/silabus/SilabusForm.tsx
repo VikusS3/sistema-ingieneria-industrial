@@ -208,7 +208,7 @@ export default function SilabusForm({
         </div>
 
         {/* Botones de acción */}
-        <div className="mt-6 flex justify-end gap-4">
+        <div className="mt-6 flex justify-start gap-4">
           <button
             type="submit"
             disabled={loading}
@@ -222,7 +222,7 @@ export default function SilabusForm({
             disabled={loading}
             className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
           >
-            Limpiar
+            Cancelar
           </button>
         </div>
       </form>

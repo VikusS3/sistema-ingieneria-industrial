@@ -4,7 +4,7 @@ import SearchBar from "@/app/components/SearchBar";
 import SkeletonCursos from "@/app/components/skeletons/SkeletonCursos";
 import { relatedFieldsCursos } from "@/app/constants/relatedFields";
 import { searchFieldsCursos } from "@/app/constants/searchFields";
-import { useCursos } from "@/app/hooks/Cursos/useCursos";
+import { useCursos, useCursosForUser } from "@/app/hooks/Cursos/useCursos";
 import useFilter from "@/app/hooks/Filtros/useFilter";
 import { RefreshCcw } from "lucide-react";
 import { useState } from "react";
@@ -16,10 +16,11 @@ interface CursosListProps {
 
 export default function CursoListUser({ shouldRefresh }: CursosListProps) {
   const [refreshKey, setRefreshKey] = useState(0);
-  const { cursos, loading, currentPage, handlePageChange, totalPages } =
-    useCursos(refreshKey > 0 || shouldRefresh);
+  const { cursosForUser, loading } = useCursosForUser(
+    refreshKey > 0 || shouldRefresh
+  );
   const { filteredData, setSearchField, setQuery } = useFilter(
-    cursos,
+    cursosForUser,
     "nombre",
     relatedFieldsCursos
   );
@@ -54,12 +55,7 @@ export default function CursoListUser({ shouldRefresh }: CursosListProps) {
         </button>
       </div>
 
-      <CursosTableUser
-        cursos={filteredData}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        handlePageChange={handlePageChange}
-      />
+      <CursosTableUser cursos={filteredData} />
     </div>
   );
 }

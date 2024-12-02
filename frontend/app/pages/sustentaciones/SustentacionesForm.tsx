@@ -78,7 +78,7 @@ export default function SustentacionesForm({
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="text-sm block mb-1">Nombre Sustentador</label>
+            <label className="text-sm block mb-1">Post Graduando</label>
             <input
               type="text"
               value={nombre_sustentador}
@@ -151,7 +151,7 @@ export default function SustentacionesForm({
               }
               isClearable
               placeholder="Buscar docente..."
-              className="basic-single z-10"
+              className="basic-single z-20"
               classNamePrefix="select"
               isDisabled={loading}
               required
@@ -169,7 +169,7 @@ export default function SustentacionesForm({
               }
               isClearable
               placeholder="Buscar docente..."
-              className="basic-single z-10"
+              className="basic-single z-20"
               classNamePrefix="select"
               isDisabled={loading}
               required
@@ -271,7 +271,7 @@ export default function SustentacionesForm({
             onClick={handleCancel}
             className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
           >
-            Limpiar
+            Cancelar
           </button>
         </div>
       </form>

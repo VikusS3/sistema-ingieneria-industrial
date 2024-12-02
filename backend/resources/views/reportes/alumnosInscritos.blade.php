@@ -81,8 +81,8 @@
         <table>
             <thead>
                 <tr>
-                    <th>Apellido Paterno</th>
-                    <th>Apellido Materno</th>
+                    <th>A.Paterno</th>
+                    <th>A.Materno</th>
                     <th>Nombres</th>
                     <th>Dni</th>
                     <th>Correo Electrónico</th>
@@ -92,14 +92,14 @@
             </thead>
             <tbody>
                 @foreach ($alumnos as $alumno)
-                    <tr>
-                        <td>{{ $alumno->apellido_paterno }}</td>
-                        <td>{{ $alumno->apellido_materno }}</td>
-                        <td>{{ $alumno->nombres }}</td>
-                        <td>{{ $alumno->nro_documento }}</td>
-                        <td>{{ $alumno->correo_electronico }}</td>
-                        <td>{{ $alumno->telefono_celular }}</td>
-                    </tr>
+                <tr>
+                    <td>{{ $alumno->apellido_paterno }}</td>
+                    <td>{{ $alumno->apellido_materno }}</td>
+                    <td>{{ $alumno->nombres }}</td>
+                    <td>{{ $alumno->nro_documento }}</td>
+                    <td>{{ $alumno->correo_electronico }}</td>
+                    <td>{{ $alumno->telefono_celular }}</td>
+                </tr>
                 @endforeach
             </tbody>
         </table>

@@ -3,7 +3,7 @@ import { TableSustentacionesUser } from "@/app/components/sustentaciones/TableSu
 import SearchBar from "@/app/components/SearchBar";
 import SkeletonSustentaciones from "@/app/components/skeletons/SkeletonSustentaciones";
 import { searchFieldsSustentaciones } from "@/app/constants/searchFields";
-import { useSustentaciones } from "@/app/hooks/Sustentaciones/useSustentaciones";
+import { useSustentacionesForUser } from "@/app/hooks/Sustentaciones/useSustentaciones";
 import useFilter from "@/app/hooks/Filtros/useFilter";
 import { useState } from "react";
 import { RefreshCcw } from "lucide-react";
@@ -20,11 +20,12 @@ export default function SustentacionListUser({
   isModalOpen,
 }: SustentacionListProps) {
   const [refreshKey, setRefreshKey] = useState(0);
-  const { sustentaciones, loading, handlePageChange, totalPages, currentPage } =
-    useSustentaciones(refreshKey > 0 || shouldRefresh);
+  const { sustentacionesForUser, loading } = useSustentacionesForUser(
+    refreshKey > 0 || shouldRefresh
+  );
 
   const { setSearchField, setQuery, filteredData } = useFilter(
-    sustentaciones,
+    sustentacionesForUser,
     "nombre"
   );
 
@@ -61,12 +62,7 @@ export default function SustentacionListUser({
         </button>
       </div>
 
-      <TableSustentacionesUser
-        sustentaciones={filteredData}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        handlePageChange={handlePageChange}
-      />
+      <TableSustentacionesUser sustentaciones={filteredData} />
     </div>
   );
 }

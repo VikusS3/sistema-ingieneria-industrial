@@ -14,10 +14,11 @@ export const TableSilabus: React.FC<SilabusTableProps> = ({
       <table className="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
         <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
           <tr>
+            <th className="py-3 px-6 text-left">Programa</th>
+            <th className="py-3 px-6 text-left">Ciclo</th>
             <th className="py-3 px-6 text-left">Curso</th>
             <th className="py-3 px-6 text-left">Docente</th>
             <th className="py-3 px-6 text-left">Semestre</th>
-            <th className="py-3 px-6 text-left">Programa</th>
             <th className="py-3 px-6 text-left">Entregado</th>
             <th className="py-3 px-6 text-left">PDF</th>
             <th className="py-3 px-6 text-center">Acciones</th>
@@ -29,10 +30,13 @@ export const TableSilabus: React.FC<SilabusTableProps> = ({
               key={silabu.id_silabus}
               className="border-b border-gray-200 hover:bg-gray-100 transition duration-200"
             >
-              <td className="py-3 px-6 text-left">{silabu.curso.nombre}</td>
-              <td className="py-3 px-6 text-left">{silabu.docente.nombre}</td>
-              <td className="py-3 px-6 text-left">{silabu.semestre.nombre}</td>
               <td className="py-3 px-6 text-left">{silabu.programa.nombre}</td>
+              <td className="py-3 px-6 text-left">{silabu.curso.ciclo}</td>
+              <td className="py-3 px-6 text-left">{silabu.curso.nombre}</td>
+              <td className="py-3 px-6 text-left">
+                {silabu.docente.nombre} {silabu.docente.apellido}
+              </td>
+              <td className="py-3 px-6 text-left">{silabu.semestre.nombre}</td>
 
               <td className="py-3 px-6 text-left">
                 {silabu.entregado ? "Si" : "No"}
@@ -88,8 +92,9 @@ export const TableSilabus: React.FC<SilabusTableProps> = ({
       </div>
 
       <footer className="mt-4 text-sm text-gray-600 text-center">
-        Si se quiere actualizar el silabus una vez que este como NO, se debe
-        crear un nuevo silabus y eliminar el anterior.
+        Si se quiere actualizar el silabus una vez que este como{" "}
+        <span className="font-bold">ENTREGADO "NO"</span> , se debe crear un
+        nuevo silabus y eliminar el anterior.
       </footer>
     </div>
   );

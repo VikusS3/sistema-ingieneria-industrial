@@ -43,6 +43,16 @@ export const fetchEventosAll = async (): Promise<Eventos[]> => {
   }
 };
 
+export const fetchEventosForUser = async (): Promise<Eventos[]> => {
+  try {
+    const response = await api.get("/evento/list-eventos");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
 export const deleteEvento = async (id: number): Promise<void> => {
   try {
     await api.delete(`/eventos/${id}`);

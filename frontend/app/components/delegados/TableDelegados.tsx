@@ -14,11 +14,11 @@ const DelegadoTable: React.FC<DelegadoTableProps> = ({
       <table className="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
         <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
           <tr>
-            <th className="py-3 px-6 text-left">Nombre</th>
+            <th className="py-3 px-6 text-left">Nombres</th>
             <th className="py-3 px-6 text-left">DNI</th>
             <th className="py-3 px-6 text-left">Teléfono</th>
-            <th className="py-3 px-6 text-left">Semestre</th>
             <th className="py-3 px-6 text-left">Email</th>
+            <th className="py-3 px-6 text-left">Semestre</th>
             <th className="py-3 px-6 text-center">Acciones</th>
           </tr>
         </thead>
@@ -35,8 +35,8 @@ const DelegadoTable: React.FC<DelegadoTableProps> = ({
               <td className="py-3 px-6 text-left">{delegado.nombre}</td>
               <td className="py-3 px-6 text-left">{delegado.dni}</td>
               <td className="py-3 px-6 text-left">{delegado.telefono}</td>
-              <td className="py-3 px-6 text-left">{delegado.semestre}</td>
               <td className="py-3 px-6 text-left">{delegado.email}</td>
+              <td className="py-3 px-6 text-left">{delegado.semestre}</td>
               <td className="py-3 px-6 text-center">
                 <div className="flex items-center justify-center space-x-3">
                   <button

@@ -14,15 +14,14 @@ export const useDocentes = (shouldRefresh: boolean) => {
 
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
   const MySwal = withReactContent(Swal);
 
   const loadDocentes = useCallback(async () => {
-    setLoading(true);
     try {
-      const { data, last_page } = await fetchDocentes(currentPage);
-      setDocentes(data);
-      setTotalPages(last_page);
+      const docenteData = await fetchDocentes(currentPage);
+      setDocentes(docenteData.data);
+      setTotalPages(docenteData.last_page);
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar los docentes");
@@ -61,6 +60,7 @@ export const useDocentes = (shouldRefresh: boolean) => {
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
+    console.log("page", page);
   };
 
   return {

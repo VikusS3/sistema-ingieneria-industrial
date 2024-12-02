@@ -21,6 +21,7 @@ export default function CalendarioEventos({
   };
   return (
     <div>
+      <h1>Calendario de Eventos - {new Date().getFullYear().toString()}</h1>
       <FullCalendar
         plugins={[dayGridPlugin, timeGridPlugin]}
         initialView="dayGridMonth"
@@ -79,13 +80,27 @@ export default function CalendarioEventos({
       >
         {selectedEvento && (
           <div>
-            <div className="p-4 bg-gray-100 rounded-lg shadow-md">
+            <div className="p-4 bg-gray-100 rounded-lg ">
               <h2 className="text-xl font-bold mb-2">
                 {
                   eventos.find((evento) => evento.id_evento === selectedEvento)
                     ?.nombre
                 }
               </h2>
+              <p className="mb-1">
+                <strong>Tipo de Evento:</strong>{" "}
+                {
+                  eventos.find((evento) => evento.id_evento === selectedEvento)
+                    ?.tipo
+                }
+              </p>
+              <p className="mb-1">
+                <strong>Ponentes:</strong>{" "}
+                {
+                  eventos.find((evento) => evento.id_evento === selectedEvento)
+                    ?.ponentes
+                }
+              </p>
               <p className="mb-1">
                 <strong>Lugar:</strong>{" "}
                 {
@@ -98,13 +113,6 @@ export default function CalendarioEventos({
                 {
                   eventos.find((evento) => evento.id_evento === selectedEvento)
                     ?.hora
-                }
-              </p>
-              <p className="mb-1">
-                <strong>Ponentes:</strong>{" "}
-                {
-                  eventos.find((evento) => evento.id_evento === selectedEvento)
-                    ?.ponentes
                 }
               </p>
             </div>

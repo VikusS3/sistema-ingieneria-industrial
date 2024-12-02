@@ -170,6 +170,7 @@ export const useHorarioForm = (
     setEstado("");
     setModalidad("");
     if (onHorarioChange) onHorarioChange();
+    if (onSubmitSuccess) onSubmitSuccess(); // Assuming this closes the modal
   };
 
   return {

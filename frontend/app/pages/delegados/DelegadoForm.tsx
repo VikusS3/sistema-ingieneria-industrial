@@ -38,7 +38,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
       className="grid grid-cols-1 md:grid-cols-2 gap-4"
     >
       <div className="flex flex-col gap-2">
-        <label htmlFor="nombre">Nombre</label>
+        <label htmlFor="nombre">Nombres</label>
         <input
           type="text"
           id="nombre"
@@ -158,7 +158,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
           onClick={handleCancel}
           className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
         >
-          Limpiar
+          Cancelar
         </button>
       </div>
     </form>

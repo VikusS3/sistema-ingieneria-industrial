@@ -128,6 +128,7 @@ export const useCursosForm = (
     setIdPrograma(0);
     setIdDelegado(0);
     if (onCursoChange) onCursoChange();
+    if (onSubmitSuccess) onSubmitSuccess();
   };
 
   return {

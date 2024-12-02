@@ -79,10 +79,10 @@
         <table>
             <thead>
                 <tr>
+                    <th>Código de Solicitud</th>
                     <th>Nombres y Apellidos</th>
                     <th>Correo</th>
                     <th>Número de Celular</th>
-                    <th>Código</th>
                     <th>Tipo de Usuario</th>
                     <th>Tema</th>
                     <th>Prioridad</th>
@@ -95,10 +95,10 @@
             <tbody>
                 @foreach ($solicitudes as $solicitud)
                 <tr>
+                    <td>{{ $solicitud->codigo }}</td>
                     <td>{{ $solicitud->nombres_apellidos }}</td>
                     <td>{{ $solicitud->correo }}</td>
                     <td>{{ $solicitud->numero_celular }}</td>
-                    <td>{{ $solicitud->codigo }}</td>
                     <td>{{ $solicitud->tipo_usuario }}</td>
                     <td>{{ $solicitud->tema }}</td>
                     <td>{{ $solicitud->prioridad }}</td>

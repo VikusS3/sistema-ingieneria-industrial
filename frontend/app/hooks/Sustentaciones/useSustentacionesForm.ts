@@ -149,6 +149,9 @@ export const useSustentacionesForm = (
     if (onSustentacionChange) {
       onSustentacionChange();
     }
+    if (onSubmitSuccess) {
+      onSubmitSuccess();
+    }
   };
 
   return {

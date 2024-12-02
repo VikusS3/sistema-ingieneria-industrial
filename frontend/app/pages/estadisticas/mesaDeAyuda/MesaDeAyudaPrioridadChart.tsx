@@ -55,12 +55,21 @@ export default function MesaDeAyudaPrioridadChart() {
             {
               label: "Cantidad de Solicitudes",
               data: dataValues,
-              backgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
-              hoverBackgroundColor: [
+              backgroundColor: [
+                "#FF6384",
                 "#36A2EB",
                 "#FFCE56",
-                "#FF6384",
                 "#4BC0C0",
+                "#9966FF",
+                "#FF9F40",
+              ],
+              hoverBackgroundColor: [
+                "#FF6384",
+                "#36A2EB",
+                "#FFCE56",
+                "#4BC0C0",
+                "#9966FF",
+                "#FF9F40",
               ],
             },
           ],

@@ -30,7 +30,7 @@ export default function SemestreForm({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <label>
-        Nombre
+        Nombre Semestre
         <input
           type="text"
           value={nombre}

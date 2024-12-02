@@ -146,4 +146,40 @@ class MesaDeAyudaController extends Controller
             return response()->json(['error' => 'Error al obtener las estadísticas', 'details' => $e->getMessage()], 500);
         }
     }
+
+    public function getSolicitudesPorMes()
+    {
+        try {
+            $currentYear = date('Y');
+            $solicitudesPorMes = MesaDeAyuda::select(DB::raw('MONTH(created_at) as mes_numero'), DB::raw('MONTHNAME(created_at) as mes'), DB::raw('count(*) as total'))
+                ->whereYear('created_at', $currentYear)
+                ->groupBy(DB::raw('MONTH(created_at)'), DB::raw('MONTHNAME(created_at)'))
+                ->orderBy(DB::raw('MONTH(created_at)'))
+                ->get();
+
+            // Traducir los nombres de los meses al español
+            $mesesEnEspanol = [
+                'January' => 'Enero',
+                'February' => 'Febrero',
+                'March' => 'Marzo',
+                'April' => 'Abril',
+                'May' => 'Mayo',
+                'June' => 'Junio',
+                'July' => 'Julio',
+                'August' => 'Agosto',
+                'September' => 'Septiembre',
+                'October' => 'Octubre',
+                'November' => 'Noviembre',
+                'December' => 'Diciembre'
+            ];
+
+            foreach ($solicitudesPorMes as $solicitud) {
+                $solicitud->mes = $mesesEnEspanol[$solicitud->mes];
+            }
+
+            return response()->json($solicitudesPorMes);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener las estadísticas', 'details' => $e->getMessage()], 500);
+        }
+    }
 }

@@ -91,17 +91,25 @@
             </thead>
             <tbody>
                 @foreach ($docentes as $docente)
-                    <tr>
-                        <td>{{ $docente->nombre }}</td>
-                        <td>{{ $docente->apellido }}</td>
+                <tr>
+                    <td>{{ $docente->nombre }}</td>
+                    <td>{{ $docente->apellido }}</td>
 
-                        <td>{{ $docente->dni }}</td>
-                        <td>{{ $docente->grado_academico }}</td>
-                        <td>{{ $docente->telefono }}</td>
-                        <td>{{ $docente->cumpleanios }}</td>
-                        <td>{{ $docente->email }}</td>
+                    <td>{{ $docente->dni }}</td>
+                    <td>
+                        @if($docente->grado_academico == 'doctor')
+                        Doctor
+                        @elseif($docente->grado_academico == 'magister')
+                        Magíster
+                        @else
+                        {{ $docente->grado_academico }}
+                        @endif
+                    </td>
+                    <td>{{ $docente->telefono }}</td>
+                    <td>{{ $docente->cumpleanios }}</td>
+                    <td>{{ $docente->email }}</td>
 
-                    </tr>
+                </tr>
                 @endforeach
             </tbody>
         </table>

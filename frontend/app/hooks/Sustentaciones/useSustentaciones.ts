@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import {
   fetchSustentaciones,
   deleteSustentacion,
+  fetchSustentacionAll,
 } from "@/app/services/sustentacionesServices";
 import { Sustentaciones } from "@/app/types";
 import Swal from "sweetalert2";
@@ -70,5 +71,36 @@ export const useSustentaciones = (
     handlePageChange,
     totalPages,
     currentPage,
+  };
+};
+
+export const useSustentacionesForUser = (
+  shouldRefresh: boolean
+  // onSustentacionChange: (id?: number) => void
+) => {
+  const [sustentacionesForUser, setsustentacionesForUser] = useState<
+    Sustentaciones[]
+  >([]);
+  const [loading, setLoading] = useState(true);
+
+  const loadSustentacionesForUser = useCallback(async () => {
+    try {
+      const sustentacionesData = await fetchSustentacionAll();
+      setsustentacionesForUser(sustentacionesData);
+    } catch (error) {
+      console.error(error);
+      toast.error("No se pudieron cargar las sustentaciones");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadSustentacionesForUser();
+  }, [shouldRefresh, loadSustentacionesForUser]);
+
+  return {
+    sustentacionesForUser,
+    loading,
   };
 };

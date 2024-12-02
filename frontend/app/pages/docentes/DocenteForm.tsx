@@ -156,7 +156,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
         </div>
 
         <div className="flex flex-col gap-2">
-          <label htmlFor="contrato">Contrato</label>
+          <label htmlFor="contrato">Tipo Contrato</label>
           <select
             id="contrato"
             required
@@ -213,7 +213,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
           onClick={handleCancel}
           className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
         >
-          Limpiar
+          Cancelar
         </button>
       </div>
     </form>

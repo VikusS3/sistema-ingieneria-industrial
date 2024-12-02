@@ -18,6 +18,16 @@ export const fetchCursos = async (page: number): Promise<CursoResponse> => {
   }
 };
 
+export const fetchCursosForUser = async (): Promise<Curso[]> => {
+  try {
+    const response = await api.get(`/curso/list-cursos`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
 export const fetchCursosAll = async (): Promise<Curso[]> => {
   try {
     const response = await api.get("/curso/all-cursos");

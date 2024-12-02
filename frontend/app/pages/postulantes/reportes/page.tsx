@@ -62,7 +62,7 @@ export default function DownloadButton() {
             <h3 className="text-lg font-medium text-gray-600 mb-4 text-center">
               Vista Previa del Reporte de Delegados
             </h3>
-            <div className="w-full h-96">
+            <div className="w-full h-full">
               <Worker
                 workerUrl={`https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsVersion}/pdf.worker.min.js`}
               >

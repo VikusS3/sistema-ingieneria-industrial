@@ -25,6 +25,19 @@ class EventoController extends Controller
         }
     }
 
+    public function getEventosForUser()
+    {
+        try {
+            $eventos = Eventos::all();
+            if ($eventos->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron eventos'], 404);
+            }
+            return response()->json($eventos);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener los eventos', 'details' => $e->getMessage()], 500);
+        }
+    }
+
     /**
      * Store a newly created resource in storage.
      */

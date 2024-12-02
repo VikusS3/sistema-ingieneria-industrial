@@ -2,6 +2,7 @@ import api from "../lib/axiosConfig";
 import {
   MesaDeAyuda,
   MesaDeAyudaEstadoStats,
+  MesaDeAyudaMesStats,
   MesaDeAyudaPrioridadStats,
   MesaDeAyudaResponse,
   MesaDeAyudaTecnicoStats,
@@ -109,6 +110,20 @@ export const fetchMesaDeAyudaByTecnico = async (): Promise<
 > => {
   try {
     const response = await api.get(`estadistica/mesa-de-ayuda-tecnico`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const fetchMesaDeAyudaPorMes = async (): Promise<
+  MesaDeAyudaMesStats[]
+> => {
+  try {
+    const response = await api.get(
+      `/estadistica/mesa-de-ayuda-solicitudes-mes`
+    );
     return response.data;
   } catch (error) {
     handleError(error);

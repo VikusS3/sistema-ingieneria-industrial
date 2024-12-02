@@ -9,9 +9,9 @@
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 15px;
-            background-color: #ffffff;
-            color: #333;
         }
+
+
 
         .report-title {
             font-size: 1.4em;
@@ -81,9 +81,9 @@
                 <tr>
                     <th>Evento</th>
                     <th>Nombre</th>
+                    <th>Ponentes</th>
                     <th>Fecha</th>
                     <th>Ubicación</th>
-                    <th>Ponentes</th>
 
                 </tr>
             </thead>
@@ -92,9 +92,9 @@
                 <tr>
                     <td>{{ $evento->tipo }}</td>
                     <td>{{ $evento->nombre }}</td>
+                    <td>{{ $evento->ponentes }}</td>
                     <td>{{ \Carbon\Carbon::parse($evento->dia)->format('d/m/Y') }}</td>
                     <td>{{ $evento->lugar }}</td>
-                    <td>{{ $evento->ponentes }}</td>
 
                 </tr>
                 @endforeach

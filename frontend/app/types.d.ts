@@ -468,6 +468,11 @@ export interface MesaDeAyudaTecnicoStats {
   total: number;
 }
 
+export interface MesaDeAyudaMesStats {
+  mes: string;
+  total: number;
+}
+
 interface UserCardProps {
   usuario: Usuario;
   onUserChange: (id: number) => void;
@@ -512,9 +517,9 @@ interface CursosTableProps {
 
 interface CursosTableUserProps {
   cursos: Curso[];
-  handlePageChange: (page: number) => void;
-  totalPages: number;
-  currentPage: number;
+  // handlePageChange: (page: number) => void;
+  // totalPages: number;
+  // currentPage: number;
 }
 
 interface MesaDeAyudaTableProps {
@@ -580,9 +585,9 @@ interface EventosTableProps {
 
 interface EventosTableUserProps {
   eventos: Eventos[];
-  handlePageChange: (page: number) => void;
-  totalPages: number;
-  currentPage: number;
+  // handlePageChange: (page: number) => void;
+  // totalPages: number;
+  // currentPage: number;
 }
 
 interface DocenteTableProps {
@@ -643,9 +648,9 @@ interface SilabusTableUserProps {
 interface SustentacionesTableUserProps {
   sustentaciones: Sustentaciones[];
 
-  handlePageChange: (page: number) => void;
-  totalPages: number;
-  currentPage: number;
+  // handlePageChange: (page: number) => void;
+  // totalPages: number;
+  // currentPage: number;
 }
 
 export interface ChartData {

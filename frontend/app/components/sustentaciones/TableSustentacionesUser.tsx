@@ -1,92 +1,78 @@
-import {
-  SustentacionesTableProps,
-  SustentacionesTableUserProps,
-} from "@/app/types";
-import { Pencil, Trash2 } from "lucide-react";
+import { SustentacionesTableUserProps } from "@/app/types";
+import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { esES } from "@mui/x-data-grid/locales";
+
+const columns: GridColDef[] = [
+  { field: "nombre_sustentador", headerName: "Nombre Sustentador", width: 200 },
+  { field: "grado_sustentar", headerName: "Grado a Sustentar", width: 150 },
+  { field: "mencion", headerName: "Mención", width: 150 },
+  { field: "nombre_tesis", headerName: "Nombre de la Tesis", width: 250 },
+  { field: "jurado_presidente", headerName: "Jurado Presidente", width: 200 },
+  {
+    field: "jurado_examinador_1",
+    headerName: "Jurado Examinador 1",
+    width: 200,
+  },
+  {
+    field: "jurado_examinador_2",
+    headerName: "Jurado Examinador 2",
+    width: 200,
+  },
+  { field: "asesor", headerName: "Asesor", width: 200 },
+  { field: "dia", headerName: "Día", width: 150 },
+  { field: "hora", headerName: "Hora", width: 150 },
+  { field: "lugar", headerName: "Lugar", width: 200 },
+  { field: "estado", headerName: "Estado", width: 150 },
+];
 
 export const TableSustentacionesUser: React.FC<
   SustentacionesTableUserProps
-> = ({ sustentaciones, handlePageChange, totalPages, currentPage }) => {
+> = ({ sustentaciones }) => {
+  const rows = sustentaciones.map((sustentacion) => ({
+    id: sustentacion.id_sustentacion,
+    nombre_sustentador: sustentacion.nombre_sustentador,
+    grado_sustentar: sustentacion.grado_sustentar,
+    mencion: sustentacion.mencion,
+    nombre_tesis: sustentacion.nombre_tesis,
+    jurado_presidente: sustentacion.jurado_presidente.nombre,
+    jurado_examinador_1: sustentacion.jurado_examinador_1.nombre,
+    jurado_examinador_2: sustentacion.jurado_examinador_2.nombre,
+    asesor: sustentacion.asesor.nombre,
+    dia: sustentacion.dia,
+    hora: sustentacion.hora,
+    lugar: sustentacion.lugar,
+    estado: sustentacion.estado,
+  }));
+
+  const getRowClassSustentacion = (params: any) => {
+    return params.row.estado === "Pendiente" ? "active-row" : "inactive-row";
+  };
+
   return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
-        <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
-          <tr>
-            <th className="py-3 px-6 text-left">Nombre sustentador</th>
-            <th className="py-3 px-6 text-left">Grado a sustentar</th>
-            <th className="py-3 px-6 text-left">Mención</th>
-            <th className="py-3 px-6 text-left">Nombre tesis</th>
-            <th className="py-3 px-6 text-left">Jurado presidente</th>
-            <th className="py-3 px-6 text-left">Jurado examinador 1</th>
-            <th className="py-3 px-6 text-left">Jurado examinador 2</th>
-            <th className="py-3 px-6 text-left">Asesor</th>
-            <th className="py-3 px-6 text-left">Día</th>
-            <th className="py-3 px-6 text-left">Hora</th>
-            <th className="py-3 px-6 text-left">Lugar</th>
-            <th className="py-3 px-6 text-left">Estado</th>
-          </tr>
-        </thead>
-        <tbody className="text-gray-600 text-sm font-light">
-          {sustentaciones.map((sustentacion) => (
-            <tr
-              key={sustentacion.id_sustentacion}
-              className="border-b border-gray-200 hover:bg-gray-100 transition duration-200"
-            >
-              <td className="py-3 px-6 text-left">
-                {sustentacion.nombre_sustentador}
-              </td>
-              <td className="py-3 px-6 text-left">
-                {sustentacion.grado_sustentar}
-              </td>
-              <td className="py-3 px-6 text-left">{sustentacion.mencion}</td>
-              <td className="py-3 px-6 text-left">
-                {sustentacion.nombre_tesis}
-              </td>
-              <td className="py-3 px-6 text-left">
-                {sustentacion.jurado_presidente.nombre}
-              </td>
-              <td className="py-3 px-6 text-left">
-                {sustentacion.jurado_examinador_1.nombre}
-              </td>
-              <td className="py-3 px-6 text-left">
-                {sustentacion.jurado_examinador_2.nombre}
-              </td>
-              <td className="py-3 px-6 text-left">
-                {sustentacion.asesor.nombre}
-              </td>
-              <td className="py-3 px-6 text-left">
-                {new Date(sustentacion.dia).toLocaleDateString()}
-              </td>
-              <td className="py-3 px-6 text-left">{sustentacion.hora}</td>
-              <td className="py-3 px-6 text-left">{sustentacion.lugar}</td>
-              <td className="py-3 px-6 text-left">{sustentacion.estado}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="mt-4 flex justify-center space-x-2">
-        {Array.from({ length: totalPages }, (_, index) => (
-          <button
-            key={index + 1}
-            onClick={() => handlePageChange(index + 1)}
-            className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out 
-            ${
-              currentPage === index + 1
-                ? "bg-blue-600 text-white shadow-md"
-                : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
-            }`}
-          >
-            {index + 1}
-          </button>
-        ))}
-      </div>
-      <footer
-        className="
-      bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
-      "
-      >
-        *Si escribes en el buscador y no ves info asegurate de ver cada pagina
-      </footer>
+    <div style={{ height: 450, width: "100%" }}>
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        initialState={{
+          pagination: { paginationModel: { pageSize: 7, page: 0 } },
+        }}
+        getRowClassName={getRowClassSustentacion}
+        sx={{
+          "& .active-row": {
+            backgroundColor: "#fdfdfd", // Verde para filas activas
+          },
+          "& .inactive-row": {
+            backgroundColor: "#ffe0e0", // Rojo para filas inactivas
+            "&:hover": {
+              backgroundColor: "#ffe0e0", // Evita que el hover cambie el color
+              cursor: "not-allowed", // Cambia el cursor para indicar que está deshabilitado
+            },
+          },
+        }}
+        pageSizeOptions={[7, 14, 21]}
+        pagination
+        localeText={esES.components.MuiDataGrid.defaultProps.localeText}
+      />
     </div>
   );
 };

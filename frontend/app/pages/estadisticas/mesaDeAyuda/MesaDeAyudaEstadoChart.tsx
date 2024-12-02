@@ -51,12 +51,12 @@ export default function MesaDeAyudaEstadoChart() {
             {
               label: "Cantidad de Solicitudes",
               data: dataValues,
-              backgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
+              backgroundColor: ["#FF5733", "#33FF57", "#3357FF", "#FF33A1"],
               hoverBackgroundColor: [
-                "#36A2EB",
-                "#FFCE56",
-                "#FF6384",
-                "#4BC0C0",
+                "#FF5733",
+                "#33FF57",
+                "#3357FF",
+                "#FF33A1",
               ],
             },
           ],

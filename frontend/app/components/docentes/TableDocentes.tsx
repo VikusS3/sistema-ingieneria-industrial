@@ -14,14 +14,14 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
       <table className="min-w-full bg-white border border-gray-300 rounded-lg shadow-md">
         <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
           <tr>
-            <th className="py-3 px-6 text-left">Nombre</th>
-            <th className="py-3 px-6 text-left">Apellido</th>
-            <th className="py-3 px-6 text-left">Email</th>
-            <th className="py-3 px-6 text-left">Contrato</th>
+            <th className="py-3 px-6 text-left">Nombres</th>
+            <th className="py-3 px-6 text-left">Apellidos</th>
             <th className="py-3 px-6 text-left">Dni</th>
-            <th className="py-3 px-6 text-left">Grado Academico</th>
+            <th className="py-3 px-6 text-left">Email</th>
+            <th className="py-3 px-6 text-center">Celular</th>
+            <th className="py-3 px-6 text-left">Grado Académico</th>
             <th className="py-3 px-6 text-left">Cumpleaños</th>
-            <th className="py-3 px-6 text-center">Telefono</th>
+            <th className="py-3 px-6 text-left">Tipo Contrato</th>
             <th className="py-3 px-6 text-center">Acciones</th>
           </tr>
         </thead>
@@ -35,13 +35,19 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
             >
               <td className="py-3 px-6 text-left">{docente.nombre}</td>
               <td className="py-3 px-6 text-left">{docente.apellido}</td>
-              <td className="py-3 px-6 text-left">{docente.email}</td>
-              <td className="py-3 px-6 text-left">{docente.contrato}</td>
               <td className="py-3 px-6 text-left">{docente.dni}</td>
-
-              <td className="py-3 px-6 text-left">{docente.grado_academico}</td>
-              <td className="py-3 px-6 text-left">{docente.cumpleanios}</td>
+              <td className="py-3 px-6 text-left">{docente.email}</td>
               <td className="py-3 px-6 text-center">{docente.telefono}</td>
+
+              <td className="py-3 px-6 text-left">
+                {docente.grado_academico === "magister"
+                  ? "Magíster"
+                  : docente.grado_academico === "doctor"
+                  ? "Doctor"
+                  : "PhD"}
+              </td>
+              <td className="py-3 px-6 text-left">{docente.cumpleanios}</td>
+              <td className="py-3 px-6 text-left">{docente.contrato}</td>
               <td className="py-3 px-6 text-center">
                 <div className="flex items-center justify-center space-x-3">
                   <button
@@ -91,7 +97,8 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
       bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
       "
       >
-        *Si escribes en el buscador y no ves info asegurate de ver cada pagina
+        *Si escribes en el buscador y no visualizas la informacíon asegurate de
+        ver cada página.
       </footer>
     </div>
   );

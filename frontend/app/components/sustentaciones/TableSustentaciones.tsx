@@ -14,7 +14,7 @@ export const TableSustentaciones: React.FC<SustentacionesTableProps> = ({
       <table className="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
         <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
           <tr>
-            <th className="py-3 px-6 text-left">Post Graduandose</th>
+            <th className="py-3 px-6 text-left">Post Graduando</th>
             <th className="py-3 px-6 text-left">Grado a Obtener</th>
             <th className="py-3 px-6 text-left">Mención</th>
             <th className="py-3 px-6 text-left">Nombre tesis</th>
@@ -107,7 +107,8 @@ export const TableSustentaciones: React.FC<SustentacionesTableProps> = ({
       bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
       "
       >
-        *Si escribes en el buscador y no ves info asegurate de ver cada pagina
+        *Si escribes en el buscador y no visualizas la informacíon asegurate de
+        ver cada página.
       </footer>
     </div>
   );
