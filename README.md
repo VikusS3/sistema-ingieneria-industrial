@@ -95,3 +95,17 @@
     [] Buscar una manera de almacenar la cantidad de registros segun se suba el archivo
 
 ### QUITAR LA EXTENSION=ZIP de php.ini
+
+### OTRA FUNCIONALIDAD DEL SISTEMA
+
+    [] Ver los cursos que va a dictar el docente -> Propio Perfil
+    [] Marcar su hora de entrada y salida
+    [] Analizar como guardar este dato en la base de datos
+    [] asociar los alumnos de ese curso
+    [] permitir marcar la asistencia del alumno
+
+
+    [] PERFIL DEL ALUMNO:
+        [] subir el archivo
+        [] asociarlo con los cursos que tiene la base de datos
+        [] que vea su control de asistencia
