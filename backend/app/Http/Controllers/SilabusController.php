@@ -40,9 +40,7 @@ class SilabusController extends Controller
             return $silabu;
         });
 
-        return response()->json([
-            'data' => $silabus,
-        ]);
+        return response()->json($silabus);
     }
 
     // Obtener un silabus por ID

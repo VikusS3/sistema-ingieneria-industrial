@@ -3,15 +3,15 @@ import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 
 const columns: GridColDef[] = [
-  { field: "nombre", headerName: "Nombre", width: 150 },
-  { field: "apellido", headerName: "Apellido", width: 150 },
+  { field: "nombre", headerName: "NOMBRES", width: 150 },
+  { field: "apellido", headerName: "APELLIDOS", width: 150 },
 
   { field: "dni", headerName: "DNI", width: 130 },
-  { field: "grado_academico", headerName: "Grado Académico", width: 180 },
-  { field: "telefono", headerName: "Teléfono", width: 130 },
-  { field: "cumpleanios", headerName: "Cumpleaños", width: 130 },
-  { field: "email", headerName: "Email", width: 200 },
-  { field: "contrato", headerName: "Contrato", width: 130 },
+  { field: "grado_academico", headerName: "GRADO ACADÉMICO", width: 180 },
+  { field: "telefono", headerName: "TELÉFONO", width: 130 },
+  { field: "cumpleanios", headerName: "CUMPLEAÑOS", width: 130 },
+  { field: "email", headerName: "EMAIL", width: 200 },
+  { field: "contrato", headerName: "CONTRATO", width: 130 },
 ];
 export const TableDocentesUser: React.FC<DocenteTableUserProps> = ({
   docentes,
@@ -34,6 +34,7 @@ export const TableDocentesUser: React.FC<DocenteTableUserProps> = ({
   const getRowClassForDocente = (params: any) => {
     return params.row.estado === 0 ? "active-row" : "inactive-row";
   };
+
   return (
     <div style={{ height: 550, width: "100%" }}>
       <DataGrid

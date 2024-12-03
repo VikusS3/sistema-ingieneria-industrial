@@ -640,9 +640,9 @@ interface HorarioTableUserProps {
 
 interface SilabusTableUserProps {
   silabus: Silabus[];
-  handlePageChange: (page: number) => void;
-  totalPages: number;
-  currentPage: number;
+  // handlePageChange: (page: number) => void;
+  // totalPages: number;
+  // currentPage: number;
 }
 
 interface SustentacionesTableUserProps {

@@ -3,14 +3,14 @@ import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 
 const columns: GridColDef[] = [
-  { field: "tipo", headerName: "Tipo", width: 150 },
-  { field: "nombre", headerName: "Nombre", width: 150 },
-  { field: "dia", headerName: "Día", width: 110 },
-  { field: "hora", headerName: "Hora", width: 110 },
-  { field: "lugar", headerName: "Lugar", width: 150 },
-  { field: "ponentes", headerName: "Ponentes", width: 150 },
-  { field: "detalles", headerName: "Detalles", width: 200 },
-  { field: "estado", headerName: "Estado", width: 110 },
+  { field: "tipo", headerName: "EVENTO", width: 150 },
+  { field: "nombre", headerName: "NOMBRE", width: 150 },
+  { field: "dia", headerName: "DÍA", width: 110 },
+  { field: "hora", headerName: "HORA", width: 110 },
+  { field: "lugar", headerName: "LUGAR", width: 150 },
+  { field: "ponentes", headerName: "PONENTES", width: 150 },
+  { field: "detalles", headerName: "DETALLES", width: 200 },
+  { field: "estado", headerName: "ESTADO", width: 110 },
 ];
 
 export const TableEventosUser: React.FC<EventosTableUserProps> = ({

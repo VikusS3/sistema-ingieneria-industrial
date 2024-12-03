@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
-import { fetchSilabus, deleteSilabus } from "@/app/services/silabusServices";
+import {
+  fetchSilabus,
+  deleteSilabus,
+  fetchSilabusForUsers,
+} from "@/app/services/silabusServices";
 import { Silabus } from "@/app/types";
 import { toast } from "sonner";
 import { useCallback } from "react";
@@ -67,5 +71,34 @@ export const useSilabus = (
     handlePageChange,
     totalPages,
     currentPage,
+  };
+};
+
+export const useSilabusForUser = (
+  shouldRefresh: boolean
+  // onSilabusChange: (id?: number) => void
+) => {
+  const [silabusForUser, setsilabusForUser] = useState<Silabus[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const loadSilabus = useCallback(async () => {
+    try {
+      const silabusData = await fetchSilabusForUsers();
+      setsilabusForUser(silabusData);
+    } catch (error) {
+      console.error(error);
+      toast.error("No se pudieron cargar los silabus");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadSilabus();
+  }, [shouldRefresh, loadSilabus]);
+
+  return {
+    silabusForUser,
+    loading,
   };
 };

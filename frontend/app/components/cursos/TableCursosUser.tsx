@@ -4,22 +4,22 @@ import { esES } from "@mui/x-data-grid/locales";
 import { CursosTableUserProps } from "@/app/types";
 
 const columns: GridColDef[] = [
-  { field: "nombre", headerName: "Nombre", width: 250 },
-  { field: "ciclo", headerName: "Ciclo", width: 110 },
-  { field: "seccion", headerName: "Sección", width: 110 },
-  { field: "creditaje", headerName: "Creditaje", width: 130 },
-  { field: "id_programa", headerName: "ID Programa", width: 130 },
-  { field: "id_delegado", headerName: "ID Delegado", width: 120 },
+  { field: "id_programa", headerName: "PROGRAMA", width: 250 },
+  { field: "nombre", headerName: "CURSO", width: 250 },
+  { field: "ciclo", headerName: "CICLO", width: 110 },
+  { field: "seccion", headerName: "SECCIÓN", width: 110 },
+  { field: "creditaje", headerName: "CRÉDITOS", width: 130 },
+  { field: "id_delegado", headerName: "DELEGADO", width: 120 },
 ];
 
 const CursosTableUser: React.FC<CursosTableUserProps> = ({ cursos }) => {
   const rows = cursos.map((curso) => ({
     id: curso.id_curso,
+    id_programa: curso.programa.nombre,
     nombre: curso.nombre,
     ciclo: curso.ciclo,
     seccion: curso.seccion,
     creditaje: curso.creditaje,
-    id_programa: curso.programa.nombre,
     id_delegado: curso.delegado.nombre,
   }));
   return (

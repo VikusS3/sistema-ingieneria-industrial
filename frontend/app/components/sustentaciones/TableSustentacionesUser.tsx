@@ -3,26 +3,26 @@ import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 
 const columns: GridColDef[] = [
-  { field: "nombre_sustentador", headerName: "Nombre Sustentador", width: 200 },
-  { field: "grado_sustentar", headerName: "Grado a Sustentar", width: 150 },
-  { field: "mencion", headerName: "Mención", width: 150 },
-  { field: "nombre_tesis", headerName: "Nombre de la Tesis", width: 250 },
-  { field: "jurado_presidente", headerName: "Jurado Presidente", width: 200 },
+  { field: "nombre_sustentador", headerName: "POST GRADUANDO", width: 200 },
+  { field: "grado_sustentar", headerName: "GRADO A OBTENER", width: 150 },
+  { field: "mencion", headerName: "MENCIÓN", width: 150 },
+  { field: "nombre_tesis", headerName: "NOMBRE DE LA TESIS", width: 250 },
+  { field: "jurado_presidente", headerName: "PRESIDENTE", width: 200 },
   {
     field: "jurado_examinador_1",
-    headerName: "Jurado Examinador 1",
+    headerName: "EXAMINADOR 1",
     width: 200,
   },
   {
     field: "jurado_examinador_2",
-    headerName: "Jurado Examinador 2",
+    headerName: "EXAMINADOR 2",
     width: 200,
   },
-  { field: "asesor", headerName: "Asesor", width: 200 },
-  { field: "dia", headerName: "Día", width: 150 },
-  { field: "hora", headerName: "Hora", width: 150 },
-  { field: "lugar", headerName: "Lugar", width: 200 },
-  { field: "estado", headerName: "Estado", width: 150 },
+  { field: "asesor", headerName: "ASESOR", width: 200 },
+  { field: "dia", headerName: "DÍA", width: 150 },
+  { field: "hora", headerName: "HORA", width: 150 },
+  { field: "lugar", headerName: "LUGAR", width: 200 },
+  { field: "estado", headerName: "ESTADO", width: 150 },
 ];
 
 export const TableSustentacionesUser: React.FC<

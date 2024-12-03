@@ -1,6 +1,7 @@
 // frontend/app/services/silabusServices.ts
 import api from "../lib/axiosConfig";
 import {
+  Silabus,
   SilabusPdf,
   SIlabusProgramaStats,
   SilabusResponse,
@@ -30,6 +31,16 @@ export const fetchSilabus = async (page: number): Promise<SilabusResponse> => {
       to: 0,
       total: 0,
     };
+  }
+};
+
+export const fetchSilabusForUsers = async (): Promise<Silabus[]> => {
+  try {
+    const response = await api.get("/silabu/list-silabus");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
   }
 };
 

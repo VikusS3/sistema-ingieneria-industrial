@@ -2,11 +2,11 @@ import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { DelegadoTableUserProps } from "@/app/types";
 import { esES } from "@mui/x-data-grid/locales";
 const columns: GridColDef[] = [
-  { field: "nombre", headerName: "Nombre", flex: 1 },
+  { field: "nombre", headerName: "NOMBRES", flex: 1 },
   { field: "dni", headerName: "DNI", flex: 1 },
-  { field: "telefono", headerName: "Teléfono", flex: 1 },
-  { field: "semestre", headerName: "Semestre", flex: 1 },
-  { field: "email", headerName: "Email", flex: 1 },
+  { field: "telefono", headerName: "TELÉFONO", flex: 1 },
+  { field: "semestre", headerName: "SEMESTRE", flex: 1 },
+  { field: "email", headerName: "EMAIL", flex: 1 },
 ];
 
 const DelegadoTableUser: React.FC<DelegadoTableUserProps> = ({ delegados }) => {
