@@ -94,7 +94,9 @@
     [] Que al buscar si tiene paginas, que las quite segun el los resultados
     [] Buscar una manera de almacenar la cantidad de registros segun se suba el archivo
 
-### QUITAR LA EXTENSION=ZIP de php.ini
+### COSAS POR HACER CUANDO ESTES CON LA MAQUINA EN CASA
+
+    [] agregar en la bd el rol de docente desde mysqls
 
 ### OTRA FUNCIONALIDAD DEL SISTEMA
 

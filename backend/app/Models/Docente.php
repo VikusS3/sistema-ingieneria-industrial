@@ -14,6 +14,7 @@ class Docente extends Model
     protected $primaryKey = 'id_docente';
 
     protected $fillable = [
+        'id_usuario',
         'nombre',
         'apellido',
         'biografia',
@@ -25,4 +26,15 @@ class Docente extends Model
         'contrato',
         'estado'
     ];
+
+    // En el modelo Docente
+    public function horarios()
+    {
+        return $this->hasMany(Horario::class, 'id_docente', 'id_docente');
+    }
+
+    public function usuario()
+    {
+        return $this->belongsTo(Usuario::class, 'id_usuario', 'id_usuario');
+    }
 }

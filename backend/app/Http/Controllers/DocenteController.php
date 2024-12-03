@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Docente;
+use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -40,6 +41,27 @@ class DocenteController extends Controller
         }
     }
 
+    public function cursos($id_docente)
+    {
+        try {
+            $docente = Docente::with(['horarios.curso'])->findOrFail($id_docente);
+            return response()->json([
+                'docente' => $docente->nombre . ' ' . $docente->apellido,
+                'cursos' => $docente->horarios->map(function ($horario) {
+                    return [
+                        'curso' => $horario->curso->nombre,
+                        'dia' => $horario->dia,
+                        'hora_inicio' => $horario->hora_inicio,
+                        'hora_fin' => $horario->hora_fin,
+                        'modalidad' => $horario->modalidad,
+                    ];
+                }),
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener los cursos del docente', 'details' => $e->getMessage()], 500);
+        }
+    }
+
     /**
      * Store a newly created resource in storage.
      */
@@ -61,48 +83,40 @@ class DocenteController extends Controller
 
             //errores personalizados
             if ($validator->fails()) {
-                $errors = $validator->errors();
-                $messages = [];
-
-                if ($errors->has('nombre')) {
-                    $messages[] = 'El nombre es obligatorio y no debe exceder los 100 caracteres.';
-                }
-                if ($errors->has('apellido')) {
-                    $messages[] = 'El apellido es obligatorio y no debe exceder los 100 caracteres.';
-                }
-                if ($errors->has('email')) {
-                    $messages[] = 'El email es obligatorio, no debe exceder los 255 caracteres y debe ser único.';
-                }
-                if ($errors->has('biografia')) {
-                    $messages[] = 'La biografía es obligatoria.';
-                }
-                if ($errors->has('grado_academico')) {
-                    $messages[] = 'El grado académico es obligatorio y no debe exceder los 20 caracteres.';
-                }
-                if ($errors->has('dni')) {
-                    $messages[] = 'El DNI es obligatorio y no debe exceder los 11 caracteres.';
-                }
-                if ($errors->has('telefono')) {
-                    $messages[] = 'El teléfono es obligatorio y no debe exceder los 10 caracteres.';
-                }
-                if ($errors->has('cumpleanios')) {
-                    $messages[] = 'La fecha de cumpleaños es obligatoria y debe ser una fecha válida.';
-                }
-                if ($errors->has('estado')) {
-                    $messages[] = 'El estado es obligatorio y debe ser un valor booleano.';
-                }
-                if ($errors->has('contrato')) {
-                    $messages[] = 'El contrato es obligatorio y debe ser uno de los valores: Contratado, Planta.';
-                }
-
+                $messages = $validator->errors()->all();
                 return response()->json(['errors' => $messages], 400);
             }
 
+            DB::beginTransaction();
 
+            // Crear el usuario
+            $usuario = Usuario::create([
+                'nombre' => $request->nombre,
+                'apellido' => $request->apellido,
+                'correo' => $request->email,
+                'dni' => $request->dni,
+                'estado' => $request->estado,
+                'rol' => 'docente', // Asignar el rol docente
+            ]);
 
-            $docente = Docente::create($validator->validated());
+            $docente = Docente::create([
+                'id_usuario' => $usuario->id_usuario,
+                'nombre' => $request->nombre,
+                'apellido' => $request->apellido,
+                'email' => $request->email,
+                'dni' => $request->dni,
+                'telefono' => $request->telefono,
+                'cumpleanios' => $request->cumpleanios,
+                'biografia' => $request->biografia,
+                'grado_academico' => $request->grado_academico,
+                'contrato' => $request->contrato,
+                'estado' => $request->estado,
+            ]);
+
+            DB::commit();
             return response()->json($docente, 201);
         } catch (\Exception $e) {
+            DB::rollBack();
             return response()->json(['error' => 'Error al crear el docente', 'details' => $e->getMessage()], 500);
         }
     }

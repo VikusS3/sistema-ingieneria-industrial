@@ -48,6 +48,19 @@ export interface Docente {
   estado: string;
 }
 
+export interface DocenteCurso {
+  docente: string;
+  cursos: CursoHorario[];
+}
+
+export interface CursoHorario {
+  curso: string;
+  dia: string;
+  hora_inicio: string;
+  hora_fin: string;
+  modalidad: string;
+}
+
 export interface AlumnosInscritos {
   id: number;
   nro: number;

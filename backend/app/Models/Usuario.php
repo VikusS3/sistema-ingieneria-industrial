@@ -21,4 +21,9 @@ class Usuario extends Authenticatable // Asegúrate de extender Authenticatable
         'estado',
         'rol'
     ];
+
+    public function docente()
+    {
+        return $this->hasOne(Docente::class, 'id_usuario', 'id_usuario');
+    }
 }
