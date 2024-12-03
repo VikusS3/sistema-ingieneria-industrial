@@ -12,61 +12,59 @@ export default function Perfil({
 }) {
   const { currentTime } = useHorarioVisual(false);
   return (
-    <div className="container mx-auto p-6 bg-gray-100 rounded-lg shadow-lg">
-      <h2 className="text-3xl font-bold mb-6 text-center text-blue-600">
+    <div className="container mx-auto p-6 bg-white rounded-lg shadow-xl">
+      <h2 className="text-4xl font-bold mb-8 text-center text-indigo-700">
         {currentTime}
       </h2>
 
       {loading ? (
         <div className="flex justify-center items-center">
           <div
-            className="spinner-border animate-spin inline-block w-8 h-8 border-4 rounded-full"
+            className="spinner-border animate-spin inline-block w-10 h-10 border-4 rounded-full border-t-indigo-600 border-gray-200"
             role="status"
           >
-            <span className="visually-hidden">Cargando...</span>
+            <span className="sr-only">Cargando...</span>
           </div>
         </div>
       ) : (
         <>
-          {/* Mostrar nombre del docente */}
-          {/* <div className="mb-8">
-            <h2 className="text-2xl font-semibold text-gray-800">Docente:</h2>
-            <p className="text-lg text-gray-700">{docente}</p>
-          </div> */}
-
           {/* Mostrar lista de cursos */}
           <div>
-            <h2 className="text-2xl font-semibold mb-4 text-gray-800">
-              Cursos:
+            <h2 className="text-3xl font-semibold mb-6 text-gray-800">
+              Cursos Disponibles
             </h2>
             {cursos.length > 0 ? (
               <ul className="space-y-6">
                 {cursos.map((curso, index) => (
                   <li
                     key={index}
-                    className="p-6 border rounded-lg shadow-md bg-white hover:bg-gray-50 transition duration-300"
+                    className="p-6 bg-gradient-to-r from-indigo-50 via-blue-50 to-indigo-100 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out transform hover:scale-105"
                   >
-                    <h3 className="text-xl font-semibold text-blue-600">
+                    <h3 className="text-2xl font-semibold text-indigo-700">
                       {curso.curso}
                     </h3>
                     <p className="text-gray-600 mt-2">
-                      <strong>Día:</strong> {curso.dia}
+                      <strong className="text-gray-800">Día:</strong>{" "}
+                      {curso.dia}
                     </p>
                     <p className="text-gray-600">
-                      <strong>Hora de inicio:</strong> {curso.hora_inicio}
+                      <strong className="text-gray-800">Hora de inicio:</strong>{" "}
+                      {curso.hora_inicio}
                     </p>
                     <p className="text-gray-600">
-                      <strong>Hora de fin:</strong> {curso.hora_fin}
+                      <strong className="text-gray-800">Hora de fin:</strong>{" "}
+                      {curso.hora_fin}
                     </p>
                     <p className="text-gray-600">
-                      <strong>Modalidad:</strong> {curso.modalidad}
+                      <strong className="text-gray-800">Modalidad:</strong>{" "}
+                      {curso.modalidad}
                     </p>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-gray-700">
-                No se encontraron cursos para este docente
+              <p className="text-gray-700 mt-4">
+                No se encontraron cursos disponibles para este docente.
               </p>
             )}
           </div>
