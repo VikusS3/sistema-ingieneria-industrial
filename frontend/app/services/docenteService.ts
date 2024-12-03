@@ -4,6 +4,7 @@ import {
   DocenteGradoStats,
   DocenteResponse,
   DocenteContratoStats,
+  DocenteCurso,
 } from "../types";
 import { handleError } from "../utils/errorHandler";
 
@@ -38,6 +39,18 @@ export const fetchDocentesForUsers = async (): Promise<Docente[]> => {
   } catch (error) {
     handleError(error);
     return [];
+  }
+};
+
+export const fectchCursosDocente = async (
+  id: number
+): Promise<DocenteCurso> => {
+  try {
+    const response = await api.get(`/docentes/${id}/cursos`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    throw new Error("Error fetching docente cursos");
   }
 };
 

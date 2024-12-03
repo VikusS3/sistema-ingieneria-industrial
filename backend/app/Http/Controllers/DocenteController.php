@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Docente;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
@@ -41,10 +42,10 @@ class DocenteController extends Controller
         }
     }
 
-    public function cursos($id_docente)
+    public function cursos($id_usuario)
     {
         try {
-            $docente = Docente::with(['horarios.curso'])->findOrFail($id_docente);
+            $docente = Docente::with(['horarios.curso'])->where('id_usuario', $id_usuario)->firstOrFail();
             return response()->json([
                 'docente' => $docente->nombre . ' ' . $docente->apellido,
                 'cursos' => $docente->horarios->map(function ($horario) {
@@ -136,6 +137,9 @@ class DocenteController extends Controller
             return response()->json(['error' => 'Error al obtener el docente', 'details' => $e->getMessage()], 500);
         }
     }
+
+
+
 
     /**
      * Update the specified resource in storage.
