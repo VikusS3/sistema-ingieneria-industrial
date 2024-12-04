@@ -203,7 +203,7 @@ class HorarioController extends Controller
             $horarios = Horario::with(['aula', 'docente', 'semestre', 'curso'])
                 ->where('dia', $dia)
                 ->orderBy('hora_inicio', 'asc')
-                ->paginate(2);
+                ->paginate(10);
 
             if ($horarios->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron horarios.'], 404);
