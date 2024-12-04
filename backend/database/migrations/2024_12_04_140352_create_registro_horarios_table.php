@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('estado');
             $table->timestamp('hora_entrada')->nullable();
             $table->timestamp('hora_salida')->nullable();
-            $table->timestamp('fecha_registro');
+            $table->timestamp('fecha_registro')->useCurrent(); // Guardamos la fecha del registro
             $table->integer('semana'); // Guardamos la semana del registro
             $table->timestamps();
         });

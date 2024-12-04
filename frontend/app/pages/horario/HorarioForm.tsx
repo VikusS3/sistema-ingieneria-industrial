@@ -217,9 +217,9 @@ export default function HorarioForm({
               className="input-primary w-full p-2 border border-gray-300 rounded"
             >
               <option value="">Seleccionar</option>
-              {/* <option value="pendiente">Pendiente</option> */}
+              <option value="pendiente">Pendiente</option>
               <option value="en_curso">En Curso</option>
-              {/* <option value="finalizado">Finalizado</option> */}
+              <option value="finalizado">Finalizado</option>
             </select>
           </div>
           <div>

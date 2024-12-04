@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Events\HorarioActualizado;
 use App\Models\Horario;
+use App\Models\RegistroHorario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -133,20 +134,46 @@ class HorarioController extends Controller
         }
 
         try {
-            $horario->update($validateData->validate());
+            $data = $validateData->validate();
+
+            // Registrar cambios en la tabla 'registro_horarios'
+            $registroData = [
+                'id_horario' => $horario->id_horario,
+                'estado' => $data['estado'],
+                'fecha_registro' => now()->setTimezone('America/Lima'), // Guardar la fecha de registro
+                'semana' => now()->weekOfYear, // Guardar el número de la semana
+            ];
+
+            // Si el estado es "en_curso", registrar la hora de entrada
+            if ($data['estado'] === 'en_curso') {
+                $registroData['hora_entrada'] = now()->setTimezone('America/Lima');
+            }
+
+            // Si el estado es "finalizado", registrar la hora de salida
+            if ($data['estado'] === 'finalizado') {
+                $registroData['hora_salida'] = now()->setTimezone('America/Lima');
+            }
+
+            // Crear el registro de la marcación
+            RegistroHorario::create($registroData);
+
+            // Actualizar el horario
+            $horario->update($data);
             return response()->json($horario, 201);
         } catch (\Illuminate\Database\QueryException $e) {
+
             // Verificar si la excepción es causada por la restricción única
-            if ($e->getCode() == "23000") { // Código SQLSTATE para errores de restricción
+            if ($e->getCode() == "23000") {
                 return response()->json([
                     'error' => 'Ya existe un horario para la misma aula, día, y hora dentro del mismo semestre.'
                 ], 409); // Código HTTP 409 para conflictos
             }
 
-            // Devolver otros errores de base de datos genéricos
+
             return response()->json(['error' => 'Error al guardar el horario. Por favor, inténtelo de nuevo.'], 500);
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Ocurrió un error inesperado.'], 500);
+
+            return response()->json(['error' => 'Error inesperado', 'details' => $e->getMessage()], 500);
         }
     }
 
@@ -211,5 +238,14 @@ class HorarioController extends Controller
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);
         }
+    }
+
+    public function getRegistroHorarios($idDocente)
+    {
+        $registros = RegistroHorario::whereHas('horario', function ($query) use ($idDocente) {
+            $query->where('id_docente', $idDocente);
+        })->get();
+
+        return response()->json($registros);
     }
 }
