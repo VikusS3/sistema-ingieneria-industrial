@@ -1,6 +1,7 @@
 "use client";
 
 import HorarioSkeletonVisual from "@/app/components/horarios/HorarioSkeletonVisual";
+import { HorarioEstados } from "@/app/constants/horarioEstados";
 import { useHorarioVisual } from "@/app/hooks/Horario/useHorarioVisual";
 import Image from "next/image";
 import { useState } from "react";
@@ -68,13 +69,20 @@ export default function HorarioVisual() {
               <th className="py-3 px-6 text-left font-semibold">Docente</th>
               <th className="py-3 px-6 text-left font-semibold">Aula</th>
               <th className="py-3 px-6 text-left font-semibold">Modalidad</th>
+              <th className="py-3 px-6 text-left font-semibold">Estado</th>
             </tr>
           </thead>
           <tbody className="text-gray-700 text-xl">
             {horarios.map((horario) => (
               <tr
                 key={horario.id_horario}
-                className="border-b border-gray-300 hover:bg-indigo-50 transition-colors duration-150"
+                className={`border-b border-gray-300 hover:bg-indigo-50 transition-colors duration-150 ${
+                  horario.estado === HorarioEstados.FINALIZADO
+                    ? "bg-red-100"
+                    : horario.estado === HorarioEstados.EN_CURSO
+                    ? "bg-green-100"
+                    : ""
+                }`}
               >
                 <td className="py-3 px-6 text-left">{horario.hora_inicio}</td>
                 <td className="py-3 px-6 text-left">{horario.hora_fin}</td>
@@ -93,6 +101,23 @@ export default function HorarioVisual() {
                     }`}
                   >
                     {horario.modalidad}
+                  </span>
+                </td>
+                <td className="py-3 px-6 text-left">
+                  <span
+                    className={`px-3 py-1 rounded-full text-sm font-semibold ${
+                      horario.estado === HorarioEstados.EN_CURSO
+                        ? "bg-green-200 text-green-800"
+                        : horario.estado === HorarioEstados.FINALIZADO
+                        ? "bg-red-200 text-red-800"
+                        : "bg-yellow-200 text-yellow-800"
+                    }`}
+                  >
+                    {horario.estado === HorarioEstados.EN_CURSO
+                      ? "En curso"
+                      : horario.estado === HorarioEstados.FINALIZADO
+                      ? "Finalizado"
+                      : "Pendiente"}
                   </span>
                 </td>
               </tr>

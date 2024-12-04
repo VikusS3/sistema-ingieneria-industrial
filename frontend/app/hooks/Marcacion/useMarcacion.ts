@@ -3,9 +3,11 @@ import { handleMarcacion } from "@/app/services/horarioServices";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
+import { CursoHorario } from "@/app/types";
 
-export const useMarcacion = () => {
+export const useMarcacion = (initialCursos: CursoHorario[]) => {
   const [loading, setLoading] = useState(false);
+  const [cursos, setCursos] = useState<CursoHorario[]>(initialCursos);
   const MySwal = withReactContent(Swal);
 
   const marcarCurso = async (horarioId: string, estado: string) => {
@@ -13,6 +15,7 @@ export const useMarcacion = () => {
     try {
       await handleMarcacion(horarioId, estado);
       toast.success(`Curso marcado como ${estado}`);
+      actualizarEstadoCurso(horarioId, estado);
     } catch (error) {
       console.error(error);
       toast.error("No se pudo marcar el curso");
@@ -20,6 +23,7 @@ export const useMarcacion = () => {
       setLoading(false);
     }
   };
+
   const confirmarMarcacion = async (horarioId: string, estado: string) => {
     const result = await MySwal.fire({
       title: "¿Estás seguro?",
@@ -31,13 +35,25 @@ export const useMarcacion = () => {
     });
 
     if (result.isConfirmed) {
-      marcarCurso(horarioId, estado);
+      await marcarCurso(horarioId, estado);
     }
+  };
+
+  const actualizarEstadoCurso = (horarioId: string, nuevoEstado: string) => {
+    setCursos((prevCursos) =>
+      prevCursos.map((curso) =>
+        curso.id_horario === Number(horarioId)
+          ? { ...curso, estado: nuevoEstado }
+          : curso
+      )
+    );
   };
 
   return {
     confirmarMarcacion,
     marcarCurso,
+    setCursos,
+    cursos,
     loading,
   };
 };

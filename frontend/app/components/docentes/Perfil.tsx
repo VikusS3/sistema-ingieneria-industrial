@@ -2,8 +2,8 @@
 import { useCurrentTime } from "@/app/lib/currentTime";
 import { CursoHorario } from "@/app/types";
 import { useMarcacion } from "@/app/hooks/Marcacion/useMarcacion";
+import { useEffect } from "react";
 import { HorarioEstados } from "@/app/constants/horarioEstados";
-import { useEffect, useState } from "react";
 
 export default function Perfil({
   cursos: initialCursos,
@@ -14,25 +14,16 @@ export default function Perfil({
   loading: boolean;
 }) {
   const { currentTime } = useCurrentTime();
-  const { loading: marcacionLoading, confirmarMarcacion } = useMarcacion();
-
-  // Estado local para manejar los cursos
-  const [cursos, setCursos] = useState<CursoHorario[]>(initialCursos);
+  const {
+    cursos,
+    loading: marcacionLoading,
+    confirmarMarcacion,
+    setCursos,
+  } = useMarcacion(initialCursos);
 
   useEffect(() => {
     setCursos(initialCursos);
-  }, [initialCursos]);
-
-  const actualizarEstadoCurso = (horarioId: string, nuevoEstado: string) => {
-    // Actualizamos el estado local con el nuevo estado del curso
-    setCursos((prevCursos) =>
-      prevCursos.map((curso) =>
-        curso.id_horario === horarioId
-          ? { ...curso, estado: nuevoEstado } // Aquí actualizas el estado del curso
-          : curso
-      )
-    );
-  };
+  }, [initialCursos, setCursos]);
 
   return (
     <div className="container mx-auto p-6 bg-white rounded-lg shadow-xl">
@@ -84,40 +75,32 @@ export default function Perfil({
                     </p>
                     <p className="text-gray-600">
                       <strong className="text-gray-800">Estado:</strong>{" "}
-                      {curso.estado === "en_curso"
+                      {curso.estado === HorarioEstados.EN_CURSO
                         ? "En curso"
-                        : curso.estado === "finalizado"
+                        : curso.estado === HorarioEstados.FINALIZADO
                         ? "Finalizado"
                         : "Pendiente"}
                     </p>
                     <div className="flex space-x-4 mt-4">
                       <button
-                        onClick={() => {
+                        onClick={() =>
                           confirmarMarcacion(
                             curso.id_horario.toString(),
                             HorarioEstados.EN_CURSO
-                          );
-                          actualizarEstadoCurso(
-                            curso.id_horario.toString(),
-                            "en_curso"
-                          );
-                        }}
+                          )
+                        }
                         className="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600"
                         disabled={marcacionLoading}
                       >
                         Marcar como en curso
                       </button>
                       <button
-                        onClick={() => {
+                        onClick={() =>
                           confirmarMarcacion(
                             curso.id_horario.toString(),
                             HorarioEstados.FINALIZADO
-                          );
-                          actualizarEstadoCurso(
-                            curso.id_horario.toString(),
-                            "finalizado"
-                          );
-                        }}
+                          )
+                        }
                         className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600"
                         disabled={marcacionLoading}
                       >
