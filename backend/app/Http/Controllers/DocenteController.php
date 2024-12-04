@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Docente;
+use App\Models\RegistroHorario;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -50,11 +51,13 @@ class DocenteController extends Controller
                 'docente' => $docente->nombre . ' ' . $docente->apellido,
                 'cursos' => $docente->horarios->map(function ($horario) {
                     return [
+                        'id_horario' => $horario->id_horario,
                         'curso' => $horario->curso->nombre,
                         'dia' => $horario->dia,
                         'hora_inicio' => $horario->hora_inicio,
                         'hora_fin' => $horario->hora_fin,
                         'modalidad' => $horario->modalidad,
+                        'estado' => $horario->estado,
                     ];
                 }),
             ]);
@@ -297,5 +300,40 @@ class DocenteController extends Controller
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al obtener las estadísticas de docentes por contrato', 'details' => $e->getMessage()], 500);
         }
+    }
+
+    //funcion para obtener 
+    public function getRegistroHorarios($idDocente)
+    {
+        // Buscar el docente por su ID
+        $docente = Docente::find($idDocente);
+
+        if (!$docente) {
+            return response()->json(['message' => 'Docente no encontrado'], 404);
+        }
+
+        // Obtener los registros de los horarios relacionados con este docente
+        $registros = RegistroHorario::whereHas('horario', function ($query) use ($idDocente) {
+            // Filtrar los horarios por el id_docente
+            $query->where('id_docente', $idDocente);
+        })
+            ->with('horario') // Cargar la relación de horario
+            ->get()
+            ->map(function ($registro) {
+                return [
+                    'curso' => $registro->horario->curso->nombre, // Asegúrate de tener la relación 'curso' en el modelo Horario
+                    'fecha_registro' => $registro->fecha_registro, // Fecha en formato 'Y-m-d'
+                    'hora_entrada' => $registro->hora_entrada ? $registro->hora_entrada : null,
+                    'hora_salida' => $registro->hora_salida ? $registro->hora_salida : null,
+                    'estado' => $registro->estado,
+                    'semana' => $registro->semana,
+                ];
+            });
+
+        // Estructura de la respuesta
+        return response()->json([
+            'docente' => $docente->nombre . ' ' . $docente->apellido, // Concatenar nombre y apellido del docente
+            'registros' => $registros,
+        ]);
     }
 }

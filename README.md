@@ -96,13 +96,13 @@
 
 ### COSAS POR HACER CUANDO ESTES CON LA MAQUINA EN CASA
 
-    [] agregar en la bd el rol de docente desde mysqls
+    [x] agregar en la bd el rol de docente desde mysqls
 
 ### OTRA FUNCIONALIDAD DEL SISTEMA
 
-    [] Ver los cursos que va a dictar el docente -> Propio Perfil
+    [x] Ver los cursos que va a dictar el docente -> Propio Perfil
     [] Marcar su hora de entrada y salida
-    [] Analizar como guardar este dato en la base de datos
+    [x] Analizar como guardar este dato en la base de datos
     [] asociar los alumnos de ese curso
     [] permitir marcar la asistencia del alumno
 

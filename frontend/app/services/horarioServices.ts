@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import api from "../lib/axiosConfig";
 import { Horario, HorarioCargaDocenteStats, HorarioResponse } from "../types";
 import { handleError } from "../utils/errorHandler";
@@ -174,5 +175,15 @@ export const fetchCargaHorariaDocente = async (): Promise<
   } catch (error) {
     handleError(error);
     return [];
+  }
+};
+
+export const handleMarcacion = async (horarioId: string, estado: string) => {
+  try {
+    await api.put(`http://localhost:8000/api/horarios/${horarioId}/update`, {
+      estado,
+    });
+  } catch (error: any) {
+    console.error(error);
   }
 };

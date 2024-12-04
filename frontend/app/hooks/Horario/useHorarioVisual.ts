@@ -1,7 +1,7 @@
 import { days } from "@/app/constants/days";
 import { fetchHorarioByDay } from "@/app/services/horarioServices";
 import { Horario } from "@/app/types";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 export const useHorarioVisual = (autoPaginate: boolean) => {
@@ -35,7 +35,7 @@ export const useHorarioVisual = (autoPaginate: boolean) => {
     return days[fecha.getDay()];
   };
 
-  const loadHorarios = async () => {
+  const loadHorarios = useCallback(async () => {
     const diaActual = getDay();
     try {
       const horariosData = await fetchHorarioByDay(diaActual, currentPage);
@@ -47,7 +47,7 @@ export const useHorarioVisual = (autoPaginate: boolean) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentPage]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -58,7 +58,7 @@ export const useHorarioVisual = (autoPaginate: boolean) => {
 
   useEffect(() => {
     loadHorarios();
-  }, [currentPage]);
+  }, [currentPage, loadHorarios]);
 
   //funcion para cambiar de pagina automaticamente
   useEffect(() => {

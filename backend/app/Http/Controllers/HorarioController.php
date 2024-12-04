@@ -239,13 +239,4 @@ class HorarioController extends Controller
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }
-
-    public function getRegistroHorarios($idDocente)
-    {
-        $registros = RegistroHorario::whereHas('horario', function ($query) use ($idDocente) {
-            $query->where('id_docente', $idDocente);
-        })->get();
-
-        return response()->json($registros);
-    }
 }
