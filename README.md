@@ -101,13 +101,14 @@
 ### OTRA FUNCIONALIDAD DEL SISTEMA
 
     [x] Ver los cursos que va a dictar el docente -> Propio Perfil
-    [] Marcar su hora de entrada y salida
     [x] Analizar como guardar este dato en la base de datos
-    [] asociar los alumnos de ese curso
-    [] permitir marcar la asistencia del alumno
+    [x] Marcar su hora de entrada y salida
+    [] Hacer el reporte de la marcacion por docentes y por cada docente
 
 
     [] PERFIL DEL ALUMNO:
         [] subir el archivo
         [] asociarlo con los cursos que tiene la base de datos
         [] que vea su control de asistencia
+        [] asociar los alumnos de ese curso
+        [] permitir marcar la asistencia del alumno

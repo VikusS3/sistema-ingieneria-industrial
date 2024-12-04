@@ -52,7 +52,7 @@ export default function Perfil({
                 {cursos.map((curso, index) => (
                   <li
                     key={index}
-                    className="p-6 bg-gradient-to-r from-indigo-50 via-blue-50 to-indigo-100 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out "
+                    className="p-6 bg-gradient-to-r from-indigo-50 via-blue-50 to-indigo-100 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out"
                   >
                     <h3 className="text-2xl font-semibold text-indigo-700">
                       {curso.curso}
@@ -89,7 +89,7 @@ export default function Perfil({
                             HorarioEstados.EN_CURSO
                           )
                         }
-                        className="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600"
+                        className="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition duration-300 ease-in-out"
                         disabled={marcacionLoading}
                       >
                         Marcar como en curso
@@ -101,7 +101,7 @@ export default function Perfil({
                             HorarioEstados.FINALIZADO
                           )
                         }
-                        className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600"
+                        className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition duration-300 ease-in-out"
                         disabled={marcacionLoading}
                       >
                         Marcar como finalizado
