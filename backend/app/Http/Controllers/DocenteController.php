@@ -90,13 +90,15 @@ class DocenteController extends Controller
 
             DB::beginTransaction();
 
+            $usuarioEstado = $request->estado ? 'inactivo' : 'activo';
+
             // Crear el usuario
             $usuario = Usuario::create([
                 'nombre' => $request->nombre,
                 'apellido' => $request->apellido,
                 'correo' => $request->email,
                 'dni' => $request->dni,
-                'estado' => $request->estado,
+                'estado' => $usuarioEstado,
                 'rol' => 'docente', // Asignar el rol docente
             ]);
 
