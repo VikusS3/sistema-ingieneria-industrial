@@ -1,8 +1,8 @@
-import { days } from "@/app/constants/days";
-import { fetchHorarioByDay } from "@/app/services/horarioServices";
-import { Horario } from "@/app/types";
-import { useCallback, useEffect, useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { toast } from "sonner";
+import { fetchHorarioByDay } from "@/app/services/horarioServices";
+import { days } from "@/app/constants/days";
+import { Horario } from "@/app/types";
 
 export const useHorarioVisual = (autoPaginate: boolean) => {
   const [horarios, setHorarios] = useState<Horario[]>([]);
@@ -12,16 +12,19 @@ export const useHorarioVisual = (autoPaginate: boolean) => {
   const [currentTime, setCurrentTime] = useState(
     new Date().toLocaleTimeString()
   );
+  const [cachedPages, setCachedPages] = useState<{ [key: number]: Horario[] }>(
+    {}
+  );
 
   const day = days[new Date().getDay()];
   const capitalizedDay = day.charAt(0).toUpperCase() + day.slice(1);
 
-  //obtener el dia actual ejemplo 06/09/2021
+  // Obtener la fecha actual
   const today = new Date();
   const dd = String(today.getDate()).padStart(2, "0");
   const mm = String(today.getMonth() + 1).padStart(2, "0");
   const yyyy = today.getFullYear();
-  const date = dd + "/" + mm + "/" + yyyy;
+  const date = `${dd}/${mm}/${yyyy}`;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -31,36 +34,38 @@ export const useHorarioVisual = (autoPaginate: boolean) => {
   }, []);
 
   const getDay = () => {
-    const fecha = new Date();
-    return days[fecha.getDay()];
+    return days[new Date().getDay()];
   };
 
   const loadHorarios = useCallback(async () => {
     const diaActual = getDay();
+    // Comprobar si ya tenemos los datos en caché
+    if (cachedPages[currentPage]) {
+      setHorarios(cachedPages[currentPage]);
+      setLoading(false);
+      return;
+    }
     try {
       const horariosData = await fetchHorarioByDay(diaActual, currentPage);
       setHorarios(horariosData.data);
       setTotalPages(horariosData.last_page);
+      setCachedPages((prevCache) => ({
+        ...prevCache,
+        [currentPage]: horariosData.data,
+      }));
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar los horarios");
     } finally {
       setLoading(false);
     }
-  }, [currentPage]);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTime(new Date().toLocaleTimeString());
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
+  }, [currentPage, cachedPages]);
 
   useEffect(() => {
     loadHorarios();
   }, [currentPage, loadHorarios]);
 
-  //funcion para cambiar de pagina automaticamente
+  // Función para cambiar de página automáticamente con un solo intervalo
   useEffect(() => {
     if (autoPaginate) {
       const timer = setInterval(() => {
