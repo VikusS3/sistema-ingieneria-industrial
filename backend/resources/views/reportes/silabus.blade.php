@@ -75,7 +75,9 @@
 
 
 
-    <div class="report-title">Reporte de Sílabus</div>
+    <div class="report-title">
+        {{ $title }}
+    </div>
 
     <div class="table-container">
         <table>
@@ -92,15 +94,15 @@
             </thead>
             <tbody>
                 @foreach ($silabus as $silabu)
-                <tr>
-                    <td>{{ $silabu->programa->codigo ?? 'N/A' }}</td>
-                    <td>{{ $silabu->curso->ciclo }}</td>
-                    <td>{{ $silabu->curso->nombre ?? 'N/A' }}</td>
-                    <td>{{ $silabu->docente->nombre ?? 'N/A' }}</td>
-                    <td>{{ $silabu->semestre->nombre ?? 'N/A' }}</td>
-                    <td>{{ $silabu->entregado ? 'Sí' : 'No' }}</td>
+                    <tr>
+                        <td>{{ $silabu->programa->codigo ?? 'N/A' }}</td>
+                        <td>{{ $silabu->curso->ciclo }}</td>
+                        <td>{{ $silabu->curso->nombre ?? 'N/A' }}</td>
+                        <td>{{ $silabu->docente->nombre ?? 'N/A' }}</td>
+                        <td>{{ $silabu->semestre->nombre ?? 'N/A' }}</td>
+                        <td>{{ $silabu->entregado ? 'Sí' : 'No' }}</td>
 
-                </tr>
+                    </tr>
                 @endforeach
             </tbody>
         </table>

@@ -7,6 +7,7 @@ import {
   Ticket,
   HelpCircleIcon,
   PersonStanding,
+  Calendar,
 } from "lucide-react";
 
 export const reporteOptions = [
@@ -33,6 +34,11 @@ export const reporteOptions = [
     icon: PersonStanding,
     label: "Alumnos Inscritos",
     href: "/pages/postulantes/reportes",
+  },
+  {
+    icon: Calendar,
+    label: "Horarios",
+    href: "/pages/horario/reportes",
   },
   // { icon: Users, label: "Usuarios", href: "/pages/usuarios/reportes" },
 ];

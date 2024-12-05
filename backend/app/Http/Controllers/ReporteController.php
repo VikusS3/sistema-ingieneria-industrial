@@ -101,6 +101,24 @@ class ReporteController extends Controller
         return $pdf->download("reporte-docentes-{$contrato}.pdf");
     }
 
+    public function obtenerHorarioPorDocentePdf($idDocente)
+    {
+        $docente = Docente::with(['horarios.curso', 'horarios.aula'])
+            ->where('id_docente', $idDocente)
+            ->first(); // Usa first para obtener un solo docente.
+
+        if (!$docente) {
+            return response()->json(['message' => 'Docente no encontrado'], 404);
+        }
+
+        $data = [
+            'docente' => $docente
+        ];
+
+        $pdf = PDF::loadView('reportes.horarioDocente', $data);
+        return $pdf->download("horario-docente-{$docente->nombre}-{$docente->apellido}.pdf");
+    }
+
     /*Fin de los reportes que involucran a los docentes */
 
     /* ==================================================================================================== */
@@ -142,9 +160,9 @@ class ReporteController extends Controller
     public function obtenerSustentacionesPendientesPdf()
     {
         $reporte = Sustentaciones::where('estado', 'Pendiente')->get();
-        if ($reporte->isEmpty()) {
-            return response()->json(['message' => 'No se encontraron sustentaciones aprobadas'], 404);
-        }
+        // if ($reporte->isEmpty()) {
+        //     return response()->json(['message' => 'No se encontraron sustentaciones aprobadas'], 404);
+        // }
 
         foreach ($reporte as $sustentacion) {
             $sustentacion->jurado_presidente = $sustentacion->jurado_presidente()->first();
@@ -167,9 +185,9 @@ class ReporteController extends Controller
     public function obtenerSustentacionesFinalizadasPdf()
     {
         $reporte = Sustentaciones::where('estado', 'Finalizado')->get();
-        if ($reporte->isEmpty()) {
-            return response()->json(['message' => 'No se encontraron sustentaciones finalizadas'], 404);
-        }
+        // if ($reporte->isEmpty()) {
+        //     return response()->json(['message' => 'No se encontraron sustentaciones finalizadas'], 404);
+        // }
 
         foreach ($reporte as $sustentacion) {
             $sustentacion->jurado_presidente = $sustentacion->jurado_presidente()->first();
@@ -426,7 +444,7 @@ class ReporteController extends Controller
         ];
 
         $pdf = PDF::loadView('reportes.mesaDeAyuda', $data);
-        $pdf->setPaper('A4', 'landscape');
+        // $pdf->setPaper('A4', 'landscape');
 
         return $pdf->download('reporte-mesa-de-ayuda-abiertas.pdf');
     }
