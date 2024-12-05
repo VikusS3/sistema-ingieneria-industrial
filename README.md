@@ -69,6 +69,8 @@
     [x] que no actualize cuando se cambia de pagina
     [x] que inicie con mayuscula el mes del calendario y ajustar su titulo
     [x] identificar que tipo de reporete es en sustentaciones
+    [x] Solucionar el error cuando no hay datos
+    [] el sistema de cache implementado no actualiza el horario
     [] Manejar mas roles
     [] Optimzar el sistema :
 
@@ -103,6 +105,8 @@
     [x] Ver los cursos que va a dictar el docente -> Propio Perfil
     [x] Analizar como guardar este dato en la base de datos
     [x] Marcar su hora de entrada y salida
+    [x] desabilitar los botones segun cada uno se marque
+    [] crear la funcion para habilitar los botones solo a la hora que tienen que marcar
     [] Hacer el reporte de la marcacion por docentes y por cada docente
 
 

@@ -16,6 +16,9 @@ export default function DownloadButton() {
   const { docentes, loading } = useDocentes(false);
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [id_docente, setIdDocente] = useState<number | null>(null);
+  const [id_docente_asistencia, setIdDocenteAsistencia] = useState<
+    number | null
+  >(null);
   const defaultLayout = defaultLayoutPlugin();
 
   const docentesOptions = docentes.map((docente) => ({
@@ -23,6 +26,12 @@ export default function DownloadButton() {
     label: docente.nombre,
   }));
 
+  const handleDownloadDocenteHorario = async (
+    id_docente: number,
+    nombre: string
+  ) => {
+    downloadPDF(`reporte-horario/${id_docente}`, `Horario-${nombre}.pdf`);
+  };
   const handlePreviewDocenteHorario = async (id_docente: number) => {
     const result = await fetchPDFPreview(`reporte-horario/${id_docente}`);
     if (typeof result === "string") {
@@ -33,11 +42,26 @@ export default function DownloadButton() {
     }
   };
 
-  const handleDownloadDocenteHorario = async (
+  const handleDownloadAsistenciaDocente = async (
     id_docente: number,
     nombre: string
   ) => {
-    downloadPDF(`reporte-horario/${id_docente}`, `Horario-${nombre}.pdf`);
+    downloadPDF(
+      `reporte/asistencia-docente//${id_docente}`,
+      `Asistencia-${nombre}.pdf`
+    );
+  };
+
+  const handlePreviewAsistenciaDocente = async (id_docente: number) => {
+    const result = await fetchPDFPreview(
+      `reporte/asistencia-docente/${id_docente}`
+    );
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
+    }
   };
 
   return (
@@ -50,53 +74,107 @@ export default function DownloadButton() {
         <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">
           Obtener Horarios
         </h2>
+        <div className="flex justify-center items-center gap-10">
+          <div className="flex flex-col items-center gap-6 mb-8">
+            {/* Sección de filtro por grado académico */}
+            <div className="w-full max-w-md p-6 border border-gray-300 rounded-lg shadow-lg bg-white">
+              <h3 className="text-lg font-semibold text-gray-700 mb-4 text-center">
+                Obtener Horario del Docente
+              </h3>
+              <Select
+                options={docentesOptions}
+                onChange={(option) => setIdDocente(option?.value || null)}
+                isDisabled={loading}
+                isClearable
+                placeholder="Buscar docente..."
+                className="basic-single"
+                classNamePrefix="select"
+                required
+              />
 
-        <div className="flex flex-col items-center gap-6 mb-8">
-          {/* Sección de filtro por grado académico */}
-          <div className="w-full max-w-md p-6 border border-gray-300 rounded-lg shadow-lg bg-white">
-            <h3 className="text-lg font-semibold text-gray-700 mb-4 text-center">
-              Obtener Horario del Docente
-            </h3>
-            <Select
-              options={docentesOptions}
-              onChange={(option) => setIdDocente(option?.value || null)}
-              isDisabled={loading}
-              isClearable
-              placeholder="Buscar docente..."
-              className="basic-single"
-              classNamePrefix="select"
-              required
-            />
+              {id_docente && (
+                <div className="flex justify-center gap-4 mt-6">
+                  <button
+                    className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white font-bold rounded-full shadow-md hover:bg-blue-600 transition"
+                    onClick={() => handlePreviewDocenteHorario(id_docente)}
+                  >
+                    <Eye className="w-5 h-5" />
+                    Ver Horario
+                  </button>
 
-            {id_docente && (
-              <div className="flex justify-center gap-4 mt-6">
-                <button
-                  className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white font-bold rounded-full shadow-md hover:bg-blue-600 transition"
-                  onClick={() => handlePreviewDocenteHorario(id_docente)}
-                >
-                  <Eye className="w-5 h-5" />
-                  Ver Horario
-                </button>
+                  <button
+                    className="flex items-center gap-2 px-4 py-2 bg-green-500 text-white font-bold rounded-full shadow-md hover:bg-green-600 transition"
+                    onClick={() =>
+                      handleDownloadDocenteHorario(
+                        id_docente,
+                        docentes.find(
+                          (docente) => docente.id_docente === id_docente
+                        )?.nombre || ""
+                      )
+                    }
+                  >
+                    <DownloadIcon className="w-5 h-5" />
+                    Descargar
+                  </button>
+                </div>
+              )}
+              <p className="text-sm text-gray-500 mt-3 text-center">
+                Selecciona el docente para generar su horario
+              </p>
+            </div>
+          </div>
 
-                <button
-                  className="flex items-center gap-2 px-4 py-2 bg-green-500 text-white font-bold rounded-full shadow-md hover:bg-green-600 transition"
-                  onClick={() =>
-                    handleDownloadDocenteHorario(
-                      id_docente,
-                      docentes.find(
-                        (docente) => docente.id_docente === id_docente
-                      )?.nombre || ""
-                    )
-                  }
-                >
-                  <DownloadIcon className="w-5 h-5" />
-                  Descargar
-                </button>
-              </div>
-            )}
-            <p className="text-sm text-gray-500 mt-3 text-center">
-              Selecciona el docente para generar su horario
-            </p>
+          <div className="flex flex-col items-center gap-6 mb-8">
+            {/* Sección de filtro por grado académico */}
+            <div className="w-full max-w-md p-6 border border-gray-300 rounded-lg shadow-lg bg-white">
+              <h3 className="text-lg font-semibold text-gray-700 mb-4 text-center">
+                Obtener Asistencia del Docente
+              </h3>
+              <Select
+                options={docentesOptions}
+                onChange={(option) =>
+                  setIdDocenteAsistencia(option?.value || null)
+                }
+                isDisabled={loading}
+                isClearable
+                placeholder="Buscar docente..."
+                className="basic-single"
+                classNamePrefix="select"
+                required
+              />
+
+              {id_docente_asistencia && (
+                <div className="flex justify-center gap-4 mt-6">
+                  <button
+                    className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white font-bold rounded-full shadow-md hover:bg-blue-600 transition"
+                    onClick={() =>
+                      handlePreviewAsistenciaDocente(id_docente_asistencia)
+                    }
+                  >
+                    <Eye className="w-5 h-5" />
+                    Ver Horario
+                  </button>
+
+                  <button
+                    className="flex items-center gap-2 px-4 py-2 bg-green-500 text-white font-bold rounded-full shadow-md hover:bg-green-600 transition"
+                    onClick={() =>
+                      handleDownloadAsistenciaDocente(
+                        id_docente_asistencia,
+                        docentes.find(
+                          (docente) => docente.id_docente === id_docente
+                        )?.nombre || ""
+                      )
+                    }
+                  >
+                    <DownloadIcon className="w-5 h-5" />
+                    Descargar
+                  </button>
+                </div>
+              )}
+              <p className="text-sm text-gray-500 mt-3 text-center">
+                Selecciona el docente para su registro de asistencia
+              </p>
+            </div>
           </div>
         </div>
 

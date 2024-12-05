@@ -119,6 +119,56 @@ class ReporteController extends Controller
         return $pdf->download("horario-docente-{$docente->nombre}-{$docente->apellido}.pdf");
     }
 
+    public function obtenerAsistenciasPorDocentePdf($idDocente)
+    {
+        // Obtener al docente con sus horarios y registros
+        $docente = Docente::with(['horarios.registroHorario', 'horarios.curso', 'horarios.aula'])
+            ->where('id_docente', $idDocente)
+            ->first();
+
+        if (!$docente) {
+            return response()->json(['message' => 'Docente no encontrado'], 404);
+        }
+
+        // Formatear datos de asistencia con el campo 'asistio'
+        $asistencias = $docente->horarios->map(function ($horario) {
+            $asistio = $horario->registroHorario->contains(function ($registro) {
+                return !empty($registro->hora_entrada) && $registro->estado === 'en_curso';
+            });
+
+            return [
+                'curso'        => $horario->curso->nombre . " (Ciclo {$horario->curso->ciclo}, {$horario->curso->seccion})",
+                'aula'         => $horario->aula->nombre,
+                'dia'          => $horario->dia,
+                'hora_inicio'  => $horario->hora_inicio,
+                'hora_fin'     => $horario->hora_fin,
+                'modalidad'    => $horario->modalidad,
+                'asistio'      => $asistio ? 'Sí' : 'No',
+                'registros'    => $horario->registroHorario->map(function ($registro) {
+                    return [
+                        'fecha_registro' => $registro->fecha_registro,
+                        'dia_semana'     => \Carbon\Carbon::parse($registro->fecha_registro)->locale('es')->dayName,
+                        'hora_entrada'   => $registro->hora_entrada,
+                        'hora_salida'    => $registro->hora_salida,
+                        'estado'         => $registro->estado,
+                    ];
+                }),
+            ];
+        });
+
+        $data = [
+            'docente' => $docente,
+            'asistencias' => $asistencias,
+            'title' => 'Reporte de Asistencias por Docente',
+            'date' => now()->format('d-m-Y'),
+        ];
+
+        //return response()->json($data);
+        // Renderizar PDF (descomentar al implementar el PDF)
+        $pdf = PDF::loadView('reportes.asistenciasDocente', $data);
+        return $pdf->download("reporte-asistencias-docente-{$docente->nombre}-{$docente->apellido}.pdf");
+    }
+
     /*Fin de los reportes que involucran a los docentes */
 
     /* ==================================================================================================== */

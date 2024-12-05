@@ -45,4 +45,9 @@ class Horario extends Model
     {
         return $this->belongsTo(Curso::class, 'id_curso', 'id_curso');
     }
+
+    public function registroHorario()
+    {
+        return $this->hasMany(RegistroHorario::class, 'id_horario', 'id_horario');
+    }
 }
