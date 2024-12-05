@@ -112,10 +112,15 @@
         <table>
             <thead>
                 <tr>
+                    <th>
+                        Programa
+                    </th>
+                    <th>Curso</th>
+                    <th>Ciclo</th>
+                    <th>Seccion</th>
                     <th>Día</th>
                     <th>Hora Inicio</th>
                     <th>Hora Fin</th>
-                    <th>Curso</th>
                     <th>Aula</th>
                     <th>Modalidad</th>
 
@@ -124,12 +129,22 @@
             <tbody>
                 @foreach ($docente->horarios as $horario)
                     <tr>
+                        <td>
+                            {{ $horario->curso->programa->codigo }}
+                        </td>
+                        <td>{{ $horario->curso->nombre }}</td>
+                        <td>
+                            {{ $horario->curso->ciclo }}
+                        </td>
+                        <td>
+                            {{ $horario->curso->seccion }}
+                        </td>
                         <td>{{ $horario->dia }}</td>
                         <td>{{ $horario->hora_inicio }}</td>
                         <td>{{ $horario->hora_fin }}</td>
-                        <td>{{ $horario->curso->nombre }} ({{ $horario->curso->ciclo }},
-                            {{ $horario->curso->seccion }})
-                        </td>
+
+
+
                         <td>{{ $horario->aula->nombre }}</td>
                         <td>{{ $horario->modalidad }}</td>
 

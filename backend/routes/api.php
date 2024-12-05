@@ -52,6 +52,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('reporte/docentes-grado/{grado}', [ReporteController::class, 'obtenerDocentesPorGrado']);
     Route::get('reporte/docentes-contrato/{contrato}', [ReporteController::class, 'obtenerDocentesPorContratoPdf']);
     Route::get('reporte-horario/{id_docente}', [ReporteController::class, 'obtenerHorarioPorDocentePdf']);
+    Route::get('reporte/asistencia-docente/{id_docente}', [ReporteController::class, 'obtenerAsistenciasPorDocentePdf']);
 
     //Rutas para los reportes de sustentaciones
     Route::get('reporte/sustentaciones-pdf', [ReporteController::class, 'obtenerReporteSustentacionesPdf']);
