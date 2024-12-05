@@ -25,6 +25,23 @@ export default function Perfil({
     setCursos(initialCursos);
   }, [initialCursos, setCursos]);
 
+  //funcion para comparar el currentTime con la hora de inicio para habilitar el boton de marcar como en curso haciendo que este se pueda 15 minutos antes de la hora de inicio
+  const compararHoras = (horaInicio: string) => {
+    const horaInicioCurso = new Date(
+      new Date().toDateString() + " " + horaInicio
+    );
+    const horaActual = new Date();
+    const diferencia = horaInicioCurso.getTime() - horaActual.getTime();
+    return diferencia <= 900000 && diferencia >= 0;
+  };
+
+  //funcion para comparar el currentime con la hora de fin para habilitar el boton de marcar como finalizado
+  const compararHoraFin = (horaFin: string) => {
+    const horaFinCurso = new Date(new Date().toDateString() + " " + horaFin);
+    const horaActual = new Date();
+    return horaActual >= horaFinCurso;
+  };
+
   return (
     <div className="container mx-auto p-6 bg-white rounded-lg shadow-xl">
       <h2 className="text-4xl font-bold mb-8 text-center text-indigo-700">
@@ -83,26 +100,46 @@ export default function Perfil({
                     </p>
                     <div className="flex space-x-4 mt-4">
                       <button
-                        onClick={() =>
+                        onClick={() => {
                           confirmarMarcacion(
                             curso.id_horario.toString(),
                             HorarioEstados.EN_CURSO
-                          )
+                          );
+                        }}
+                        className={`px-4 py-2 rounded-lg transition duration-300 ease-in-out ${
+                          curso.estado === HorarioEstados.EN_CURSO
+                            ? "bg-gray-400 text-gray-700 cursor-not-allowed"
+                            : compararHoras(curso.hora_inicio)
+                            ? "bg-yellow-500 text-white hover:bg-yellow-600"
+                            : "bg-gray-300 text-gray-500 cursor-not-allowed"
+                        }`}
+                        disabled={
+                          marcacionLoading ||
+                          curso.estado === HorarioEstados.EN_CURSO ||
+                          !compararHoras(curso.hora_inicio)
                         }
-                        className="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition duration-300 ease-in-out"
-                        disabled={marcacionLoading}
                       >
                         Marcar como en curso
                       </button>
                       <button
-                        onClick={() =>
+                        onClick={() => {
                           confirmarMarcacion(
                             curso.id_horario.toString(),
                             HorarioEstados.FINALIZADO
-                          )
+                          );
+                        }}
+                        className={`px-4 py-2 rounded-lg transition duration-300 ease-in-out ${
+                          curso.estado === HorarioEstados.FINALIZADO
+                            ? "bg-gray-400 text-gray-700 cursor-not-allowed"
+                            : !compararHoraFin(curso.hora_fin)
+                            ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                            : "bg-green-500 text-white hover:bg-green-600"
+                        }`}
+                        disabled={
+                          marcacionLoading ||
+                          curso.estado === HorarioEstados.FINALIZADO ||
+                          !compararHoraFin(curso.hora_fin)
                         }
-                        className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition duration-300 ease-in-out"
-                        disabled={marcacionLoading}
                       >
                         Marcar como finalizado
                       </button>
