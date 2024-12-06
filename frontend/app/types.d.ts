@@ -541,11 +541,9 @@ interface MesaDeAyudaTableProps {
   mesaDeAyuda: MesaDeAyuda[];
   onMesaDeAyudaChange: (id: number) => void;
   handleDelete: (id: number) => void;
-  handlePageChange: (page: number) => void;
+
   //! se cambio el tipo de parametro de la funcion handleDownloadFichaTecnica
   handleDownloadFichaTecnica: (nombres_apellidos: string) => void;
-  totalPages: number;
-  currentPage: number;
 }
 
 interface MesaDeAyudaTableUserProps {
@@ -577,9 +575,6 @@ interface SustentacionesTableProps {
   sustentaciones: Sustentaciones[];
   onSustentacionChange: (id: number) => void;
   handleDelete: (id: number) => void;
-  handlePageChange: (page: number) => void;
-  totalPages: number;
-  currentPage: number;
 }
 
 interface DelegadoTableUserProps {
@@ -593,9 +588,6 @@ interface EventosTableProps {
   eventos: Eventos[];
   onEventoChange: (id: number) => void;
   handleDelete: (id: number) => void;
-  handlePageChange: (page: number) => void;
-  totalPages: number;
-  currentPage: number;
 }
 
 interface EventosTableUserProps {
@@ -641,9 +633,6 @@ interface SilabusTableProps {
   silabus: Silabus[];
   onSilabusChange: (id: number) => void;
   handleDelete: (id: number) => void;
-  totalPages: number;
-  currentPage: number;
-  handlePageChange: (page: number) => void;
 }
 
 interface HorarioTableUserProps {

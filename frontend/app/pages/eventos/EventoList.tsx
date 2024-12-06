@@ -18,14 +18,7 @@ export default function EventoList({
   onEventoChange,
   isModalOpen,
 }: EventoListProps) {
-  const {
-    eventos,
-    loading,
-    handleDelete,
-    currentPage,
-    handlePageChange,
-    totalPages,
-  } = useEventos(shouldRefresh);
+  const { eventos, loading, handleDelete } = useEventos(shouldRefresh);
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     eventos,
@@ -51,9 +44,6 @@ export default function EventoList({
         eventos={filteredData}
         onEventoChange={onEventoChange}
         handleDelete={handleDelete}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        handlePageChange={handlePageChange}
       />
     </div>
   );

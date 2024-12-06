@@ -1,101 +1,90 @@
 import { SilabusTableProps } from "@/app/types";
 import { Pencil, Trash2 } from "lucide-react";
+import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { esES } from "@mui/x-data-grid/locales";
 
 export const TableSilabus: React.FC<SilabusTableProps> = ({
   silabus,
   onSilabusChange,
   handleDelete,
-  totalPages,
-  handlePageChange,
-  currentPage,
 }) => {
-  return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
-        <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
-          <tr>
-            <th className="py-3 px-6 text-left">Programa</th>
-            <th className="py-3 px-6 text-left">Ciclo</th>
-            <th className="py-3 px-6 text-left">Curso</th>
-            <th className="py-3 px-6 text-left">Docente</th>
-            <th className="py-3 px-6 text-left">Semestre</th>
-            <th className="py-3 px-6 text-left">Entregado</th>
-            <th className="py-3 px-6 text-left">PDF</th>
-            <th className="py-3 px-6 text-center">Acciones</th>
-          </tr>
-        </thead>
-        <tbody className="text-gray-600 text-sm font-light">
-          {silabus.map((silabu) => (
-            <tr
-              key={silabu.id_silabus}
-              className="border-b border-gray-200 hover:bg-gray-100 transition duration-200"
-            >
-              <td className="py-3 px-6 text-left">{silabu.programa.nombre}</td>
-              <td className="py-3 px-6 text-left">{silabu.curso.ciclo}</td>
-              <td className="py-3 px-6 text-left">{silabu.curso.nombre}</td>
-              <td className="py-3 px-6 text-left">
-                {silabu.docente.nombre} {silabu.docente.apellido}
-              </td>
-              <td className="py-3 px-6 text-left">{silabu.semestre.nombre}</td>
-
-              <td className="py-3 px-6 text-left">
-                {silabu.entregado ? "Si" : "No"}
-              </td>
-              {silabu.pdf_url && (
-                <td className="py-3 px-6 text-left">
-                  <a
-                    href={silabu.pdf_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-500 hover:underline"
-                  >
-                    Ver PDF
-                  </a>
-                </td>
-              )}
-              <td className="py-3 px-6 text-center">
-                <div className="flex items-center justify-center space-x-3">
-                  <button
-                    className="bg-blue-500 text-white px-3 py-2 rounded-lg hover:bg-blue-600 transition duration-200 flex items-center"
-                    onClick={() => onSilabusChange(silabu.id_silabus)}
-                  >
-                    <Pencil className="w-4 h-4 mr-1" /> {/* Icono de lápiz */}
-                    Editar
-                  </button>
-                  <button
-                    className="bg-red-500 text-white px-3 py-2 rounded-lg hover:bg-red-600 transition duration-200 flex items-center"
-                    onClick={() => handleDelete(silabu.id_silabus)}
-                  >
-                    <Trash2 className="w-4 h-4 mr-1" /> Eliminar
-                  </button>
-                </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="mt-4 flex justify-center space-x-2">
-        {Array.from({ length: totalPages }, (_, index) => (
+  const columns: GridColDef[] = [
+    { field: "id_programa", headerName: "PROGRAMA", width: 350 },
+    { field: "ciclo", headerName: "CICLO", width: 100 },
+    { field: "id_docente", headerName: "DOCENTE", width: 150 },
+    { field: "id_semestre", headerName: "SEMESTRE", width: 150 },
+    { field: "id_curso", headerName: "CURSO", width: 250 },
+    {
+      field: "pdf_path",
+      headerName: "PDF",
+      width: 200,
+      renderCell: (params) => (
+        <a
+          target="_blank"
+          href={params.value as string}
+          className="hover:underline text-blue-500"
+        >
+          Ver PDF
+        </a>
+      ),
+    },
+    {
+      field: "actions",
+      headerName: "Acciones",
+      width: 200,
+      renderCell: (params) => (
+        <div className="flex items-center justify-center space-x-2">
           <button
-            key={index + 1}
-            onClick={() => handlePageChange(index + 1)}
-            className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out 
-        ${
-          currentPage === index + 1
-            ? "bg-blue-600 text-white shadow-md"
-            : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
-        }`}
+            onClick={() => onSilabusChange(params.row.id_silabus)}
+            className="p-2 bg-blue-500 text-white rounded hover:bg-blue-600"
           >
-            {index + 1}
+            <Pencil size={20} />
           </button>
-        ))}
-      </div>
+          <button
+            onClick={() => handleDelete(params.row.id_silabus)}
+            className="p-2 bg-red-500 text-white rounded hover:bg-red-600"
+          >
+            <Trash2 size={20} />
+          </button>
+        </div>
+      ),
+    },
+  ];
 
-      <footer className="mt-4 text-sm text-gray-600 text-center">
-        Si se quiere actualizar el silabus una vez que este como{" "}
-        <span className="font-bold">ENTREGADO "NO"</span> , se debe crear un
-        nuevo silabus y eliminar el anterior.
-      </footer>
+  const rows = silabus.map((silabus) => ({
+    id: silabus.id_silabus,
+    id_programa: silabus.programa.nombre,
+    ciclo: silabus.curso.ciclo,
+    id_docente: silabus.docente.nombre,
+    id_semestre: silabus.semestre.nombre,
+    id_curso: silabus.curso.nombre,
+    pdf_path: silabus.pdf_url,
+    id_silabus: silabus.id_silabus,
+  }));
+  return (
+    <div style={{ height: 450, width: "100%" }}>
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        initialState={{
+          pagination: { paginationModel: { pageSize: 7, page: 0 } },
+        }}
+        sx={{
+          "& .active-row": {
+            backgroundColor: "#fdfdfd", // Verde para filas activas
+          },
+          "& .inactive-row": {
+            backgroundColor: "#ffe0e0", // Rojo para filas inactivas
+            "&:hover": {
+              backgroundColor: "#ffe0e0", // Evita que el hover cambie el color
+              cursor: "not-allowed", // Cambia el cursor para indicar que está deshabilitado
+            },
+          },
+        }}
+        pageSizeOptions={[7, 14, 21]}
+        pagination
+        localeText={esES.components.MuiDataGrid.defaultProps.localeText}
+      />
     </div>
   );
 };

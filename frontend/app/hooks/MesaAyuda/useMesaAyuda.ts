@@ -15,23 +15,21 @@ export const useMesaAyuda = (
 ) => {
   const [mesaAyuda, setMesaAyuda] = useState<MesaDeAyuda[]>([]);
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+
   //const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const MySwal = withReactContent(Swal);
 
   const loadMesaAyuda = useCallback(async () => {
     try {
-      const mesaAyudaData = await fetchMesaDeAyuda(currentPage);
-      setMesaAyuda(mesaAyudaData.data);
-      setTotalPages(mesaAyudaData.last_page);
+      const mesaAyudaData = await fetchMesaDeAyuda();
+      setMesaAyuda(mesaAyudaData);
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar los docentes");
     } finally {
       setLoading(false);
     }
-  }, [currentPage]);
+  }, []);
 
   useEffect(() => {
     loadMesaAyuda();
@@ -74,17 +72,10 @@ export const useMesaAyuda = (
     }
   };
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-
   return {
     mesaAyuda,
     loading,
-    currentPage,
-    totalPages,
     handleDelete,
-    handlePageChange,
     handleDownloadFichaTecnica,
   };
 };

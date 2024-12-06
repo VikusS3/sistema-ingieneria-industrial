@@ -18,14 +18,7 @@ export default function SilabusList({
   onSilabusChange,
   isModalOpen,
 }: SilabusListProps) {
-  const {
-    handleDelete,
-    loading,
-    silabus,
-    handlePageChange,
-    totalPages,
-    currentPage,
-  } = useSilabus(shouldRefresh);
+  const { handleDelete, loading, silabus } = useSilabus(shouldRefresh);
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     silabus,
@@ -51,9 +44,6 @@ export default function SilabusList({
         silabus={filteredData}
         onSilabusChange={onSilabusChange}
         handleDelete={handleDelete}
-        totalPages={totalPages}
-        currentPage={currentPage}
-        handlePageChange={handlePageChange}
       />
     </div>
   );

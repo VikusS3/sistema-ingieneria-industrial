@@ -1,6 +1,5 @@
 import { useCallback, useState, useEffect } from "react";
 import {
-  fetchEventos,
   deleteEvento,
   fetchEventosForUser,
 } from "@/app/services/eventoServices";
@@ -12,22 +11,20 @@ import withReactContent from "sweetalert2-react-content";
 export const useEventos = (shouldRefresh: boolean) => {
   const [eventos, setEventos] = useState<Eventos[]>([]);
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+
   const MySwal = withReactContent(Swal);
 
   const loadEventos = useCallback(async () => {
     try {
-      const eventosData = await fetchEventos(currentPage);
-      setEventos(eventosData.data);
-      setTotalPages(eventosData.last_page);
+      const eventosData = await fetchEventosForUser();
+      setEventos(eventosData);
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar los eventos");
     } finally {
       setLoading(false);
     }
-  }, [currentPage]);
+  }, []);
 
   useEffect(() => {
     loadEventos();
@@ -57,17 +54,10 @@ export const useEventos = (shouldRefresh: boolean) => {
     });
   };
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-
   return {
     eventos,
     loading,
-    currentPage,
-    totalPages,
     handleDelete,
-    handlePageChange,
   };
 };
 

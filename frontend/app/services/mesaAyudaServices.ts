@@ -4,34 +4,17 @@ import {
   MesaDeAyudaEstadoStats,
   MesaDeAyudaMesStats,
   MesaDeAyudaPrioridadStats,
-  MesaDeAyudaResponse,
   MesaDeAyudaTecnicoStats,
 } from "../types";
 import { handleError } from "../utils/errorHandler";
 
-export const fetchMesaDeAyuda = async (
-  page: number
-): Promise<MesaDeAyudaResponse> => {
+export const fetchMesaDeAyuda = async (): Promise<MesaDeAyuda[]> => {
   try {
-    const response = await api.get(`/mesa-de-ayuda?page=${page}`);
+    const response = await api.get(`/mesa-de-ayuda`);
     return response.data;
   } catch (error) {
     handleError(error);
-    return {
-      current_page: 1,
-      data: [],
-      first_page_url: "",
-      from: 0,
-      last_page: 0,
-      last_page_url: "",
-      links: [],
-      next_page_url: null,
-      path: "",
-      per_page: 10,
-      prev_page_url: null,
-      to: 0,
-      total: 0,
-    };
+    return [];
   }
 };
 

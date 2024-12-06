@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import {
-  fetchSilabus,
   deleteSilabus,
   fetchSilabusForUsers,
 } from "@/app/services/silabusServices";
@@ -16,21 +15,19 @@ export const useSilabus = (
 ) => {
   const [silabus, setSilabus] = useState<Silabus[]>([]);
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+
   const MySwal = withReactContent(Swal);
   const loadSilabus = useCallback(async () => {
     try {
-      const silabusData = await fetchSilabus(currentPage);
-      setSilabus(silabusData.data);
-      setTotalPages(silabusData.last_page);
+      const silabusData = await fetchSilabusForUsers();
+      setSilabus(silabusData);
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar los silabus");
     } finally {
       setLoading(false);
     }
-  }, [currentPage]);
+  }, []);
 
   useEffect(() => {
     loadSilabus();
@@ -60,17 +57,10 @@ export const useSilabus = (
     });
   };
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-
   return {
     silabus,
     loading,
     handleDelete,
-    handlePageChange,
-    totalPages,
-    currentPage,
   };
 };
 

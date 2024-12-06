@@ -1,115 +1,102 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { SustentacionesTableProps } from "@/app/types";
 import { Pencil, Trash2 } from "lucide-react";
+import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { esES } from "@mui/x-data-grid/locales";
 
 export const TableSustentaciones: React.FC<SustentacionesTableProps> = ({
   sustentaciones,
   onSustentacionChange,
   handleDelete,
-  handlePageChange,
-  totalPages,
-  currentPage,
 }) => {
-  return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
-        <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
-          <tr>
-            <th className="py-3 px-6 text-left">Post Graduando</th>
-            <th className="py-3 px-6 text-left">Grado a Obtener</th>
-            <th className="py-3 px-6 text-left">Mención</th>
-            <th className="py-3 px-6 text-left">Nombre tesis</th>
-            <th className="py-3 px-6 text-left">Presidente</th>
-            <th className="py-3 px-6 text-center">Examinador 1</th>
-            <th className="py-3 px-6 text-center">Examinador 2</th>
-            <th className="py-3 px-6 text-left">Asesor</th>
-            <th className="py-3 px-6 text-left">Día</th>
-            <th className="py-3 px-6 text-left">Hora</th>
-            <th className="py-3 px-6 text-left">Lugar</th>
-            <th className="py-3 px-6 text-left">Estado</th>
-            <th className="py-3 px-6 text-center">Acciones</th>
-          </tr>
-        </thead>
-        <tbody className="text-gray-600 text-sm font-light">
-          {sustentaciones.map((sustentacion) => (
-            <tr
-              key={sustentacion.id_sustentacion}
-              className="border-b border-gray-200 hover:bg-gray-100 transition duration-200"
-            >
-              <td className="py-3 px-6 text-left">
-                {sustentacion.nombre_sustentador}
-              </td>
-              <td className="py-3 px-6 text-left">
-                {sustentacion.grado_sustentar}
-              </td>
-              <td className="py-3 px-6 text-left">{sustentacion.mencion}</td>
-              <td className="py-3 px-6 text-left">
-                {sustentacion.nombre_tesis}
-              </td>
-              <td className="py-3 px-6 text-left">
-                {sustentacion.jurado_presidente.nombre}
-              </td>
-              <td className="py-3 px-6 text-left">
-                {sustentacion.jurado_examinador_1.nombre}
-              </td>
-              <td className="py-3 px-6 text-left">
-                {sustentacion.jurado_examinador_2.nombre}
-              </td>
-              <td className="py-3 px-6 text-left">
-                {sustentacion.asesor.nombre}
-              </td>
-              <td className="py-3 px-6 text-left">
-                {new Date(sustentacion.dia).toLocaleDateString()}
-              </td>
-              <td className="py-3 px-6 text-left">{sustentacion.hora}</td>
-              <td className="py-3 px-6 text-left">{sustentacion.lugar}</td>
-              <td className="py-3 px-6 text-left">{sustentacion.estado}</td>
-              <td className="py-3 px-6 text-center">
-                <div className="flex items-center justify-center space-x-3">
-                  <button
-                    className="bg-blue-500 text-white px-3 py-2 rounded-lg hover:bg-blue-600 transition duration-200 flex items-center"
-                    onClick={() =>
-                      onSustentacionChange(sustentacion.id_sustentacion)
-                    }
-                  >
-                    <Pencil className="w-4 h-4 mr-1" /> {/* Icono de lápiz */}
-                    Editar
-                  </button>
-                  <button
-                    className="bg-red-500 text-white px-3 py-2 rounded-lg hover:bg-red-600 transition duration-200 flex items-center"
-                    onClick={() => handleDelete(sustentacion.id_sustentacion)}
-                  >
-                    <Trash2 className="w-4 h-4 mr-1" /> Eliminar
-                  </button>
-                </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="mt-4 flex justify-center space-x-2">
-        {Array.from({ length: totalPages }, (_, index) => (
+  const columns: GridColDef[] = [
+    { field: "nombre_sustentador", headerName: "POST GRADUANDO", width: 200 },
+    { field: "grado_sustentar", headerName: "GRADO A OBTENER", width: 150 },
+    { field: "mencion", headerName: "MENCIÓN", width: 150 },
+    { field: "nombre_tesis", headerName: "NOMBRE DE LA TESIS", width: 250 },
+    { field: "jurado_presidente", headerName: "PRESIDENTE", width: 200 },
+    {
+      field: "jurado_examinador_1",
+      headerName: "EXAMINADOR 1",
+      width: 200,
+    },
+    {
+      field: "jurado_examinador_2",
+      headerName: "EXAMINADOR 2",
+      width: 200,
+    },
+    { field: "asesor", headerName: "ASESOR", width: 200 },
+    { field: "dia", headerName: "DÍA", width: 150 },
+    { field: "hora", headerName: "HORA", width: 150 },
+    { field: "lugar", headerName: "LUGAR", width: 200 },
+    { field: "estado", headerName: "ESTADO", width: 150 },
+    {
+      field: "actions",
+      headerName: "ACCIONES",
+      width: 150,
+      renderCell: (params) => (
+        <div className="flex space-x-2 justify-center items-center">
           <button
-            key={index + 1}
-            onClick={() => handlePageChange(index + 1)}
-            className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out 
-            ${
-              currentPage === index + 1
-                ? "bg-blue-600 text-white shadow-md"
-                : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
-            }`}
+            className="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600"
+            onClick={() => onSustentacionChange(params.row.id)}
           >
-            {index + 1}
+            <Pencil size={20} />
           </button>
-        ))}
-      </div>
-      <footer
-        className="
-      bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
-      "
-      >
-        *Si escribes en el buscador y no visualizas la informacíon asegurate de
-        ver cada página.
-      </footer>
+          <button
+            className="bg-red-500 text-white px-3 py-2 rounded hover:bg-red-600"
+            onClick={() => handleDelete(params.row.id)}
+          >
+            <Trash2 size={20} />
+          </button>
+        </div>
+      ),
+    },
+  ];
+
+  const rows = sustentaciones.map((sustentacion) => ({
+    id: sustentacion.id_sustentacion,
+    nombre_sustentador: sustentacion.nombre_sustentador,
+    grado_sustentar: sustentacion.grado_sustentar,
+    mencion: sustentacion.mencion,
+    nombre_tesis: sustentacion.nombre_tesis,
+    jurado_presidente: sustentacion.jurado_presidente.nombre,
+    jurado_examinador_1: sustentacion.jurado_examinador_1.nombre,
+    jurado_examinador_2: sustentacion.jurado_examinador_2.nombre,
+    asesor: sustentacion.asesor.nombre,
+    dia: sustentacion.dia,
+    hora: sustentacion.hora,
+    lugar: sustentacion.lugar,
+    estado: sustentacion.estado,
+  }));
+
+  const getRowClassSustentacion = (params: any) => {
+    return params.row.estado === "Pendiente" ? "active-row" : "inactive-row";
+  };
+  return (
+    <div style={{ height: 450, width: "100%" }}>
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        initialState={{
+          pagination: { paginationModel: { pageSize: 7, page: 0 } },
+        }}
+        getRowClassName={getRowClassSustentacion}
+        sx={{
+          "& .active-row": {
+            backgroundColor: "#fdfdfd", // Verde para filas activas
+          },
+          "& .inactive-row": {
+            backgroundColor: "#ffe0e0", // Rojo para filas inactivas
+            "&:hover": {
+              backgroundColor: "#ffe0e0", // Evita que el hover cambie el color
+              cursor: "not-allowed", // Cambia el cursor para indicar que está deshabilitado
+            },
+          },
+        }}
+        pageSizeOptions={[7, 14, 21]}
+        pagination
+        localeText={esES.components.MuiDataGrid.defaultProps.localeText}
+      />
     </div>
   );
 };

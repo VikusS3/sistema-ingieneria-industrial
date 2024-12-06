@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
 import {
-  fetchSustentaciones,
   deleteSustentacion,
   fetchSustentacionAll,
 } from "@/app/services/sustentacionesServices";
@@ -15,22 +14,20 @@ export const useSustentaciones = (
 ) => {
   const [sustentaciones, setSustentaciones] = useState<Sustentaciones[]>([]);
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+
   const MySwal = withReactContent(Swal);
 
   const loadSustentaciones = useCallback(async () => {
     try {
-      const sustentacionesData = await fetchSustentaciones(currentPage);
-      setSustentaciones(sustentacionesData.data);
-      setTotalPages(sustentacionesData.last_page);
+      const sustentacionesData = await fetchSustentacionAll();
+      setSustentaciones(sustentacionesData);
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar las sustentaciones");
     } finally {
       setLoading(false);
     }
-  }, [currentPage]);
+  }, []);
 
   useEffect(() => {
     loadSustentaciones();
@@ -60,17 +57,10 @@ export const useSustentaciones = (
     });
   };
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-
   return {
     sustentaciones,
     loading,
     handleDelete,
-    handlePageChange,
-    totalPages,
-    currentPage,
   };
 };
 

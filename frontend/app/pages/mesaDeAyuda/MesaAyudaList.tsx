@@ -25,9 +25,7 @@ export default function MesaAyudaList({
     mesaAyuda,
     loading,
     handleDelete,
-    currentPage,
-    handlePageChange,
-    totalPages,
+
     handleDownloadFichaTecnica,
   } = useMesaAyuda(shouldRefresh);
 
@@ -67,9 +65,6 @@ export default function MesaAyudaList({
         mesaDeAyuda={filteredData}
         onMesaDeAyudaChange={onMesaAyudaChange}
         handleDelete={handleDelete}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        handlePageChange={handlePageChange}
         handleDownloadFichaTecnica={handleDownloadFichaTecnica}
       />
     </div>

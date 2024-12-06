@@ -18,14 +18,8 @@ export default function SustentacionesList({
   onSustentacionChange,
   isModalOpen,
 }: SustentacionesListProps) {
-  const {
-    handleDelete,
-    loading,
-    sustentaciones,
-    handlePageChange,
-    totalPages,
-    currentPage,
-  } = useSustentaciones(shouldRefresh);
+  const { handleDelete, loading, sustentaciones } =
+    useSustentaciones(shouldRefresh);
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     sustentaciones,
@@ -52,9 +46,6 @@ export default function SustentacionesList({
         sustentaciones={filteredData}
         onSustentacionChange={onSustentacionChange}
         handleDelete={handleDelete}
-        totalPages={totalPages}
-        currentPage={currentPage}
-        handlePageChange={handlePageChange}
       />
     </div>
   );
