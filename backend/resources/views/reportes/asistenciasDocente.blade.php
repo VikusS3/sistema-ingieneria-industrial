@@ -18,12 +18,15 @@
         header {
             text-align: center;
             margin-bottom: 20px;
+            background-color: #007bff;
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
         }
 
         h1 {
             margin: 0;
             font-size: 24px;
-            color: #333;
         }
 
         p {
@@ -47,6 +50,7 @@
 
         table th {
             background-color: #e9ecef;
+            font-weight: bold;
         }
 
         footer {
@@ -65,17 +69,16 @@
         }
 
         .registro-container {
-            max-height: 150px;
-            overflow-y: auto;
-            padding: 10px;
+            margin-top: 20px;
+            padding: 15px;
             background-color: #f9f9f9;
             border: 1px solid #ddd;
-            border-radius: 5px;
+            border-radius: 8px;
         }
 
         .registro-item {
             margin-bottom: 10px;
-            font-size: 11px;
+            font-size: 12px;
         }
 
         .registro-item strong {
@@ -85,6 +88,14 @@
         .no-registros {
             font-size: 12px;
             color: #777;
+            text-align: center;
+        }
+
+        .registro-title {
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
         }
     </style>
 </head>
@@ -107,7 +118,6 @@
                 <th>Hora Fin</th>
                 <th>Modalidad</th>
                 <th>Estado Asistencia</th>
-                <th>Registros</th>
             </tr>
         </thead>
         <tbody>
@@ -126,67 +136,37 @@
                             <span class="text-danger">No Asistió</span>
                         @endif
                     </td>
-                    <td>
-                        @if (!empty($asistencia['registros']))
-                            <div class="registro-container">
-                                @foreach ($asistencia['registros'] as $registro)
-                                    <div class="registro-item">
-                                        <strong>Fecha:</strong>
-                                        {{ \Carbon\Carbon::parse($registro['fecha_registro'])->format('d/m/Y H:i') }}<br>
-                                        <strong>Día:</strong> {{ ucfirst($registro['dia_semana']) }}<br>
-                                        <strong>Hora Entrada:</strong> {{ $registro['hora_entrada'] ?? 'N/A' }}<br>
-                                        <strong>Hora Salida:</strong> {{ $registro['hora_salida'] ?? 'N/A' }}<br>
-                                        <strong>Estado:</strong> {{ ucfirst($registro['estado']) }}
-                                    </div>
-                                @endforeach
-                            </div>
-                        @else
-                            <p class="no-registros">No hay registros</p>
-                        @endif
-                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="8">No se encontraron asistencias para este docente.</td>
+                    <td colspan="7">No se encontraron asistencias para este docente.</td>
                 </tr>
             @endforelse
         </tbody>
     </table>
-    <div class="asistencias-container">
+
+    <div class="registro-container">
+        <div class="registro-title">Registros de Marcados de Hora</div>
         @forelse ($asistencias as $asistencia)
-            <div class="asistencia-item">
-                <h2>{{ $asistencia['curso'] }}</h2>
-                <p><strong>Aula:</strong> {{ $asistencia['aula'] }}</p>
-                <p><strong>Día:</strong> {{ ucfirst($asistencia['dia']) }}</p>
-                <p><strong>Hora Inicio:</strong> {{ $asistencia['hora_inicio'] }}</p>
-                <p><strong>Hora Fin:</strong> {{ $asistencia['hora_fin'] }}</p>
-                <p><strong>Modalidad:</strong> {{ ucfirst($asistencia['modalidad']) }}</p>
-                <p><strong>Estado Asistencia:</strong>
-                    @if ($asistencia['asistio'] === 'Sí')
-                        <span class="text-success">Asistió</span>
-                    @else
-                        <span class="text-danger">No Asistió</span>
-                    @endif
-                </p>
-                <div class="registros">
-                    @if (!empty($asistencia['registros']))
-                        @foreach ($asistencia['registros'] as $registro)
-                            <div class="registro-item">
-                                <p><strong>Fecha:</strong>
-                                    {{ \Carbon\Carbon::parse($registro['fecha_registro'])->format('d/m/Y H:i') }}</p>
-                                <p><strong>Día:</strong> {{ ucfirst($registro['dia_semana']) }}</p>
-                                <p><strong>Hora Entrada:</strong> {{ $registro['hora_entrada'] ?? 'N/A' }}</p>
-                                <p><strong>Hora Salida:</strong> {{ $registro['hora_salida'] ?? 'N/A' }}</p>
-                                <p><strong>Estado:</strong> {{ ucfirst($registro['estado']) }}</p>
-                            </div>
-                        @endforeach
-                    @else
-                        <p class="no-registros">No hay registros</p>
-                    @endif
-                </div>
+            <div class="registro-item">
+                <strong>Curso:</strong> {{ $asistencia['curso'] }}<br>
+                @if (!empty($asistencia['registros']))
+                    @foreach ($asistencia['registros'] as $registro)
+                        <p>
+                            <strong>Fecha:</strong>
+                            {{ \Carbon\Carbon::parse($registro['fecha_registro'])->format('d/m/Y H:i') }}<br>
+                            <strong>Día:</strong> {{ ucfirst($registro['dia_semana']) }}<br>
+                            <strong>Hora Entrada:</strong> {{ $registro['hora_entrada'] ?? 'N/A' }}<br>
+                            <strong>Hora Salida:</strong> {{ $registro['hora_salida'] ?? 'N/A' }}<br>
+                            <strong>Estado:</strong> {{ ucfirst($registro['estado']) }}
+                        </p>
+                    @endforeach
+                @else
+                    <p class="no-registros">No hay registros</p>
+                @endif
             </div>
         @empty
-            <p>No se encontraron asistencias para este docente.</p>
+            <p class="no-registros">No se encontraron registros de marcados de hora.</p>
         @endforelse
     </div>
 

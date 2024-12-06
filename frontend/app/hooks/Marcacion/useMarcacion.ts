@@ -49,10 +49,53 @@ export const useMarcacion = (initialCursos: CursoHorario[]) => {
     );
   };
 
+  const habilitarInicio = (horaInicio: string) => {
+    const horaInicioCurso = new Date(
+      new Date().toDateString() + " " + horaInicio
+    );
+    const horaActual = new Date();
+    const diferencia = horaInicioCurso.getTime() - horaActual.getTime();
+
+    // 15 minutos antes (-900000ms) y 15 minutos después (+900000ms)
+    return diferencia >= -900000 && diferencia <= 900000;
+  };
+
+  // Verifica si el botón "Marcar como finalizado" debe estar habilitado
+  const habilitarFin = (horaFin: string) => {
+    const horaFinCurso = new Date(new Date().toDateString() + " " + horaFin);
+    const horaActual = new Date();
+    const diferencia = horaActual.getTime() - horaFinCurso.getTime();
+
+    // Habilitar a partir de la hora de fin hasta 15 minutos después (+900000ms)
+    return diferencia >= 0 && diferencia <= 900000;
+  };
+
+  const obtenerDiaActual = (): string => {
+    const diaSemana = [
+      "Domingo",
+      "Lunes",
+      "Martes",
+      "Miércoles",
+      "Jueves",
+      "Viernes",
+      "Sábado",
+    ];
+    return diaSemana[new Date().getDay()];
+  };
+
+  const esDiaCorrecto = (diaCurso: string): boolean => {
+    return (
+      diaCurso.toLocaleLowerCase() === obtenerDiaActual().toLocaleLowerCase()
+    );
+  };
+
   return {
     confirmarMarcacion,
     marcarCurso,
     setCursos,
+    habilitarInicio,
+    habilitarFin,
+    esDiaCorrecto,
     cursos,
     loading,
   };
