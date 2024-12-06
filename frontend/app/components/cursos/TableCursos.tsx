@@ -2,94 +2,65 @@
 
 import { CursosTableProps } from "@/app/types";
 import { Pencil, Trash2 } from "lucide-react";
+import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { esES } from "@mui/x-data-grid/locales";
 
 const CursosTable: React.FC<CursosTableProps> = ({
   cursos,
   onCursoChange,
   handleDelete,
-  currentPage,
-  handlePageChange,
-  totalPages,
 }) => {
-  return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
-        <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
-          <tr>
-            <th className="py-3 px-6 text-left">Programa</th>
-            <th className="py-3 px-6 text-left">Curso</th>
-            <th className="py-3 px-6 text-left">Ciclo</th>
-            <th className="py-3 px-6 text-left">Sección</th>
-            <th className="py-3 px-6 text-left">Créditos</th>
-            <th className="py-3 px-6 text-left">Delegado</th>
-            <th className="py-3 px-6 text-center">Acciones</th>
-          </tr>
-        </thead>
-        <tbody className="text-gray-600 text-sm font-light">
-          {cursos.map((curso) => (
-            <tr
-              key={curso.id_curso}
-              className="border-b border-gray-200 hover:bg-gray-100 transition-colors duration-200"
-            >
-              <td className="py-3 px-6 text-left">
-                {curso.programa?.nombre || "N/A"}
-              </td>
-              <td className="py-3 px-6 text-left font-medium">
-                {curso.nombre}
-              </td>
-              <td className="py-3 px-6 text-left">{curso.ciclo}</td>
-              <td className="py-3 px-6 text-left">{curso.seccion}</td>
-              <td className="py-3 px-6 text-left">{curso.creditaje}</td>
-              <td className="py-3 px-6 text-left">
-                {curso.delegado?.nombre || "N/A"}
-              </td>
-              <td className="py-3 px-6 text-center">
-                <div className="flex items-center justify-center space-x-3">
-                  <button
-                    className="bg-blue-500 text-white px-3 py-2 rounded-lg hover:bg-blue-600 transition duration-200 flex items-center"
-                    onClick={() => onCursoChange(curso.id_curso)}
-                  >
-                    <Pencil className="w-4 h-4 mr-1" /> {/* Icono de lápiz */}
-                    Editar
-                  </button>
-                  <button
-                    className="bg-red-500 text-white px-3 py-2 rounded-lg hover:bg-red-600 transition duration-200 flex items-center"
-                    onClick={() => handleDelete(curso.id_curso)}
-                  >
-                    <Trash2 className="w-4 h-4 mr-1" />{" "}
-                    {/* Icono de papelera */}
-                    Eliminar
-                  </button>
-                </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="mt-4 flex justify-center space-x-2">
-        {Array.from({ length: totalPages }, (_, index) => (
+  const columns: GridColDef[] = [
+    { field: "id_programa", headerName: "PROGRAMA", width: 250 },
+    { field: "nombre", headerName: "CURSO", width: 250 },
+    { field: "ciclo", headerName: "CICLO", width: 110 },
+    { field: "seccion", headerName: "SECCIÓN", width: 110 },
+    { field: "creditaje", headerName: "CRÉDITOS", width: 130 },
+    { field: "id_delegado", headerName: "DELEGADO", width: 120 },
+    {
+      field: "actions",
+      headerName: "ACCIONES",
+      width: 150,
+      renderCell: (params) => (
+        <div className="flex space-x-2 justify-center items-center">
           <button
-            key={index + 1}
-            onClick={() => handlePageChange(index + 1)}
-            className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out 
-        ${
-          currentPage === index + 1
-            ? "bg-blue-600 text-white shadow-md"
-            : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
-        }`}
+            className="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600"
+            onClick={() => onCursoChange(params.row.id)}
           >
-            {index + 1}
+            <Pencil size={20} />
           </button>
-        ))}
-      </div>
-      <footer
-        className="
-      bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
-      "
-      >
-        *Si escribes en el buscador y no visualizas la informacíon asegurate de
-        ver cada página.
-      </footer>
+          <button
+            className="px-3 py-2 rounded bg-red-500 text-white hover:bg-red-600"
+            onClick={() => handleDelete(params.row.id)}
+          >
+            <Trash2 size={20} />
+          </button>
+        </div>
+      ),
+    },
+  ];
+
+  const rows = cursos.map((curso) => ({
+    id: curso.id_curso,
+    id_programa: curso.programa.nombre,
+    nombre: curso.nombre,
+    ciclo: curso.ciclo,
+    seccion: curso.seccion,
+    creditaje: curso.creditaje,
+    id_delegado: curso.delegado.nombre,
+  }));
+  return (
+    <div style={{ height: 450, width: "100%" }}>
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        initialState={{
+          pagination: { paginationModel: { pageSize: 6, page: 0 } },
+        }}
+        pageSizeOptions={[6, 12, 20]}
+        pagination
+        localeText={esES.components.MuiDataGrid.defaultProps.localeText}
+      />
     </div>
   );
 };

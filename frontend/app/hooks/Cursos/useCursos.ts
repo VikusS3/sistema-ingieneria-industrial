@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import {
-  fetchCursos,
-  deleteCurso,
-  fetchCursosForUser,
-} from "@/app/services/cursosServices";
+import { deleteCurso, fetchCursosForUser } from "@/app/services/cursosServices";
 import { Curso } from "@/app/types";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
@@ -15,21 +11,19 @@ export const useCursos = (
 ) => {
   const [cursos, setCursos] = useState<Curso[]>([]);
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+
   const MySwal = withReactContent(Swal);
   const loadCursos = useCallback(async () => {
     try {
-      const cursosData = await fetchCursos(currentPage);
-      setCursos(cursosData.data);
-      setTotalPages(cursosData.last_page);
+      const cursosData = await fetchCursosForUser();
+      setCursos(cursosData);
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar los cursos");
     } finally {
       setLoading(false);
     }
-  }, [currentPage]);
+  }, []);
 
   useEffect(() => {
     loadCursos();
@@ -57,17 +51,10 @@ export const useCursos = (
     });
   };
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-
   return {
     cursos,
     loading,
     handleDelete,
-    handlePageChange,
-    totalPages,
-    currentPage,
   };
 };
 
