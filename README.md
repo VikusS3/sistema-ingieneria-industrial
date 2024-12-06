@@ -106,8 +106,8 @@
     [x] Analizar como guardar este dato en la base de datos
     [x] Marcar su hora de entrada y salida
     [x] desabilitar los botones segun cada uno se marque
-    [] crear la funcion para habilitar los botones solo a la hora que tienen que marcar
-    [] Hacer el reporte de la marcacion por docentes y por cada docente
+    [x] crear la funcion para habilitar los botones solo a la hora que tienen que marcar
+    [x] Hacer el reporte de la marcacion por docentes y por cada docente
 
 
     [] PERFIL DEL ALUMNO:

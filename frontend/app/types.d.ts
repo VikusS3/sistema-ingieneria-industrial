@@ -559,9 +559,9 @@ interface DelegadoTableProps {
   delegados: Delegado[];
   onDelegadoChange: (id: number) => void;
   handleDelete: (id: number) => void;
-  handlePageChange: (page: number) => void;
-  totalPages: number;
-  currentPage: number;
+  // handlePageChange: (page: number) => void;
+  // totalPages: number;
+  // currentPage: number;
 }
 
 interface CursosTableProps {

@@ -14,30 +14,26 @@ export const useDelegados = (
   // onDelegadoChange: (id?: number) => void
 ) => {
   const [delegados, setDelegados] = useState<Delegado[]>([]);
-
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(0);
-  const MySwal = withReactContent(Swal);
 
   const loadDelegados = useCallback(async () => {
     try {
-      const delegadosData = await fetchDelegados(currentPage);
-      setDelegados(delegadosData.data);
-      setTotalPages(delegadosData.last_page);
+      const delegadosData = await fetchDelegados();
+      setDelegados(delegadosData);
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar los delegados");
     } finally {
       setLoading(false);
     }
-  }, [currentPage]);
+  }, []);
 
   useEffect(() => {
     loadDelegados();
-  }, [shouldRefresh, currentPage, loadDelegados]);
+  }, [loadDelegados, shouldRefresh]);
 
   const handleDelete = async (id: number) => {
+    const MySwal = withReactContent(Swal);
     MySwal.fire({
       title: "¿Estás seguro de inactivar este delegado?",
       icon: "warning",
@@ -48,35 +44,26 @@ export const useDelegados = (
       if (result.isConfirmed) {
         try {
           await deleteDelegado(id);
-          loadDelegados();
           setDelegados((prev) =>
             prev.map((delegado) =>
               delegado.id_delegado === id
-                ? { ...delegado, estado: "inactivo" } // Cambiar el estado localmente
+                ? { ...delegado, estado: "inactivo" }
                 : delegado
             )
           );
-
           toast.warning("Delegado inactivado correctamente");
         } catch (error) {
           console.error(error);
-          toast.error("No se pudo eliminar el delegado");
+          toast.error("No se pudo inactivar el delegado");
         }
       }
     });
-  };
-
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
   };
 
   return {
     delegados,
     loading,
     handleDelete,
-    handlePageChange,
-    totalPages,
-    currentPage,
   };
 };
 

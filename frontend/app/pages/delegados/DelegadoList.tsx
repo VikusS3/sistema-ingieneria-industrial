@@ -20,9 +20,9 @@ export default function DelegadoList({
   const {
     loading,
     handleDelete,
-    currentPage,
-    handlePageChange,
-    totalPages,
+    // currentPage,
+    // handlePageChange,
+    // totalPages,
     delegados,
   } = useDelegados(shouldRefresh);
   const { filteredData, setQuery, setSearchField } = useFilter(
@@ -51,9 +51,6 @@ export default function DelegadoList({
         delegados={filteredData}
         onDelegadoChange={onDelegadoChange}
         handleDelete={handleDelete}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        handlePageChange={handlePageChange}
       />
     </div>
   );
