@@ -609,9 +609,9 @@ interface DocenteTableProps {
   docentes: Docente[];
   onDocenteChange: (id: number) => void;
   handleDelete: (id: number) => void;
-  totalPages: number;
-  currentPage: number;
-  handlePageChange: (page: number) => void;
+  // totalPages: number;
+  // currentPage: number;
+  // handlePageChange: (page: number) => void;
 }
 
 interface AlumnosInscritosTableProps {
@@ -632,9 +632,9 @@ interface HorarioTableProps {
   horarios: Horario[];
   onHorarioChange: (id: number) => void;
   handleDelete: (id: number) => void;
-  totalPages: number;
-  currentPage: number;
-  handlePageChange: (page: number) => void;
+  // totalPages: number;
+  // currentPage: number;
+  // handlePageChange: (page: number) => void;
 }
 
 interface SilabusTableProps {

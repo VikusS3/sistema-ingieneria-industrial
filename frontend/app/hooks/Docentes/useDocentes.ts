@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import {
-  fetchDocentes,
   deleteDocente,
   fetchDocentesForUsers,
 } from "@/app/services/docenteService";
@@ -13,26 +12,24 @@ export const useDocentes = (shouldRefresh: boolean) => {
   const [docentes, setDocentes] = useState<Docente[]>([]);
 
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(0);
+
   const MySwal = withReactContent(Swal);
 
   const loadDocentes = useCallback(async () => {
     try {
-      const docenteData = await fetchDocentes(currentPage);
-      setDocentes(docenteData.data);
-      setTotalPages(docenteData.last_page);
+      const docenteData = await fetchDocentesForUsers();
+      setDocentes(docenteData);
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar los docentes");
     } finally {
       setLoading(false);
     }
-  }, [currentPage]);
+  }, []);
 
   useEffect(() => {
     loadDocentes();
-  }, [shouldRefresh, loadDocentes, currentPage]);
+  }, [shouldRefresh, loadDocentes]);
 
   const handleDelete = async (id: number) => {
     const result = await MySwal.fire({
@@ -58,18 +55,10 @@ export const useDocentes = (shouldRefresh: boolean) => {
     }
   };
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-    console.log("page", page);
-  };
-
   return {
     docentes,
     loading,
     handleDelete,
-    totalPages,
-    currentPage,
-    handlePageChange,
   };
 };
 

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import {
-  fetchHorarios,
   deleteHorario,
   fetchHorarioForUser,
 } from "@/app/services/horarioServices";
@@ -15,28 +14,23 @@ export const useHorarios = (
 ) => {
   const [horarios, setHorarios] = useState<Horario[]>([]);
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [searchField, setSearchField] = useState<string | undefined>();
-  const [query, setQuery] = useState<string | undefined>();
   const MySwal = withReactContent(Swal);
 
   const loadHorarios = useCallback(async () => {
     try {
-      const horariosData = await fetchHorarios(currentPage, searchField, query);
-      setHorarios(horariosData.data);
-      setTotalPages(horariosData.last_page);
+      const horariosData = await fetchHorarioForUser();
+      setHorarios(horariosData);
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar los horarios");
     } finally {
       setLoading(false);
     }
-  }, [currentPage, searchField, query]);
+  }, []);
 
   useEffect(() => {
     loadHorarios();
-  }, [shouldRefresh, currentPage, searchField, query, loadHorarios]);
+  }, [shouldRefresh, loadHorarios]);
 
   const handleDelete = async (id: number) => {
     MySwal.fire({
@@ -62,20 +56,10 @@ export const useHorarios = (
     });
   };
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-
   return {
     horarios,
     loading,
     handleDelete,
-    handlePageChange,
-    setQuery,
-    setCurrentPage,
-    setSearchField,
-    totalPages,
-    currentPage,
   };
 };
 
