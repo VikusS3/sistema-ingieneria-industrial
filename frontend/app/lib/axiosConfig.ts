@@ -83,14 +83,12 @@ export const fetchPDFPreview = async (url: string) => {
   }
 };
 
-export const uploadExcel = async (url: string, file: File) => {
+export const uploadExcel = async (url: string, formData: FormData) => {
   try {
-    const formData = new FormData();
     const token = localStorage.getItem("token");
-    formData.append("archivo", file);
 
     const response = await api.post(
-      `http://localhost:8000/api/${url} `,
+      `http://localhost:8000/api/${url}`,
       formData,
       {
         headers: {

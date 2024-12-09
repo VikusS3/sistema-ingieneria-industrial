@@ -68,6 +68,7 @@ export interface AlumnosInscritos {
   nro: number;
   facultad: string | null;
   programa: string;
+  semestre: string;
   codigo_postulante: number;
   apellido_paterno: string;
   apellido_materno: string;

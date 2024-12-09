@@ -19,12 +19,24 @@ export const handleFileChange = (
 export const handleSubmit = async (
   e: React.FormEvent<HTMLFormElement>,
   file: File | null,
+  semestre: string,
   loadAlumnosInscritos: () => void
 ) => {
   e.preventDefault();
 
+  if (!semestre.trim()) {
+    MySwal.fire({
+      title: "Debe seleccionar un semestre",
+      icon: "warning",
+    });
+    return;
+  }
+
   if (file) {
-    const response = await uploadExcel("importar/alumnos-inscritos", file);
+    const formData = new FormData();
+    formData.append("archivo", file);
+    formData.append("semestre", semestre);
+    const response = await uploadExcel("importar/alumnos-inscritos", formData);
 
     if (response.status === 200) {
       MySwal.fire({
@@ -45,12 +57,11 @@ export const handleSubmit = async (
 
 export const usePostulantes = () => {
   const [file, setFile] = useState<File | null>(null);
+  const [semestre, setSemestre] = useState<string>("");
   const [alumnosInscritos, setAlumnosInscritos] = useState<AlumnosInscritos[]>(
     []
   );
   const [loading, setLoading] = useState(true);
-  // const [currentPage, setCurrentPage] = useState(1);
-  // const [totalPages, setTotalPages] = useState(1);
 
   const loadAlumnosInscritos = useCallback(async () => {
     try {
@@ -68,19 +79,14 @@ export const usePostulantes = () => {
     loadAlumnosInscritos();
   }, [loadAlumnosInscritos]);
 
-  // const handlePageChange = (page: number) => {
-  //   setCurrentPage(page);
-  // };
-
   return {
     handleFileChange: (e: React.ChangeEvent<HTMLInputElement>) =>
       handleFileChange(e, setFile),
     handleSubmit: (e: React.FormEvent<HTMLFormElement>) =>
-      handleSubmit(e, file, loadAlumnosInscritos),
+      handleSubmit(e, file, semestre, loadAlumnosInscritos),
+    setSemestre,
+    semestre,
     alumnosInscritos,
     loading,
-    // totalPages,
-    // currentPage,
-    // handlePageChange,
   };
 };

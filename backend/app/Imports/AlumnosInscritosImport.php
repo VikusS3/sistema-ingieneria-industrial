@@ -12,6 +12,14 @@ class AlumnosInscritosImport implements ToModel
      *
      * @return \Illuminate\Database\Eloquent\Model|null
      */
+
+    private $semestre;
+
+    public function __construct($semestre)
+    {
+        $this->semestre = $semestre;
+    }
+
     public function model(array $row)
     {
         static $rowNumber = 0;
@@ -50,6 +58,7 @@ class AlumnosInscritosImport implements ToModel
             'año_cargo' => $row[25],
             'fecha_hora_inscripcion' => $row[26],
             'ap_casada' => $row[27],
+            'semestre' => $this->semestre,
             'discapacidad' => $row[28],
             'tipo_discapacidad' => $row[29],
         ]);

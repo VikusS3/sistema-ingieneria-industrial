@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Imports\AlumnosInscritosImport;
 use App\Models\AlumnosInscritos;
+use App\Models\CantidadPostulantes;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -14,12 +15,23 @@ class AlumnosInscritosController extends Controller
     {
         $request->validate([
             'archivo' => 'required|mimes:xlsx,xls,csv|max:2048',
+            'semestre' => 'required',
         ]);
 
         // Truncate the table before importing new data
         AlumnosInscritos::truncate();
 
-        Excel::import(new AlumnosInscritosImport, $request->file('archivo'));
+        // Importar los registros desde el archivo
+        Excel::import(new AlumnosInscritosImport($request->semestre), $request->file('archivo'));
+
+        // Contar la cantidad de registros después de la importación
+        $cantidadRegistros = AlumnosInscritos::count();
+
+        // Actualizar o crear el registro en la tabla CantidadPostulantes
+        CantidadPostulantes::updateOrCreate(
+            ['nombre' => $request->semestre],
+            ['cantidad_registros' => $cantidadRegistros]
+        );
 
         return response()->json(['message' => 'Archivo de alumnos inscritos importado exitosamente.']);
     }

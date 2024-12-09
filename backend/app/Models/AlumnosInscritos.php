@@ -40,6 +40,7 @@ class AlumnosInscritos extends Model
         'año_cargo',
         'fecha_hora_inscripcion',
         'ap_casada',
+        'semestre',
         'discapacidad',
         'tipo_discapacidad',
     ];

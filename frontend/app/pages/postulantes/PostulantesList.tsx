@@ -12,13 +12,7 @@ interface AlumnosInscritosListProps {
 }
 
 export default function AlumnosInscritosList({}: AlumnosInscritosListProps) {
-  const {
-    alumnosInscritos,
-    loading,
-    // currentPage,
-    // totalPages,
-    // handlePageChange,
-  } = usePostulantes();
+  const { alumnosInscritos, loading } = usePostulantes();
   const validData = Array.isArray(alumnosInscritos) ? alumnosInscritos : [];
   const { setSearchField, setQuery, filteredData } = useFilter(
     validData,
@@ -40,12 +34,6 @@ export default function AlumnosInscritosList({}: AlumnosInscritosListProps) {
           setQuery(searchQuery);
         }}
       />
-      {/* <TableAlumnosInscritos
-        alumnosInscritos={filteredData}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        handlePageChange={handlePageChange}
-      /> */}
 
       <PostulantesTable alumnosInscritos={filteredData} />
     </div>
