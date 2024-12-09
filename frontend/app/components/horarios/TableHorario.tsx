@@ -8,7 +8,6 @@ export const TableHorario: React.FC<HorarioTableProps> = ({
   handleDelete,
 }) => {
   const columns: GridColDef[] = [
-    { field: "id", headerName: "ID", width: 100 },
     { field: "hora_inicio", headerName: "Hora Inicio", width: 150 },
     { field: "hora_fin", headerName: "Hora Fin", width: 150 },
     { field: "dia", headerName: "Día", width: 100 },
@@ -61,6 +60,11 @@ export const TableHorario: React.FC<HorarioTableProps> = ({
     }
   });
 
+  // Función para asignar clases de Tailwind CSS a las filas
+  const getRowClassName = () => {
+    return "bg-gray-100 hover:bg-gray-200 cursor-pointer";
+  };
+
   return (
     <div style={{ height: 550, width: "100%" }}>
       <DataGrid
@@ -72,6 +76,7 @@ export const TableHorario: React.FC<HorarioTableProps> = ({
         pagination
         pageSizeOptions={[6, 12, 18, 24]}
         localeText={esES.components.MuiDataGrid.defaultProps.localeText}
+        getRowClassName={getRowClassName}
       />
     </div>
   );

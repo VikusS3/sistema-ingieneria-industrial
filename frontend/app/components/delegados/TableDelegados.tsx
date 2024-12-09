@@ -55,18 +55,19 @@ const DelegadoTable: React.FC<DelegadoTableProps> = ({
         rows={rows}
         columns={columns}
         initialState={{
-          pagination: { paginationModel: { pageSize: 6, page: 0 } },
+          pagination: { paginationModel: { pageSize: 7, page: 0 } },
         }}
         getRowClassName={(params) =>
           params.row.estado === "activo" ? "active-row" : "inactive-row"
         }
         sx={{
-          "& .active-row": { backgroundColor: "#e0f7fa" },
-          "& .inactive-row": { backgroundColor: "#ffebee" },
-          "& .MuiDataGrid-columnHeaders": { backgroundColor: "#e0e0e0" },
-          "& .MuiDataGrid-footerContainer": { backgroundColor: "#e0e0e0" },
+          "& .active-row": { backgroundColor: "#fdfdfd" },
+          "& .inactive-row": {
+            backgroundColor: "#fc8698",
+            ":hover": { backgroundColor: "#fc8698" },
+          },
         }}
-        pageSizeOptions={[6, 12, 18, 24]}
+        pageSizeOptions={[7, 12, 18, 24]}
         pagination
         localeText={esES.components.MuiDataGrid.defaultProps.localeText}
       />

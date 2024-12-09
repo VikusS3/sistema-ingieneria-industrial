@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Pencil, ShieldBan } from "lucide-react";
 import { DocenteTableProps } from "@/app/types";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
@@ -51,20 +52,23 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
     id: docente.id_docente,
     ...docente,
   }));
+
+  const getRowClassName = (params: any) =>
+    params.row.estado === 0 ? "active-row" : "inactive-row";
+
   return (
     <div style={{ height: 550, width: "100%" }}>
       <DataGrid
         rows={rows}
         columns={columns}
-        getRowClassName={(params) =>
-          params.row.estado === 0 ? "active-row" : "inactive-row"
-        }
+        getRowClassName={getRowClassName}
         localeText={esES.components.MuiDataGrid.defaultProps.localeText}
         sx={{
-          "& .active-row": { backgroundColor: "#e0f7fa" },
-          "& .inactive-row": { backgroundColor: "#ffebee" },
-          "& .MuiDataGrid-columnHeaders": { backgroundColor: "#e0e0e0" },
-          "& .MuiDataGrid-footerContainer": { backgroundColor: "#e0e0e0" },
+          "& .active-row": { backgroundColor: "#fdfdfd" },
+          "& .inactive-row": {
+            backgroundColor: "#fc8698",
+            ":hover": { backgroundColor: "#fc8698" },
+          },
         }}
         initialState={{
           pagination: { paginationModel: { pageSize: 6, page: 0 } },
@@ -72,6 +76,11 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
         pagination
         pageSizeOptions={[6, 12, 18, 24]}
       />
+      <footer>
+        <p className="text-xs text-center text-gray-500 mt-2">
+          * Los docentes en rojo son docentes inactivos
+        </p>
+      </footer>
     </div>
   );
 };
