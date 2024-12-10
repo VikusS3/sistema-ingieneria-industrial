@@ -70,9 +70,10 @@
     [x] que inicie con mayuscula el mes del calendario y ajustar su titulo
     [x] identificar que tipo de reporete es en sustentaciones
     [x] Solucionar el error cuando no hay datos
-    [] el sistema de cache implementado no actualiza el horario solucionar esto
     [x] Modificar la subida de archivo para que se sobreescriba si es del mismo semestre
+    [] Crear la tabla para añadir la justificacion al registro del horario
     [] Manejar mas roles
+    [] el sistema de cache implementado no actualiza el horario solucionar esto
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico
