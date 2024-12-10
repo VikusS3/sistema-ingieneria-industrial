@@ -9,6 +9,7 @@ use App\Http\Controllers\EventoController;
 use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\MesaDeAyudaController;
 use App\Http\Controllers\ProgramaController;
+use App\Http\Controllers\RegistroHorarioController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\SemestreController;
 use App\Http\Controllers\SilabusController;
@@ -38,6 +39,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('eventos', EventoController::class);
     Route::apiResource('mesa-de-ayuda', MesaDeAyudaController::class);
     Route::apiResource('alumnos-inscritos', AlumnosInscritosController::class);
+    Route::apiResource('registro-horarios', RegistroHorarioController::class);
 
     Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);
     Route::get('curso/all-cursos', [CursoController::class, 'showAll']);
@@ -148,6 +150,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/docentes/{id_docente}/cursos', [DocenteController::class, 'cursos']);
     Route::get('/docentes/{id_docente}/horarios', [DocenteController::class, 'getRegistroHorarios']);
     Route::put('/horarios/{id}/update', [HorarioController::class, 'update']);
+    Route::patch('/registro-horarios/horario/{id_horario}/justificacion', [RegistroHorarioController::class, 'updateJustificacionPorHorario']);
 });
 
 Route::post('login', [UsuarioController::class, 'login']);

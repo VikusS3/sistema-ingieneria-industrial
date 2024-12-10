@@ -6,7 +6,7 @@ import AuthGuard from "@/app/components/AuthGuard";
 import AlumnosInscritosList from "./PostulantesList";
 import { RefreshCcw } from "lucide-react";
 const SubirArchivo: React.FC = () => {
-  const { handleFileChange, handleSubmit, setSemestre, semestre } =
+  const { handleFileChange, handleSubmit, setSemestre, semestre, loading } =
     usePostulantes();
 
   return (
@@ -53,7 +53,7 @@ const SubirArchivo: React.FC = () => {
                 type="submit"
                 className="w-full py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
               >
-                Subir Archivo
+                {loading ? "Subiendo..." : "Subir Archivo"}
               </button>
               <button
                 onClick={() => window.location.reload()}

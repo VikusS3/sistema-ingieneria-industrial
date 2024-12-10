@@ -18,23 +18,84 @@ class AlumnosInscritosController extends Controller
             'semestre' => 'required',
         ]);
 
-        // Truncate the table before importing new data
-        // AlumnosInscritos::truncate();
+        $semestre = $request->semestre;
+        $file = $request->file('archivo');
 
         // Importar los registros desde el archivo
-        Excel::import(new AlumnosInscritosImport($request->semestre), $request->file('archivo'));
+        $import = new AlumnosInscritosImport($semestre);
+        $data = Excel::toArray($import, $file); // Obtén los datos como un array
 
-        // Contar la cantidad de registros después de la importación
-        $cantidadRegistros = AlumnosInscritos::count();
+        $importados = 0;
+
+        foreach ($data[0] as $index => $row) {
+            // Saltar filas innecesarias, si es el caso
+            if ($index <= 4) {
+                continue; // Omite las primeras 5 filas
+            }
+
+            $record = [
+                'nro' => $row[0],
+                'facultad' => $row[1],
+                'programa' => $row[2],
+                'codigo_postulante' => $row[3],
+                'apellido_paterno' => $row[4],
+                'apellido_materno' => $row[5],
+                'nombres' => $row[6],
+                'nro_documento' => $row[7],
+                'nro_secuencia' => $row[8],
+                'telefono_fijo' => $row[9],
+                'telefono_celular' => $row[10],
+                'correo_electronico' => $row[11],
+                'fecha_nacimiento' => $row[12],
+                'pais' => $row[13],
+                'sexo' => $row[14],
+                'estado_civil' => $row[15],
+                'domicilio' => $row[16],
+                'bachiller' => $row[17],
+                'universidad_bachiller' => $row[18],
+                'año_bachiller' => $row[19],
+                'magister' => $row[20],
+                'universidad_magister' => $row[21],
+                'año_magister' => $row[22],
+                'centro_laboral' => $row[23],
+                'cargo_actual' => $row[24],
+                'año_cargo' => $row[25],
+                'fecha_hora_inscripcion' => $row[26],
+                'ap_casada' => $row[27],
+                'discapacidad' => $row[28],
+                'tipo_discapacidad' => $row[29],
+            ];
+
+            // Actualiza o crea según el semestre y el código del postulante
+            $existingRecord = AlumnosInscritos::where('codigo_postulante', $row[3])
+                ->where('semestre', $semestre)
+                ->first();
+
+            if ($existingRecord) {
+                $existingRecord->update($record);
+            } else {
+                $record['semestre'] = $semestre; // Añade el semestre al nuevo registro
+                AlumnosInscritos::create($record);
+                $importados++;
+            }
+        }
+
+        // Contar la cantidad de registros del semestre actual
+        $cantidadRegistros = AlumnosInscritos::where('semestre', $semestre)->count();
 
         // Actualizar o crear el registro en la tabla CantidadPostulantes
         CantidadPostulantes::updateOrCreate(
-            ['nombre' => $request->semestre],
+            ['nombre' => $semestre],
             ['cantidad_registros' => $cantidadRegistros]
         );
 
-        return response()->json(['message' => 'Archivo de alumnos inscritos importado exitosamente.']);
+        return response()->json([
+            'message' => 'Archivo de alumnos inscritos importado exitosamente.',
+            'nuevos_registros' => $importados,
+            'total_registros_semestre' => $cantidadRegistros,
+        ]);
     }
+
 
     public function index()
     {

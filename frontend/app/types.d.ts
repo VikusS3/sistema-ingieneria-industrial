@@ -157,6 +157,19 @@ export interface Horario {
   modalidad: string;
 }
 
+export interface RegistroHorario {
+  id_horario: number;
+  unique_id: string;
+  fecha: string;
+  semana: string;
+  hora_entrada: string;
+  hora_salida: string;
+  justificacion: string;
+  docente: Docente;
+  curso: Curso;
+  semestre: Semestre;
+}
+
 export interface HorarioCargaDocenteStats {
   docente: string;
   total_horas: number;
@@ -605,6 +618,12 @@ interface DocenteTableProps {
   // totalPages: number;
   // currentPage: number;
   // handlePageChange: (page: number) => void;
+}
+
+interface RegistroHorarioTableProps {
+  registroHorarios: RegistroHorario[];
+  onRegistroHorarioChange: (id: number) => void;
+  handleDelete: (id: number) => void;
 }
 
 interface AlumnosInscritosTableProps {

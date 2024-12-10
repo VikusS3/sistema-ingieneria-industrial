@@ -15,6 +15,7 @@ import {
   Tickets,
   HelpCircleIcon,
   PencilRuler,
+  CalendarCheck2,
 } from "lucide-react";
 
 export const crudOperations = [
@@ -28,6 +29,11 @@ export const crudOperations = [
   { icon: FileText, label: "Silabus", href: "/pages/silabus" },
   { icon: Speech, label: "Sustentaciones", href: "/pages/sustentaciones" },
   { icon: Tickets, label: "Eventos", href: "/pages/eventos" },
+  {
+    icon: CalendarCheck2,
+    label: "Asistencia Docente",
+    href: "/pages/asistenciaDocente",
+  },
   {
     icon: CalendarDays,
     label: "Calendario de Sustentaciones",

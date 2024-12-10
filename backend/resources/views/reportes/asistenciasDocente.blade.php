@@ -153,12 +153,12 @@
                 @if (!empty($asistencia['registros']))
                     @foreach ($asistencia['registros'] as $registro)
                         <p>
-                            <strong>Fecha:</strong>
+                            {{-- <strong>Fecha:</strong>
                             {{ \Carbon\Carbon::parse($registro['fecha_registro'])->format('d/m/Y H:i') }}<br>
-                            <strong>Día:</strong> {{ ucfirst($registro['dia_semana']) }}<br>
+                            <strong>Día:</strong> {{ ucfirst($registro['dia_semana']) }}<br> --}}
                             <strong>Hora Entrada:</strong> {{ $registro['hora_entrada'] ?? 'N/A' }}<br>
                             <strong>Hora Salida:</strong> {{ $registro['hora_salida'] ?? 'N/A' }}<br>
-                            <strong>Estado:</strong> {{ ucfirst($registro['estado']) }}
+                            {{-- <strong>Estado:</strong> {{ ucfirst($registro['estado']) }} --}}
                         </p>
                     @endforeach
                 @else

@@ -19,7 +19,8 @@ class RegistroHorario extends Model
         'hora_entrada',
         'hora_salida',
         'fecha_registro',
-        'semana'
+        'semana',
+        'justificacion',
     ];
 
     public function horario()

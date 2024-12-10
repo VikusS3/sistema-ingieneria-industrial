@@ -71,7 +71,7 @@
     [x] identificar que tipo de reporete es en sustentaciones
     [x] Solucionar el error cuando no hay datos
     [] el sistema de cache implementado no actualiza el horario solucionar esto
-    [] Modificar la subida de archivo para que se sobreescriba si es del mismo semestre
+    [x] Modificar la subida de archivo para que se sobreescriba si es del mismo semestre
     [] Manejar mas roles
     [] Optimzar el sistema :
 

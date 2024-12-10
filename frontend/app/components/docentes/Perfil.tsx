@@ -5,9 +5,11 @@ import { useCurrentTime } from "@/app/lib/currentTime";
 import { useMarcacion } from "@/app/hooks/Marcacion/useMarcacion";
 
 export default function Perfil({
+  docente,
   cursos: initialCursos,
   loading,
 }: {
+  docente: string;
   cursos: CursoHorario[];
   loading: boolean;
 }) {
