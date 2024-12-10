@@ -15,7 +15,7 @@ export default function AlumnosInscritosList({}: AlumnosInscritosListProps) {
   const { alumnosInscritos, loading } = usePostulantes();
   const validData = Array.isArray(alumnosInscritos) ? alumnosInscritos : [];
   const { setSearchField, setQuery, filteredData } = useFilter(
-    validData,
+    validData || [],
     "nro_documento"
   );
 

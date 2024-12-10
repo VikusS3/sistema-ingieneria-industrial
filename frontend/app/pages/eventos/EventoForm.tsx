@@ -152,7 +152,7 @@ export const EventoForm = ({
         >
           <option value="">Seleccione un estado</option>
           <option value="Activo">Activo</option>
-          <option value="Inactivo">Inactivo</option>
+          <option value="Inactivo">Terminado</option>
         </select>
       </div>
 

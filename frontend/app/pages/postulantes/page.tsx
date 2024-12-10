@@ -34,6 +34,7 @@ const SubirArchivo: React.FC = () => {
                   onChange={(e) => setSemestre(e.target.value)}
                   placeholder="Ejemplo: 2024-1"
                   className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                  required
                 />
               </div>
               <div className="mb-4">
@@ -45,6 +46,7 @@ const SubirArchivo: React.FC = () => {
                   name="file"
                   onChange={handleFileChange}
                   className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                  required
                 />
               </div>
               <button

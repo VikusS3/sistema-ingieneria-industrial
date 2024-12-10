@@ -57,12 +57,12 @@ export const TableEventos: React.FC<EventosTableProps> = ({
     return params.row.estado === "Activo" ? "active-row" : "inactive-row";
   };
   return (
-    <div style={{ height: 400, width: "100%" }}>
+    <div style={{ height: 450, width: "100%" }}>
       <DataGrid
         rows={rows}
         columns={columns}
         initialState={{
-          pagination: { paginationModel: { pageSize: 5, page: 0 } },
+          pagination: { paginationModel: { pageSize: 7, page: 0 } },
         }}
         getRowClassName={getRowClassForEvento}
         sx={{
@@ -77,7 +77,7 @@ export const TableEventos: React.FC<EventosTableProps> = ({
             },
           },
         }}
-        pageSizeOptions={[5, 10, 20]}
+        pageSizeOptions={[7, 14, 32]}
         pagination
         localeText={esES.components.MuiDataGrid.defaultProps.localeText}
       />

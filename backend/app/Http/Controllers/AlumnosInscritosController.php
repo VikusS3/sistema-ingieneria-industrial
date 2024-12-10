@@ -19,7 +19,7 @@ class AlumnosInscritosController extends Controller
         ]);
 
         // Truncate the table before importing new data
-        AlumnosInscritos::truncate();
+        // AlumnosInscritos::truncate();
 
         // Importar los registros desde el archivo
         Excel::import(new AlumnosInscritosImport($request->semestre), $request->file('archivo'));

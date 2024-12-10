@@ -28,7 +28,7 @@ class EventoController extends Controller
     public function getEventosForUser()
     {
         try {
-            $eventos = Eventos::all();
+            $eventos = Eventos::orderBy('estado', 'asc')->get();
             if ($eventos->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron eventos'], 404);
             }
