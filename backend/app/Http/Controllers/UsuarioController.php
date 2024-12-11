@@ -15,7 +15,7 @@ class UsuarioController extends Controller
     public function index()
     {
         try {
-            $usuarios = Usuario::all();
+            $usuarios = Usuario::orderBy('estado', 'asc')->get();
             if ($usuarios->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron usuarios'], 404);
             }

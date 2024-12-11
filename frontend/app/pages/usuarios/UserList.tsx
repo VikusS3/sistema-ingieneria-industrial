@@ -17,10 +17,7 @@ export default function UserList({
   onUserChange,
   isModalOpen,
 }: UserListProps) {
-  const { handleDelete, loading, usuarios } = useUsuarios(
-    shouldRefresh,
-    onUserChange
-  );
+  const { handleDelete, loading, usuarios } = useUsuarios(shouldRefresh);
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     usuarios,
@@ -40,17 +37,11 @@ export default function UserList({
           setQuery(searchQuery);
         }}
       />
-      <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 px-6   gap-10 justify-center items-center">
-        {filteredData.map((usuario) => (
-          <li key={usuario.id_usuario} className="p-4  mb-2">
-            <UserCard
-              usuario={usuario}
-              onUserChange={onUserChange}
-              handleDelete={handleDelete}
-            />
-          </li>
-        ))}
-      </ul>
+      <UserCard
+        usuario={filteredData}
+        onUserChange={onUserChange}
+        handleDelete={handleDelete}
+      />
     </div>
   );
 }

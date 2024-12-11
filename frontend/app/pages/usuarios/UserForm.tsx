@@ -84,7 +84,7 @@ export default function UserForm({
           max={11}
           className="w-full p-2 border border-gray-400 rounded"
         />
-        {dni.length > 0 && dni.length < 8 && (
+        {dni && dni.length > 0 && dni.length < 8 && (
           <p className="text-red-500">El DNI debe tener 8 dígitos</p>
         )}{" "}
       </label>

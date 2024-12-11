@@ -512,7 +512,7 @@ export interface RegistroJustificacionesStats {
 }
 
 interface UserCardProps {
-  usuario: Usuario;
+  usuario: Usuario[];
   onUserChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
