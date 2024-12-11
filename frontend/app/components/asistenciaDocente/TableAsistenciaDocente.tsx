@@ -40,6 +40,10 @@ export const TableRegistroAsistenciaDocente: React.FC<
     ...registroHorarios,
   }));
 
+  const getRowClassName = () => {
+    return "bg-gray-100 hover:bg-gray-200 cursor-pointer";
+  };
+
   return (
     <div style={{ height: 550, width: "100%" }}>
       <DataGrid
@@ -49,6 +53,7 @@ export const TableRegistroAsistenciaDocente: React.FC<
         initialState={{
           pagination: { paginationModel: { pageSize: 6, page: 0 } },
         }}
+        getRowClassName={getRowClassName}
         pagination
         pageSizeOptions={[6, 12, 18, 24]}
       />

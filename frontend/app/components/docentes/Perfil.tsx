@@ -53,28 +53,36 @@ export default function Perfil({
               {cursos.map((curso, index) => (
                 <li
                   key={index}
-                  className="p-6 bg-gradient-to-r from-indigo-50 via-blue-50 to-indigo-100 rounded-lg shadow-md hover:shadow-xl transition duration-300 ease-in-out"
+                  className="p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition duration-300 ease-in-out border border-gray-200"
                 >
-                  <h3 className="text-2xl font-semibold text-indigo-700">
+                  <h3 className="text-2xl font-semibold text-indigo-600">
                     {curso.curso}
                   </h3>
-                  <p className="text-gray-600 mt-2">
-                    <strong className="text-gray-800">Día:</strong> {curso.dia}
+                  <p className="text-gray-700 mt-2">
+                    <strong className="text-gray-900">Día:</strong> {curso.dia}
                   </p>
-                  <p className="text-gray-600">
-                    <strong className="text-gray-800">Hora de inicio:</strong>{" "}
+                  <p className="text-gray-700">
+                    <strong className="text-gray-900">Hora de inicio:</strong>{" "}
                     {curso.hora_inicio}
                   </p>
-                  <p className="text-gray-600">
-                    <strong className="text-gray-800">Hora de fin:</strong>{" "}
+                  <p className="text-gray-700">
+                    <strong className="text-gray-900">Hora de fin:</strong>{" "}
                     {curso.hora_fin}
                   </p>
-                  <p className="text-gray-600">
-                    <strong className="text-gray-800">Modalidad:</strong>{" "}
+                  <p className="text-gray-700">
+                    <strong className="text-gray-900">Aula:</strong>{" "}
+                    {curso.aula}
+                  </p>
+                  <p className="text-gray-700">
+                    <strong className="text-gray-900">Docente:</strong>{" "}
+                    {curso.semestre}
+                  </p>
+                  <p className="text-gray-700">
+                    <strong className="text-gray-900">Modalidad:</strong>{" "}
                     {curso.modalidad}
                   </p>
-                  <p className="text-gray-600">
-                    <strong className="text-gray-800">Estado:</strong>{" "}
+                  <p className="text-gray-700">
+                    <strong className="text-gray-900">Estado:</strong>{" "}
                     {curso.estado === HorarioEstados.EN_CURSO
                       ? "En curso"
                       : curso.estado === HorarioEstados.FINALIZADO

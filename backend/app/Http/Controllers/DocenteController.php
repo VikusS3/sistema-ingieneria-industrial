@@ -43,16 +43,19 @@ class DocenteController extends Controller
         }
     }
 
+
     public function cursos($id_usuario)
     {
         try {
-            $docente = Docente::with(['horarios.curso'])->where('id_usuario', $id_usuario)->firstOrFail();
+            $docente = Docente::with(['horarios.curso', 'horarios.aula', 'horarios.semestre'])->where('id_usuario', $id_usuario)->firstOrFail();
             return response()->json([
                 'docente' => $docente->nombre . ' ' . $docente->apellido,
                 'cursos' => $docente->horarios->map(function ($horario) {
                     return [
                         'id_horario' => $horario->id_horario,
                         'curso' => $horario->curso->nombre,
+                        'aula' => $horario->aula->nombre,
+                        'semestre' => $horario->semestre->nombre,
                         'dia' => $horario->dia,
                         'hora_inicio' => $horario->hora_inicio,
                         'hora_fin' => $horario->hora_fin,

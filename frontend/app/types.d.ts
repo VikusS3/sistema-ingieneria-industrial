@@ -56,6 +56,8 @@ export interface DocenteCurso {
 export interface CursoHorario {
   id_horario: number;
   curso: string;
+  aula: string;
+  semestre: string;
   dia: string;
   hora_inicio: string;
   hora_fin: string;
