@@ -22,7 +22,10 @@ export default function Page() {
           </p>
         </div>
 
-        <BackButton title="Volver a Docentes" href="/pages/asistenciaDocente" />
+        <BackButton
+          title="Volver a Registro de Asitencia"
+          href="/pages/asistenciaDocente"
+        />
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">

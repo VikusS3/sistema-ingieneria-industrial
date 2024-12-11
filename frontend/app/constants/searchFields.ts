@@ -125,3 +125,13 @@ export const searchFieldsAlumnosInscritos = [
   { label: "Año Magister", value: "año_magister" },
   { label: "Centro Laboral", value: "centro_laboral" },
 ];
+
+export const searchFieldRegistroAsistenciaDocente = [
+  { label: "Docente", value: "docente" },
+  { label: "Fecha", value: "fecha" },
+  { label: "Hora Entrada", value: "hora_entrada" },
+  { label: "Hora Salida", value: "hora_salida" },
+  { label: "Curso", value: "curso" },
+  { label: "Semestre", value: "semestre" },
+  { label: "Justificación", value: "justificacion" },
+];

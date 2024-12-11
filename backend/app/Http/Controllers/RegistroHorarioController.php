@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Horario;
 use App\Models\RegistroHorario;
 use Illuminate\Http\Request;
 

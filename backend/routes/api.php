@@ -137,6 +137,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
 
+
     //ruta para subida de archivos
     Route::post('/test/importar', [TestController::class, 'importar']);
     Route::post('/importar/alumnos-inscritos', [AlumnosInscritosController::class, 'importar']);
