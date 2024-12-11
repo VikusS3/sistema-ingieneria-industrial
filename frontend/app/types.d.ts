@@ -505,6 +505,12 @@ export interface MesaDeAyudaMesStats {
   total: number;
 }
 
+export interface RegistroJustificacionesStats {
+  total_horarios: number;
+  horarios_con_justificacion: number;
+  horarios_sin_justificacion: number;
+}
+
 interface UserCardProps {
   usuario: Usuario;
   onUserChange: (id: number) => void;

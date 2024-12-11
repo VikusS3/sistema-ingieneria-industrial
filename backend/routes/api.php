@@ -132,6 +132,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/estadistica/mesa-de-ayuda-solicitudes-mes', [MesaDeAyudaController::class, 'getSolicitudesPorMes']);
     Route::get('/estadistica/mesa-de-ayuda-solicitudes-anio', [MesaDeAyudaController::class, 'getSolicitudesPorAnio']);
 
+    //Rutas para las estadisticas de registro de horario
+    Route::get('/estadistica/justificaciones', [RegistroHorarioController::class, 'getJustificaciones']);
+
 
 
     //ruta para subida de archivos

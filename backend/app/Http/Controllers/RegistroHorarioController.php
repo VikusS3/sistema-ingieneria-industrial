@@ -117,4 +117,37 @@ class RegistroHorarioController extends Controller
             ], 500);
         }
     }
+
+
+    //funcione para las estadisticas
+
+
+    //funcion para obtener cuantos registros el campo justificacion esta vacio y cuantos no
+    public function getJustificaciones()
+    {
+        try {
+            // Agrupar por id_horario y contar registros con y sin justificación
+            $registros_con_justificacion = RegistroHorario::whereNotNull('justificacion')
+                ->distinct('id_horario') // Agrupar por id_horario
+                ->count('id_horario');
+
+            $registros_sin_justificacion = RegistroHorario::whereNull('justificacion')
+                ->distinct('id_horario') // Agrupar por id_horario
+                ->count('id_horario');
+
+            $total_horarios = RegistroHorario::distinct('id_horario')
+                ->count('id_horario'); // Total de horarios únicos
+
+            return response()->json([
+                'total_horarios' => $total_horarios,
+                'horarios_con_justificacion' => $registros_con_justificacion,
+                'horarios_sin_justificacion' => $registros_sin_justificacion,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'Error al obtener las estadísticas de justificaciones',
+                'details' => $e->getMessage()
+            ], 500);
+        }
+    }
 }

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import api from "../lib/axiosConfig";
-import { RegistroHorario } from "../types";
+import { RegistroHorario, RegistroJustificacionesStats } from "../types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchRegistroHorario = async (): Promise<RegistroHorario[]> => {
@@ -55,3 +55,18 @@ export const updateJustificacion = async (
     }
   }
 };
+
+export const getCantidadJustificaciones =
+  async (): Promise<RegistroJustificacionesStats> => {
+    try {
+      const response = await api.get(`/estadistica/justificaciones`);
+      return response.data;
+    } catch (error) {
+      handleError(error);
+      return {
+        total_horarios: 0,
+        horarios_con_justificacion: 0,
+        horarios_sin_justificacion: 0,
+      };
+    }
+  };
