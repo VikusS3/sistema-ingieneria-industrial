@@ -17,10 +17,10 @@ export default function RegistroAsistenciaDocenteList({
 }: RegistroAsistenciaDocenteListProps) {
   const { registroHorario, loading } = useAsistenciaDocente(shouldRefresh);
 
-  const { setSearchField, setQuery, filteredData } = useFilter(
-    registroHorario,
-    "nombre"
-  );
+  // const { setSearchField, setQuery, filteredData } = useFilter(
+  //   registroHorario,
+  //   "nombre"
+  // );
 
   if (loading && !isModalOpen) {
     return <div>Cargando...</div>;

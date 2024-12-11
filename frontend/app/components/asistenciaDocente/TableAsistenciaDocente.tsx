@@ -1,13 +1,12 @@
-import { Pencil } from "lucide-react";
+import { Plus } from "lucide-react";
 import { RegistroHorarioTableProps } from "@/app/types";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 
 export const TableRegistroAsistenciaDocente: React.FC<
   RegistroHorarioTableProps
-> = ({ registroHorarios, onRegistroHorarioChange, handleDelete }) => {
+> = ({ registroHorarios, onRegistroHorarioChange }) => {
   const columns: GridColDef[] = [
-    { field: "id", headerName: "ID", width: 100 },
     { field: "fecha", headerName: "FECHA", width: 150 },
     { field: "semana", headerName: "SEMANA", width: 150 },
     { field: "hora_entrada", headerName: "HORA DE ENTRADA", width: 150 },
@@ -23,10 +22,13 @@ export const TableRegistroAsistenciaDocente: React.FC<
       renderCell: (params) => (
         <div className="flex justify-center gap-2">
           <button
-            onClick={() => onRegistroHorarioChange(params.row.id)}
+            onClick={() => {
+              console.log("Registro ID:", params.row.id);
+              onRegistroHorarioChange(params.row.id);
+            }}
             className="p-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
           >
-            <Pencil />
+            <Plus />
           </button>
         </div>
       ),

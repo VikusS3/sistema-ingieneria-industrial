@@ -36,7 +36,7 @@ export default function Page() {
               </button>
             </div>
           </div>
-          <Perfil docente={docente} cursos={cursos} loading={loading} />
+          <Perfil docente={docente ?? ""} cursos={cursos} loading={loading} />
         </div>
       </div>
     </AuthGuard>

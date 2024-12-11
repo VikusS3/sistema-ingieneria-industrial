@@ -119,32 +119,89 @@ class ReporteController extends Controller
         return $pdf->download("horario-docente-{$docente->nombre}-{$docente->apellido}.pdf");
     }
 
+    // public function obtenerAsistenciasPorDocentePdf($idDocente)
+    // {
+    //     // Obtener al docente con sus horarios y registros
+    //     $docente = Docente::with(['horarios.registroHorario', 'horarios.curso', 'horarios.aula'])
+    //         ->where('id_docente', $idDocente)
+    //         ->first();
+
+    //     if (!$docente) {
+    //         return response()->json(['message' => 'Docente no encontrado'], 404);
+    //     }
+
+    //     // Formatear datos de asistencia con el campo 'asistio'
+    //     $asistencias = $docente->horarios->map(function ($horario) {
+    //         $asistio = $horario->registroHorario->contains(function ($registro) {
+    //             return !empty($registro->hora_entrada) && $registro->estado === 'en_curso';
+    //         });
+
+    //         return [
+    //             'curso'        => $horario->curso->nombre . " (Ciclo {$horario->curso->ciclo}, {$horario->curso->seccion})",
+    //             'aula'         => $horario->aula->nombre,
+    //             'dia'          => $horario->dia,
+    //             'hora_inicio'  => $horario->hora_inicio,
+    //             'hora_fin'     => $horario->hora_fin,
+    //             'modalidad'    => $horario->modalidad,
+    //             'asistio'      => $asistio ? 'Sí' : 'No',
+    //             'registros'    => $horario->registroHorario->map(function ($registro) {
+    //                 return [
+    //                     'fecha_registro' => $registro->fecha_registro,
+    //                     'dia_semana'     => \Carbon\Carbon::parse($registro->fecha_registro)->locale('es')->dayName,
+    //                     'hora_entrada'   => $registro->hora_entrada,
+    //                     'hora_salida'    => $registro->hora_salida,
+    //                     'estado'         => $registro->estado,
+    //                 ];
+    //             }),
+    //         ];
+    //     });
+
+    //     $data = [
+    //         'docente' => $docente,
+    //         'asistencias' => $asistencias,
+    //         'title' => 'Reporte de Asistencias por Docente',
+    //         'date' => now()->format('d-m-Y'),
+    //     ];
+
+    //     return response()->json($data);
+    //     // Renderizar PDF (descomentar al implementar el PDF)
+    //     //$pdf = PDF::loadView('reportes.asistenciasDocente', $data);
+    //     return $pdf->download("reporte-asistencias-docente-{$docente->nombre}-{$docente->apellido}.pdf");
+    // }
+
     public function obtenerAsistenciasPorDocentePdf($idDocente)
     {
-        // Obtener al docente con sus horarios y registros
-        $docente = Docente::with(['horarios.registroHorario', 'horarios.curso', 'horarios.aula'])
-            ->where('id_docente', $idDocente)
-            ->first();
+        // Obtener al docente con los horarios y registros mínimos requeridos
+        try {
 
-        if (!$docente) {
-            return response()->json(['message' => 'Docente no encontrado'], 404);
-        }
 
-        // Formatear datos de asistencia con el campo 'asistio'
-        $asistencias = $docente->horarios->map(function ($horario) {
-            $asistio = $horario->registroHorario->contains(function ($registro) {
-                return !empty($registro->hora_entrada) && $registro->estado === 'en_curso';
-            });
+            $docente = Docente::with([
+                'horarios' => function ($query) {
+                    $query->select('id_horario', 'id_docente', 'id_curso', 'id_aula', 'dia', 'hora_inicio', 'hora_fin', 'modalidad')
+                        ->with([
+                            'curso:id_curso,nombre,ciclo,seccion',
+                            'aula:id_aula,nombre',
+                            'registroHorario' => function ($query) {
+                                $query->select('id_registro', 'id_horario', 'estado', 'hora_entrada', 'hora_salida', 'fecha_registro');
+                            }
+                        ]);
+                }
+            ])
+                ->select('id_docente', 'nombre', 'apellido')
+                ->where('id_docente', $idDocente)
+                ->first();
 
-            return [
-                'curso'        => $horario->curso->nombre . " (Ciclo {$horario->curso->ciclo}, {$horario->curso->seccion})",
-                'aula'         => $horario->aula->nombre,
-                'dia'          => $horario->dia,
-                'hora_inicio'  => $horario->hora_inicio,
-                'hora_fin'     => $horario->hora_fin,
-                'modalidad'    => $horario->modalidad,
-                'asistio'      => $asistio ? 'Sí' : 'No',
-                'registros'    => $horario->registroHorario->map(function ($registro) {
+            if (!$docente) {
+                return response()->json(['message' => 'Docente no encontrado'], 404);
+            }
+
+            // Preparar datos de asistencia
+            $asistencias = $docente->horarios->map(function ($horario) {
+                $asistio = $horario->registroHorario->contains(function ($registro) {
+                    return !empty($registro->hora_entrada) && $registro->estado === 'en_curso';
+                });
+
+                $registros = $horario->registroHorario->map(function ($registro) {
                     return [
                         'fecha_registro' => $registro->fecha_registro,
                         'dia_semana'     => \Carbon\Carbon::parse($registro->fecha_registro)->locale('es')->dayName,
@@ -152,22 +209,43 @@ class ReporteController extends Controller
                         'hora_salida'    => $registro->hora_salida,
                         'estado'         => $registro->estado,
                     ];
-                }),
+                });
+
+                return [
+                    'curso'       => "{$horario->curso->nombre} (Ciclo {$horario->curso->ciclo}, {$horario->curso->seccion})",
+                    'aula'        => $horario->aula->nombre,
+                    'dia'         => $horario->dia,
+                    'hora_inicio' => $horario->hora_inicio,
+                    'hora_fin'    => $horario->hora_fin,
+                    'modalidad'   => $horario->modalidad,
+                    'asistio'     => $asistio ? 'Sí' : 'No',
+                    'registros'   => $registros,
+                ];
+            });
+
+            // Datos para el reporte
+            $data = [
+                'docente' => [
+                    'nombre'   => $docente->nombre,
+                    'apellido' => $docente->apellido,
+                ],
+                'asistencias' => $asistencias,
+                'title'       => 'Reporte de Asistencias por Docente',
+                'date'        => now()->format('d-m-Y'),
             ];
-        });
 
-        $data = [
-            'docente' => $docente,
-            'asistencias' => $asistencias,
-            'title' => 'Reporte de Asistencias por Docente',
-            'date' => now()->format('d-m-Y'),
-        ];
+            // Retornar datos como JSON (PDF deshabilitado por ahora)
+            //return response()->json($data);
 
-        //return response()->json($data);
-        // Renderizar PDF (descomentar al implementar el PDF)
-        $pdf = PDF::loadView('reportes.asistenciasDocente', $data);
-        return $pdf->download("reporte-asistencias-docente-{$docente->nombre}-{$docente->apellido}.pdf");
+            // Para generar el PDF:
+            $pdf = PDF::loadView('reportes.asistenciasDocente', $data);
+            return $pdf->download("reporte-asistencias-docente-{$docente->nombre}-{$docente->apellido}.pdf");
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return response()->json(['message' => 'Error al obtener los datos del docente'], 500);
+        }
     }
+
 
     /*Fin de los reportes que involucran a los docentes */
 

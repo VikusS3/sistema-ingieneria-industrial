@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import {
   updateJustificacion,
@@ -7,33 +8,38 @@ import { toast } from "sonner";
 import { handleError } from "@/app/utils/errorHandler";
 
 export const useAsistenciaDocenteForm = (
-  horarioId: number,
+  registroId?: number,
   onJustificacionChange?: () => void,
   onSubmitSuccess?: () => void
 ) => {
-  //   const [fecha, setFecha] = useState("");
-  //   const [semana, setSemana] = useState("");
-  //   const [horaEntrada, setHoraEntrada] = useState("");
-  //   const [horaSalida, setHoraSalida] = useState("");
-  //   const [docente, setDocente] = useState("");
-  //   const [curso, setCurso] = useState("");
-  //   const [semestre, setSemestre] = useState("");
+  const [fecha, setFecha] = useState("");
+  const [semana, setSemana] = useState("");
+  const [horaEntrada, setHoraEntrada] = useState("");
+  const [horaSalida, setHoraSalida] = useState("");
+  const [docente, setDocente] = useState("");
+  const [curso, setCurso] = useState("");
+  const [semestre, setSemestre] = useState("");
   const [justificacion, setJustificacion] = useState("");
+  const [fechaMarcacion, setFechaMarcacion] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    if (!registroId) {
+      return;
+    }
     setLoading(true);
     const fetchDetails = async () => {
       try {
-        const registroHorario = await fetchRegistroHorarioDetails(horarioId);
-        // setFecha(registroHorario.fecha);
-        // setSemana(registroHorario.semana);
-        // setHoraEntrada(registroHorario.hora_entrada);
-        // setHoraSalida(registroHorario.hora_salida);
-        // setDocente(registroHorario.docente.nombre);
-        // setCurso(registroHorario.curso.id_curso);
-        // setSemestre(registroHorario.semestre.id_semestre);
-        setJustificacion(registroHorario.justificacion);
+        const registroHorario = await fetchRegistroHorarioDetails(registroId);
+        setFecha(registroHorario.fecha);
+        setSemana(registroHorario.semana);
+        setHoraEntrada(registroHorario.hora_entrada);
+        setHoraSalida(registroHorario.hora_salida);
+        setDocente(registroHorario.docente);
+        setCurso(registroHorario.curso);
+        setSemestre(registroHorario.semestre);
+        setJustificacion(registroHorario.justificacion || "");
+        setFechaMarcacion(registroHorario.fecha_marcacion);
       } catch (error: any) {
         console.error(error);
         toast.error(
@@ -46,17 +52,20 @@ export const useAsistenciaDocenteForm = (
       }
     };
     fetchDetails();
-  }, [horarioId]);
+  }, [registroId]);
 
   const handleSubmit = async () => {
+    if (!registroId) {
+      return;
+    }
     try {
       setLoading(true);
-      await updateJustificacion(horarioId, justificacion);
+      await updateJustificacion(registroId, justificacion);
       toast.success("Justificación actualizada");
       if (onSubmitSuccess) {
         onSubmitSuccess();
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error(error);
       toast.error("Error al actualizar la justificación");
       handleError(error);
@@ -65,17 +74,26 @@ export const useAsistenciaDocenteForm = (
     }
   };
 
+  const handleCancel = () => {
+    setJustificacion("");
+    if (onJustificacionChange) {
+      onJustificacionChange();
+    }
+  };
+
   return {
-    // fecha,
-    // semana,
-    // horaEntrada,
-    // horaSalida,
-    // docente,
-    // curso,
-    // semestre,
+    fecha,
+    semana,
+    horaEntrada,
+    horaSalida,
+    docente,
+    curso,
+    semestre,
     justificacion,
+    fechaMarcacion,
     setJustificacion,
     loading,
     handleSubmit,
+    handleCancel,
   };
 };

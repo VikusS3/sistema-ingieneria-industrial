@@ -71,9 +71,9 @@
     [x] identificar que tipo de reporete es en sustentaciones
     [x] Solucionar el error cuando no hay datos
     [x] Modificar la subida de archivo para que se sobreescriba si es del mismo semestre
-    [] Crear la tabla para añadir la justificacion al registro del horario
-    [] Manejar mas roles
+    [x] Crear la tabla para añadir la justificacion al registro del horario
     [] el sistema de cache implementado no actualiza el horario solucionar esto
+    [] Manejar mas roles
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico
@@ -95,8 +95,8 @@
     [x] Corregir el cuando se elimina se habre el modal
     [x] Cambiar el tipo de buscador segun el campo a buscar
     [] Lograr que cuando se suba el archivo se recarga la lista
-    [] Que al buscar si tiene paginas, que las quite segun el los resultados
-    [] Buscar una manera de almacenar la cantidad de registros segun se suba el archivo
+    [x] Que al buscar si tiene paginas, que las quite segun el los resultados
+    [x] Buscar una manera de almacenar la cantidad de registros segun se suba el archivo
 
 ### COSAS POR HACER CUANDO ESTES CON LA MAQUINA EN CASA
 
@@ -110,7 +110,7 @@
     [x] desabilitar los botones segun cada uno se marque
     [x] crear la funcion para habilitar los botones solo a la hora que tienen que marcar
     [x] Hacer el reporte de la marcacion por docentes y por cada docente
-    [] Cambiar el reporte de asistencia del docente
+    [x] Cambiar el reporte de asistencia del docente
 
 
     [] PERFIL DEL ALUMNO:

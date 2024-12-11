@@ -104,7 +104,6 @@
     <header>
         <h1>{{ $title }}</h1>
         <p><strong>Docente:</strong> {{ $docente['nombre'] }} {{ $docente['apellido'] }}</p>
-        <p><strong>Grado Académico:</strong> {{ ucfirst($docente['grado_academico']) }}</p>
         <p><strong>Fecha de Reporte:</strong> {{ $date }}</p>
     </header>
 
@@ -150,20 +149,16 @@
         @forelse ($asistencias as $asistencia)
             <div class="registro-item">
                 <strong>Curso:</strong> {{ $asistencia['curso'] }}<br>
-                @if (!empty($asistencia['registros']))
-                    @foreach ($asistencia['registros'] as $registro)
-                        <p>
-                            {{-- <strong>Fecha:</strong>
-                            {{ \Carbon\Carbon::parse($registro['fecha_registro'])->format('d/m/Y H:i') }}<br>
-                            <strong>Día:</strong> {{ ucfirst($registro['dia_semana']) }}<br> --}}
-                            <strong>Hora Entrada:</strong> {{ $registro['hora_entrada'] ?? 'N/A' }}<br>
-                            <strong>Hora Salida:</strong> {{ $registro['hora_salida'] ?? 'N/A' }}<br>
-                            {{-- <strong>Estado:</strong> {{ ucfirst($registro['estado']) }} --}}
-                        </p>
-                    @endforeach
-                @else
+                @forelse ($asistencia['registros'] as $registro)
+                    <p>
+
+                        <strong>Hora Entrada:</strong> {{ $registro['hora_entrada'] ?? 'N/A' }}<br>
+                        <strong>Hora Salida:</strong> {{ $registro['hora_salida'] ?? 'N/A' }}<br>
+
+                    </p>
+                @empty
                     <p class="no-registros">No hay registros</p>
-                @endif
+                @endforelse
             </div>
         @empty
             <p class="no-registros">No se encontraron registros de marcados de hora.</p>

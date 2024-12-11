@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import api from "../lib/axiosConfig";
 import { RegistroHorario } from "../types";
 import { handleError } from "../utils/errorHandler";
@@ -17,7 +18,15 @@ export const fetchRegistroHorarioDetails = async (
 ): Promise<RegistroHorario> => {
   try {
     const response = await api.get(`/registro-horarios/${id}`);
-    return response.data;
+    const data = Array.isArray(response.data)
+      ? response.data[0]
+      : response.data;
+
+    if (!data) {
+      throw new Error("Registro de horario not found");
+    }
+
+    return data;
   } catch (error) {
     handleError(error);
     throw new Error("Error fetching registro de horario details");
@@ -25,15 +34,24 @@ export const fetchRegistroHorarioDetails = async (
 };
 
 export const updateJustificacion = async (
-  horarioId: number,
+  registroId: number,
   justificacion: string
 ): Promise<void> => {
   try {
-    await api.patch(
-      `/registro-horarios/horario/${horarioId}/justificacion`,
-      justificacion
-    );
-  } catch (error) {
+    await api.put(`/registro-horarios/horario/${registroId}/justificacion`, {
+      justificacion,
+    });
+  } catch (error: any) {
     handleError(error);
+    // Lanza una excepción para que `handleSubmit` lo capture y sepa que hubo un error.
+    if (error.response) {
+      const { status, data } = error.response;
+      const errorMessage =
+        data.message ||
+        (data.errors ? JSON.stringify(data.errors) : "Error desconocido");
+      throw new Error(`Error ${errorMessage} codigo: ${status}`);
+    } else {
+      throw new Error("No se pudo conectar con el servidor");
+    }
   }
 };

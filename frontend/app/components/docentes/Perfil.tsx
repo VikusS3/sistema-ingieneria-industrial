@@ -46,7 +46,7 @@ export default function Perfil({
       ) : (
         <div>
           <h2 className="text-3xl font-semibold mb-6 text-gray-800">
-            Cursos Disponibles
+            Cursos Disponibles {docente}
           </h2>
           {cursos.length > 0 ? (
             <ul className="space-y-6">

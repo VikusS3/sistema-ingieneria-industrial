@@ -75,10 +75,10 @@ export const useMarcacion = (initialCursos: CursoHorario[]) => {
       "Domingo",
       "Lunes",
       "Martes",
-      "Miércoles",
+      "Miercoles",
       "Jueves",
       "Viernes",
-      "Sábado",
+      "Sabado",
     ];
     return diaSemana[new Date().getDay()];
   };

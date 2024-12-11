@@ -14,10 +14,9 @@ export default function Page() {
   const {
     isModalOpen,
     handleChange,
-    openModal,
     closeModal,
     onSubmitSuccess,
-    itemId: horarioId,
+    itemId: registroId,
   } = useModal(setShouldFetch);
   const handleEstadisticPage = () => {
     router.push("./estadisticas/asistenciaDocente");
@@ -46,10 +45,10 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Agregar/Editar Asistencia Docente"
+            title="Agregar Justificación"
           >
             <AsistenciaDocenteForm
-              horarioId={horarioId}
+              registroId={registroId}
               onJustificacionChange={handleChange}
               onSubmitSuccess={onSubmitSuccess}
             />

@@ -2,56 +2,53 @@
 import { useAsistenciaDocenteForm } from "@/app/hooks/AsistenciaDocente/useAsistenciaDocenteForm";
 
 interface AsistenciaDocenteFormProps {
-  horarioId?: number;
+  registroId?: number;
   onJustificacionChange?: () => void;
   onSubmitSuccess?: () => void;
 }
 
 export const AsistenciaDocenteForm: React.FC<AsistenciaDocenteFormProps> = ({
-  horarioId,
+  registroId,
   onJustificacionChange,
   onSubmitSuccess,
 }) => {
   const {
-    // fecha,
-    // semana,
-    // horaEntrada,
-    // horaSalida,
-    // docente,
-    // curso,
-    // semestre,
+    fecha,
+    fechaMarcacion,
+    horaEntrada,
+    horaSalida,
+    docente,
+    curso,
+    semestre,
     justificacion,
     setJustificacion,
     loading,
     handleSubmit,
   } = useAsistenciaDocenteForm(
-    horarioId,
+    registroId,
     onJustificacionChange,
     onSubmitSuccess
   );
 
   return (
     <div>
-      <h2 className="text-xl font-bold mb-4">
-        Justificación de Asistencia Docente
-      </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* <div className="flex flex-col gap-2">
-          <label htmlFor="fecha">Fecha</label>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="fecha">Fecha de Marcacion</label>
           <input
             type="text"
             id="fecha"
-            value={fecha}
             disabled
+            value={fecha}
             className="w-full p-2 border border-gray-400 rounded"
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="semana">Semana</label>
+          <label htmlFor="semana">Incio de Semana</label>
           <input
             type="text"
-            id="semana"
-            value={semana}
+            id="fechaMarcacion"
+            value={fechaMarcacion}
             disabled
             className="w-full p-2 border border-gray-400 rounded"
           />
@@ -105,7 +102,7 @@ export const AsistenciaDocenteForm: React.FC<AsistenciaDocenteFormProps> = ({
             disabled
             className="w-full p-2 border border-gray-400 rounded"
           />
-        </div> */}
+        </div>
         <div className="flex flex-col gap-2 md:col-span-2">
           <label htmlFor="justificacion">Justificación</label>
           <textarea

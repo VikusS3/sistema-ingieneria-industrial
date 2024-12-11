@@ -165,9 +165,10 @@ export interface RegistroHorario {
   hora_entrada: string;
   hora_salida: string;
   justificacion: string;
-  docente: Docente;
-  curso: Curso;
-  semestre: Semestre;
+  docente: string;
+  curso: string;
+  semestre: string;
+  fecha_marcacion: string;
 }
 
 export interface HorarioCargaDocenteStats {

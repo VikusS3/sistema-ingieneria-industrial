@@ -16,7 +16,7 @@ class RegistroHorarioController extends Controller
                 ->selectRaw('registro_horarios.id_horario, horarios.id_horario as unique_id, DATE(registro_horarios.fecha_registro) as fecha, registro_horarios.semana')
                 ->selectRaw('MIN(registro_horarios.hora_entrada) as hora_entrada')
                 ->selectRaw('MAX(registro_horarios.hora_salida) as hora_salida')
-                ->selectRaw('GROUP_CONCAT(registro_horarios.justificacion SEPARATOR "; ") as justificacion')
+                ->selectRaw('GROUP_CONCAT(DISTINCT registro_horarios.justificacion SEPARATOR "; ") as justificacion')
                 ->addSelect([
                     'docentes.nombre as docente',
                     'cursos.nombre as curso',
@@ -27,7 +27,11 @@ class RegistroHorarioController extends Controller
                 ->join('cursos', 'horarios.id_curso', '=', 'cursos.id_curso')
                 ->join('semestres', 'horarios.id_semestre', '=', 'semestres.id_semestre')
                 ->groupBy('registro_horarios.id_horario', 'horarios.id_horario', 'fecha', 'registro_horarios.semana', 'docentes.nombre', 'cursos.nombre', 'semestres.nombre')
-                ->get();
+                ->get()
+                ->map(function ($registro) {
+                    $registro->fecha_exacta = (new \DateTime())->setISODate(date('Y'), $registro->semana)->format('Y-m-d');
+                    return $registro;
+                });
 
             // Verificamos si no hay registros combinados
             if ($registro_horarios->isEmpty()) {
@@ -50,7 +54,7 @@ class RegistroHorarioController extends Controller
                 ->selectRaw('registro_horarios.id_horario, horarios.id_horario as unique_id, DATE(registro_horarios.fecha_registro) as fecha, registro_horarios.semana')
                 ->selectRaw('MIN(registro_horarios.hora_entrada) as hora_entrada')
                 ->selectRaw('MAX(registro_horarios.hora_salida) as hora_salida')
-                ->selectRaw('GROUP_CONCAT(registro_horarios.justificacion SEPARATOR "; ") as justificacion')
+                ->selectRaw('GROUP_CONCAT(DISTINCT registro_horarios.justificacion SEPARATOR "; ") as justificacion')
                 ->addSelect([
                     'docentes.nombre as docente',
                     'cursos.nombre as curso',
@@ -62,7 +66,11 @@ class RegistroHorarioController extends Controller
                 ->join('semestres', 'horarios.id_semestre', '=', 'semestres.id_semestre')
                 ->where('registro_horarios.id_horario', $id)
                 ->groupBy('registro_horarios.id_horario', 'horarios.id_horario', 'fecha', 'registro_horarios.semana', 'docentes.nombre', 'cursos.nombre', 'semestres.nombre')
-                ->get();
+                ->get()
+                ->map(function ($registro) {
+                    $registro->fecha_marcacion = (new \DateTime())->setISODate(date('Y'), $registro->semana)->format('Y-m-d');
+                    return $registro;
+                });
 
             if ($registro_horario->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron registros de horarios'], 404);
