@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import api from "../lib/axiosConfig";
-import { Horario, HorarioCargaDocenteStats, HorarioResponse } from "../types";
+import { Horario, HorarioCargaDocenteStats, HorariosResponse } from "../types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchHorarios = async (
   page: number,
   searchField?: string,
   query?: string
-): Promise<HorarioResponse> => {
+): Promise<HorariosResponse> => {
   try {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const params: { [key: string]: any } = { page };
@@ -21,19 +21,57 @@ export const fetchHorarios = async (
   } catch (error) {
     handleError(error);
     return {
-      current_page: 1,
-      data: [],
-      first_page_url: "",
-      from: 0,
-      last_page: 0,
-      last_page_url: "",
-      links: [],
-      next_page_url: null,
-      path: "",
-      per_page: 10,
-      prev_page_url: null,
-      to: 0,
-      total: 0,
+      data: {
+        current_page: 1,
+        data: [],
+        first_page_url: "",
+        from: 0,
+        last_page: 0,
+        last_page_url: "",
+        links: [],
+        next_page_url: null,
+        path: "",
+        per_page: 10,
+        prev_page_url: null,
+        to: 0,
+        total: 0,
+      },
+      lastUpdated: "",
+    };
+  }
+};
+
+export const fetchHorariosActualizados = async (
+  page: number,
+  lastUpdate?: string
+): Promise<HorariosResponse> => {
+  try {
+    const response = await api.get(`horarios-actualizados?page=${page}`, {
+      params: lastUpdate ? { last_updated: lastUpdate } : {},
+    });
+    return {
+      data: response.data.data,
+      lastUpdated: response.data.lastUpdate,
+    };
+  } catch (error) {
+    handleError(error);
+    return {
+      data: {
+        current_page: 1,
+        data: [],
+        first_page_url: "",
+        from: 0,
+        last_page: 0,
+        last_page_url: "",
+        links: [],
+        next_page_url: null,
+        path: "",
+        per_page: 10,
+        prev_page_url: null,
+        to: 0,
+        total: 0,
+      },
+      lastUpdated: "",
     };
   }
 };
@@ -142,27 +180,13 @@ export const updateHorario = async (
 export const fetchHorarioByDay = async (
   dia: string,
   page: number
-): Promise<HorarioResponse> => {
+): Promise<HorariosResponse[]> => {
   try {
     const response = await api.get(`/horario/${dia}?page=${page}`);
     return response.data;
   } catch (error) {
     handleError(error);
-    return {
-      current_page: 1,
-      data: [],
-      first_page_url: "",
-      from: 0,
-      last_page: 0,
-      last_page_url: "",
-      links: [],
-      next_page_url: null,
-      path: "",
-      per_page: 10,
-      prev_page_url: null,
-      to: 0,
-      total: 0,
-    };
+    return [];
   }
 };
 

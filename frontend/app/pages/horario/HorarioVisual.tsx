@@ -2,28 +2,26 @@
 
 import HorarioSkeletonVisual from "@/app/components/horarios/HorarioSkeletonVisual";
 import { HorarioEstados } from "@/app/constants/horarioEstados";
-import { useHorarioVisual } from "@/app/hooks/Horario/useHorarioVisual";
+import { useHorarioActualizados } from "@/app/hooks/Horario/useHorarioActualizados";
+import { useCurrentTime } from "@/app/lib/currentTime";
 import Image from "next/image";
-import { useState } from "react";
+// import { useEffect, useState } from "react";
 
 export default function HorarioVisual() {
-  const [autoPaginate, setAutoPaginate] = useState(false);
-  const {
-    horarios,
-    loading,
-    currentPage,
-    totalPages,
-    handlePageChange,
-    date,
-    currentTime,
-  } = useHorarioVisual(autoPaginate);
+  const { currentTime, date } = useCurrentTime();
+  const { horarios, loading } = useHorarioActualizados();
+  // const [isFirstLoad, setIsFirstLoad] = useState(true);
 
-  const handleAutoPaginate = () => {
-    const newAutoPaginate = !autoPaginate;
-    setAutoPaginate(newAutoPaginate);
-  };
+  // useEffect(() => {
+  //   if (!loading) {
+  //     setIsFirstLoad(false); // Cuando los horarios son cargados, ya no es la primera carga
+  //   }
+  // }, [loading]);
 
-  if (loading) {
+  // if (loading && isFirstLoad) {
+  //   return <HorarioSkeletonVisual />;
+  // }
+  if (loading && horarios.length === 0) {
     return <HorarioSkeletonVisual />;
   }
   return (
@@ -41,17 +39,17 @@ export default function HorarioVisual() {
         </h1>
       </div>
 
-      <div className="flex flex-col md:flex-row justify-between items-center">
+      <div className="flex flex-col md:flex-row justify-between items-center mb-5">
         <div className="flex justify-start mb-4 md:mb-0">
           <label htmlFor="autoPaginate" className="mr-2">
             Auto Paginación
           </label>
-          <input
+          {/* <input
             type="checkbox"
             id="autoPaginate"
             checked={autoPaginate}
             onChange={handleAutoPaginate}
-          />
+          /> */}
         </div>
         <div className="text-right text-gray-600 mb-4 md:mb-0 font-semibold text-xl md:text-3xl">
           Hora Actual: <span className="font-bold">{currentTime} </span>
@@ -124,22 +122,6 @@ export default function HorarioVisual() {
             ))}
           </tbody>
         </table>
-      </div>
-      <div className="mt-4 flex justify-center space-x-2">
-        {Array.from({ length: totalPages }, (_, index) => (
-          <button
-            key={index + 1}
-            onClick={() => handlePageChange(index + 1)}
-            className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out 
-      ${
-        currentPage === index + 1
-          ? "bg-blue-600 text-white shadow-md"
-          : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
-      }`}
-          >
-            {index + 1}
-          </button>
-        ))}
       </div>
     </div>
   );

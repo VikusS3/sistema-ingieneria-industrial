@@ -11,6 +11,11 @@ export function useCurrentTime() {
     }, 1000);
     return () => clearInterval(interval);
   }, []);
+  const today = new Date();
 
-  return { currentTime };
+  const date = `${String(today.getDate()).padStart(2, "0")}/${String(
+    today.getMonth() + 1
+  ).padStart(2, "0")}/${today.getFullYear()}`;
+
+  return { currentTime, date };
 }

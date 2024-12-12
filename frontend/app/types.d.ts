@@ -357,18 +357,33 @@ export interface SilabusResponse {
   total: number;
 }
 
-export interface HorarioResponse {
+interface Horario {
+  id_horario: number;
+  hora_inicio: string;
+  hora_fin: string;
+  dia: string;
+  id_aula: number;
+  id_curso: number;
+  id_docente: number;
+  id_semestre: number;
+  estado: string;
+  modalidad: string;
+  created_at: string;
+  updated_at: string;
+  aula: Aula;
+  docente: Docente;
+  semestre: Semestre;
+  curso: Curso;
+}
+
+interface Paginacion {
   current_page: number;
   data: Horario[];
   first_page_url: string;
   from: number;
   last_page: number;
   last_page_url: string;
-  links: Array<{
-    url: string | null;
-    label: string;
-    active: boolean;
-  }>;
+  links: { url: string | null; label: string; active: boolean }[];
   next_page_url: string | null;
   path: string;
   per_page: number;
@@ -377,6 +392,10 @@ export interface HorarioResponse {
   total: number;
 }
 
+interface HorariosResponse {
+  data: Paginacion;
+  lastUpdated: string;
+}
 export interface DocenteResponse {
   current_page: number;
   data: Docente[];

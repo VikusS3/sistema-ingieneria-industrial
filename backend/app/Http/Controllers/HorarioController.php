@@ -6,6 +6,7 @@ use App\Events\HorarioActualizado;
 use App\Models\Horario;
 use App\Models\RegistroHorario;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
@@ -50,6 +51,47 @@ class HorarioController extends Controller
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);
         }
+    }
+
+
+    public function obtenerHorariosActualizados(Request $request)
+    {
+
+        // Mapeo de días en inglés a español
+        $diasMapeados = [
+            'Sunday' => 'domingo',
+            'Monday' => 'lunes',
+            'Tuesday' => 'martes',
+            'Wednesday' => 'miercoles',
+            'Thursday' => 'jueves',
+            'Friday' => 'viernes',
+            'Saturday' => 'sabado',
+        ];
+
+        // Obtener el día actual en inglés y mapearlo al español
+        $diaEnIngles = Carbon::now()->format('l'); // Devuelve el día en inglés
+        $diaEnEspanol = $diasMapeados[$diaEnIngles]; // Traduce al español
+
+        // Obtén la marca de tiempo opcional
+        $lastUpdated = $request->input('last_updated');
+
+        // Filtra los horarios por día actual y posibles cambios desde lastUpdated
+
+        $query = Horario::where('dia', $diaEnEspanol);
+        $query->with(['aula', 'docente', 'semestre', 'curso']);
+        //añaadir la relacion de las tablas
+
+        if ($lastUpdated) {
+            $query->where('updated_at', '>', $lastUpdated);
+        }
+
+        $horarios = $query->paginate(8);
+
+        // Retorna los horarios y la última marca de tiempo
+        return response()->json([
+            'data' => $horarios,
+            'lastUpdated' => Carbon::now()->toISOString(),
+        ]);
     }
 
     /**
