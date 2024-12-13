@@ -54,6 +54,7 @@ export const fetchHorariosActualizados = async (
       lastUpdated: response.data.lastUpdate,
     };
   } catch (error) {
+    console.error("Error al cargar horarios actualizados:", error);
     handleError(error);
     return {
       data: {

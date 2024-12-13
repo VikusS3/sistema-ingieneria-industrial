@@ -10,17 +10,7 @@ import Image from "next/image";
 export default function HorarioVisual() {
   const { currentTime, date } = useCurrentTime();
   const { horarios, loading } = useHorarioActualizados();
-  // const [isFirstLoad, setIsFirstLoad] = useState(true);
 
-  // useEffect(() => {
-  //   if (!loading) {
-  //     setIsFirstLoad(false); // Cuando los horarios son cargados, ya no es la primera carga
-  //   }
-  // }, [loading]);
-
-  // if (loading && isFirstLoad) {
-  //   return <HorarioSkeletonVisual />;
-  // }
   if (loading && horarios.length === 0) {
     return <HorarioSkeletonVisual />;
   }
@@ -76,9 +66,9 @@ export default function HorarioVisual() {
                 key={horario.id_horario}
                 className={`border-b border-gray-300 hover:bg-indigo-50 transition-colors duration-150 ${
                   horario.estado === HorarioEstados.FINALIZADO
-                    ? "bg-red-100"
+                    ? "bg-red-100 hover:bg-red-100"
                     : horario.estado === HorarioEstados.EN_CURSO
-                    ? "bg-green-100"
+                    ? "bg-green-100 hover:bg-green-100"
                     : ""
                 }`}
               >

@@ -75,6 +75,7 @@
     [x] Cmabiar la el diseño de como se muestran los usuarios a por una tabla
     [x] el sistema de cache implementado no actualiza el horario solucionar esto
     [x] Evitar el envio masivo de petciones de solicitud de los usuarios a mensa de ayuda
+    [] mejorar el sistema de llamas del horario
     [] Manejar mas roles
     [] Optimzar el sistema :
 
