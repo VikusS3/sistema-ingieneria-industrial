@@ -26,131 +26,109 @@ Route::get('/user', function (Request $request) {
 
 //rutas protegidas
 Route::middleware('auth:sanctum')->group(function () {
-    Route::apiResource('programas', ProgramaController::class);
-    Route::apiResource('delegados', DelegadoController::class);
-    Route::apiResource('docentes', DocenteController::class);
-    Route::apiResource('aulas', AulaController::class);
-    Route::apiResource('semestres', SemestreController::class);
-    Route::apiResource('cursos', CursoController::class);
-    Route::apiResource('horarios', HorarioController::class);
-    Route::apiResource('usuarios', UsuarioController::class);
-    Route::apiResource('silabus', SilabusController::class);
-    Route::apiResource('sustentaciones', SustentacionController::class);
-    Route::apiResource('eventos', EventoController::class);
-    Route::apiResource('mesa-de-ayuda', MesaDeAyudaController::class);
-    Route::apiResource('alumnos-inscritos', AlumnosInscritosController::class);
-    Route::apiResource('registro-horarios', RegistroHorarioController::class);
+    $resources = [
+        'programas' => ProgramaController::class,
+        'delegados' => DelegadoController::class,
+        'docentes' => DocenteController::class,
+        'aulas' => AulaController::class,
+        'semestres' => SemestreController::class,
+        'cursos' => CursoController::class,
+        'horarios' => HorarioController::class,
+        'usuarios' => UsuarioController::class,
+        'silabus' => SilabusController::class,
+        'sustentaciones' => SustentacionController::class,
+        'eventos' => EventoController::class,
+        'mesa-de-ayuda' => MesaDeAyudaController::class,
+        'alumnos-inscritos' => AlumnosInscritosController::class,
+        'registro-horarios' => RegistroHorarioController::class,
+    ];
+
+    foreach ($resources as $uri => $controller) {
+        Route::apiResource($uri, $controller);
+    }
 
     Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);
     Route::get('curso/all-cursos', [CursoController::class, 'showAll']);
     Route::put('silabus/{id}/pdf', [SilabusController::class, 'updatePdf']);
     Route::get('delegado/activos-list', [DelegadoController::class, 'showDelegadosActivos']);
 
-    //Rutas para los reportes de docentes
-    Route::get('reporte/docentes-pdf', [ReporteController::class, 'obtenerReporteDocentesPdf']);
-    Route::get('reporte/docentes', [ReporteController::class, 'obtenerReporteDocentes']);
-    Route::get('reporte/docentes-activos', [ReporteController::class, 'obtenerDocentesActivos']);
-    Route::get('reporte/docentes-inactivos', [ReporteController::class, 'obtenerDocentesInactivos']);
-    Route::get('reporte/docentes-grado/{grado}', [ReporteController::class, 'obtenerDocentesPorGrado']);
-    Route::get('reporte/docentes-contrato/{contrato}', [ReporteController::class, 'obtenerDocentesPorContratoPdf']);
-    Route::get('reporte-horario/{id_docente}', [ReporteController::class, 'obtenerHorarioPorDocentePdf']);
-    Route::get('reporte/asistencia-docente/{id_docente}', [ReporteController::class, 'obtenerAsistenciasPorDocentePdf']);
+    $reportRoutes = [
+        'reporte/docentes-pdf' => 'obtenerReporteDocentesPdf',
+        'reporte/docentes' => 'obtenerReporteDocentes',
+        'reporte/docentes-activos' => 'obtenerDocentesActivos',
+        'reporte/docentes-inactivos' => 'obtenerDocentesInactivos',
+        'reporte/docentes-grado/{grado}' => 'obtenerDocentesPorGrado',
+        'reporte/docentes-contrato/{contrato}' => 'obtenerDocentesPorContratoPdf',
+        'reporte-horario/{id_docente}' => 'obtenerHorarioPorDocentePdf',
+        'reporte/asistencia-docente/{id_docente}' => 'obtenerAsistenciasPorDocentePdf',
+        'reporte/sustentaciones-pdf' => 'obtenerReporteSustentacionesPdf',
+        'reporte/sustentaciones' => 'obtenerReporteSustentaciones',
+        'reporte/sustentaciones-pendientes' => 'obtenerSustentacionesPendientesPdf',
+        'reporte/sustentaciones-finalizadas' => 'obtenerSustentacionesFinalizadasPdf',
+        'reporte/silabus-pdf' => 'obtenerReporteSilabusEntregadosPdf',
+        'reporte/silabus-no-entregados' => 'obtenerSilabusNoEntregados',
+        'reporte/silabus' => 'obtenerReporteSilabus',
+        'reporte/silabus-programa/{codigoPrograma}' => 'obtenerSilabusEntregadosPorPrograma',
+        'reporte/delegados-pdf' => 'obtenerReporteDelegadosActivosPdf',
+        'reporte-cursos/{codigoPrograma}' => 'obtenerReporteCursosPdf',
+        'reporte/cursos' => 'obtenerReporteCursos',
+        'reporte/eventos-pdf' => 'obtenerReporteEventosPdf',
+        'reporte-eventos/{mes}/{año}' => 'obtenerEventosPorMesyAño',
+        'reporte-mesa/mesa-de-ayuda-solicitudes-abiertas' => 'getSolicitudesMesaDeAyudaAbiertasPdf',
+        'reporte-mesa/mesa-de-ayuda-solicitudes-cerradas' => 'getSolicitudesMesaDeAyudaCerradasPdf',
+        'reporte-mesa/{mes}/{año}' => 'getSolicitudesMesaDeAyudaMesyAñoPdf',
+        'reporte-mesa-ft/ficha-tecnica/{id}' => 'getSolicitudFichaTecnicaPdf',
+        'reporte/alumnos-inscritos-pdf' => 'obtenerAlumnosInscritosPdf',
+    ];
 
-    //Rutas para los reportes de sustentaciones
-    Route::get('reporte/sustentaciones-pdf', [ReporteController::class, 'obtenerReporteSustentacionesPdf']);
-    Route::get('reporte/sustentaciones', [ReporteController::class, 'obtenerReporteSustentaciones']);
-    Route::get('reporte/sustentaciones-pendientes', [ReporteController::class, 'obtenerSustentacionesPendientesPdf']);
-    Route::get('reporte/sustentaciones-finalizadas', [ReporteController::class, 'obtenerSustentacionesFinalizadasPdf']);
+    foreach ($reportRoutes as $uri => $method) {
+        Route::get($uri, [ReporteController::class, $method]);
+    }
 
-    //Rutas para los reportes de silabus
-    Route::get('reporte/silabus-pdf', [ReporteController::class, 'obtenerReporteSilabusEntregadosPdf']);
-    Route::get('reporte/silabus-no-entregados', [ReporteController::class, 'obtenerSilabusNoEntregados']);
-    Route::get('reporte/silabus', [ReporteController::class, 'obtenerReporteSilabus']);
-    Route::get('/reporte/silabus-programa/{codigoPrograma}', [ReporteController::class, 'obtenerSilabusEntregadosPorPrograma']);
+    $estadisticaRoutes = [
+        'estadistica/sustentaciones-grado' => [SustentacionController::class, 'getGradoSustentacion'],
+        'estadistica/sustentaciones-menciones' => [SustentacionController::class, 'getMenciones'],
+        'estadistica/sustentaciones-anio' => [SustentacionController::class, 'getSustentacionesAnio'],
+        'estadistica/sustentaciones-participaciones' => [SustentacionController::class, 'getParticipacionDocente'],
+        'estadistica/delegado-semestre' => [DelegadoController::class, 'getDelegadosPorSemestre'],
+        'estadistica/cursos-programa' => [CursoController::class, 'getCursoPorPrograma'],
+        'estadistica/cursos-delegado' => [CursoController::class, 'getCursoPorDelegado'],
+        'estadistica/docentes-grado' => [DocenteController::class, 'getDocentesPorGrado'],
+        'estadistica/docentes-contrato' => [DocenteController::class, 'getDocentesPorContrato'],
+        'estadistica/silabus-semestre' => [SilabusController::class, 'getEntregadosPorSemestre'],
+        'estadistica/silabus-programa' => [SilabusController::class, 'getEntregadosPorPrograma'],
+        'estadistica/horarios-docente' => [HorarioController::class, 'getCargaHorarioDocente'],
+        'estadistica/eventos-tipo' => [EventoController::class, 'getEventosByTipo'],
+        'estadistica/eventos-anio' => [EventoController::class, 'getEventosByAnio'],
+        'estadistica/eventos-mes' => [EventoController::class, 'getEventosByMonth'],
+        'estadistica/mesa-de-ayuda-estado' => [MesaDeAyudaController::class, 'getSolicitudesPorEstado'],
+        'estadistica/mesa-de-ayuda-prioridad' => [MesaDeAyudaController::class, 'getSolicitudesPorPrioridad'],
+        'estadistica/mesa-de-ayuda-tecnico' => [MesaDeAyudaController::class, 'getSolictudesPorTecnico'],
+        'estadistica/mesa-de-ayuda-solicitudes-mes' => [MesaDeAyudaController::class, 'getSolicitudesPorMes'],
+        'estadistica/mesa-de-ayuda-solicitudes-anio' => [MesaDeAyudaController::class, 'getSolicitudesPorAnio'],
+        'estadistica/justificaciones' => [RegistroHorarioController::class, 'getJustificaciones'],
+    ];
 
+    foreach ($estadisticaRoutes as $uri => $action) {
+        Route::get($uri, $action);
+    }
 
-    //Rutas para los reportes de delegaods
-    Route::get('reporte/delegados-pdf', [ReporteController::class, 'obtenerReporteDelegadosActivosPdf']);
-
-    //Rutas para los reportes de cursos
-    Route::get('/reporte-cursos/{codigoPrograma}', [ReporteController::class, 'obtenerReporteCursosPdf']);
-    Route::get('reporte/cursos', [ReporteController::class, 'obtenerReporteCursos']);
-
-    //Rutas para el reporte de eventos
-    Route::get('reporte/eventos-pdf', [ReporteController::class, 'obtenerReporteEventosPdf']);
-    //ruta para obtener los eventos segun el mes y año
-    Route::get('/reporte-eventos/{mes}/{año}', [ReporteController::class, 'obtenerEventosPorMesyAño']);
-
-
-    //Rutas para los reportes de Mesa de Ayuda
-    Route::get('reporte-mesa/mesa-de-ayuda-solicitudes-abiertas', [ReporteController::class, 'getSolicitudesMesaDeAyudaAbiertasPdf']);
-    Route::get('reporte-mesa/mesa-de-ayuda-solicitudes-cerradas', [ReporteController::class, 'getSolicitudesMesaDeAyudaCerradasPdf']);
-    Route::get('reporte-mesa/{mes}/{año}', [ReporteController::class, 'getSolicitudesMesaDeAyudaMesyAñoPdf']);
-    Route::get('reporte-mesa-ft/ficha-tecnica/{id}', [ReporteController::class, 'getSolicitudFichaTecnicaPdf']);
-
-    //Rutas para los reportes de alumnos inscritos
-    Route::get('reporte/alumnos-inscritos-pdf', [ReporteController::class, 'obtenerAlumnosInscritosPdf']);
-
-
-    /*
-        Rutas para las estadisticas 
-    */
-
-    //Rutas para las estadisticas sustentaciones
-    Route::get('estadistica/sustentaciones-grado', [SustentacionController::class, 'getGradoSustentacion']);
-    Route::get('estadistica/sustentaciones-menciones', [SustentacionController::class, 'getMenciones']);
-    Route::get('estadistica/sustentaciones-anio', [SustentacionController::class, 'getSustentacionesAnio']);
-    Route::get('estadistica/sustentaciones-participaciones', [SustentacionController::class, 'getParticipacionDocente']);
-
-    //Rutas para las estadisticas de delegados
-    Route::get('/estadistica/delegado-semestre', [DelegadoController::class, 'getDelegadosPorSemestre']);
-
-    //Rutas para las estadisticas de cursos
-    Route::get('/estadistica/cursos-programa', [CursoController::class, 'getCursoPorPrograma']);
-    Route::get('/estadistica/cursos-delegado', [CursoController::class, 'getCursoPorDelegado']);
-
-    //Rutas para las estadisticas de docentes
-    Route::get('/estadistica/docentes-grado', [DocenteController::class, 'getDocentesPorGrado']);
-    Route::get('/estadistica/docentes-contrato', [DocenteController::class, 'getDocentesPorContrato']);
-
-    //Rutas para las estadisticas de silabus
-    Route::get('/estadistica/silabus-semestre', [SilabusController::class, 'getEntregadosPorSemestre']);
-    Route::get('/estadistica/silabus-programa', [SilabusController::class, 'getEntregadosPorPrograma']);
-
-    //Rutas para las estadisticas de horarios
-    Route::get('/estadistica/horarios-docente', [HorarioController::class, 'getCargaHorarioDocente']);
-
-    //Rutas para las estadisticas de eventos
-    Route::get('/estadistica/eventos-tipo', [EventoController::class, 'getEventosByTipo']);
-    Route::get('/estadistica/eventos-anio', [EventoController::class, 'getEventosByAnio']);
-    Route::get('/estadistica/eventos-mes', [EventoController::class, 'getEventosByMonth']);
-
-    //Rutas para las estadisticas de Mesa de Ayuda
-    Route::get('/estadistica/mesa-de-ayuda-estado', [MesaDeAyudaController::class, 'getSolicitudesPorEstado']);
-    Route::get('/estadistica/mesa-de-ayuda-prioridad', [MesaDeAyudaController::class, 'getSolicitudesPorPrioridad']);
-    Route::get('/estadistica/mesa-de-ayuda-tecnico', [MesaDeAyudaController::class, 'getSolictudesPorTecnico']);
-    Route::get('/estadistica/mesa-de-ayuda-solicitudes-mes', [MesaDeAyudaController::class, 'getSolicitudesPorMes']);
-    Route::get('/estadistica/mesa-de-ayuda-solicitudes-anio', [MesaDeAyudaController::class, 'getSolicitudesPorAnio']);
-
-    //Rutas para las estadisticas de registro de horario
-    Route::get('/estadistica/justificaciones', [RegistroHorarioController::class, 'getJustificaciones']);
-
-
-
-
-    //ruta para subida de archivos
     Route::post('/test/importar', [TestController::class, 'importar']);
     Route::post('/importar/alumnos-inscritos', [AlumnosInscritosController::class, 'importar']);
 
-    //rutas para las tablas para los usuarios
-    Route::get('delegado/list-delegados', [DelegadoController::class, 'getDelegadosForUser']);
-    Route::get('horario/list-horarios', [HorarioController::class, 'getHorarioForUser']);
-    Route::get('docente/list-docentes', [DocenteController::class, 'getDocentesForUser']);
-    Route::get('evento/list-eventos', [EventoController::class, 'getEventosForUser']);
-    Route::get('curso/list-cursos', [CursoController::class, 'getCursoForUser']);
-    Route::get('silabu/list-silabus', [SilabusController::class, 'getSilabusForUser']);
+    $userRoutes = [
+        'delegado/list-delegados' => [DelegadoController::class, 'getDelegadosForUser'],
+        'horario/list-horarios' => [HorarioController::class, 'getHorarioForUser'],
+        'docente/list-docentes' => [DocenteController::class, 'getDocentesForUser'],
+        'evento/list-eventos' => [EventoController::class, 'getEventosForUser'],
+        'curso/list-cursos' => [CursoController::class, 'getCursoForUser'],
+        'silabu/list-silabus' => [SilabusController::class, 'getSilabusForUser'],
+    ];
 
-    //rutaa para los cursos de cada docente y marcacion de horario
+    foreach ($userRoutes as $uri => $action) {
+        Route::get($uri, $action);
+    }
+
     Route::get('/docentes/{id_docente}/cursos', [DocenteController::class, 'cursos']);
     Route::get('/docentes/{id_docente}/horarios', [DocenteController::class, 'getRegistroHorarios']);
     Route::put('/horarios/{id}/update', [HorarioController::class, 'update']);
@@ -158,6 +136,7 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 Route::post('login', [UsuarioController::class, 'login']);
+Route::post('logout', [UsuarioController::class, 'logout']);
 //Rutas de la API para el login
 
 //Rutas de funciones personalizadas

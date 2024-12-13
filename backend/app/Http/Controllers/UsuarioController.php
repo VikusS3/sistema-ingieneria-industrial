@@ -145,6 +145,9 @@ class UsuarioController extends Controller
             // Generar un token
             $token = $usuario->createToken('token-name')->plainTextToken;
 
+            $cookie = cookie('token', $token, 60 * 24); // 1 día
+
+
             // Devolver el token y los datos del usuario
             return response()->json([
                 'token' => $token,
@@ -155,9 +158,19 @@ class UsuarioController extends Controller
                     'dni' => $usuario->dni,
                     'rol' => $usuario->rol,
                 ]
-            ], 200);
+            ], 200)->withCookie($cookie);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al iniciar sesión', 'details' => $e->getMessage()], 500);
         }
+    }
+
+    public function logout(Request $request)
+    {
+
+        Auth::logout();
+
+        // Eliminar la cookie
+        return response()->json(['message' => 'Logged out successfully'])
+            ->cookie('token', '', time() - 3600, null, null, true, true, false, 'Strict');
     }
 }
