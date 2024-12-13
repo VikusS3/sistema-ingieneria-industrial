@@ -24,7 +24,15 @@ class MesaDeAyudaController extends Controller
     }
 
 
-    public function store(Request $request)
+    private function hasRecentRequest($email)
+    {
+        $fiveMinutesAgo = now()->subMinutes(5);
+        return MesaDeAyuda::where('correo', $email)
+            ->where('created_at', '>=', $fiveMinutesAgo)
+            ->exists();
+    }
+
+    public function createSolicitud(Request $request)
     {
         try {
             $validateData = Validator::make($request->all(), [
@@ -39,6 +47,10 @@ class MesaDeAyudaController extends Controller
 
             if ($validateData->fails()) {
                 return response()->json($validateData->errors(), 422);
+            }
+
+            if ($this->hasRecentRequest($request->correo)) {
+                return response()->json(['error' => 'Debe esperar 5 minutos antes de enviar otra solicitud'], 429);
             }
 
             $mesaDeAyuda = MesaDeAyuda::create($validateData->validate());

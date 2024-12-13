@@ -11,7 +11,12 @@ import {
   updateMesaDeAyuda,
 } from "@/app/services/mesaAyudaServices";
 import { MesaDeAyuda } from "@/app/types";
-
+import {
+  EMAIL_STORAGE_KEY,
+  TIME_STORAGE_KEY,
+} from "@/app/constants/mesaDeAyuda";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
 export const useMesaAyudaForm = (
   mesaDeAyudaId?: number,
   onMesaDeAyudaChange?: (id?: number) => void,
@@ -36,6 +41,8 @@ export const useMesaAyudaForm = (
   const [solicitudDetails, setSolicitudDetails] = useState<
     Partial<MesaDeAyuda>
   >({});
+
+  const MySwal = withReactContent(Swal);
 
   useEffect(() => {
     if (mesaDeAyudaId) {
@@ -83,6 +90,22 @@ export const useMesaAyudaForm = (
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+
+    const lastSubmittedEmail = localStorage.getItem(EMAIL_STORAGE_KEY);
+    const lastSubmittedTime = localStorage.getItem(TIME_STORAGE_KEY);
+    const currentTime = new Date().getTime();
+
+    if (
+      lastSubmittedEmail === correo &&
+      lastSubmittedTime &&
+      currentTime - parseInt(lastSubmittedTime) < 5 * 60 * 1000
+    ) {
+      toast.error(
+        "Ya has enviado una solicitud recientemente, por favor espera unos minutos antes de enviar otra solicitud"
+      );
+      setLoading(false);
+      return;
+    }
 
     try {
       const data: Partial<MesaDeAyuda> = {
@@ -143,26 +166,32 @@ export const useMesaAyudaForm = (
         await createMesaDeAyuda(data);
         setSolicitudDetails(data);
 
-        //que el toast dure 8 segundos
-        toast.info(
-          `Solicitud enviada correctamente, en breve nos pondremos en contacto con usted.
-          Nombre: ${nombresApellidos}
-          Correo: ${correo}
-          Número de Celular: ${numeroCelular}
-          Tipo de Usuario: ${tipoUsuario}
-          Tema: ${tema}
-          Descripción: ${descripcion}
+        //usar SweetAlert2 para mostrar la información de la solicitud
+        MySwal.fire({
+          title: "<strong>Solicitud enviada</strong>",
+          html: `
+            <div style="text-align: left;">
+              <p><strong>Nombre:</strong> ${nombresApellidos}</p>
+              <p><strong>Correo:</strong> ${correo}</p>
+              <p><strong>Número de celular:</strong> ${numeroCelular}</p>
+              <p><strong>Tipo de usuario:</strong> ${tipoUsuario}</p>
+              <p><strong>Tema:</strong> ${tema}</p>
+              <p><strong>Descripción:</strong> ${descripcion}</p>
+              <p><strong>Prioridad:</strong> ${prioridad}</p>
+            </div>
           `,
-          {
-            duration: 10000,
-          }
-        );
+          icon: "success",
+          confirmButtonText: "Aceptar",
+        });
       }
 
       if (onSubmitSuccess) onSubmitSuccess();
 
       // Resetea los campos
       resetFormFields();
+
+      localStorage.setItem(EMAIL_STORAGE_KEY, correo);
+      localStorage.setItem(TIME_STORAGE_KEY, currentTime.toString());
     } catch (error: any) {
       console.error(error);
       toast.error(error.message || "Error al guardar la solicitud");

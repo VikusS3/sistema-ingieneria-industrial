@@ -165,3 +165,4 @@ Route::post('login', [UsuarioController::class, 'login']);
 Route::get('horario/{dia?}', [HorarioController::class, 'showHorarioPublic']);
 Route::get('sustentacion/all', [SustentacionController::class, 'getSustentacionesPublic']);
 Route::get('evento/all', [EventoController::class, 'getEventosPublic']);
+Route::post('mesa-de-ayuda/solicitud', [MesaDeAyudaController::class, 'createSolicitud']);

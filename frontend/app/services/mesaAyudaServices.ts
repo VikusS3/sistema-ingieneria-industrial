@@ -43,7 +43,7 @@ export const createMesaDeAyuda = async (
   mesaDeAyuda: Partial<MesaDeAyuda>
 ): Promise<MesaDeAyuda> => {
   try {
-    const response = await api.post("/mesa-de-ayuda", mesaDeAyuda);
+    const response = await api.post("/mesa-de-ayuda/solicitud", mesaDeAyuda);
     return response.data;
   } catch (error) {
     handleError(error);

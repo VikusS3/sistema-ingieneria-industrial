@@ -21,6 +21,12 @@ export const handleError = (error: any): Error => {
       return new Error(`Conflicto: ${errorMessage}`);
     }
 
+    if (status === 429) {
+      console.error("Demasiadas solicitudes:", errorMessage);
+      alert(errorMessage);
+      return new Error(`Demasiadas solicitudes: ${errorMessage}`);
+    }
+
     console.error(`Error ${status}:`, errorMessage);
     return new Error(`Error ${status}: ${errorMessage}`);
   } else if (error.request) {

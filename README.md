@@ -73,7 +73,8 @@
     [x] Modificar la subida de archivo para que se sobreescriba si es del mismo semestre
     [x] Crear la tabla para añadir la justificacion al registro del horario
     [x] Cmabiar la el diseño de como se muestran los usuarios a por una tabla
-    [] el sistema de cache implementado no actualiza el horario solucionar esto
+    [x] el sistema de cache implementado no actualiza el horario solucionar esto
+    [x] Evitar el envio masivo de petciones de solicitud de los usuarios a mensa de ayuda
     [] Manejar mas roles
     [] Optimzar el sistema :
 
