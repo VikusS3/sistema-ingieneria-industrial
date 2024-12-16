@@ -11,6 +11,7 @@ import withReactContent from "sweetalert2-react-content";
 const useAuth = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [loading, setLoading] = useState(true);
+
   const [usuarioData, setUsuarioData] = useState<Usuario | null>(null);
   const router = useRouter();
   const pathname = usePathname();
@@ -37,8 +38,10 @@ const useAuth = () => {
     try {
       const response = await api.post("/login", { dni }); // Cambia esto según tu API
       const token = response.data.token;
-      localStorage.setItem("token", token);
+
+      localStorage.setItem("token", token); // Guardar token en localStorage
       localStorage.setItem("usuario", JSON.stringify(response.data.usuario)); // Guardar usuario si es necesario
+
       setIsAuthenticated(true);
       const usuarioData = response.data.usuario;
       setUsuarioData(usuarioData);

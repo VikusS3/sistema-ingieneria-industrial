@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import axios from "axios";
 
+//recordar cambar esto por la url de tu backend
 const api = axios.create({
   baseURL: "http://127.0.0.1:8000/api", // Cambia esta URL según el backend
   headers: {
@@ -8,21 +9,6 @@ const api = axios.create({
   },
   withCredentials: true,
 });
-
-api.interceptors.request.use(
-  (config: any) => {
-    const token = localStorage.getItem("token");
-
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-
-    return config;
-  },
-  (error: any) => {
-    return Promise.reject(error);
-  }
-);
 
 // Función para descargar PDF
 export const downloadPDF = async (url: string, filename = "reporte.pdf") => {

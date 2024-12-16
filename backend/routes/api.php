@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AlumnosInscritosController;
 use App\Http\Controllers\AulaController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CursoController;
 use App\Http\Controllers\DelegadoController;
 use App\Http\Controllers\DocenteController;
@@ -135,10 +136,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/registro-horarios/horario/{id_horario}/justificacion', [RegistroHorarioController::class, 'updateJustificacionPorHorario']);
 });
 
-Route::post('login', [UsuarioController::class, 'login']);
-Route::post('logout', [UsuarioController::class, 'logout']);
+Route::post('login', [AuthController::class, 'login']);
+Route::post('logout', [AuthController::class, 'logout']);
+Route::post('refresh-token', [AuthController::class, 'refreshToken']);
 //Rutas de la API para el login
 
+Route::get('/test-cookie', function (Request $request) {
+    dd($request->cookie('token')); // Esto mostrará el valor de la cookie
+});
 //Rutas de funciones personalizadas
 Route::get('horario/{dia?}', [HorarioController::class, 'showHorarioPublic']);
 Route::get('/horarios-actualizados', [HorarioController::class, 'obtenerHorariosActualizados']);
