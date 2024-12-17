@@ -18,8 +18,7 @@ export default function MesaDeAyudaListUser({
   isModalOpen,
 }: MesaDeAyudaListUserProps) {
   const [refreshKey, setRefreshKey] = useState(0);
-  const { mesaAyuda, loading, currentPage, handlePageChange, totalPages } =
-    useMesaAyuda(refreshKey > 0);
+  const { mesaAyuda, loading } = useMesaAyuda(refreshKey > 0);
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     mesaAyuda,
@@ -59,12 +58,7 @@ export default function MesaDeAyudaListUser({
         </button>
       </div>
 
-      <TableMesaAyudaUser
-        mesaDeAyuda={filteredData}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        handlePageChange={handlePageChange}
-      />
+      <TableMesaAyudaUser mesaDeAyuda={filteredData} />
     </div>
   );
 }

@@ -1,10 +1,11 @@
 "use client";
+//desabilitar ESLint para variables no utilizadas
+/* eslint-disable no-unused-vars */
 import { TableEventosUser } from "@/app/components/eventos/TableEventosUser";
 import SearchBar from "@/app/components/SearchBar";
 import SkeletonEventos from "@/app/components/skeletons/SkeletonEventos";
 import { searchFieldEventos } from "@/app/constants/searchFields";
 import { useEventosForUser } from "@/app/hooks/Eventos/useEventos";
-import { useEventosPublic } from "@/app/hooks/Eventos/useEventosPublic";
 import useFilter from "@/app/hooks/Filtros/useFilter";
 import { RefreshCcw } from "lucide-react";
 import { useState } from "react";
@@ -16,7 +17,9 @@ interface EventoListProps {
 }
 export default function EventoListUser({ shouldRefresh }: EventoListProps) {
   const [refreshKey, setRefreshKey] = useState(0);
-  const { eventosForUser, loading } = useEventosForUser(shouldRefresh);
+  const { eventosForUser, loading } = useEventosForUser(
+    shouldRefresh || refreshKey > 0
+  );
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     eventosForUser,

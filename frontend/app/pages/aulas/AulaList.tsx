@@ -18,10 +18,7 @@ export default function AulaList({
   onAulaChange,
   isModalOpen, // Recibimos el nuevo prop
 }: AulaListProps) {
-  const { aulas, loading, handleDelete } = useAulas(
-    shouldRefresh,
-    onAulaChange
-  );
+  const { aulas, loading, handleDelete } = useAulas(shouldRefresh);
 
   const { filteredData, setSearchField, setQuery } = useFilter(aulas, "nombre");
 

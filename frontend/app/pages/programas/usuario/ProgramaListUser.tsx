@@ -1,4 +1,3 @@
-import ProgramaCard from "@/app/components/programas/ProgramaCard";
 import ProgramaCardUser from "@/app/components/programas/ProgramaCardUser";
 import SearchBar from "@/app/components/SearchBar";
 import SkeletonProgramaList from "@/app/components/skeletons/SkeletonProgramaList";
@@ -11,11 +10,8 @@ interface ProgramaListProps {
   onProgramaChange: (id?: number) => void;
 }
 
-export default function ProgramaListUser({
-  shouldRefresh,
-  onProgramaChange,
-}: ProgramaListProps) {
-  const { loading, programas } = useProgramas(shouldRefresh, onProgramaChange);
+export default function ProgramaListUser({ shouldRefresh }: ProgramaListProps) {
+  const { loading, programas } = useProgramas(shouldRefresh);
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     programas,

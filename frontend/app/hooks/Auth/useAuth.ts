@@ -1,4 +1,5 @@
 // hooks/useAuth.tsx
+"use client";
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import api from "@/app/lib/axiosConfig";
@@ -37,10 +38,11 @@ const useAuth = () => {
   const login = async (dni: string) => {
     try {
       const response = await api.post("/login", { dni }); // Cambia esto según tu API
-      const token = response.data.token;
+      const { token, refresh_token, usuario } = response.data;
 
       localStorage.setItem("token", token); // Guardar token en localStorage
-      localStorage.setItem("usuario", JSON.stringify(response.data.usuario)); // Guardar usuario si es necesario
+      localStorage.setItem("refresh_token", refresh_token); // Guardar refresh token en localStorage
+      localStorage.setItem("usuario", JSON.stringify(usuario)); // Guardar usuario si es necesario
 
       setIsAuthenticated(true);
       const usuarioData = response.data.usuario;
@@ -77,6 +79,7 @@ const useAuth = () => {
     }).then((result) => {
       if (result.isConfirmed) {
         localStorage.removeItem("token");
+        localStorage.removeItem("refresh_token");
         localStorage.removeItem("usuario");
         setIsAuthenticated(false);
         router.push("/");

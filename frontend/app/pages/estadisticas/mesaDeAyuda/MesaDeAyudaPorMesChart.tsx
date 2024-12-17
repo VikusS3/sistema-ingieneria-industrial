@@ -1,4 +1,6 @@
 "use client";
+//Desabilitar ESLint para los valores any
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Line } from "react-chartjs-2";
 import { useEffect, useState } from "react";
 import { fetchMesaDeAyudaPorMes } from "@/app/services/mesaAyudaServices";

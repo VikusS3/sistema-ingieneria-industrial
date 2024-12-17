@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { toast } from "sonner";
 import { fetchHorarioByDay } from "@/app/services/horarioServices";
 import { days } from "@/app/constants/days";
-import { Horario } from "@/app/types";
+import { Horario, HorariosResponse } from "@/app/types";
 
 export const useHorarioVisual = (autoPaginate: boolean) => {
   const [horarios, setHorarios] = useState<Horario[]>([]);
@@ -45,12 +45,16 @@ export const useHorarioVisual = (autoPaginate: boolean) => {
       return;
     }
     try {
-      const horariosData = await fetchHorarioByDay(diaActual, currentPage);
-      setHorarios(horariosData.data);
-      setTotalPages(horariosData.last_page);
+      const horariosData: HorariosResponse[] = await fetchHorarioByDay(
+        diaActual,
+        currentPage
+      );
+      const firstPageData = horariosData[0].data;
+      setHorarios(firstPageData.data);
+      setTotalPages(firstPageData.last_page);
       setCachedPages((prevCache) => ({
         ...prevCache,
-        [currentPage]: horariosData.data,
+        [currentPage]: firstPageData.data,
       }));
     } catch (error) {
       console.error(error);

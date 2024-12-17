@@ -18,10 +18,7 @@ export default function SemestreList({
   onSemestreChange,
   isModalOpen,
 }: SemestreListProps) {
-  const { semestres, loading, handleDelete } = useSemestre(
-    shouldRefresh,
-    onSemestreChange
-  );
+  const { semestres, loading, handleDelete } = useSemestre(shouldRefresh);
 
   const { setQuery, filteredData, setSearchField } = useFilter(
     semestres,

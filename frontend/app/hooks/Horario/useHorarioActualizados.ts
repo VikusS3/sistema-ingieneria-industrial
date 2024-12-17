@@ -13,7 +13,6 @@ export const useHorarioActualizados = () => {
 
   const isWeekend = useCallback(() => {
     const today = new Date().getDay();
-    console.log("today", today);
     return today === 0 || today === 6; // Domingo (0) o sábado (6)
   }, []);
 

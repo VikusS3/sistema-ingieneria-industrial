@@ -184,7 +184,7 @@ export const fetchHorarioByDay = async (
 ): Promise<HorariosResponse[]> => {
   try {
     const response = await api.get(`/horario/${dia}?page=${page}`);
-    return response.data;
+    return response.data.data;
   } catch (error) {
     handleError(error);
     return [];

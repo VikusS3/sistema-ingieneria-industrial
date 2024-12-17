@@ -4,7 +4,7 @@ import SearchBar from "@/app/components/SearchBar";
 import SkeletonCursos from "@/app/components/skeletons/SkeletonCursos";
 import { relatedFieldsCursos } from "@/app/constants/relatedFields";
 import { searchFieldsCursos } from "@/app/constants/searchFields";
-import { useCursos, useCursosForUser } from "@/app/hooks/Cursos/useCursos";
+import { useCursosForUser } from "@/app/hooks/Cursos/useCursos";
 import useFilter from "@/app/hooks/Filtros/useFilter";
 import { RefreshCcw } from "lucide-react";
 import { useState } from "react";

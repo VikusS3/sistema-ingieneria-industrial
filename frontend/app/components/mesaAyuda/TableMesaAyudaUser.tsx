@@ -1,83 +1,88 @@
 import { MesaDeAyudaTableUserProps } from "@/app/types";
+import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { esES } from "@mui/x-data-grid/locales";
 
 export const TableMesaAyudaUser: React.FC<MesaDeAyudaTableUserProps> = ({
   mesaDeAyuda,
-  currentPage,
-  totalPages,
-  handlePageChange,
 }) => {
+  const columns: GridColDef[] = [
+    {
+      field: "nombres_apellidos",
+      headerName: "Nombres y Apellidos",
+      width: 200,
+    },
+    {
+      field: "correo",
+      headerName: "Correo",
+      width: 200,
+    },
+    {
+      field: "numero_celular",
+      headerName: "Número Celular",
+      width: 150,
+    },
+
+    {
+      field: "tema",
+      headerName: "Tema",
+      width: 200,
+    },
+    {
+      field: "descripcion",
+      headerName: "Descripción",
+      width: 300,
+    },
+    {
+      field: "prioridad",
+      headerName: "Prioridad",
+      width: 150,
+    },
+    {
+      field: "fecha_hora_atencion",
+      headerName: "Fecha y Hora de Atención",
+      width: 200,
+    },
+  ];
+
+  const rows = mesaDeAyuda.map((mesaAyuda) => ({
+    id: mesaAyuda.id_mesa_de_ayuda,
+    nombres_apellidos: mesaAyuda.nombres_apellidos,
+    correo: mesaAyuda.correo,
+    numero_celular: mesaAyuda.numero_celular,
+    tema: mesaAyuda.tema,
+    descripcion: mesaAyuda.descripcion,
+    prioridad: mesaAyuda.prioridad,
+    fecha_hora_atencion: mesaAyuda.fecha_hora_atencion,
+
+    estado: mesaAyuda.estado,
+  }));
   return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full bg-white border border-gray-300 rounded-lg shadow-md">
-        <thead className="bg-purple-900 text-white uppercase text-sm leading-normal">
-          <tr>
-            <th className="py-3 px-6 text-left">Nombres Y Apellidos</th>
-            <th className="py-3 px-6 text-left">Correo</th>
-            <th className="py-3 px-6 text-left">Celular</th>
-            <th className="py-3 px-6 text-left">Tema</th>
-            <th className="py-3 px-6 text-center">Prioridad</th>
-            <th className="py-3 px-6 text-center">Hora Registro</th>
-            <th className="py-3 px-6 text-center">Atendido Por</th>
-            <th className="py-3 px-6 text-center">Hora de Atencion</th>
-          </tr>
-        </thead>
-        <tbody className="text-gray-600 text-sm font-light">
-          {mesaDeAyuda.map((mesaAyuda) => (
-            <tr
-              key={mesaAyuda.id_mesa_de_ayuda}
-              className={`border-b border-gray-300 transition duration-200  ${
-                mesaAyuda.estado === "abierto" ? "bg-green-100" : "bg-gray-100"
-              }`}
-            >
-              <td className="py-3 px-6 text-left">
-                {mesaAyuda.nombres_apellidos}
-              </td>
-              <td className="py-3 px-6 text-left">{mesaAyuda.correo}</td>
-              <td className="py-3 px-6 text-left">
-                {mesaAyuda.numero_celular}
-              </td>
-              <td className="py-3 px-6 text-left">{mesaAyuda.tema}</td>
-              <td className="py-3 px-6 text-center">{mesaAyuda.prioridad}</td>
-              <td className="py-3 px-6 text-center">
-                {new Date(mesaAyuda.fecha_hora_registro).toLocaleString()}
-              </td>
-              <td className="py-3 px-6 text-center">
-                {mesaAyuda.atendido_por || "No registrado"}
-              </td>
-              <td className="py-3 px-6 text-center">
-                {mesaAyuda.fecha_hora_atencion
-                  ? new Date(mesaAyuda.fecha_hora_atencion).toLocaleString()
-                  : "No registrado"}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="mt-4 flex justify-center space-x-2">
-        {Array.from({ length: totalPages }, (_, index) => (
-          <button
-            key={index + 1}
-            onClick={() => handlePageChange(index + 1)}
-            className={`px-3 py-2 rounded-md text-sm font-medium transition duration-200 ease-in-out
-            ${
-              currentPage === index + 1
-                ? "bg-blue-600 text-white shadow-md"
-                : "bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white"
-            }`}
-          >
-            {index + 1}
-          </button>
-        ))}
+    <div style={{ height: 400, width: "100%" }}>
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        initialState={{
+          pagination: { paginationModel: { pageSize: 5, page: 0 } },
+        }}
+        pageSizeOptions={[5, 10, 20]}
+        pagination
+        localeText={esES.components.MuiDataGrid.defaultProps.localeText}
+        getRowClassName={(params) =>
+          params.row.estado === "abierto" ? "active-row" : "inactive-row"
+        }
+        sx={{
+          "& .active-row": { backgroundColor: "#83ff77" },
+          "& .inactive-row": { backgroundColor: "#ff778b" },
+          "& .MuiDataGrid-columnHeaders": { backgroundColor: "#e0e0e0" },
+          "& .MuiDataGrid-footerContainer": { backgroundColor: "#e0e0e0" },
+        }}
+      />
+
+      <div style={{ marginTop: "10px" }}>
+        <p style={{ fontSize: "0.875rem", color: "#6b7280" }}>
+          * Verde para solicitudes abiertas, rojo para solicitudes cerradas
+        </p>
       </div>
-      <footer
-        className="
-        bg-gray-100 text-sm text-center p-2 mt-4 text-gray-600
-        "
-      >
-        <span className="inline-block bg-green-500 text-white px-2 py-1 rounded-full">
-          Nuevas Solicitudes
-        </span>
-      </footer>
     </div>
   );
 };

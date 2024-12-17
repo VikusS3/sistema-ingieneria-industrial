@@ -21,8 +21,7 @@ export default function SilabusListUser({
   isModalOpen,
 }: SilabusListUserProps) {
   const [refreshKey, setRefreshKey] = useState(0);
-  const { loading, silabus, handlePageChange, totalPages, currentPage } =
-    useSilabus(refreshKey > 0 || shouldRefresh);
+  const { loading, silabus } = useSilabus(refreshKey > 0 || shouldRefresh);
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     silabus,
@@ -63,12 +62,7 @@ export default function SilabusListUser({
         </button>
       </div>
 
-      <TableSilabusUser
-        silabus={filteredData}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        handlePageChange={handlePageChange}
-      />
+      <TableSilabusUser silabus={filteredData} />
     </div>
   );
 }

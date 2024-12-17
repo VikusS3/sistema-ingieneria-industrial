@@ -56,7 +56,11 @@ const SubirArchivo: React.FC = () => {
                 {loading ? "Subiendo..." : "Subir Archivo"}
               </button>
               <button
-                onClick={() => window.location.reload()}
+                onClick={() => {
+                  if (typeof window !== "undefined") {
+                    window.location.reload();
+                  }
+                }}
                 className="px-4 py-2 bg-gray-300 text-gray-700 rounded disabled:opacity-50 mt-2"
               >
                 <RefreshCcw size={16} className="mr-2" />

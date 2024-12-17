@@ -3,7 +3,6 @@ import { useCallback, useState } from "react";
 import { fetchPDFPreview, downloadPDF } from "@/app/lib/axiosConfig";
 import { Worker, Viewer } from "@react-pdf-viewer/core";
 import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
-import { Eye, DownloadIcon } from "lucide-react";
 import "@react-pdf-viewer/core/lib/styles/index.css";
 import "@react-pdf-viewer/default-layout/lib/styles/index.css";
 import { version as pdfjsVersion } from "pdfjs-dist";
@@ -22,8 +21,10 @@ export default function DownloadButton() {
 
   const handlePreview = useCallback(async (endpoint: string) => {
     const url = await fetchPDFPreview(endpoint);
-    if (url) {
+    if (typeof url === "string") {
       setPdfUrl(url);
+    } else {
+      console.error("Failed to fetch PDF preview:", url);
     }
   }, []);
 

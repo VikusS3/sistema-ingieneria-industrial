@@ -116,6 +116,9 @@ class AuthController extends Controller
             // Crear un nuevo token (Access Token) con tiempo de vida de 5 horas
             $newAccessToken = $usuario->createToken('access-token', ['*'], now()->addHours(5))->plainTextToken;
 
+            // Crear un nuevo token (Access Token) con tiempo de vida de 1 minuto
+            //$newAccessToken = $usuario->createToken('access-token', ['  *'], now()->addMinutes(1))->plainTextToken;
+
             // Generar un nuevo refresh token
             $newRefreshToken = $usuario->createToken('refresh-token', ['*'], now()->addDays(7))->plainTextToken;
 

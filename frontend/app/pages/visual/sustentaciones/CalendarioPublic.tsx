@@ -26,7 +26,11 @@ export default function CalendarioPublic({
     <div className="w-full p-4 md:p-6 lg:p-8 ">
       <FullCalendar
         plugins={[dayGridPlugin, timeGridPlugin]}
-        initialView={window.innerWidth < 768 ? "timeGridWeek" : "dayGridMonth"}
+        initialView={
+          typeof window !== "undefined" && window.innerWidth < 768
+            ? "timeGridWeek"
+            : "dayGridMonth"
+        }
         events={sustentaciones.map((sustentacion) => ({
           title: sustentacion.nombre_sustentador,
           start: `${sustentacion.dia}T${sustentacion.hora}`,
