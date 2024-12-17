@@ -28,31 +28,6 @@ export default function DownloadButton() {
     }
   }, []);
 
-  // const handleDownload = () => {
-  //   downloadPDF("reporte/sustentaciones-pdf", "reporte-sustentaciones.pdf");
-  // };
-
-  // const handlePreview = async () => {
-  //   const url = await fetchPDFPreview("reporte/sustentaciones-pdf");
-  //   if (url) {
-  //     setPdfUrl(url);
-  //   }
-  // };
-
-  // const handleDownloadSustentacionesFinalizadas = () => {
-  //   downloadPDF(
-  //     "reporte/sustentaciones-finalizadas",
-  //     "reporte-sustentaciones-finalizadas.pdf"
-  //   );
-  // };
-
-  // const handlePreviewSustentacionesFinalizadas = async () => {
-  //   const url = await fetchPDFPreview("reporte/sustentaciones-finalizadas");
-  //   if (url) {
-  //     setPdfUrl(url);
-  //   }
-  // };
-
   return (
     <div className="min-h-screen bg-gradient-to-r bg-gray-100/75 p-8 text-black">
       <div className="max-w-6xl mx-auto p-6 bg-gray-50 rounded-lg shadow-lg">
