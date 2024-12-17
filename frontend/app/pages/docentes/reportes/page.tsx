@@ -134,11 +134,13 @@ export default function DownloadButton() {
               Vista Previa del Reporte de Docentes
             </h3>
             <div className="h-[750px]">
-              <Worker
-                workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjsVersion}/build/pdf.worker.min.js`}
-              >
-                <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
-              </Worker>
+              {typeof window !== "undefined" && (
+                <Worker
+                  workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjsVersion}/build/pdf.worker.min.js`}
+                >
+                  <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
+                </Worker>
+              )}
             </div>
           </div>
         )}

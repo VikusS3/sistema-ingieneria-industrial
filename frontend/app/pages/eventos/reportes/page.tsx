@@ -168,11 +168,13 @@ export default function DownloadButton() {
             </h3>
 
             <div className="mb-6">
-              <Worker
-                workerUrl={`//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsVersion}/pdf.worker.min.js`}
-              >
-                <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
-              </Worker>
+              {typeof window !== "undefined" && (
+                <Worker
+                  workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjsVersion}/build/pdf.worker.min.js`}
+                >
+                  <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
+                </Worker>
+              )}
             </div>
           </div>
         )}

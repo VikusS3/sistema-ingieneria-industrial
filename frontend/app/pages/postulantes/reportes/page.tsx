@@ -63,11 +63,13 @@ export default function DownloadButton() {
               Vista Previa del Reporte de Delegados
             </h3>
             <div className="w-full h-full">
-              <Worker
-                workerUrl={`https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsVersion}/pdf.worker.min.js`}
-              >
-                <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
-              </Worker>
+              {typeof window !== "undefined" && (
+                <Worker
+                  workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjsVersion}/build/pdf.worker.min.js`}
+                >
+                  <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
+                </Worker>
+              )}
             </div>
           </div>
         )}
