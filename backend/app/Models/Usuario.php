@@ -26,4 +26,9 @@ class Usuario extends Authenticatable // Asegúrate de extender Authenticatable
     {
         return $this->hasOne(Docente::class, 'id_usuario', 'id_usuario');
     }
+
+    public function tokens()
+    {
+        return $this->morphMany(\Laravel\Sanctum\PersonalAccessToken::class, 'tokenable');
+    }
 }

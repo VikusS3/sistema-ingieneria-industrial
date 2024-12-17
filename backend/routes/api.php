@@ -141,9 +141,7 @@ Route::post('logout', [AuthController::class, 'logout']);
 Route::post('refresh-token', [AuthController::class, 'refreshToken']);
 //Rutas de la API para el login
 
-Route::get('/test-cookie', function (Request $request) {
-    dd($request->cookie('token')); // Esto mostrará el valor de la cookie
-});
+
 //Rutas de funciones personalizadas
 Route::get('horario/{dia?}', [HorarioController::class, 'showHorarioPublic']);
 Route::get('/horarios-actualizados', [HorarioController::class, 'obtenerHorariosActualizados']);

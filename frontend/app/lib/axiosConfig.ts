@@ -6,9 +6,60 @@ const api = axios.create({
   baseURL: "http://127.0.0.1:8000/api", // Cambia esta URL según el backend
   headers: {
     "Content-Type": "application/json",
-    Authorization: `Bearer ${localStorage.getItem("token")}`,
   },
 });
+
+api.interceptors.request.use(
+  async (config) => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+
+// Interceptor para manejar la expiración del token
+api.interceptors.response.use(
+  (response) => response, // Pasar las respuestas exitosas
+  async (error) => {
+    const originalRequest = error.config;
+
+    if (error.response?.status === 401 && !originalRequest._retry) {
+      originalRequest._retry = true;
+
+      const refreshToken = localStorage.getItem("refresh_token");
+      if (refreshToken) {
+        try {
+          // Solicita un nuevo token usando el refresh token
+          const { data } = await axios.post(
+            "http://127.0.0.1:8000/api/refresh-token",
+            { refresh_token: refreshToken }
+          );
+
+          // Guarda los nuevos tokens
+          localStorage.setItem("token", data.token);
+          localStorage.setItem("refresh_token", data.refresh_token);
+
+          // Reintenta la petición original con el nuevo token
+          api.defaults.headers.Authorization = `Bearer ${data.token}`;
+          originalRequest.headers.Authorization = `Bearer ${data.token}`;
+          return api(originalRequest);
+        } catch (refreshError) {
+          // Si falla el refresh, cierra sesión
+          localStorage.removeItem("token");
+          localStorage.removeItem("refresh_token");
+          window.location.href = "/";
+          return Promise.reject(refreshError);
+        }
+      }
+    }
+    return Promise.reject(error);
+  }
+);
 
 // Función para descargar PDF
 export const downloadPDF = async (url: string, filename = "reporte.pdf") => {
