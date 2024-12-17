@@ -14,7 +14,7 @@ import ReporteButtonDownload from "@/app/components/reportes/ReporteButtonDownlo
 export default function DownloadButton() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const defaultLayout = defaultLayoutPlugin();
-
+  const defaultLayoutPluginInstance = defaultLayoutPlugin();
   const handleDownload = useCallback((endpoint: string, filename: string) => {
     downloadPDF(endpoint, filename);
   }, []);
@@ -75,7 +75,10 @@ export default function DownloadButton() {
                 <Worker
                   workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjsVersion}/build/pdf.worker.min.js`}
                 >
-                  <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
+                  <Viewer
+                    fileUrl={pdfUrl}
+                    plugins={[defaultLayoutPluginInstance]}
+                  />
                 </Worker>
               )}
             </div>
