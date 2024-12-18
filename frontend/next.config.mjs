@@ -1,10 +1,9 @@
 /** @type {import('next').NextConfig} */
 
 const nextConfig = {
-  webpack: (config, { isServer }) => {
-    if (!isServer) {
-      config.resolve.fallback = { canvas: false };
-    }
+  reactStrictMode: true,
+  webpack: (config) => {
+    config.resolve.fallback = { canvas: false }; // Desactiva canvas
     return config;
   },
 };
