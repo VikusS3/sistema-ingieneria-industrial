@@ -16,7 +16,7 @@ const PDFViewerComponent = ({ pdfUrl }: PDFViewerComponentProps) => {
       <Worker
         workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjsVersion}/build/pdf.worker.min.js`}
       >
-        <Viewer fileUrl={pdfUrl} />
+        <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
       </Worker>
     </div>
   );
