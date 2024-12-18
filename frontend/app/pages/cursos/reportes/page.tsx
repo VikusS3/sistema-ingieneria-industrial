@@ -1,18 +1,22 @@
 "use client";
 import { useCallback, useState } from "react";
 import { fetchPDFPreview, downloadPDF } from "@/app/lib/axiosConfig";
-import { Worker, Viewer } from "@react-pdf-viewer/core";
-import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
-import { pdfjs } from "react-pdf";
+// import { Worker, Viewer } from "@react-pdf-viewer/core";
+// import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
+// import "@react-pdf-viewer/core/lib/styles/index.css";
+// import "@react-pdf-viewer/default-layout/lib/styles/index.css";
+// import { version as pdfjsVersion } from "pdfjs-dist";
 import { BackToDashboardReportes } from "@/app/components/BackToDashboardReporte";
 import ReporteButtonView from "@/app/components/reportes/ReporteButtonView";
 import ReporteButtonDownload from "@/app/components/reportes/ReporteButtonDownload";
 import { reporteButtons } from "@/app/constants/reporteOptions";
+import dynamic from "next/dynamic";
 
 export default function DownloadButton() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const defaultLayout = defaultLayoutPlugin();
-  const pdfjsVersion = pdfjs.version;
+  const PdfViewerComponent = dynamic(
+    () => import("@/app/components/PdfViewerComponent")
+  );
 
   const handleDownload = useCallback((endpoint: string, filename: string) => {
     downloadPDF(endpoint, filename);
@@ -71,13 +75,7 @@ export default function DownloadButton() {
             </h3>
 
             <div className="h-[750px]">
-              {typeof window !== "undefined" && (
-                <Worker
-                  workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjsVersion}/build/pdf.worker.min.js`}
-                >
-                  <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
-                </Worker>
-              )}
+              <PdfViewerComponent pdfUrl={pdfUrl} />
             </div>
           </div>
         )}
