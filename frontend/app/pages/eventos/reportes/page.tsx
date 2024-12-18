@@ -7,7 +7,7 @@ import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
 import { Eye, DownloadIcon } from "lucide-react";
 import "@react-pdf-viewer/core/lib/styles/index.css";
 import "@react-pdf-viewer/default-layout/lib/styles/index.css";
-import { version as pdfjsVersion } from "pdfjs-dist";
+import { pdfjs } from "react-pdf";
 import { BackToDashboardReportes } from "@/app/components/BackToDashboardReporte";
 import { months } from "@/app/constants/days";
 import Swal from "sweetalert2";
@@ -17,6 +17,7 @@ export default function DownloadButton() {
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
   const defaultLayout = defaultLayoutPlugin();
+  const pdfjsVersion = pdfjs.version;
 
   const handleDownload = () => {
     downloadPDF("reporte/eventos-pdf", "reporte-eventos.pdf");

@@ -6,7 +6,7 @@ import { Worker, Viewer } from "@react-pdf-viewer/core";
 import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
 import "@react-pdf-viewer/core/lib/styles/index.css";
 import "@react-pdf-viewer/default-layout/lib/styles/index.css";
-import { version as pdfjsVersion } from "pdfjs-dist";
+import { pdfjs } from "react-pdf";
 import { BackToDashboardReportes } from "@/app/components/BackToDashboardReporte";
 import ReporteButtonView from "@/app/components/reportes/ReporteButtonView";
 import ReporteButtonDownload from "@/app/components/reportes/ReporteButtonDownload";
@@ -19,6 +19,8 @@ export default function DownloadButton() {
   const defaultLayout = defaultLayoutPlugin();
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
+
+  const pdfjsVersion = pdfjs.version;
 
   const handleDownload = useCallback((endpoint: string, filename: string) => {
     downloadPDF(endpoint, filename);

@@ -6,7 +6,7 @@ import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
 import { Eye, DownloadIcon } from "lucide-react";
 import "@react-pdf-viewer/core/lib/styles/index.css";
 import "@react-pdf-viewer/default-layout/lib/styles/index.css";
-import { version as pdfjsVersion } from "pdfjs-dist";
+import { pdfjs } from "react-pdf";
 import { BackToDashboardReportes } from "@/app/components/BackToDashboardReporte";
 import { useDocentes } from "@/app/hooks/Docentes/useDocentes";
 import Select from "react-select";
@@ -26,6 +26,7 @@ export default function DownloadButton() {
     number | null
   >(null);
   const defaultLayout = defaultLayoutPlugin();
+  const pdfjsVersion = pdfjs.version;
 
   const docentesOptions = docentes.map((docente) => ({
     value: docente.id_docente,

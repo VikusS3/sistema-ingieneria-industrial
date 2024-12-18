@@ -6,13 +6,14 @@ import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
 import { Eye, DownloadIcon } from "lucide-react";
 import "@react-pdf-viewer/core/lib/styles/index.css";
 import "@react-pdf-viewer/default-layout/lib/styles/index.css";
-import { version as pdfjsVersion } from "pdfjs-dist";
+import { pdfjs } from "react-pdf";
 import { BackToDashboardReportes } from "@/app/components/BackToDashboardReporte";
 import { reporteButtons } from "@/app/constants/reporteOptions";
 
 export default function DownloadButton() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const defaultLayout = defaultLayoutPlugin();
+  const pdfjsVersion = pdfjs.version;
 
   const handleDownload = () => {
     downloadPDF("reporte/silabus-pdf", "reporte-silabus-pdf.pdf");
