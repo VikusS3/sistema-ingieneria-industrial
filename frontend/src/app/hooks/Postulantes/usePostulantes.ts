@@ -1,0 +1,92 @@
+import React, { useEffect, useState } from "react";
+import { uploadExcel } from "@/src/app/lib/axiosConfig";
+import { fetchAlumnosInscritos } from "@/src/app/services/alumnosServices";
+import { useCallback } from "react";
+import { AlumnosInscritos } from "@/src/app/types";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
+
+const MySwal = withReactContent(Swal);
+export const handleFileChange = (
+  e: React.ChangeEvent<HTMLInputElement>,
+  setFile: React.Dispatch<React.SetStateAction<File | null>>
+) => {
+  if (e.target.files) {
+    setFile(e.target.files[0]);
+  }
+};
+
+export const handleSubmit = async (
+  e: React.FormEvent<HTMLFormElement>,
+  file: File | null,
+  semestre: string,
+  loadAlumnosInscritos: () => void
+) => {
+  e.preventDefault();
+
+  if (!semestre.trim()) {
+    MySwal.fire({
+      title: "Debe seleccionar un semestre",
+      icon: "warning",
+    });
+    return;
+  }
+
+  if (file) {
+    const formData = new FormData();
+    formData.append("archivo", file);
+    formData.append("semestre", semestre);
+    const response = await uploadExcel("importar/alumnos-inscritos", formData);
+
+    if (response.status === 200) {
+      MySwal.fire({
+        title: "Archivo subido correctamente",
+        icon: "success",
+      });
+      loadAlumnosInscritos();
+    } else {
+      if ("message" in response) {
+        alert(response.message);
+        console.error(response.message);
+      } else {
+        alert("Error al subir el archivo");
+      }
+    }
+  }
+};
+
+export const usePostulantes = () => {
+  const [file, setFile] = useState<File | null>(null);
+  const [semestre, setSemestre] = useState<string>("");
+  const [alumnosInscritos, setAlumnosInscritos] = useState<AlumnosInscritos[]>(
+    []
+  );
+  const [loading, setLoading] = useState(true);
+
+  const loadAlumnosInscritos = useCallback(async () => {
+    try {
+      const alumnosInscritosData = await fetchAlumnosInscritos();
+      setAlumnosInscritos(alumnosInscritosData);
+      // setTotalPages(alumnosInscritosData.last_page);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadAlumnosInscritos();
+  }, [loadAlumnosInscritos]);
+
+  return {
+    handleFileChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+      handleFileChange(e, setFile),
+    handleSubmit: (e: React.FormEvent<HTMLFormElement>) =>
+      handleSubmit(e, file, semestre, loadAlumnosInscritos),
+    setSemestre,
+    semestre,
+    alumnosInscritos,
+    loading,
+  };
+};

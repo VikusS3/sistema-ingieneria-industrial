@@ -1,0 +1,62 @@
+import { Plus } from "lucide-react";
+import { RegistroHorarioTableProps } from "@/src/app/types";
+import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { esES } from "@mui/x-data-grid/locales";
+
+export const TableRegistroAsistenciaDocente: React.FC<
+  RegistroHorarioTableProps
+> = ({ registroHorarios, onRegistroHorarioChange }) => {
+  const columns: GridColDef[] = [
+    { field: "fecha", headerName: "FECHA", width: 150 },
+    { field: "semana", headerName: "SEMANA", width: 150 },
+    { field: "hora_entrada", headerName: "HORA DE ENTRADA", width: 150 },
+    { field: "hora_salida", headerName: "HORA DE SALIDA", width: 150 },
+    { field: "justificacion", headerName: "JUSTIFICACIÓN", width: 200 },
+    { field: "docente", headerName: "DOCENTE", width: 150 },
+    { field: "curso", headerName: "CURSO", width: 150 },
+    { field: "semestre", headerName: "SEMESTRE", width: 150 },
+    {
+      field: "acciones",
+      headerName: "ACCIONES",
+      width: 150,
+      renderCell: (params) => (
+        <div className="flex justify-center gap-2">
+          <button
+            onClick={() => {
+              console.log("Registro ID:", params.row.id);
+              onRegistroHorarioChange(params.row.id);
+            }}
+            className="p-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
+          >
+            <Plus />
+          </button>
+        </div>
+      ),
+    },
+  ];
+
+  const rows = registroHorarios.map((registroHorarios) => ({
+    id: registroHorarios.id_horario,
+    ...registroHorarios,
+  }));
+
+  const getRowClassName = () => {
+    return "bg-gray-100 hover:bg-gray-200 cursor-pointer";
+  };
+
+  return (
+    <div style={{ height: 550, width: "100%" }}>
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        localeText={esES.components.MuiDataGrid.defaultProps.localeText}
+        initialState={{
+          pagination: { paginationModel: { pageSize: 6, page: 0 } },
+        }}
+        getRowClassName={getRowClassName}
+        pagination
+        pageSizeOptions={[6, 12, 18, 24]}
+      />
+    </div>
+  );
+};

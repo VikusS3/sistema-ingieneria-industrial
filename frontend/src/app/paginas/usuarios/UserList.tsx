@@ -1,0 +1,47 @@
+"use client";
+import SearchBar from "@/src/app/components/SearchBar";
+import SkeletonUser from "@/src/app/components/skeletons/SkeletonUser";
+import UserCard from "@/src/app/components/usuario/UserCard";
+import { searchFieldsUsuarios } from "@/src/app/constants/searchFields";
+import useFilter from "@/src/app/hooks/Filtros/useFilter";
+import { useUsuarios } from "@/src/app/hooks/Usuarios/useUser";
+
+interface UserListProps {
+  shouldRefresh: boolean;
+  onUserChange: (id?: number) => void;
+  isModalOpen: boolean;
+}
+
+export default function UserList({
+  shouldRefresh,
+  onUserChange,
+  isModalOpen,
+}: UserListProps) {
+  const { handleDelete, loading, usuarios } = useUsuarios(shouldRefresh);
+
+  const { setSearchField, setQuery, filteredData } = useFilter(
+    usuarios,
+    "nombre"
+  );
+
+  if (loading && !isModalOpen) {
+    return <SkeletonUser />;
+  }
+  return (
+    <div>
+      <h2 className="text-xl font-bold mb-4">Lista de Usuarios</h2>
+      <SearchBar
+        fields={searchFieldsUsuarios}
+        onSearch={(field, searchQuery) => {
+          setSearchField(field);
+          setQuery(searchQuery);
+        }}
+      />
+      <UserCard
+        usuario={filteredData}
+        onUserChange={onUserChange}
+        handleDelete={handleDelete}
+      />
+    </div>
+  );
+}

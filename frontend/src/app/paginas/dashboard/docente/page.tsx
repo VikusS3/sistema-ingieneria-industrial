@@ -1,0 +1,44 @@
+"use client";
+import AuthGuard from "@/src/app/components/AuthGuard";
+import Perfil from "@/src/app/components/docentes/Perfil";
+
+import useAuth from "@/src/app/hooks/Auth/useAuth";
+import { useDocenteCursos } from "@/src/app/hooks/Docentes/useDocenteCursos";
+import { LogOut, User } from "lucide-react";
+
+export default function Page() {
+  const { usuarioData, logout } = useAuth();
+  const { cursos, docente, loading } = useDocenteCursos();
+  const handleLogout = () => {
+    logout();
+  };
+  return (
+    <AuthGuard>
+      <div className="min-h-screen bg-gray-100 p-8">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex justify-between items-center mb-8">
+            <h1 className="text-3xl font-bold text-gray-800">
+              Facultad Inginere Industrial - solo para docentes
+            </h1>
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center bg-white rounded-full px-4 py-2 shadow-md">
+                <User className="w-5 h-5 text-gray-500 mr-2" />
+                <span className="text-sm font-medium text-gray-700">
+                  {usuarioData?.nombre} {usuarioData?.apellido}
+                </span>
+              </div>
+              <button
+                onClick={handleLogout}
+                className="flex items-center bg-red-500 text-white rounded-full px-4 py-2 hover:bg-red-600 transition-colors duration-300"
+              >
+                <LogOut className="w-5 h-5 mr-2" />
+                <span className="text-sm font-medium">Cerrar Sesion</span>
+              </button>
+            </div>
+          </div>
+          <Perfil docente={docente ?? ""} cursos={cursos} loading={loading} />
+        </div>
+      </div>
+    </AuthGuard>
+  );
+}

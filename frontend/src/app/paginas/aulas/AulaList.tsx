@@ -1,0 +1,52 @@
+// frontend/app/components/AulaList.tsx
+"use client";
+import AulaCard from "@/src/app/components/aulas/AulaCard";
+import SearchBar from "@/src/app/components/SearchBar";
+import SkeletonAulaList from "@/src/app/components/skeletons/SkeletonAulaList";
+import { searchFieldsAulas } from "@/src/app/constants/searchFields";
+import { useAulas } from "@/src/app/hooks/Aulas/useAulas";
+import useFilter from "@/src/app/hooks/Filtros/useFilter";
+
+interface AulaListProps {
+  shouldRefresh: boolean;
+  onAulaChange: (id?: number) => void;
+  isModalOpen: boolean; // Nuevo prop para saber si el modal está abierto
+}
+
+export default function AulaList({
+  shouldRefresh,
+  onAulaChange,
+  isModalOpen, // Recibimos el nuevo prop
+}: AulaListProps) {
+  const { aulas, loading, handleDelete } = useAulas(shouldRefresh);
+
+  const { filteredData, setSearchField, setQuery } = useFilter(aulas, "nombre");
+
+  // Evitamos mostrar el loading si el modal está abierto
+  if (loading && !isModalOpen) {
+    return <SkeletonAulaList />;
+  }
+
+  return (
+    <div>
+      <h2 className="text-xl font-bold mb-4">Lista de Aulas</h2>
+      <SearchBar
+        fields={searchFieldsAulas}
+        onSearch={(field, searchQuery) => {
+          setSearchField(field);
+          setQuery(searchQuery);
+        }}
+      />
+      <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {filteredData.map((aula) => (
+          <AulaCard
+            key={aula.id_aula}
+            aula={aula}
+            onAulaChange={onAulaChange}
+            handleDelete={handleDelete}
+          />
+        ))}
+      </ul>
+    </div>
+  );
+}
