@@ -2,25 +2,22 @@
 "use client";
 import { useCallback, useState } from "react";
 import { fetchPDFPreview, downloadPDF } from "@/app/lib/axiosConfig";
-import { Worker, Viewer } from "@react-pdf-viewer/core";
-import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
-import "@react-pdf-viewer/core/lib/styles/index.css";
-import "@react-pdf-viewer/default-layout/lib/styles/index.css";
-import { pdfjs } from "react-pdf";
 import { BackToDashboardReportes } from "@/app/components/BackToDashboardReporte";
 import ReporteButtonView from "@/app/components/reportes/ReporteButtonView";
 import ReporteButtonDownload from "@/app/components/reportes/ReporteButtonDownload";
 import { reporteMesaDeAyudaButtons } from "@/app/constants/reporteOptions";
 import { months } from "@/app/constants/days";
 import Swal from "sweetalert2";
+import dynamic from "next/dynamic";
 
 export default function DownloadButton() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const defaultLayout = defaultLayoutPlugin();
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
 
-  const pdfjsVersion = pdfjs.version;
+  const PdfViewerComponent = dynamic(
+    () => import("@/app/components/PdfViewerComponent")
+  );
 
   const handleDownload = useCallback((endpoint: string, filename: string) => {
     downloadPDF(endpoint, filename);
@@ -168,13 +165,15 @@ export default function DownloadButton() {
 
         {pdfUrl && (
           <div className="mt-6 col-span-1 md:col-span-2 lg:col-span-3">
-            {typeof window !== "undefined" && (
-              <Worker
-                workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjsVersion}/build/pdf.worker.min.js`}
-              >
-                <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
-              </Worker>
-            )}
+            <div className="bg-white border border-gray-200 rounded-lg shadow p-4 mt-6">
+              <h3 className="text-lg font-medium text-gray-600 mb-4 text-center">
+                Vista Previa del Reporte de Mesa de Ayuda
+              </h3>
+
+              <div className="mb-6">
+                <PdfViewerComponent pdfUrl={pdfUrl} />
+              </div>
+            </div>
           </div>
         )}
       </div>

@@ -2,22 +2,18 @@
 "use client";
 import { useState } from "react";
 import { fetchPDFPreview, downloadPDF } from "@/app/lib/axiosConfig";
-import { Worker, Viewer } from "@react-pdf-viewer/core";
-import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
 import { Eye, DownloadIcon } from "lucide-react";
-import "@react-pdf-viewer/core/lib/styles/index.css";
-import "@react-pdf-viewer/default-layout/lib/styles/index.css";
-import { pdfjs } from "react-pdf";
 import { BackToDashboardReportes } from "@/app/components/BackToDashboardReporte";
 import { months } from "@/app/constants/days";
 import Swal from "sweetalert2";
-
+import dynamic from "next/dynamic";
 export default function DownloadButton() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
-  const defaultLayout = defaultLayoutPlugin();
-  const pdfjsVersion = pdfjs.version;
+  const PdfViewerComponent = dynamic(
+    () => import("@/app/components/PdfViewerComponent")
+  );
 
   const handleDownload = () => {
     downloadPDF("reporte/eventos-pdf", "reporte-eventos.pdf");
@@ -169,13 +165,7 @@ export default function DownloadButton() {
             </h3>
 
             <div className="mb-6">
-              {typeof window !== "undefined" && (
-                <Worker
-                  workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjsVersion}/build/pdf.worker.min.js`}
-                >
-                  <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
-                </Worker>
-              )}
+              <PdfViewerComponent pdfUrl={pdfUrl} />
             </div>
           </div>
         )}

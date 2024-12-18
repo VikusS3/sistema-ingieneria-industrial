@@ -1,19 +1,15 @@
 "use client";
 import { useState } from "react";
 import { fetchPDFPreview, downloadPDF } from "@/app/lib/axiosConfig";
-import { Worker, Viewer } from "@react-pdf-viewer/core";
-import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
 import { Eye, DownloadIcon } from "lucide-react";
-import "@react-pdf-viewer/core/lib/styles/index.css";
-import "@react-pdf-viewer/default-layout/lib/styles/index.css";
-import { pdfjs } from "react-pdf";
+import dynamic from "next/dynamic";
 import { BackToDashboardReportes } from "@/app/components/BackToDashboardReporte";
 
 export default function DownloadButton() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const defaultLayout = defaultLayoutPlugin();
-  const pdfjsVersion = pdfjs.version;
-
+  const PdfViewerComponent = dynamic(
+    () => import("@/app/components/PdfViewerComponent")
+  );
   const handleDownload = () => {
     downloadPDF("reporte/delegados-pdf", "reporte-delegados.pdf");
   };
@@ -62,13 +58,7 @@ export default function DownloadButton() {
             </h3>
 
             <div className="h-[750px]">
-              {typeof window !== "undefined" && (
-                <Worker
-                  workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjsVersion}/build/pdf.worker.min.js`}
-                >
-                  <Viewer fileUrl={pdfUrl} plugins={[defaultLayout]} />
-                </Worker>
-              )}
+              <PdfViewerComponent pdfUrl={pdfUrl} />
             </div>
           </div>
         )}
