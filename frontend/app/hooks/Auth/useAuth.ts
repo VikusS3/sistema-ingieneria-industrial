@@ -29,7 +29,7 @@ const useAuth = () => {
 
     // Si ya está autenticado y en la página de login, redirigir a dashboard segun
     if (pathname === "/" && storedUsuario) {
-      router.replace("/pages/dashboard");
+      router.replace("/paginas/dashboard");
     }
 
     setLoading(false);
@@ -57,11 +57,11 @@ const useAuth = () => {
       });
 
       // Redirigir a su página correspondiente según su rol
-      if (usuarioData.rol === "admin") router.push("/pages/dashboard");
+      if (usuarioData.rol === "admin") router.push("/paginas/dashboard");
       else if (usuarioData.rol === "usuario")
-        router.push("/pages/dashboard/usuario");
+        router.push("/paginas/dashboard/usuario");
       else if (usuarioData.rol === "docente")
-        router.push("/pages/dashboard/docente");
+        router.push("/paginas/dashboard/docente");
     } catch (error) {
       handleError(error); // Maneja el error según tu lógica
       toast.error("Error al iniciar sesión"); // Muestra un mensaje de error

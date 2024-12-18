@@ -24,7 +24,7 @@ export default function Page() {
 
         <BackButton
           title="Volver a Registro de Asitencia"
-          href="/pages/asistenciaDocente"
+          href="/paginas/asistenciaDocente"
         />
       </header>
 

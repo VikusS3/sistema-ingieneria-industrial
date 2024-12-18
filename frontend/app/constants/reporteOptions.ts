@@ -11,36 +11,40 @@ import {
 } from "lucide-react";
 
 export const reporteOptions = [
-  // { icon: Calendar, label: "Horario", href: "/pages/horario/reportes" },
+  // { icon: Calendar, label: "Horario", href: "/paginas/horario/reportes" },
   {
     icon: Speech,
     label: "Sustentaciones",
-    href: "/pages/sustentaciones/reportes",
+    href: "/paginas/sustentaciones/reportes",
   },
-  { icon: GraduationCap, label: "Docentes", href: "/pages/docentes/reportes" },
-  { icon: UserCheck, label: "Delegados", href: "/pages/delegados/reportes" },
-  // { icon: BookOpen, label: "Programas", href: "/pages/programas/reportes" },
-  // { icon: Sun, label: "Semestres", href: "/pages/semestres/reportes" },
-  // { icon: School, label: "Aulas", href: "/pages/aulas/reportes" },
-  { icon: Book, label: "Cursos", href: "/pages/cursos/reportes" },
-  { icon: FileText, label: "Silabus", href: "/pages/silabus/reportes" },
-  { icon: Ticket, label: "Eventos", href: "/pages/eventos/reportes" },
+  {
+    icon: GraduationCap,
+    label: "Docentes",
+    href: "/paginas/docentes/reportes",
+  },
+  { icon: UserCheck, label: "Delegados", href: "/paginas/delegados/reportes" },
+  // { icon: BookOpen, label: "Programas", href: "/paginas/programas/reportes" },
+  // { icon: Sun, label: "Semestres", href: "/paginas/semestres/reportes" },
+  // { icon: School, label: "Aulas", href: "/paginas/aulas/reportes" },
+  { icon: Book, label: "Cursos", href: "/paginas/cursos/reportes" },
+  { icon: FileText, label: "Silabus", href: "/paginas/silabus/reportes" },
+  { icon: Ticket, label: "Eventos", href: "/paginas/eventos/reportes" },
   {
     icon: HelpCircleIcon,
     label: "Mesa de Ayuda",
-    href: "/pages/mesaDeAyuda/reportes",
+    href: "/paginas/mesaDeAyuda/reportes",
   },
   {
     icon: PersonStanding,
     label: "Alumnos Inscritos",
-    href: "/pages/postulantes/reportes",
+    href: "/paginas/postulantes/reportes",
   },
   {
     icon: Calendar,
     label: "Horarios",
-    href: "/pages/horario/reportes",
+    href: "/paginas/horario/reportes",
   },
-  // { icon: Users, label: "Usuarios", href: "/pages/usuarios/reportes" },
+  // { icon: Users, label: "Usuarios", href: "/paginas/usuarios/reportes" },
 ];
 
 export const reporteButtons = [

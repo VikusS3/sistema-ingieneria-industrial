@@ -5,7 +5,7 @@ export const BackToDashboard: React.FC = () => {
   const router = useRouter();
 
   const handleClick = () => {
-    router.push("/pages/dashboard");
+    router.push("/paginas/dashboard");
   };
   return (
     <button

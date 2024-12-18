@@ -22,7 +22,7 @@ export default function Page() {
           </p>
         </div>
 
-        <BackButton title="Volver a Silabus" href="/pages/silabus" />
+        <BackButton title="Volver a Silabus" href="/paginas/silabus" />
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">

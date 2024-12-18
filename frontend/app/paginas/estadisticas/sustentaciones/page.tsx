@@ -26,7 +26,7 @@ export default function Page() {
 
         <BackButton
           title="Volver a Sustentaciones"
-          href="/pages/sustentaciones"
+          href="/paginas/sustentaciones"
         />
       </header>
 

@@ -23,7 +23,10 @@ export default function Page() {
           </p>
         </div>
 
-        <BackButton title="Volver al Mesa de ayuda" href="/pages/mesaDeAyuda" />
+        <BackButton
+          title="Volver al Mesa de ayuda"
+          href="/paginas/mesaDeAyuda"
+        />
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">

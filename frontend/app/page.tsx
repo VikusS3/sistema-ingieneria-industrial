@@ -13,14 +13,14 @@ export default function Home() {
     router.push(path);
   };
 
-  const handleClickHorario = () => handleNavigation("/pages/visual/");
-  const handleClickLogin = () => handleNavigation("/pages/login/");
+  const handleClickHorario = () => handleNavigation("/paginas/visual/");
+  const handleClickLogin = () => handleNavigation("/paginas/login/");
   const handleClickSustentaciones = () =>
-    handleNavigation("/pages/visual/sustentaciones/");
-  const handleClickEventos = () => handleNavigation("/pages/visual/eventos/");
+    handleNavigation("/paginas/visual/sustentaciones/");
+  const handleClickEventos = () => handleNavigation("/paginas/visual/eventos/");
 
   const handleClickMesasDeAyuda = () =>
-    handleNavigation("/pages/visual/mesaDeAyuda/");
+    handleNavigation("/paginas/visual/mesaDeAyuda/");
   return (
     <div
       className="min-h-screen bg-gradient-to-b from-blue-900 via-blue-800 to-blue-900 flex flex-col items-center justify-center p-4"
