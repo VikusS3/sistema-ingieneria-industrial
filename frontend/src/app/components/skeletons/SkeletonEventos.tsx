@@ -12,8 +12,6 @@ const SkeletonTableEventos = () => {
             <th className="py-3 px-6 text-left">Hora</th>
             <th className="py-3 px-6 text-left">Lugar</th>
             <th className="py-3 px-6 text-left">Descripción</th>
-            <th className="py-3 px-6 text-left">Ponentes</th>
-            <th className="py-3 px-6 text-center">Acciones</th>
           </tr>
         </thead>
         <tbody className="text-gray-600 text-sm font-light">
@@ -36,12 +34,6 @@ const SkeletonTableEventos = () => {
               </td>
               <td className="py-3 px-6">
                 <div className="bg-gray-300 h-4 rounded-md w-40 animate-pulse"></div>
-              </td>
-              <td className="py-3 px-6">
-                <div className="bg-gray-300 h-4 rounded-md w-32 animate-pulse"></div>
-              </td>
-              <td className="py-3 px-6 text-center">
-                <div className="bg-gray-300 h-8 rounded-md w-20 animate-pulse"></div>
               </td>
             </tr>
           ))}

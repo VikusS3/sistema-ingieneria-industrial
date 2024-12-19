@@ -6,30 +6,47 @@ use App\Http\Controllers\Controller;
 use App\Models\Horario;
 use App\Models\RegistroHorario;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class RegistroHorarioController extends Controller
 {
     public function index()
     {
         try {
-            // Agrupamos los registros por `id_horario` y combinamos los datos
+            // Agrupamos los registros por `id_horario` y `semana` y combinamos los datos
             $registro_horarios = RegistroHorario::query()
-                ->selectRaw('registro_horarios.id_horario, horarios.id_horario as unique_id, DATE(registro_horarios.fecha_registro) as fecha, registro_horarios.semana')
-                ->selectRaw('MIN(registro_horarios.hora_entrada) as hora_entrada')
-                ->selectRaw('MAX(registro_horarios.hora_salida) as hora_salida')
-                ->selectRaw('GROUP_CONCAT(DISTINCT registro_horarios.justificacion SEPARATOR "; ") as justificacion')
+                ->selectRaw("
+                    registro_horarios.id_registro,
+                    registro_horarios.id_horario, 
+                    MIN(registro_horarios.hora_entrada) as hora_entrada, 
+                    MAX(registro_horarios.hora_salida) as hora_salida, 
+                    DATE(registro_horarios.fecha_registro) as fecha, 
+                    registro_horarios.semana, 
+                    GROUP_CONCAT(DISTINCT registro_horarios.justificacion SEPARATOR '; ') as justificacion
+                ")
                 ->addSelect([
                     'docentes.nombre as docente',
                     'cursos.nombre as curso',
-                    'semestres.nombre as semestre'
+                    'semestres.nombre as semestre',
+                    DB::raw("CONCAT(registro_horarios.id_horario, '-', DATE(registro_horarios.fecha_registro)) as unique_id") // Identificador único
                 ])
                 ->join('horarios', 'registro_horarios.id_horario', '=', 'horarios.id_horario')
                 ->join('docentes', 'horarios.id_docente', '=', 'docentes.id_docente')
                 ->join('cursos', 'horarios.id_curso', '=', 'cursos.id_curso')
                 ->join('semestres', 'horarios.id_semestre', '=', 'semestres.id_semestre')
-                ->groupBy('registro_horarios.id_horario', 'horarios.id_horario', 'fecha', 'registro_horarios.semana', 'docentes.nombre', 'cursos.nombre', 'semestres.nombre')
+                ->groupBy(
+                    'registro_horarios.id_registro',
+                    'registro_horarios.id_horario',
+                    'registro_horarios.semana',
+                    'registro_horarios.fecha_registro',
+                    'fecha',
+                    'docentes.nombre',
+                    'cursos.nombre',
+                    'semestres.nombre'
+                )
                 ->get()
                 ->map(function ($registro) {
+                    // Calculamos la fecha exacta con base en la semana ISO
                     $registro->fecha_exacta = (new \DateTime())->setISODate(date('Y'), $registro->semana)->format('Y-m-d');
                     return $registro;
                 });
@@ -47,6 +64,7 @@ class RegistroHorarioController extends Controller
             ], 500);
         }
     }
+
 
     public function show(string $id)
     {

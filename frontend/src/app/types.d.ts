@@ -160,6 +160,7 @@ export interface Horario {
 }
 
 export interface RegistroHorario {
+  id_registro: number;
   id_horario: number;
   unique_id: string;
   fecha: string;
