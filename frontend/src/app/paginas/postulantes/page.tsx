@@ -11,64 +11,83 @@ const SubirArchivo: React.FC = () => {
 
   return (
     <AuthGuard>
-      <div className="min-h-screen bg-gray-200 p-8 ">
-        <div className="max-w-[82rem] mx-auto">
-          <div className="mb-6">
+      <div className="min-h-screen bg-gray-50 p-8">
+        <div className="max-w-[82rem] mx-auto bg-white shadow-xl rounded-xl p-8">
+          <div className="mb-8">
             <BackToDashboard />
           </div>
-          <div className="flex justify-between items-center mb-6">
-            <h1 className="text-2xl font-bold mb-6">
+
+          <div className="flex justify-between items-center mb-8 border-b pb-4">
+            <h1 className="text-3xl font-bold text-gray-800">
               Subir Archivo de Postulantes
             </h1>
           </div>
-          <div className="bg-white p-8 rounded-lg">
-            <form onSubmit={handleSubmit}>
-              <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700">
+
+          <div className="bg-gray-50 p-8 rounded-lg shadow-sm">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <label
+                  className="block text-sm font-semibold text-gray-700 mb-2"
+                  htmlFor="semestre"
+                >
                   Semestre
                 </label>
                 <input
                   type="text"
+                  id="semestre"
                   name="semestre"
                   value={semestre}
                   onChange={(e) => setSemestre(e.target.value)}
                   placeholder="Ejemplo: 2024-1"
-                  className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                   required
                 />
               </div>
-              <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700">
+
+              <div>
+                <label
+                  className="block text-sm font-semibold text-gray-700 mb-2"
+                  htmlFor="file"
+                >
                   Archivo de Postulantes
                 </label>
                 <input
                   type="file"
+                  id="file"
                   name="file"
                   onChange={handleFileChange}
-                  className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-600 hover:file:bg-indigo-100"
                   required
                 />
               </div>
-              <button
-                type="submit"
-                className="w-full py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-              >
-                {loading ? "Subiendo..." : "Subir Archivo"}
-              </button>
-              <button
-                onClick={() => {
-                  if (typeof window !== "undefined") {
-                    window.location.reload();
-                  }
-                }}
-                className="px-4 py-2 bg-gray-300 text-gray-700 rounded disabled:opacity-50 mt-2"
-              >
-                <RefreshCcw size={16} className="mr-2" />
-              </button>
+
+              <div className="space-y-4">
+                <button
+                  type="submit"
+                  className="w-full py-2 px-4 text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 shadow-md transition duration-300"
+                >
+                  {loading ? "Subiendo..." : "Subir Archivo"}
+                </button>
+
+                <button
+                  onClick={() => {
+                    if (typeof window !== "undefined") {
+                      window.location.reload();
+                    }
+                  }}
+                  type="button"
+                  className="w-full py-2 px-4 text-sm font-medium rounded-lg text-gray-600 bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 shadow-sm transition duration-300"
+                >
+                  <RefreshCcw size={16} className="inline-block mr-2" />
+                  Refrescar
+                </button>
+              </div>
             </form>
           </div>
 
-          <AlumnosInscritosList shouldRefresh={false} />
+          <div className="mt-8">
+            <AlumnosInscritosList shouldRefresh={false} />
+          </div>
         </div>
       </div>
     </AuthGuard>

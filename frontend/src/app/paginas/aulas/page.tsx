@@ -21,19 +21,21 @@ export default function Page() {
 
   return (
     <AuthGuard>
-      <div className="min-h-screen bg-gray-100 p-8">
-        <div className="max-w-6xl mx-auto">
+      <div className="min-h-screen bg-gray-50 p-8">
+        <div className="max-w-6xl mx-auto bg-white shadow-lg rounded-lg p-6">
           {/* Botón para volver al dashboard */}
           <div className="mb-6">
             <BackToDashboard />
           </div>
 
           {/* Título y botón para abrir el modal */}
-          <div className="flex justify-between items-center mb-6">
-            <h1 className="text-2xl font-bold">Gestión de Aulas</h1>
+          <div className="flex justify-between items-center mb-8 border-b pb-4">
+            <h1 className="text-3xl font-semibold text-gray-800">
+              Gestión de Aulas
+            </h1>
             <button
               onClick={openModal} // Abrir modal para agregar nueva aula
-              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+              className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 shadow transition duration-300"
             >
               Agregar Aula
             </button>

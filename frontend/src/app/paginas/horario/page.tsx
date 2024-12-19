@@ -20,18 +20,21 @@ export default function Page() {
 
   return (
     <AuthGuard>
-      <div className="min-h-screen bg-gray-200 p-8 ">
-        <div className="max-w-[82rem] mx-auto">
-          <div className="mb-6">
+      <div className="min-h-screen bg-gray-50 p-8">
+        <div className="max-w-[82rem] mx-auto bg-white shadow-lg rounded-lg p-6">
+          <div className="mb-8">
             <BackToDashboard />
           </div>
-          <div className="flex justify-between items-center mb-6">
-            <h1 className="text-2xl font-bold mb-6">Gestión de Horarios</h1>
+
+          <div className="flex justify-between items-center mb-8 border-b pb-4">
+            <h1 className="text-3xl font-semibold text-gray-800">
+              Gestión de Horarios
+            </h1>
             <button
               onClick={openModal}
-              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+              className="bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700 transition duration-300"
             >
-              Agregar Horario
+              + Agregar Horario
             </button>
           </div>
 
@@ -46,7 +49,8 @@ export default function Page() {
               onSubmitSuccess={onSubmitSuccess}
             />
           </Modal>
-          <div className="flex flex-col gap-4">
+
+          <div className="flex flex-col gap-6">
             <HorarioList
               shouldRefresh={shouldFetch}
               onHorarioChange={handleChange}

@@ -20,6 +20,13 @@ const SearchBar: React.FC<SearchBarProps> = ({ fields, onSearch }) => {
 
   return (
     <div className="flex space-x-4 items-center mb-4">
+      <input
+        type="text"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Buscar..."
+        className="px-3 py-2 border rounded-md flex-1"
+      />
       <select
         value={selectedField}
         onChange={(e) => setSelectedField(e.target.value)}
@@ -31,13 +38,6 @@ const SearchBar: React.FC<SearchBarProps> = ({ fields, onSearch }) => {
           </option>
         ))}
       </select>
-      <input
-        type="text"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Buscar..."
-        className="px-3 py-2 border rounded-md flex-1"
-      />
     </div>
   );
 };

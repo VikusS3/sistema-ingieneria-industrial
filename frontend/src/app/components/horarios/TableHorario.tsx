@@ -62,7 +62,7 @@ export const TableHorario: React.FC<HorarioTableProps> = ({
 
   // Función para asignar clases de Tailwind CSS a las filas
   const getRowClassName = () => {
-    return "bg-gray-100 hover:bg-gray-200 cursor-pointer";
+    return "bg-slate-200 hover:bg-slate-400 cursor-pointer";
   };
 
   return (

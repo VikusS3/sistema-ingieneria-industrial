@@ -26,24 +26,26 @@ export default function Page() {
 
   return (
     <AuthGuard>
-      <div className="min-h-screen bg-gray-200 p-8 ">
-        <div className="max-w-[76rem] mx-auto">
-          <div className="mb-6">
+      <div className="min-h-screen bg-gray-50 p-8">
+        <div className="max-w-[76rem] mx-auto bg-white shadow-lg rounded-lg p-6">
+          <div className="mb-8">
             <BackToDashboard />
           </div>
-          <div className="flex justify-between items-center mb-6">
-            <h1 className="text-2xl font-bold mb-6">Gestión de Eventos</h1>
-            <div className="flex gap-2">
+          <div className="flex justify-between items-center mb-8 border-b pb-4">
+            <h1 className="text-3xl font-semibold text-gray-800">
+              Gestión de Eventos
+            </h1>
+            <div className="flex gap-4">
               <button
                 onClick={handleEstadisticPage}
-                className="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600"
+                className="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 shadow transition duration-300"
               >
                 Ver Estadisticas
               </button>
 
               <button
                 onClick={openModal}
-                className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+                className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 shadow transition duration-300"
               >
                 Agregar Evento
               </button>
