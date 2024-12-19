@@ -105,6 +105,7 @@ class RegistroHorarioController extends Controller
     }
 
 
+    //! Posiblemente se cambie le $id_horario por la semana
     public function updateJustificacionPorHorario(Request $request, $id_horario)
     {
         try {
