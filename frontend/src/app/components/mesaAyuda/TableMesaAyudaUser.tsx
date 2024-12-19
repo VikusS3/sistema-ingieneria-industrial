@@ -8,38 +8,38 @@ export const TableMesaAyudaUser: React.FC<MesaDeAyudaTableUserProps> = ({
   const columns: GridColDef[] = [
     {
       field: "nombres_apellidos",
-      headerName: "Nombres y Apellidos",
+      headerName: "NOMBRES Y APELLIDOS",
       width: 200,
     },
     {
       field: "correo",
-      headerName: "Correo",
+      headerName: "CORREO",
       width: 200,
     },
     {
       field: "numero_celular",
-      headerName: "Número Celular",
+      headerName: "NÚMERO CELULAR",
       width: 150,
     },
 
     {
       field: "tema",
-      headerName: "Tema",
+      headerName: "TEMA",
       width: 200,
     },
     {
       field: "descripcion",
-      headerName: "Descripción",
+      headerName: "DESCRIPCIÓN",
       width: 300,
     },
     {
       field: "prioridad",
-      headerName: "Prioridad",
+      headerName: "PRIORIDAD",
       width: 150,
     },
     {
       field: "fecha_hora_atencion",
-      headerName: "Fecha y Hora de Atención",
+      headerName: "FECHA Y HORA DE ATENCIÓN",
       width: 200,
     },
   ];

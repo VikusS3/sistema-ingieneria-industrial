@@ -15,17 +15,17 @@ const UserCard: React.FC<UserCardProps> = ({
   const columns: GridColDef[] = [
     {
       field: "nombre",
-      headerName: "Nombre",
+      headerName: "NOMBRE",
       width: 150,
     },
     {
       field: "apellido",
-      headerName: "Apellido",
+      headerName: "APELLIDO",
       width: 150,
     },
     {
       field: "correo",
-      headerName: "Correo",
+      headerName: "CORREO",
       width: 200,
     },
     {
@@ -35,17 +35,17 @@ const UserCard: React.FC<UserCardProps> = ({
     },
     {
       field: "estado",
-      headerName: "Estado",
+      headerName: "ESTADO",
       width: 100,
     },
     {
       field: "rol",
-      headerName: "Rol",
+      headerName: "ROL",
       width: 100,
     },
     {
       field: "actions",
-      headerName: "Acciones",
+      headerName: "ACCIONES",
       width: 150,
       renderCell: (params) => (
         <div className="flex justify-center gap-2">
