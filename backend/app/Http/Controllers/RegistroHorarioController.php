@@ -66,7 +66,7 @@ class RegistroHorarioController extends Controller
     }
 
 
-    public function show(string $id)
+    public function show(string $semana)
     {
         try {
             $registro_horario = RegistroHorario::query()
@@ -83,7 +83,7 @@ class RegistroHorarioController extends Controller
                 ->join('docentes', 'horarios.id_docente', '=', 'docentes.id_docente')
                 ->join('cursos', 'horarios.id_curso', '=', 'cursos.id_curso')
                 ->join('semestres', 'horarios.id_semestre', '=', 'semestres.id_semestre')
-                ->where('registro_horarios.id_horario', $id)
+                ->where('registro_horarios.semana', $semana)
                 ->groupBy('registro_horarios.id_horario', 'horarios.id_horario', 'fecha', 'registro_horarios.semana', 'docentes.nombre', 'cursos.nombre', 'semestres.nombre')
                 ->get()
                 ->map(function ($registro) {
@@ -106,20 +106,18 @@ class RegistroHorarioController extends Controller
 
 
     //! Posiblemente se cambie le $id_horario por la semana
-    public function updateJustificacionPorHorario(Request $request, $id_horario)
+    public function updateJustificacionPorSemana(Request $request, $semana)
     {
         try {
             $validatedData = $request->validate([
                 'justificacion' => 'required|string|max:255',
             ]);
 
-
-            $registros = RegistroHorario::where('id_horario', $id_horario)->get();
+            $registros = RegistroHorario::where('semana', $semana)->get();
 
             if ($registros->isEmpty()) {
-                return response()->json(['message' => 'No se encontraron registros para el horario especificado'], 404);
+                return response()->json(['message' => 'No se encontraron registros para la semana especificada'], 404);
             }
-
 
             foreach ($registros as $registro) {
                 $registro->justificacion = $validatedData['justificacion'];

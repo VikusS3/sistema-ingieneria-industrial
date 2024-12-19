@@ -133,7 +133,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/docentes/{id_docente}/cursos', [DocenteController::class, 'cursos']);
     Route::get('/docentes/{id_docente}/horarios', [DocenteController::class, 'getRegistroHorarios']);
     Route::put('/horarios/{id}/update', [HorarioController::class, 'update']);
-    Route::put('/registro-horarios/horario/{id_horario}/justificacion', [RegistroHorarioController::class, 'updateJustificacionPorHorario']);
+    Route::put('/registro-horarios/horario/{semana}/justificacion', [RegistroHorarioController::class, 'updateJustificacionPorSemana']);
 });
 
 Route::post('login', [AuthController::class, 'login']);

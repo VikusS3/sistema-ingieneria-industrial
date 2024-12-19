@@ -7,7 +7,6 @@ export const TableRegistroAsistenciaDocente: React.FC<
   RegistroHorarioTableProps
 > = ({ registroHorarios, onRegistroHorarioChange }) => {
   const columns: GridColDef[] = [
-    { field: "id", headerName: "ID", width: 70 },
     { field: "fecha", headerName: "FECHA", width: 150 },
     { field: "semana", headerName: "SEMANA", width: 70 },
     { field: "hora_entrada", headerName: "HORA DE ENTRADA", width: 200 },
@@ -24,8 +23,7 @@ export const TableRegistroAsistenciaDocente: React.FC<
         <div className="flex justify-center gap-2">
           <button
             onClick={() => {
-              console.log("Registro ID:", params.row.id_horario);
-              onRegistroHorarioChange(params.row.id_horario);
+              onRegistroHorarioChange(params.row.semana);
             }}
             className="p-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
           >
