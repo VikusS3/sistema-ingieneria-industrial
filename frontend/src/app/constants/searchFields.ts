@@ -1,6 +1,6 @@
 export const searchFieldsDocentes = [
-  { label: "Nombre", value: "nombre" },
-  { label: "Apellido", value: "apellido" },
+  { label: "Nombres", value: "nombre" },
+  { label: "Apellidos", value: "apellido" },
   { label: "Email", value: "email" },
   { label: "Dni", value: "dni" },
   // { label: "Grado Academico", value: "grado_academico" },
@@ -34,7 +34,7 @@ export const searchFieldsAulas = [
 ];
 
 export const searchFieldsCursos = [
-  { label: "Nombre", value: "nombre" },
+  { label: "Curso", value: "nombre" },
   { label: "Ciclo", value: "ciclo" },
   { label: "Seccion", value: "seccion" },
   // { label: "Creditaje", value: "creditaje" },
