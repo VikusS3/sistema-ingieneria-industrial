@@ -3,12 +3,14 @@ import { useAsistenciaDocenteForm } from "@/src/app/hooks/AsistenciaDocente/useA
 
 interface AsistenciaDocenteFormProps {
   registroId?: number;
+  selectedSemana?: number | null;
   onJustificacionChange?: () => void;
   onSubmitSuccess?: () => void;
 }
 
 export const AsistenciaDocenteForm: React.FC<AsistenciaDocenteFormProps> = ({
   registroId,
+  selectedSemana,
   onJustificacionChange,
   onSubmitSuccess,
 }) => {
@@ -26,6 +28,7 @@ export const AsistenciaDocenteForm: React.FC<AsistenciaDocenteFormProps> = ({
     handleSubmit,
   } = useAsistenciaDocenteForm(
     registroId,
+    selectedSemana, // Asegúrate de pasar este valor
     onJustificacionChange,
     onSubmitSuccess
   );
@@ -34,7 +37,7 @@ export const AsistenciaDocenteForm: React.FC<AsistenciaDocenteFormProps> = ({
     <div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="flex flex-col gap-2">
-          <label htmlFor="fecha">Fecha de Marcacion</label>
+          <label htmlFor="fecha">Fecha de Marcación</label>
           <input
             type="text"
             id="fecha"
@@ -44,7 +47,7 @@ export const AsistenciaDocenteForm: React.FC<AsistenciaDocenteFormProps> = ({
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="semana">Incio de Semana</label>
+          <label htmlFor="semana">Inicio de Semana</label>
           <input
             type="text"
             id="fechaMarcacion"

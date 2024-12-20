@@ -9,11 +9,12 @@ import { handleError } from "@/src/app/utils/errorHandler";
 
 export const useAsistenciaDocenteForm = (
   registroId?: number,
+  selectedSemana?: number | null,
   onJustificacionChange?: () => void,
   onSubmitSuccess?: () => void
 ) => {
   const [fecha, setFecha] = useState("");
-  const [semana, setSemana] = useState("");
+  const [semana, setSemana] = useState<number | null>(null);
   const [horaEntrada, setHoraEntrada] = useState("");
   const [horaSalida, setHoraSalida] = useState("");
   const [docente, setDocente] = useState("");
@@ -30,9 +31,12 @@ export const useAsistenciaDocenteForm = (
     setLoading(true);
     const fetchDetails = async () => {
       try {
-        const registroHorario = await fetchRegistroHorarioDetails(registroId);
+        const registroHorario = await fetchRegistroHorarioDetails(
+          registroId,
+          selectedSemana ?? 0
+        );
         setFecha(registroHorario.fecha);
-        setSemana(registroHorario.semana);
+        setSemana(Number(registroHorario.semana));
         setHoraEntrada(registroHorario.hora_entrada);
         setHoraSalida(registroHorario.hora_salida);
         setDocente(registroHorario.docente);
@@ -52,7 +56,7 @@ export const useAsistenciaDocenteForm = (
       }
     };
     fetchDetails();
-  }, [registroId]);
+  }, [registroId, selectedSemana]);
 
   const handleSubmit = async () => {
     if (!registroId) {
@@ -60,7 +64,7 @@ export const useAsistenciaDocenteForm = (
     }
     try {
       setLoading(true);
-      await updateJustificacion(registroId, justificacion);
+      await updateJustificacion(registroId, selectedSemana ?? 0, justificacion);
       toast.success("Justificación actualizada");
       if (onSubmitSuccess) {
         onSubmitSuccess();

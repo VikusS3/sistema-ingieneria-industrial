@@ -77,7 +77,7 @@
     [x] Evitar el envio masivo de petciones de solicitud de los usuarios a mensa de ayuda
     [x] mejorar el sistema de llamadas del horario
     [x]Corregir algunos valores de los select para los buscadores
-    [] Testear en otro semana el registro de marcacion la tabla en el frontend
+    [x] Testear en otro semana el registro de marcacion la tabla en el frontend
     [] Manejar mas roles
     [] Optimzar el sistema :
 

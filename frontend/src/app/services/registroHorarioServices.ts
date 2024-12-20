@@ -14,10 +14,11 @@ export const fetchRegistroHorario = async (): Promise<RegistroHorario[]> => {
 };
 
 export const fetchRegistroHorarioDetails = async (
-  id: number
+  id: number,
+  semana: number
 ): Promise<RegistroHorario> => {
   try {
-    const response = await api.get(`/registro-horarios/${id}`);
+    const response = await api.get(`/registro-horarios/${id}/${semana}`);
     const data = Array.isArray(response.data)
       ? response.data[0]
       : response.data;
@@ -35,10 +36,11 @@ export const fetchRegistroHorarioDetails = async (
 
 export const updateJustificacion = async (
   registroId: number,
+  semana: number,
   justificacion: string
 ): Promise<void> => {
   try {
-    await api.put(`/registro-horarios/horario/${registroId}/justificacion`, {
+    await api.put(`/registro-horarios/${registroId}/${semana}`, {
       justificacion,
     });
   } catch (error: any) {

@@ -11,7 +11,7 @@ export const TableRegistroAsistenciaDocente: React.FC<
     { field: "semana", headerName: "SEMANA", width: 70 },
     { field: "hora_entrada", headerName: "HORA DE ENTRADA", width: 200 },
     { field: "hora_salida", headerName: "HORA DE SALIDA", width: 150 },
-    { field: "justificacion", headerName: "JUSTIFICACIÓN", width: 200 },
+    { field: "justificaciones", headerName: "JUSTIFICACIÓN", width: 200 },
     { field: "docente", headerName: "DOCENTE", width: 150 },
     { field: "curso", headerName: "CURSO", width: 150 },
     { field: "semestre", headerName: "SEMESTRE", width: 150 },
@@ -23,7 +23,7 @@ export const TableRegistroAsistenciaDocente: React.FC<
         <div className="flex justify-center gap-2">
           <button
             onClick={() => {
-              onRegistroHorarioChange(params.row.semana);
+              onRegistroHorarioChange(params.row.id_horario, params.row.semana);
             }}
             className="p-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
           >
@@ -36,15 +36,8 @@ export const TableRegistroAsistenciaDocente: React.FC<
 
   const rows = registroHorarios.map((registroHorarios, index) => ({
     id: index + 1,
-    id_horario: registroHorarios.id_horario,
-    fecha: registroHorarios.fecha,
-    semana: registroHorarios.semana,
-    hora_entrada: registroHorarios.hora_entrada,
-    hora_salida: registroHorarios.hora_salida,
-    justificacion: registroHorarios.justificacion,
-    docente: registroHorarios.docente,
-    curso: registroHorarios.curso,
-    semestre: registroHorarios.semestre,
+    // id_horario: registroHorarios.id_horario,
+    ...registroHorarios,
   }));
 
   const getRowClassName = () => {

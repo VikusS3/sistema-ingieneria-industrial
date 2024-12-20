@@ -3,10 +3,11 @@ import RegistroAsistenciaDocenteList from "./AsistenciaDocenteList";
 import { BackToDashboard } from "@/src/app/components/BackToDashboard";
 import { useRouter } from "next/navigation";
 import AuthGuard from "@/src/app/components/AuthGuard";
-import useModal from "@/src/app/hooks/Modal/useModal";
+
 import { useState } from "react";
 import Modal from "@/src/app/components/Modal";
 import { AsistenciaDocenteForm } from "./AsistenciaDocenteForm";
+import useModalMarcacion from "../../hooks/Modal/useModalMarcacion";
 
 export default function Page() {
   const router = useRouter();
@@ -17,7 +18,9 @@ export default function Page() {
     closeModal,
     onSubmitSuccess,
     itemId: registroId,
-  } = useModal(setShouldFetch);
+    semana: selectedSemana,
+  } = useModalMarcacion(setShouldFetch);
+
   const handleEstadisticPage = () => {
     router.push("./estadisticas/asistenciaDocente");
   };
@@ -49,6 +52,7 @@ export default function Page() {
           >
             <AsistenciaDocenteForm
               registroId={registroId}
+              selectedSemana={selectedSemana}
               onJustificacionChange={handleChange}
               onSubmitSuccess={onSubmitSuccess}
             />

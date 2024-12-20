@@ -13,45 +13,36 @@ class RegistroHorarioController extends Controller
     public function index()
     {
         try {
-            // Agrupamos los registros por `id_horario` y `semana` y combinamos los datos
             $registro_horarios = RegistroHorario::query()
                 ->selectRaw("
-                    registro_horarios.id_registro,
-                    registro_horarios.id_horario, 
-                    MIN(registro_horarios.hora_entrada) as hora_entrada, 
-                    MAX(registro_horarios.hora_salida) as hora_salida, 
-                    DATE(registro_horarios.fecha_registro) as fecha, 
-                    registro_horarios.semana, 
-                    GROUP_CONCAT(DISTINCT registro_horarios.justificacion SEPARATOR '; ') as justificacion
-                ")
-                ->addSelect([
-                    'docentes.nombre as docente',
-                    'cursos.nombre as curso',
-                    'semestres.nombre as semestre',
-                    DB::raw("CONCAT(registro_horarios.id_horario, '-', DATE(registro_horarios.fecha_registro)) as unique_id") // Identificador único
-                ])
+                registro_horarios.id_horario,
+                MIN(registro_horarios.hora_entrada) as hora_entrada,
+                MAX(registro_horarios.hora_salida) as hora_salida,
+                DATE(MIN(registro_horarios.fecha_registro)) as fecha_inicio,
+                DATE(MAX(registro_horarios.fecha_registro)) as fecha_fin,
+                registro_horarios.semana,
+                GROUP_CONCAT(DISTINCT registro_horarios.justificacion SEPARATOR '; ') as justificaciones,
+                docentes.nombre as docente,
+                cursos.nombre as curso,
+                semestres.nombre as semestre
+            ")
                 ->join('horarios', 'registro_horarios.id_horario', '=', 'horarios.id_horario')
                 ->join('docentes', 'horarios.id_docente', '=', 'docentes.id_docente')
                 ->join('cursos', 'horarios.id_curso', '=', 'cursos.id_curso')
                 ->join('semestres', 'horarios.id_semestre', '=', 'semestres.id_semestre')
                 ->groupBy(
-                    'registro_horarios.id_registro',
                     'registro_horarios.id_horario',
                     'registro_horarios.semana',
-                    'registro_horarios.fecha_registro',
-                    'fecha',
                     'docentes.nombre',
                     'cursos.nombre',
                     'semestres.nombre'
                 )
                 ->get()
                 ->map(function ($registro) {
-                    // Calculamos la fecha exacta con base en la semana ISO
-                    $registro->fecha_exacta = (new \DateTime())->setISODate(date('Y'), $registro->semana)->format('Y-m-d');
+                    $registro->fecha_exacta_inicio = (new \DateTime())->setISODate(date('Y'), $registro->semana)->format('Y-m-d');
                     return $registro;
                 });
 
-            // Verificamos si no hay registros combinados
             if ($registro_horarios->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron registros de horarios'], 404);
             }
@@ -66,11 +57,81 @@ class RegistroHorarioController extends Controller
     }
 
 
-    public function show(string $semana)
+
+    // public function show(string $semana)
+    // {
+    //     try {
+    //         $registro_horario = RegistroHorario::query()
+    //             ->selectRaw('registro_horarios.id_horario, horarios.id_horario as unique_id, DATE(registro_horarios.fecha_registro) as fecha, registro_horarios.semana')
+    //             ->selectRaw('MIN(registro_horarios.hora_entrada) as hora_entrada')
+    //             ->selectRaw('MAX(registro_horarios.hora_salida) as hora_salida')
+    //             ->selectRaw('GROUP_CONCAT(DISTINCT registro_horarios.justificacion SEPARATOR "; ") as justificacion')
+    //             ->addSelect([
+    //                 'docentes.nombre as docente',
+    //                 'cursos.nombre as curso',
+    //                 'semestres.nombre as semestre'
+    //             ])
+    //             ->join('horarios', 'registro_horarios.id_horario', '=', 'horarios.id_horario')
+    //             ->join('docentes', 'horarios.id_docente', '=', 'docentes.id_docente')
+    //             ->join('cursos', 'horarios.id_curso', '=', 'cursos.id_curso')
+    //             ->join('semestres', 'horarios.id_semestre', '=', 'semestres.id_semestre')
+    //             ->where('registro_horarios.semana', $semana)
+    //             ->groupBy('registro_horarios.id_horario', 'horarios.id_horario', 'fecha', 'registro_horarios.semana', 'docentes.nombre', 'cursos.nombre', 'semestres.nombre')
+    //             ->get()
+    //             ->map(function ($registro) {
+    //                 $registro->fecha_marcacion = (new \DateTime())->setISODate(date('Y'), $registro->semana)->format('Y-m-d');
+    //                 return $registro;
+    //             });
+
+    //         if ($registro_horario->isEmpty()) {
+    //             return response()->json(['message' => 'No se encontraron registros de horarios'], 404);
+    //         }
+
+    //         return response()->json($registro_horario);
+    //     } catch (\Exception $e) {
+    //         return response()->json([
+    //             'error' => 'Error al obtener los registros de horarios',
+    //             'details' => $e->getMessage()
+    //         ], 500);
+    //     }
+    // }
+
+
+    // //! Posiblemente se cambie le $id_horario por la semana
+    // public function updateJustificacionPorSemana(Request $request, $semana)
+    // {
+    //     try {
+    //         $validatedData = $request->validate([
+    //             'justificacion' => 'required|string|max:255',
+    //         ]);
+
+    //         $registros = RegistroHorario::where('semana', $semana)->get();
+
+    //         if ($registros->isEmpty()) {
+    //             return response()->json(['message' => 'No se encontraron registros para la semana especificada'], 404);
+    //         }
+
+    //         foreach ($registros as $registro) {
+    //             $registro->justificacion = $validatedData['justificacion'];
+    //             $registro->save();
+    //         }
+
+    //         return response()->json([
+    //             'message' => 'Justificación actualizada correctamente para todos los registros',
+    //             'registros' => $registros
+    //         ]);
+    //     } catch (\Exception $e) {
+    //         return response()->json([
+    //             'error' => 'Error al actualizar la justificación',
+    //             'details' => $e->getMessage()
+    //         ], 500);
+    //     }
+    // }
+    public function show(string $id_horario, string $semana)
     {
         try {
             $registro_horario = RegistroHorario::query()
-                ->selectRaw('registro_horarios.id_horario, horarios.id_horario as unique_id, DATE(registro_horarios.fecha_registro) as fecha, registro_horarios.semana')
+                ->selectRaw('registro_horarios.id_horario, DATE(registro_horarios.fecha_registro) as fecha, registro_horarios.semana')
                 ->selectRaw('MIN(registro_horarios.hora_entrada) as hora_entrada')
                 ->selectRaw('MAX(registro_horarios.hora_salida) as hora_salida')
                 ->selectRaw('GROUP_CONCAT(DISTINCT registro_horarios.justificacion SEPARATOR "; ") as justificacion')
@@ -83,40 +144,37 @@ class RegistroHorarioController extends Controller
                 ->join('docentes', 'horarios.id_docente', '=', 'docentes.id_docente')
                 ->join('cursos', 'horarios.id_curso', '=', 'cursos.id_curso')
                 ->join('semestres', 'horarios.id_semestre', '=', 'semestres.id_semestre')
+                ->where('registro_horarios.id_horario', $id_horario)
                 ->where('registro_horarios.semana', $semana)
-                ->groupBy('registro_horarios.id_horario', 'horarios.id_horario', 'fecha', 'registro_horarios.semana', 'docentes.nombre', 'cursos.nombre', 'semestres.nombre')
-                ->get()
-                ->map(function ($registro) {
-                    $registro->fecha_marcacion = (new \DateTime())->setISODate(date('Y'), $registro->semana)->format('Y-m-d');
-                    return $registro;
-                });
+                ->groupBy('registro_horarios.id_horario', 'registro_horarios.semana', 'docentes.nombre', 'cursos.nombre', 'semestres.nombre', 'fecha')
+                ->first();
 
-            if ($registro_horario->isEmpty()) {
-                return response()->json(['message' => 'No se encontraron registros de horarios'], 404);
+            if (!$registro_horario) {
+                return response()->json(['message' => 'No se encontró el registro de horario especificado'], 404);
             }
 
             return response()->json($registro_horario);
         } catch (\Exception $e) {
             return response()->json([
-                'error' => 'Error al obtener los registros de horarios',
+                'error' => 'Error al obtener el registro de horario',
                 'details' => $e->getMessage()
             ], 500);
         }
     }
 
-
-    //! Posiblemente se cambie le $id_horario por la semana
-    public function updateJustificacionPorSemana(Request $request, $semana)
+    public function updateJustificacionPorIdYSemana(Request $request, string $id_horario, string $semana)
     {
         try {
             $validatedData = $request->validate([
                 'justificacion' => 'required|string|max:255',
             ]);
 
-            $registros = RegistroHorario::where('semana', $semana)->get();
+            $registros = RegistroHorario::where('id_horario', $id_horario)
+                ->where('semana', $semana)
+                ->get();
 
             if ($registros->isEmpty()) {
-                return response()->json(['message' => 'No se encontraron registros para la semana especificada'], 404);
+                return response()->json(['message' => 'No se encontraron registros para el horario y la semana especificados'], 404);
             }
 
             foreach ($registros as $registro) {
@@ -125,7 +183,7 @@ class RegistroHorarioController extends Controller
             }
 
             return response()->json([
-                'message' => 'Justificación actualizada correctamente para todos los registros',
+                'message' => 'Justificación actualizada correctamente para los registros seleccionados',
                 'registros' => $registros
             ]);
         } catch (\Exception $e) {
@@ -135,6 +193,7 @@ class RegistroHorarioController extends Controller
             ], 500);
         }
     }
+
 
 
     //funcione para las estadisticas

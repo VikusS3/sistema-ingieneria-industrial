@@ -651,7 +651,7 @@ interface DocenteTableProps {
 
 interface RegistroHorarioTableProps {
   registroHorarios: RegistroHorario[];
-  onRegistroHorarioChange: (id: number) => void;
+  onRegistroHorarioChange: (id: number, semana: number) => void;
   handleDelete: (id: number) => void;
 }
 
