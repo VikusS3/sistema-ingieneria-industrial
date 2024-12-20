@@ -76,8 +76,8 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
         pagination
         pageSizeOptions={[6, 12, 18, 24]}
       />
-      <footer>
-        <p className="text-xs text-center text-gray-500 mt-2">
+      <footer className="mt-4 p-2 bg-gray-100 rounded shadow-md">
+        <p className="text-sm text-center text-gray-600">
           * Los docentes en rojo son docentes inactivos
         </p>
       </footer>
