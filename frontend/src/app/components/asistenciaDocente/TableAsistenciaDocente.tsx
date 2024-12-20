@@ -7,7 +7,7 @@ export const TableRegistroAsistenciaDocente: React.FC<
   RegistroHorarioTableProps
 > = ({ registroHorarios, onRegistroHorarioChange }) => {
   const columns: GridColDef[] = [
-    { field: "fecha", headerName: "FECHA", width: 150 },
+    { field: "fecha_exacta_inicio", headerName: "FECHA", width: 150 },
     { field: "semana", headerName: "SEMANA", width: 70 },
     { field: "hora_entrada", headerName: "HORA DE ENTRADA", width: 200 },
     { field: "hora_salida", headerName: "HORA DE SALIDA", width: 150 },

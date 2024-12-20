@@ -43,7 +43,7 @@ export const useAsistenciaDocenteForm = (
         setCurso(registroHorario.curso);
         setSemestre(registroHorario.semestre);
         setJustificacion(registroHorario.justificacion || "");
-        setFechaMarcacion(registroHorario.fecha_marcacion);
+        setFechaMarcacion(registroHorario.fecha_exacta_inicio);
       } catch (error: any) {
         console.error(error);
         toast.error(

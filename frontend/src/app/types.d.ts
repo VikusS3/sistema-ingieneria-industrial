@@ -171,7 +171,7 @@ export interface RegistroHorario {
   docente: string;
   curso: string;
   semestre: string;
-  fecha_marcacion: string;
+  fecha_exacta_inicio: string;
 }
 
 export interface HorarioCargaDocenteStats {

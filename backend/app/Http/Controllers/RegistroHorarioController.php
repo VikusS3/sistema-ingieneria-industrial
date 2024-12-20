@@ -149,6 +149,10 @@ class RegistroHorarioController extends Controller
                 ->groupBy('registro_horarios.id_horario', 'registro_horarios.semana', 'docentes.nombre', 'cursos.nombre', 'semestres.nombre', 'fecha')
                 ->first();
 
+            if ($registro_horario) {
+                $registro_horario->fecha_exacta_inicio = (new \DateTime())->setISODate(date('Y'), $registro_horario->semana)->format('Y-m-d');
+            }
+
             if (!$registro_horario) {
                 return response()->json(['message' => 'No se encontró el registro de horario especificado'], 404);
             }
