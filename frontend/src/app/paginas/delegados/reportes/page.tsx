@@ -4,6 +4,7 @@ import { fetchPDFPreview, downloadPDF } from "@/src/app/lib/axiosConfig";
 import { Eye, DownloadIcon } from "lucide-react";
 import dynamic from "next/dynamic";
 import { BackToDashboardReportes } from "@/src/app/components/BackToDashboardReporte";
+import { useDelegadoForm } from "@/src/app/hooks/Delegados/useDelegadoForm";
 
 export default function DownloadButton() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
@@ -14,8 +15,22 @@ export default function DownloadButton() {
     downloadPDF("reporte/delegados-pdf", "reporte-delegados.pdf");
   };
 
+  const { semestres } = useDelegadoForm();
+
   const handlePreview = async () => {
     const result = await fetchPDFPreview("reporte/delegados-pdf");
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
+    }
+  };
+
+  const handlePreviewDelegadosPorSemestre = async (semestre: string) => {
+    const result = await fetchPDFPreview(
+      `reporte/delegados-semestre/${semestre}`
+    );
     if (typeof result === "string") {
       setPdfUrl(result);
     } else {
@@ -35,7 +50,7 @@ export default function DownloadButton() {
 
         <div className="flex justify-center gap-4 mb-6">
           <button
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white font-semibold rounded hover:bg-blue-700 transition"
+            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition"
             onClick={handlePreview}
           >
             <Eye className="w-5 h-5" />
@@ -43,12 +58,33 @@ export default function DownloadButton() {
           </button>
 
           <button
-            className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white font-semibold rounded hover:bg-green-700 transition"
+            className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition"
             onClick={handleDownload}
           >
             <DownloadIcon className="w-5 h-5" />
             Descargar Reporte de Delegados
           </button>
+        </div>
+
+        <div className="flex flex-wrap w-full justify-center gap-6">
+          <div className="w-full max-w-md p-6 border border-gray-300 rounded-lg shadow-lg bg-white">
+            <h3 className="text-lg font-semibold text-gray-700 mb-4 text-center">
+              Filtrar por Semestre
+            </h3>
+            <select
+              className="w-full p-2 border border-gray-300 rounded-md shadow-sm"
+              onChange={(e) =>
+                handlePreviewDelegadosPorSemestre(e.target.value)
+              }
+            >
+              <option value="">Selecciona un semestre</option>
+              {semestres.map((semestre) => (
+                <option key={semestre.id_semestre} value={semestre.nombre}>
+                  {semestre.nombre}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         {pdfUrl && (

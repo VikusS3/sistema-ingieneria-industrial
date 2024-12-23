@@ -89,17 +89,17 @@ export default function DownloadButton() {
   const years = Array.from({ length: 10 }, (_, i) => currentYear - i); // Últimos 10 años
 
   return (
-    <div className="min-h-screen bg-gradient-to-r bg-gray-100/75 p-8 text-black">
-      <div className="max-w-6xl mx-auto p-6 bg-gray-50 rounded-lg shadow-lg">
+    <div className="min-h-screen bg-gradient-to-r from-gray-100 to-gray-200 p-8 text-gray-800">
+      <div className="max-w-6xl mx-auto p-8 bg-white rounded-lg shadow-2xl">
         <BackToDashboardReportes />
 
-        <h2 className="text-2xl font-bold text-gray-700 mb-6 text-center">
+        <h2 className="text-3xl font-bold text-gray-700 mb-8 text-center">
           Reporte de Eventos
         </h2>
 
-        <div className="flex justify-center gap-4 mb-6">
+        <div className="flex flex-wrap justify-center gap-4 mb-8">
           <button
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white font-semibold rounded hover:bg-blue-700 transition"
+            className="flex items-center gap-2 px-6 py-3 bg-blue-500 text-white font-semibold rounded-lg shadow-md hover:bg-blue-600 transition-all"
             onClick={handlePreview}
           >
             <Eye className="w-5 h-5" />
@@ -107,7 +107,7 @@ export default function DownloadButton() {
           </button>
 
           <button
-            className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white font-semibold rounded hover:bg-green-700 transition"
+            className="flex items-center gap-2 px-6 py-3 bg-green-500 text-white font-semibold rounded-lg shadow-md hover:bg-green-600 transition-all"
             onClick={handleDownload}
           >
             <DownloadIcon className="w-5 h-5" />
@@ -115,16 +115,16 @@ export default function DownloadButton() {
           </button>
         </div>
 
-        <div className="bg-white border border-gray-200 rounded-lg shadow p-4 mt-6">
-          <h3 className="text-lg font-medium text-gray-600 mb-4 text-center">
+        <div className="bg-gray-50 border border-gray-300 rounded-lg shadow-lg p-6">
+          <h3 className="text-xl font-medium text-gray-600 mb-6 text-center">
             Filtrar por Mes y Año
           </h3>
 
-          <div className="flex flex-col sm:flex-row justify-center gap-4 mb-4">
+          <div className="flex flex-col sm:flex-row justify-center gap-4 mb-6">
             <select
               value={selectedMonth || ""}
               onChange={(e) => setSelectedMonth(Number(e.target.value))}
-              className="border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring focus:ring-purple-500"
+              className="w-full sm:w-auto border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
             >
               <option value="">Seleccionar Mes</option>
               {months.map((month) => (
@@ -137,7 +137,7 @@ export default function DownloadButton() {
             <select
               value={selectedYear || ""}
               onChange={(e) => setSelectedYear(Number(e.target.value))}
-              className="border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring focus:ring-purple-500"
+              className="w-full sm:w-auto border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
             >
               <option value="">Seleccionar Año</option>
               {years.map((year) => (
@@ -151,7 +151,7 @@ export default function DownloadButton() {
           <div className="flex justify-center">
             <button
               onClick={handlePreviewByMonthYear}
-              className="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700 transition"
+              className="px-6 py-3 bg-purple-500 text-white font-semibold rounded-lg shadow-md hover:bg-purple-600 transition-all"
             >
               Generar Reporte
             </button>
@@ -159,12 +159,12 @@ export default function DownloadButton() {
         </div>
 
         {pdfUrl && (
-          <div className="bg-white border border-gray-200 rounded-lg shadow p-4 mt-6">
-            <h3 className="text-lg font-medium text-gray-600 mb-4 text-center">
+          <div className="bg-gray-50 border border-gray-300 rounded-lg shadow-lg p-6 mt-8">
+            <h3 className="text-xl font-medium text-gray-600 mb-6 text-center">
               Vista Previa del Reporte de Eventos
             </h3>
 
-            <div className="mb-6">
+            <div>
               <PdfViewerComponent pdfUrl={pdfUrl} />
             </div>
           </div>

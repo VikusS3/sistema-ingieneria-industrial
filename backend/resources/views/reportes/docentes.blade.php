@@ -19,7 +19,7 @@
             display: flex;
             align-items: center;
             margin-bottom: 20px;
-            border-bottom: 2px solid #4CAF50;
+
             padding-bottom: 10px;
         }
 
@@ -113,13 +113,13 @@
         </thead>
         <tbody>
             @foreach ($docentes as $docente)
-            <tr>
-                <td>{{ $docente->nombre }}</td>
-                <td>{{ $docente->apellido }}</td>
-                <td>{{ $docente->email }}</td>
-                <td>{{ $docente->telefono }}</td>
-                <td>{{ $docente->grado_academico }}</td>
-            </tr>
+                <tr>
+                    <td>{{ $docente->nombre }}</td>
+                    <td>{{ $docente->apellido }}</td>
+                    <td>{{ $docente->email }}</td>
+                    <td>{{ $docente->telefono }}</td>
+                    <td>{{ $docente->grado_academico }}</td>
+                </tr>
             @endforeach
         </tbody>
     </table>

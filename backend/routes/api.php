@@ -71,6 +71,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'reporte/silabus' => 'obtenerReporteSilabus',
         'reporte/silabus-programa/{codigoPrograma}' => 'obtenerSilabusEntregadosPorPrograma',
         'reporte/delegados-pdf' => 'obtenerReporteDelegadosActivosPdf',
+        'reporte/delegados-semestre/{semestre}' => 'obtenerReporteDelegadosPorSemestre',
         'reporte-cursos/{codigoPrograma}' => 'obtenerReporteCursosPdf',
         'reporte/cursos' => 'obtenerReporteCursos',
         'reporte/eventos-pdf' => 'obtenerReporteEventosPdf',
