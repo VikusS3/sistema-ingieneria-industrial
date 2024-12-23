@@ -1,7 +1,11 @@
 "use client";
 
 import { useDocenteForm } from "@/src/app/hooks/Docentes/useDocentesForm";
-
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import dayjs from "dayjs";
 interface DocenteFormProps {
   docenteId?: number; // Para distinguir entre crear y editar
   onDocenteChange: (id?: number) => void; // Prop para notificar al padre que se cambió el docente
@@ -113,15 +117,17 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="cumpleanios">Cumpleaños</label>
-          <input
-            type="date"
-            id="cumpleanios"
-            value={cumpleanios}
-            disabled={loading}
-            onChange={(e) => setCumpleanios(e.target.value)}
-            required
-            className="w-full p-2 border border-gray-400 rounded"
-          />
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <DemoContainer components={["DatePicker"]}>
+              <DatePicker
+                value={cumpleanios ? dayjs(cumpleanios, "YYYY-MM-DD") : null}
+                onChange={(newValue) =>
+                  setCumpleanios(newValue ? newValue.format("YYYY-MM-DD") : "")
+                }
+                disabled={loading}
+              />
+            </DemoContainer>
+          </LocalizationProvider>
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="grado_academico">Grado Académico</label>

@@ -5,6 +5,8 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import dayjs from "dayjs";
+import { EVENTOS } from "../../constants/eventos";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 
 interface EventoFormProps {
   eventoId?: number; // Para distinguir entre crear y editar
@@ -65,27 +67,29 @@ export const EventoForm = ({
             className="w-full p-2 border border-gray-400 rounded"
           >
             <option value="">Seleccione un tipo</option>
-            <option value="Conferencia">Conferencia</option>
-            <option value="Webinar">Webinar</option>
-            <option value="Seminario">Seminario</option>
-            <option value="Coloquio">Coloquio</option>
-            <option value="Charlas Informativas">Charlas Informativas</option>
-            <option value="Capacitación">Capacitación</option>
+            {Object.entries(EVENTOS).map(([key, value]) => (
+              <option key={key} value={value}>
+                {value}
+              </option>
+            ))}
           </select>
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="flex flex-col gap-2">
           <label htmlFor="dia">Dia</label>
-          <input
-            type="date"
-            id="dia"
-            value={dia}
-            onChange={(e) => setDia(e.target.value)}
-            required
-            disabled={loading}
-            className="w-full p-2 border border-gray-400 rounded"
-          />
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <DemoContainer components={["DatePicker"]}>
+              <DatePicker
+                label="Dia"
+                value={dia ? dayjs(dia) : null}
+                onChange={(newValue) =>
+                  setDia(newValue ? newValue.format("YYYY-MM-DD") : "")
+                }
+                disabled={loading}
+              />
+            </DemoContainer>
+          </LocalizationProvider>
         </div>
         <div className="flex flex-col gap-2">
           <LocalizationProvider dateAdapter={AdapterDayjs}>

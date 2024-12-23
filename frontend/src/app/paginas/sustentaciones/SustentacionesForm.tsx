@@ -6,6 +6,8 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import dayjs from "dayjs";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { MENCIONES } from "../../constants/menciones";
 
 interface SustentacionesFormProps {
   sustentacionId?: number;
@@ -113,19 +115,11 @@ export default function SustentacionesForm({
               disabled={loading}
             >
               <option value="">Seleccionar</option>
-              <option value="Ingieneria Industrial">
-                Ingieneria Industrial
-              </option>
-              <option value="Direccion de Empresas">
-                Direccion de Empresas
-              </option>
-              <option value="Supply Chain Management">
-                Supply Chain Management
-              </option>
-              <option value="Prevención de Riesgos Laborales y Ambientales">
-                Prevención de Riesgos Laborales y Ambientales
-              </option>
-              <option value="Gerencia de Empresas">Gerencia de Empresas</option>
+              {Object.entries(MENCIONES).map(([key, value]) => (
+                <option key={key} value={value}>
+                  {value}
+                </option>
+              ))}
             </select>
           </div>
           <div>
@@ -211,14 +205,17 @@ export default function SustentacionesForm({
           </div>
           <div>
             <label className="text-sm block mb-1">Día</label>
-            <input
-              type="date"
-              value={dia}
-              onChange={(e) => setDia(e.target.value)}
-              className="w-full border border-gray-300 rounded-md p-2"
-              required
-              disabled={loading}
-            />
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <DemoContainer components={["DatePicker"]}>
+                <DatePicker
+                  value={dia ? dayjs(dia, "YYYY-MM-DD") : null}
+                  onChange={(newValue) =>
+                    setDia(newValue ? newValue.format("YYYY-MM-DD") : "")
+                  }
+                  disabled={loading}
+                />
+              </DemoContainer>
+            </LocalizationProvider>
           </div>
           <LocalizationProvider dateAdapter={AdapterDayjs}>
             <DemoContainer components={["TimePicker"]}>
