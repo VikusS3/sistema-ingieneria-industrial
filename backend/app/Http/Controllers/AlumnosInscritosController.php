@@ -185,4 +185,22 @@ class AlumnosInscritosController extends Controller
 
         return response()->json(['message' => 'Todos los alumnos inscritos han sido eliminados.']);
     }
+
+    /*
+        Estadisticas de alumnos inscritos
+    */
+
+    public function cantidadPorPrograma()
+    {
+        $cantidadPorPrograma = AlumnosInscritos::select('programa')
+            ->selectRaw('count(*) as cantidad')
+            ->groupBy('programa')
+            ->get()
+            ->map(function ($item) {
+                $item->programa = preg_replace('/[^A-Z]/', '', $item->programa);
+                return $item;
+            });
+
+        return response()->json($cantidadPorPrograma);
+    }
 }

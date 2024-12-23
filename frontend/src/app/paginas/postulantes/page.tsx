@@ -5,9 +5,14 @@ import { BackToDashboard } from "@/src/app/components/BackToDashboard";
 import AuthGuard from "@/src/app/components/AuthGuard";
 import AlumnosInscritosList from "./PostulantesList";
 import { RefreshCcw } from "lucide-react";
+import { useRouter } from "next/navigation";
 const SubirArchivo: React.FC = () => {
   const { handleFileChange, handleSubmit, setSemestre, semestre, loading } =
     usePostulantes();
+  const router = useRouter();
+  const handleEstadisticPage = () => {
+    router.push("./estadisticas/postulantes");
+  };
 
   return (
     <AuthGuard>
@@ -21,6 +26,12 @@ const SubirArchivo: React.FC = () => {
             <h1 className="text-3xl font-bold text-gray-800">
               Subir Archivo de Postulantes
             </h1>
+            <button
+              onClick={handleEstadisticPage}
+              className="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 shadow transition duration-300"
+            >
+              Ver Estadisticas
+            </button>
           </div>
 
           <div className="bg-gray-50 p-8 rounded-lg shadow-sm">

@@ -295,6 +295,11 @@ export interface CursoDelegadoStats {
   total: number;
 }
 
+export interface PostulanteProgramaStats {
+  cantidad: number;
+  programa: string;
+}
+
 export interface SustentacionesResponse {
   current_page: number;
   data: Sustentaciones[];
