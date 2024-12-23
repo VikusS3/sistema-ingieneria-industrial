@@ -4,10 +4,9 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
-import dayjs from "dayjs";
 import { EVENTOS } from "../../constants/eventos";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-
+import dayjs from "../../lib/daysConfig";
 interface EventoFormProps {
   eventoId?: number; // Para distinguir entre crear y editar
   onEventoChange: (id?: number) => void; // Prop para notificar al padre que se cambió el evento

@@ -1,6 +1,11 @@
 "use client";
 
 import { useSemestreForm } from "@/src/app/hooks/Semestre/useSemestreForm";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import dayjs from "../../lib/daysConfig";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 
 interface SemestreFormProps {
   semestreId?: number;
@@ -26,7 +31,6 @@ export default function SemestreForm({
     setFechaFin,
     handleSubmit,
   } = useSemestreForm(semestreId, onSemestreChange, onSubmitSuccess);
-
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <label>
@@ -43,26 +47,34 @@ export default function SemestreForm({
 
       <label>
         Fecha de Inicio
-        <input
-          type="date"
-          value={fechaInicio || ""} // Mantiene el formato correcto
-          onChange={(e) => setFechaInicio(e.target.value)} // Almacena la cadena directamente
-          required
-          disabled={loading}
-          className="w-full p-2 border border-gray-400 rounded"
-        />
+        <LocalizationProvider dateAdapter={AdapterDayjs}>
+          <DemoContainer components={["DatePicker"]}>
+            <DatePicker
+              value={fechaInicio ? dayjs(fechaInicio, "YYYY-MM-DD") : null}
+              onChange={(newValue) =>
+                setFechaInicio(newValue ? newValue.format("YYYY-MM-DD") : "")
+              }
+              className="w-full p-2 border border-gray-400 rounded"
+              disabled={loading}
+            />
+          </DemoContainer>
+        </LocalizationProvider>
       </label>
 
       <label>
         Fecha de Fin
-        <input
-          type="date"
-          value={fechaFin || ""} // Mantiene el formato correcto
-          onChange={(e) => setFechaFin(e.target.value)} // Almacena la cadena directamente
-          required
-          disabled={loading}
-          className="w-full p-2 border border-gray-400 rounded"
-        />
+        <LocalizationProvider dateAdapter={AdapterDayjs}>
+          <DemoContainer components={["DatePicker"]}>
+            <DatePicker
+              className="w-full p-2 border border-gray-400 rounded"
+              value={fechaFin ? dayjs(fechaFin, "YYYY-MM-DD") : null}
+              onChange={(newValue) =>
+                setFechaFin(newValue ? newValue.format("YYYY-MM-DD") : "")
+              }
+              disabled={loading}
+            />
+          </DemoContainer>
+        </LocalizationProvider>
       </label>
 
       <label htmlFor="">

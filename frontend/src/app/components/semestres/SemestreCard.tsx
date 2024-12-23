@@ -29,7 +29,7 @@ const SemestreCard: React.FC<SemestreCardProps> = ({
             {semestre.fecha_fin ? semestre.fecha_fin : "No definida"}
           </p>
         </div>
-        <div className="mt-4 flex justify-between">
+        <div className="mt-4 flex justify-between gap-2">
           <button
             className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition duration-200 flex items-center gap-1"
             onClick={() => onSemestreChange(semestre.id_semestre)} // Llama a la función para editar
