@@ -109,8 +109,8 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
         sx={{
           "& .active-row": { backgroundColor: "#83ff77" },
           "& .inactive-row": { backgroundColor: "#ff778b" },
-          "& .MuiDataGrid-columnHeaders": { backgroundColor: "#e0e0e0" },
-          "& .MuiDataGrid-footerContainer": { backgroundColor: "#e0e0e0" },
+          "& .active-row:hover": { backgroundColor: "#83ff77" },
+          "& .inactive-row:hover": { backgroundColor: "#ff778b" },
         }}
       />
       <div

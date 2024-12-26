@@ -78,7 +78,7 @@
     [x] mejorar el sistema de llamadas del horario
     [x]Corregir algunos valores de los select para los buscadores
     [x] Testear en otro semana el registro de marcacion la tabla en el frontend
-    [] Manejar mas roles
+    [x] Manejar mas roles
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico
