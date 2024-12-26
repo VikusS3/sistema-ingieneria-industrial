@@ -114,4 +114,9 @@ export const sustentacionesOptions = [
     label: "Calendario de Sustentaciones",
     href: "/paginas/calendario/rol-sustentacion",
   },
+  {
+    icon: ClipboardMinus,
+    label: "Reportes Sustentaciones",
+    href: "/paginas/sustentaciones/rol-sustentacion/reportes",
+  },
 ];
