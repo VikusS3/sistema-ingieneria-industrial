@@ -101,3 +101,17 @@ export const visualOptions = [
     href: "/paginas/mesaDeAyuda/usuario",
   },
 ];
+
+export const sustentacionesOptions = [
+  {
+    icon: Speech,
+    label: "Sustentaciones",
+    href: "/paginas/sustentaciones/rol-sustentacion",
+  },
+
+  {
+    icon: CalendarDays,
+    label: "Calendario de Sustentaciones",
+    href: "/paginas/calendario/rol-sustentacion",
+  },
+];

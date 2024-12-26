@@ -1,6 +1,6 @@
 "use client";
 import { useUserForm } from "@/src/app/hooks/Usuarios/useUserForm";
-
+import { ROLES } from "../../constants/roles";
 interface UserFormProps {
   userId?: number;
   onUserChange: (id?: number) => void;
@@ -99,8 +99,11 @@ export default function UserForm({
           required
         >
           <option value="">Seleccione un rol</option>
-          <option value="admin">Admin</option>
-          <option value="usuario">Usuario</option>
+          {Object.entries(ROLES).map(([key, value]) => (
+            <option key={key} value={value}>
+              {value}
+            </option>
+          ))}
         </select>
       </label>
 
