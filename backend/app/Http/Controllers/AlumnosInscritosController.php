@@ -203,4 +203,16 @@ class AlumnosInscritosController extends Controller
 
         return response()->json($cantidadPorPrograma);
     }
+
+
+    public function cantidadPorSemestre()
+    {
+        $cantidadPorSemestre = CantidadPostulantes::select('nombre', 'cantidad_registros')->get();
+
+        if ($cantidadPorSemestre->isEmpty()) {
+            return response()->json(['message' => 'No hay registros de cantidad de postulantes.']);
+        }
+
+        return response()->json($cantidadPorSemestre);
+    }
 }

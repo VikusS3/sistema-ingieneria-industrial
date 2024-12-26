@@ -1,9 +1,10 @@
 "use client";
 
 import { BentoBox } from "@/src/app/components/BentoBox";
-import { LayoutGrid, BarChart2 } from "lucide-react";
+import { LayoutGrid, BarChart2, LineChart } from "lucide-react";
 import PostulantesPorgramaChart from "./PostulantesPorgramaChart";
 import { BackButton } from "@/src/app/components/BackButton";
+import { PostulantesSemestreChart } from "./PostulantesSemestreChart";
 
 export default function Page() {
   return (
@@ -31,6 +32,13 @@ export default function Page() {
             <span className="text-sm text-gray-600">Por Pograma</span>
           </div>
           <PostulantesPorgramaChart />
+        </BentoBox>
+        <BentoBox title="Postulantes Por Semestre" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <LineChart className="w-4 h-4 text-purple-500" />
+            <span className="text-sm text-gray-600">Por Semestre</span>
+          </div>
+          <PostulantesSemestreChart />
         </BentoBox>
       </div>
     </div>

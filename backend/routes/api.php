@@ -110,6 +110,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'estadistica/mesa-de-ayuda-solicitudes-anio' => [MesaDeAyudaController::class, 'getSolicitudesPorAnio'],
         'estadistica/justificaciones' => [RegistroHorarioController::class, 'getJustificaciones'],
         'estadistica/postulantes-programa' => [AlumnosInscritosController::class, 'cantidadPorPrograma'],
+        'estadistica/postulantes-semestre' => [AlumnosInscritosController::class, 'cantidadPorSemestre'],
     ];
 
     foreach ($estadisticaRoutes as $uri => $action) {

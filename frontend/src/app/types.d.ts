@@ -300,6 +300,11 @@ export interface PostulanteProgramaStats {
   programa: string;
 }
 
+export interface PostulanteSemestreStats {
+  nombre: string;
+  cantidad_registros: number;
+}
+
 export interface SustentacionesResponse {
   current_page: number;
   data: Sustentaciones[];
