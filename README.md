@@ -94,7 +94,7 @@
         [x] Agregando un diseño mas atractivo
         [x] Agregando componentes para las fechas y horas
     [x] Historico de datos de las tablas
-    [] optimizar las llamadas a la api
+    [x] optimizar las llamadas a la api
     [] Que permita actualizar el silabus
     [x] Cambiar el boton de cancelar de los form o que cierre el modal directamente agregnado otro
     [x] Corregir el cuando se elimina se habre el modal

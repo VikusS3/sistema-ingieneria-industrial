@@ -21,25 +21,6 @@ export const useAulaForm = (
     if (aulaId) {
       setLoading(true);
       const fetchDetails = async () => {
-        // toast.promise(
-        //   fetchAulaDetails(aulaId)
-        //     .then((aula) => {
-        //       setNombre(aula.nombre);
-        //       setCapacidad(aula.capacidad);
-        //     })
-        //     .catch((error) => {
-        //       console.error(error);
-        //       toast.error(
-        //         error.message || "Error al cargar los detalles del aula"
-        //       );
-        //     })
-        //     .finally(() => setLoading(false)),
-        //   {
-        //     loading: "Cargando detalles del aula...",
-        //     success: "Detalles del aula cargados correctamente",
-        //     error: "Error al cargar los detalles del aula",
-        //   }
-        // );
         try {
           if (aulaId) {
             const aula = await fetchAulaDetails(aulaId);
@@ -57,7 +38,6 @@ export const useAulaForm = (
           setLoading(false);
         }
       };
-      //fetchDetails();
       if (aulaId) fetchDetails();
     } else {
       setNombre("");

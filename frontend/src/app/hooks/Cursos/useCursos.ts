@@ -8,10 +8,7 @@ import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 
-export const useCursos = (
-  shouldRefresh: boolean
-  // onCursoChange: (id?: number) => void
-) => {
+export const useCursos = (shouldRefresh: boolean) => {
   const [cursos, setCursos] = useState<Curso[]>([]);
   const [loading, setLoading] = useState(true);
 

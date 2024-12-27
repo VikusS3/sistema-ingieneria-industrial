@@ -9,10 +9,7 @@ import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 
-export const useDelegados = (
-  shouldRefresh: boolean
-  // onDelegadoChange: (id?: number) => void
-) => {
+export const useDelegados = (shouldRefresh: boolean) => {
   const [delegados, setDelegados] = useState<Delegado[]>([]);
   const [loading, setLoading] = useState(true);
 
