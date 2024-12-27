@@ -40,7 +40,7 @@ export default function Login() {
               htmlFor="dni"
               className="block text-sm font-medium text-gray-700 mb-2"
             >
-              DNI
+              Contraseña
             </label>
             <input
               type="text"
@@ -48,7 +48,7 @@ export default function Login() {
               value={dni}
               onChange={(e) => setDni(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="Ingrese su DNI"
+              placeholder="Ingrese su contraseña"
               autoComplete="off"
               maxLength={9}
             />
