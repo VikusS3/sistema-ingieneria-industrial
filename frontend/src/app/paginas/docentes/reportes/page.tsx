@@ -1,52 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import { fetchPDFPreview, downloadPDF } from "@/src/app/lib/axiosConfig";
 import { Eye, DownloadIcon } from "lucide-react";
 import { BackToDashboardReportes } from "@/src/app/components/BackToDashboardReporte";
-import dynamic from "next/dynamic";
+import useReporteDocente from "@/src/app/hooks/Docentes/useReporteDocente";
 export default function DownloadButton() {
-  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const PdfViewerComponent = dynamic(
-    () => import("@/src/app/components/PdfViewerComponent")
-  );
-
-  const handleDownload = () => {
-    downloadPDF("reporte/docentes-pdf", "reporte-docentes.pdf");
-  };
-
-  const handlePreview = async () => {
-    const result = await fetchPDFPreview("reporte/docentes-pdf");
-    if (typeof result === "string") {
-      setPdfUrl(result);
-    } else {
-      console.error("Failed to fetch PDF preview:", result);
-      setPdfUrl(null);
-    }
-  };
-
-  //funcion para pasarle el endpoint correcto a la funcion de descarga
-  const handlePreviewDocentePorGrado = async (grado: string) => {
-    const result = await fetchPDFPreview(`reporte/docentes-grado/${grado}`);
-    if (typeof result === "string") {
-      setPdfUrl(result);
-    } else {
-      console.error("Failed to fetch PDF preview:", result);
-      setPdfUrl(null);
-    }
-  };
-
-  const handlePreviewDocentePorContrato = async (contrato: string) => {
-    const result = await fetchPDFPreview(
-      `reporte/docentes-contrato/${contrato}`
-    );
-    if (typeof result === "string") {
-      setPdfUrl(result);
-    } else {
-      console.error("Failed to fetch PDF preview:", result);
-      setPdfUrl(null);
-    }
-  };
+  const {
+    pdfUrl,
+    PdfViewerComponent,
+    handleDownload,
+    handlePreview,
+    handlePreviewDocentePorGrado,
+    handlePreviewDocentePorContrato,
+  } = useReporteDocente();
 
   return (
     <div className="min-h-screen bg-gradient-to-r bg-gray-100/75 p-8 text-black">

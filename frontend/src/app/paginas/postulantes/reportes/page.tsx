@@ -1,32 +1,12 @@
 "use client";
-import { useState } from "react";
-import { fetchPDFPreview, downloadPDF } from "@/src/app/lib/axiosConfig";
-import dynamic from "next/dynamic";
+
 import { Eye, DownloadIcon } from "lucide-react";
 import { BackToDashboardReportes } from "@/src/app/components/BackToDashboardReporte";
+import useReportePostulantes from "@/src/app/hooks/Postulantes/useReportePostulantes";
 
 export default function DownloadButton() {
-  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const PdfViewerComponent = dynamic(
-    () => import("@/src/app/components/PdfViewerComponent")
-  );
-
-  const handleDownload = () => {
-    downloadPDF(
-      "reporte/alumnos-inscritos-pdf",
-      "reporte-alumnos-inscritos.pdf"
-    );
-  };
-
-  const handlePreview = async () => {
-    const result = await fetchPDFPreview("reporte/alumnos-inscritos-pdf");
-    if (typeof result === "string") {
-      setPdfUrl(result);
-    } else {
-      console.error("Failed to fetch PDF preview:", result);
-      setPdfUrl(null);
-    }
-  };
+  const { pdfUrl, handleDownload, handlePreview, PdfViewerComponent } =
+    useReportePostulantes();
 
   return (
     <div className="min-h-screen bg-gradient-to-r bg-gray-100/75 p-8 text-black">

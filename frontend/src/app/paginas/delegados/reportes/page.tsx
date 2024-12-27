@@ -1,43 +1,18 @@
 "use client";
-import { useState } from "react";
-import { fetchPDFPreview, downloadPDF } from "@/src/app/lib/axiosConfig";
 import { Eye, DownloadIcon } from "lucide-react";
-import dynamic from "next/dynamic";
 import { BackToDashboardReportes } from "@/src/app/components/BackToDashboardReporte";
 import { useDelegadoForm } from "@/src/app/hooks/Delegados/useDelegadoForm";
+import useReporteDelegado from "@/src/app/hooks/Delegados/useReporteDelegado";
 
 export default function DownloadButton() {
-  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const PdfViewerComponent = dynamic(
-    () => import("@/src/app/components/PdfViewerComponent")
-  );
-  const handleDownload = () => {
-    downloadPDF("reporte/delegados-pdf", "reporte-delegados.pdf");
-  };
-
   const { semestres } = useDelegadoForm();
-
-  const handlePreview = async () => {
-    const result = await fetchPDFPreview("reporte/delegados-pdf");
-    if (typeof result === "string") {
-      setPdfUrl(result);
-    } else {
-      console.error("Failed to fetch PDF preview:", result);
-      setPdfUrl(null);
-    }
-  };
-
-  const handlePreviewDelegadosPorSemestre = async (semestre: string) => {
-    const result = await fetchPDFPreview(
-      `reporte/delegados-semestre/${semestre}`
-    );
-    if (typeof result === "string") {
-      setPdfUrl(result);
-    } else {
-      console.error("Failed to fetch PDF preview:", result);
-      setPdfUrl(null);
-    }
-  };
+  const {
+    PdfViewerComponent,
+    handleDownload,
+    handlePreview,
+    handlePreviewDelegadosPorSemestre,
+    pdfUrl,
+  } = useReporteDelegado();
 
   return (
     <div className="min-h-screen bg-gradient-to-r bg-gray-100/75 p-8 text-black">

@@ -1,89 +1,21 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import { useState } from "react";
-import { fetchPDFPreview, downloadPDF } from "@/src/app/lib/axiosConfig";
 import { Eye, DownloadIcon } from "lucide-react";
 import { BackToDashboardReportes } from "@/src/app/components/BackToDashboardReporte";
 import { months } from "@/src/app/constants/days";
-import Swal from "sweetalert2";
-import dynamic from "next/dynamic";
+import useReporteEventos from "@/src/app/hooks/Eventos/useReporteEventos";
 export default function DownloadButton() {
-  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
-  const [selectedYear, setSelectedYear] = useState<number | null>(null);
-  const PdfViewerComponent = dynamic(
-    () => import("@/src/app/components/PdfViewerComponent")
-  );
-
-  const handleDownload = () => {
-    downloadPDF("reporte/eventos-pdf", "reporte-eventos.pdf");
-  };
-
-  const handlePreview = async () => {
-    const url = await fetchPDFPreview("reporte/eventos-pdf");
-    if (url) {
-      if (typeof url === "string") {
-        setPdfUrl(url);
-      } else {
-        Swal.fire({
-          title: "Error",
-          text: "Ocurrió un error al generar el reporte.",
-          icon: "error",
-          confirmButtonText: "Entendido",
-        });
-      }
-    }
-  };
-
-  const handlePreviewByMonthYear = async () => {
-    if (!selectedMonth || !selectedYear) {
-      Swal.fire({
-        title: "Error",
-        text: "Por favor, selecciona un mes y un año.",
-        icon: "error",
-        confirmButtonText: "Entendido",
-      });
-      return;
-    }
-
-    try {
-      const url = await fetchPDFPreview(
-        `reporte-eventos/${selectedMonth}/${selectedYear}`
-      );
-      if (url) {
-        if (typeof url === "string") {
-          setPdfUrl(url);
-        } else {
-          Swal.fire({
-            title: "Error",
-            text: "No se encontraron eventos para el mes y año seleccionados.",
-            icon: "error",
-            confirmButtonText: "Entendido",
-          });
-        }
-      }
-    } catch (error: any) {
-      if (error.response) {
-        const status = error.response.status;
-
-        if (status === 404) {
-          Swal.fire({
-            title: "Error",
-            text: "No se encontraron eventos para el mes y año seleccionados.",
-            icon: "error",
-            confirmButtonText: "Entendido",
-          });
-        } else {
-          Swal.fire({
-            title: "Error",
-            text: "Ocurrió un error al generar el reporte.",
-            icon: "error",
-            confirmButtonText: "Entendido",
-          });
-        }
-      }
-    }
-  };
+  const {
+    PdfViewerComponent,
+    handleDownload,
+    handlePreview,
+    handlePreviewByMonthYear,
+    pdfUrl,
+    selectedMonth,
+    selectedYear,
+    setSelectedMonth,
+    setSelectedYear,
+  } = useReporteEventos();
 
   const currentYear = new Date().getFullYear();
   const years = Array.from({ length: 10 }, (_, i) => currentYear - i); // Últimos 10 años

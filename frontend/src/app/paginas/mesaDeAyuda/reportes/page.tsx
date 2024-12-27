@@ -1,86 +1,24 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import { useCallback, useState } from "react";
-import { fetchPDFPreview, downloadPDF } from "@/src/app/lib/axiosConfig";
 import { BackToDashboardReportes } from "@/src/app/components/BackToDashboardReporte";
 import ReporteButtonView from "@/src/app/components/reportes/ReporteButtonView";
 import ReporteButtonDownload from "@/src/app/components/reportes/ReporteButtonDownload";
 import { reporteMesaDeAyudaButtons } from "@/src/app/constants/reporteOptions";
 import { months } from "@/src/app/constants/days";
-import Swal from "sweetalert2";
-import dynamic from "next/dynamic";
+import useReporteMesaDeAyuda from "@/src/app/hooks/MesaAyuda/useReporteMesaDeAyuda";
 
 export default function DownloadButton() {
-  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
-  const [selectedYear, setSelectedYear] = useState<number | null>(null);
-
-  const PdfViewerComponent = dynamic(
-    () => import("@/src/app/components/PdfViewerComponent")
-  );
-
-  const handleDownload = useCallback((endpoint: string, filename: string) => {
-    downloadPDF(endpoint, filename);
-  }, []);
-
-  const handlePreview = useCallback(async (endpoint: string) => {
-    const url = await fetchPDFPreview(endpoint);
-    if (typeof url === "string") {
-      setPdfUrl(url);
-    } else {
-      console.error("Failed to fetch PDF preview:", url);
-    }
-  }, []);
-
-  const handlePreviewByMonthYear = useCallback(async () => {
-    if (!selectedMonth || !selectedYear) {
-      Swal.fire({
-        title: "Error",
-        text: "Por favor, selecciona un mes y un año.",
-        icon: "error",
-        confirmButtonText: "Entendido",
-      });
-      return;
-    }
-
-    try {
-      const url = await fetchPDFPreview(
-        `reporte-mesa/${selectedMonth}/${selectedYear}`
-      );
-      if (url) {
-        if (typeof url === "string") {
-          setPdfUrl(url);
-        } else {
-          Swal.fire({
-            title: "Error",
-            text: "Ocurrió un error al generar el reporte.",
-            icon: "error",
-            confirmButtonText: "Entendido",
-          });
-        }
-      }
-    } catch (error: any) {
-      if (error.response) {
-        const status = error.response.status;
-
-        if (status === 404) {
-          Swal.fire({
-            title: "Error",
-            text: "No se encontraron eventos para el mes y año seleccionados.",
-            icon: "error",
-            confirmButtonText: "Entendido",
-          });
-        } else {
-          Swal.fire({
-            title: "Error",
-            text: "Ocurrió un error al generar el reporte.",
-            icon: "error",
-            confirmButtonText: "Entendido",
-          });
-        }
-      }
-    }
-  }, [selectedMonth, selectedYear]);
+  const {
+    PdfViewerComponent,
+    handleDownload,
+    handlePreview,
+    handlePreviewByMonthYear,
+    pdfUrl,
+    selectedMonth,
+    selectedYear,
+    setSelectedMonth,
+    setSelectedYear,
+  } = useReporteMesaDeAyuda();
 
   const currentYear = new Date().getFullYear();
   const years = Array.from({ length: 10 }, (_, i) => currentYear - i);

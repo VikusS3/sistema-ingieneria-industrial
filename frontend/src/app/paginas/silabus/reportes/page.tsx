@@ -1,53 +1,18 @@
 "use client";
-import { useCallback, useState } from "react";
-import { fetchPDFPreview, downloadPDF } from "@/src/app/lib/axiosConfig";
 import { Eye, DownloadIcon } from "lucide-react";
 import { BackToDashboardReportes } from "@/src/app/components/BackToDashboardReporte";
 import { reporteButtons } from "@/src/app/constants/reporteOptions";
-import dynamic from "next/dynamic";
+import useReporteSilabus from "@/src/app/hooks/Silabus/useReporteSilabus";
 export default function DownloadButton() {
-  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const PdfViewerComponent = dynamic(
-    () => import("@/src/app/components/PdfViewerComponent")
-  );
-
-  const handleDownload = () => {
-    downloadPDF("reporte/silabus-pdf", "reporte-silabus-pdf.pdf");
-  };
-
-  const handlePreview = async () => {
-    const url = await fetchPDFPreview("reporte/silabus-pdf");
-    if (typeof url === "string") {
-      setPdfUrl(url);
-    } else {
-      console.error("Failed to fetch PDF preview:", url);
-    }
-  };
-
-  const handleDownloadSilabusNoEntregados = () => {
-    downloadPDF(
-      "reporte/silabus-no-entregados",
-      "reporte-silabus-no-entregados.pdf"
-    );
-  };
-
-  const handlePreviewSilabusNoEntregados = useCallback(async () => {
-    const url = await fetchPDFPreview("reporte/silabus-no-entregados");
-    if (typeof url === "string") {
-      setPdfUrl(url);
-    } else {
-      console.error("Failed to fetch PDF preview:", url);
-    }
-  }, []);
-
-  const handlePreviewSilabusPorgrama = useCallback(async (codigo: string) => {
-    const url = await fetchPDFPreview(`reporte/silabus-programa/${codigo}`);
-    if (typeof url === "string") {
-      setPdfUrl(url);
-    } else {
-      console.error("Failed to fetch PDF preview:", url);
-    }
-  }, []);
+  const {
+    pdfUrl,
+    PdfViewerComponent,
+    handleDownload,
+    handlePreview,
+    handleDownloadSilabusNoEntregados,
+    handlePreviewSilabusNoEntregados,
+    handlePreviewSilabusPorgrama,
+  } = useReporteSilabus();
 
   return (
     <div className="min-h-screen bg-gradient-to-r from-gray-100 via-gray-200 to-gray-300 p-8">

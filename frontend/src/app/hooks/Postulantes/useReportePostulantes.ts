@@ -1,0 +1,29 @@
+import { useState } from "react";
+import { downloadPDF, fetchPDFPreview } from "../../lib/axiosConfig";
+import dynamic from "next/dynamic";
+
+export default function useReportePostulantes() {
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+  const PdfViewerComponent = dynamic(
+    () => import("@/src/app/components/PdfViewerComponent")
+  );
+
+  const handleDownload = () => {
+    downloadPDF(
+      "reporte/alumnos-inscritos-pdf",
+      "reporte-alumnos-inscritos.pdf"
+    );
+  };
+
+  const handlePreview = async () => {
+    const result = await fetchPDFPreview("reporte/alumnos-inscritos-pdf");
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
+    }
+  };
+
+  return { pdfUrl, handleDownload, handlePreview, PdfViewerComponent };
+}

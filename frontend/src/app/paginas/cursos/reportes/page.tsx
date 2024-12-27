@@ -1,36 +1,14 @@
 "use client";
-import { useCallback, useState } from "react";
-import { fetchPDFPreview, downloadPDF } from "@/src/app/lib/axiosConfig";
-// import { Worker, Viewer } from "@react-pdf-viewer/core";
-// import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
-// import "@react-pdf-viewer/core/lib/styles/index.css";
-// import "@react-pdf-viewer/default-layout/lib/styles/index.css";
-// import { version as pdfjsVersion } from "pdfjs-dist";
 import { BackToDashboardReportes } from "@/src/app/components/BackToDashboardReporte";
 import ReporteButtonView from "@/src/app/components/reportes/ReporteButtonView";
 import ReporteButtonDownload from "@/src/app/components/reportes/ReporteButtonDownload";
 import { reporteButtons } from "@/src/app/constants/reporteOptions";
-import dynamic from "next/dynamic";
+
+import useReporteCursos from "@/src/app/hooks/Cursos/useReporteCursos";
 
 export default function DownloadButton() {
-  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const PdfViewerComponent = dynamic(
-    () => import("@/src/app/components/PdfViewerComponent")
-  );
-
-  const handleDownload = useCallback((endpoint: string, filename: string) => {
-    downloadPDF(endpoint, filename);
-  }, []);
-
-  const handlePreview = useCallback(async (endpoint: string) => {
-    const url = await fetchPDFPreview(endpoint);
-    if (typeof url === "string") {
-      setPdfUrl(url);
-    } else {
-      console.error("Failed to fetch PDF preview:", url);
-    }
-  }, []);
-
+  const { PdfViewerComponent, handleDownload, handlePreview, pdfUrl } =
+    useReporteCursos();
   return (
     <div className="min-h-screen bg-gradient-to-r bg-gray-100/75 p-8 text-black">
       <div className="max-w-6xl mx-auto p-6 bg-gray-50 rounded-lg shadow-lg">
