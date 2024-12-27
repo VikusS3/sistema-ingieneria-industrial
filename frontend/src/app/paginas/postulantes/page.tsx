@@ -4,7 +4,7 @@ import { usePostulantes } from "@/src/app/hooks/Postulantes/usePostulantes";
 import { BackToDashboard } from "@/src/app/components/BackToDashboard";
 import AuthGuard from "@/src/app/components/AuthGuard";
 import AlumnosInscritosList from "./PostulantesList";
-import { RefreshCcw } from "lucide-react";
+import { ChartArea, RefreshCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
 const SubirArchivo: React.FC = () => {
   const { handleFileChange, handleSubmit, setSemestre, semestre, loading } =
@@ -28,8 +28,9 @@ const SubirArchivo: React.FC = () => {
             </h1>
             <button
               onClick={handleEstadisticPage}
-              className="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 shadow transition duration-300"
+              className="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 shadow transition duration-300 flex gap-2 justify-center items-center"
             >
+              <ChartArea className="w-5 h-5" />
               Ver Estadisticas
             </button>
           </div>
