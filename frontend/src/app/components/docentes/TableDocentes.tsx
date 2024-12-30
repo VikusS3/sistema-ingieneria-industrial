@@ -71,10 +71,10 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
           },
         }}
         initialState={{
-          pagination: { paginationModel: { pageSize: 6, page: 0 } },
+          pagination: { paginationModel: { pageSize: 8, page: 0 } },
         }}
         pagination
-        pageSizeOptions={[6, 12, 18, 24]}
+        pageSizeOptions={[8, 12, 18, 24]}
       />
       <footer className="mt-4 p-2 bg-gray-100 rounded shadow-md">
         <p className="text-sm text-center text-gray-600">
