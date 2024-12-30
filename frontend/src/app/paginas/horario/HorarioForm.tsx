@@ -1,6 +1,8 @@
 "use client";
 import { useHorarioForm } from "@/src/app/hooks/Horario/useHorarioForm";
 import { useEffect, useState } from "react";
+// import { useRouter } from "next/navigation";
+// import { Plus } from "lucide-react";
 import Select from "react-select";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -45,7 +47,7 @@ export default function HorarioForm({
     handleCancel,
     handleSubmit,
   } = useHorarioForm(horarioId, onHorarioChange, onSubmitSuccess);
-
+  // const router = useRouter();
   const [horaError, setHoraError] = useState(false);
 
   //funcion para verificar que la hora de fin no sea menor a la hora de inicio
@@ -139,19 +141,29 @@ export default function HorarioForm({
           </div>
           <div>
             <label className="text-sm block mb-1">Aula</label>
-            <Select
-              options={aulaOptions}
-              value={aulaOptions.find((option) => option.value === id_aula)}
-              onChange={(selectedOption) =>
-                setIdAula(selectedOption?.value ?? 0)
-              }
-              isDisabled={loading}
-              isClearable
-              placeholder="Buscar aula..."
-              className="basic-single"
-              classNamePrefix="select"
-              required
-            />
+            <div className="flex items-center gap-2 justify-center">
+              <Select
+                options={aulaOptions}
+                value={aulaOptions.find((option) => option.value === id_aula)}
+                onChange={(selectedOption) =>
+                  setIdAula(selectedOption?.value ?? 0)
+                }
+                isDisabled={loading}
+                isClearable
+                placeholder="Buscar aula..."
+                className="basic-single w-full"
+                classNamePrefix="select"
+                required
+              />
+              {/* 
+              <button
+                type="button"
+                className="flex items-center gap-2 text-blue-500"
+                onClick={() => router.push("/paginas/aulas")}
+              >
+                <Plus size={16} />
+              </button> */}
+            </div>
           </div>
           <div>
             <label className="text-sm block mb-1">Curso</label>
