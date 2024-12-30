@@ -1,10 +1,38 @@
 "use client";
 
 import { Calendar, LogIn, Clock, BadgeHelp } from "lucide-react";
-
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import CustomButton from "./components/ButonPage";
+
+// Definir los enlaces en una constante
+const links = [
+  {
+    path: "/paginas/login/",
+    label: "Iniciar Sesión",
+    icon: <LogIn />,
+  },
+  {
+    path: "/paginas/visual/sustentaciones/",
+    label: "Sustentaciones",
+    icon: <Calendar />,
+  },
+  {
+    path: "/paginas/visual/eventos/",
+    label: "Eventos",
+    icon: <Clock />,
+  },
+  {
+    path: "/paginas/visual/",
+    label: "Horario",
+    icon: <Clock />,
+  },
+  {
+    path: "/paginas/visual/mesaDeAyuda/",
+    label: "Mesa de Ayuda",
+    icon: <BadgeHelp />,
+  },
+];
 
 export default function Home() {
   const router = useRouter();
@@ -13,14 +41,6 @@ export default function Home() {
     router.push(path);
   };
 
-  const handleClickHorario = () => handleNavigation("/paginas/visual/");
-  const handleClickLogin = () => handleNavigation("/paginas/login/");
-  const handleClickSustentaciones = () =>
-    handleNavigation("/paginas/visual/sustentaciones/");
-  const handleClickEventos = () => handleNavigation("/paginas/visual/eventos/");
-
-  const handleClickMesasDeAyuda = () =>
-    handleNavigation("/paginas/visual/mesaDeAyuda/");
   return (
     <div
       className="min-h-screen bg-gradient-to-b from-blue-900 via-blue-800 to-blue-900 flex flex-col items-center justify-center p-4"
@@ -60,35 +80,14 @@ export default function Home() {
 
         {/* Buttons Section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl mx-auto px-4">
-          <CustomButton
-            onClick={handleClickLogin}
-            icon={<LogIn />}
-            label="Iniciar Sesión"
-          />
-
-          <CustomButton
-            onClick={handleClickSustentaciones}
-            icon={<Calendar />}
-            label="Sustentaciones"
-          />
-
-          <CustomButton
-            onClick={handleClickEventos}
-            icon={<Clock />}
-            label="Eventos"
-          />
-
-          <CustomButton
-            onClick={handleClickHorario}
-            icon={<Clock />}
-            label="Horario"
-          />
-
-          <CustomButton
-            onClick={handleClickMesasDeAyuda}
-            icon={<BadgeHelp />}
-            label="Mesa de Ayuda"
-          />
+          {links.map((link, index) => (
+            <CustomButton
+              key={index}
+              onClick={() => handleNavigation(link.path)}
+              icon={link.icon}
+              label={link.label}
+            />
+          ))}
         </div>
       </div>
 
