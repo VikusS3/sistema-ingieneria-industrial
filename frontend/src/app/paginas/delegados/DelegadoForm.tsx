@@ -67,7 +67,7 @@ const DelegadoForm: React.FC<DelegadoFormProps> = ({
           disabled={loading}
           className="w-full p-2 border border-gray-400 rounded"
           maxLength={11}
-          placeholder="11 dígitos"
+          placeholder="8 dígitos"
         />
         {dni.length > 0 && dni.length !== 8 && dni.length !== 11 && (
           <p className="text-red-500">El DNI debe tener 8 o 11 dígitos</p>

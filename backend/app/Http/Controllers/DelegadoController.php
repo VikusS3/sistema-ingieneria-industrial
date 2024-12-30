@@ -45,8 +45,8 @@ class DelegadoController extends Controller
         try {
             $validator = Validator::make($request->all(), [
                 'nombre' => 'required|max:100',
-                'dni' => 'required|max:11 | unique:delegados',
-                'telefono' => 'required|max:10',
+                'dni' => 'required|max:11 |min:8| unique:delegados',
+                'telefono' => 'required|max:10|min:9',
                 'semestre' => 'required|max:10',
                 'email' => 'required|max:100|unique:delegados,email',
                 'estado' => 'required|string|in:activo,inactivo',
@@ -116,8 +116,8 @@ class DelegadoController extends Controller
 
             $validator = Validator::make($request->all(), [
                 'nombre' => 'sometimes|required|max:100',
-                'dni' => 'sometimes|required|max:11|unique:delegados,dni,' . $id . ',id_delegado',
-                'telefono' => 'sometimes|required|max:10',
+                'dni' => 'sometimes|required|max:11|min:8|unique:delegados,dni,' . $id . ',id_delegado',
+                'telefono' => 'sometimes|required|max:10|min:9',
                 'semestre' => 'sometimes|required|max:10',
                 'email' => 'sometimes|required|max:100|unique:delegados,email,' . $id . ',id_delegado',
                 'estado' => 'sometimes|required|string|in:activo,inactivo',
