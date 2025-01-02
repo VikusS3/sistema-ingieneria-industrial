@@ -53,7 +53,7 @@ export default function DownloadButton() {
                 isDisabled={loading}
                 isClearable
                 placeholder="Buscar docente..."
-                className="basic-single"
+                className="basic-single z-10"
                 classNamePrefix="select"
                 required
               />
@@ -104,7 +104,7 @@ export default function DownloadButton() {
                 isDisabled={loading}
                 isClearable
                 placeholder="Buscar docente..."
-                className="basic-single"
+                className="basic-single z-10"
                 classNamePrefix="select"
                 required
               />
