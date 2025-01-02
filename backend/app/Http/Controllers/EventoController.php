@@ -43,25 +43,25 @@ class EventoController extends Controller
      */
     public function store(Request $request)
     {
+        $validateData = Validator::make($request->all(), [
+            'tipo' => 'required|max:50',
+            'nombre' => 'required|max:100',
+            'dia' => 'required|date',
+            'hora' => 'required|date_format:H:i:s',
+            'lugar' => 'required|max:100',
+            'ponentes' => 'required|max:100',
+            'detalles' => 'required',
+            'estado' => 'required|in:Activo,Inactivo'
+        ]);
+
+
+        // Si la validación falla mostrar errores personalizados
+        if ($validateData->fails()) {
+            $errors = $validateData->errors()->all();
+            return response()->json(['errors' => $errors], 400);
+        }
+
         try {
-            $validateData = Validator::make($request->all(), [
-                'tipo' => 'required|max:50',
-                'nombre' => 'required|max:100',
-                'dia' => 'required|date',
-                'hora' => 'required|date_format:H:i:s',
-                'lugar' => 'required|max:100',
-                'ponentes' => 'required|max:100',
-                'detalles' => 'required',
-                'estado' => 'required|in:Activo,Inactivo'
-            ]);
-
-
-            // Si la validación falla mostrar errores personalizados
-            if ($validateData->fails()) {
-                $errors = $validateData->errors()->all();
-                return response()->json(['errors' => $errors], 400);
-            }
-
             $evento = Eventos::create($validateData->validate());
             return response()->json($evento, 201);
         } catch (\Exception $e) {
@@ -90,30 +90,30 @@ class EventoController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        $evento = Eventos::find($id);
+
+        if (!$evento) {
+            return response()->json('Evento no encontrado', 404);
+        }
+
+        $validateData = Validator::make($request->all(), [
+            'tipo' => 'required|max:50',
+            'nombre' => 'required|max:100',
+            'dia' => 'required|date',
+            'hora' => 'required|date_format:H:i:s',
+            'lugar' => 'required|max:100',
+            'ponentes' => 'required|max:100',
+            'detalles' => 'required',
+            'estado' => 'required|max:50'
+        ]);
+
+        // Si la validación falla mostrar errores personalizados
+        if ($validateData->fails()) {
+            $errors = $validateData->errors()->all();
+            return response()->json(['errors' => $errors], 400);
+        }
+
         try {
-            $evento = Eventos::find($id);
-
-            if (!$evento) {
-                return response()->json('Evento no encontrado', 404);
-            }
-
-            $validateData = Validator::make($request->all(), [
-                'tipo' => 'required|max:50',
-                'nombre' => 'required|max:100',
-                'dia' => 'required|date',
-                'hora' => 'required|date_format:H:i:s',
-                'lugar' => 'required|max:100',
-                'ponentes' => 'required|max:100',
-                'detalles' => 'required',
-                'estado' => 'required|max:50'
-            ]);
-
-            // Si la validación falla mostrar errores personalizados
-            if ($validateData->fails()) {
-                $errors = $validateData->errors()->all();
-                return response()->json(['errors' => $errors], 400);
-            }
-
             $evento->update($validateData->validate());
             return response()->json($evento);
         } catch (\Exception $e) {
@@ -127,13 +127,13 @@ class EventoController extends Controller
     public function destroy(string $id)
     {
         //que el estado sea inactivo
+        $evento = Eventos::find($id);
+
+        if (!$evento) {
+            return response()->json('Evento no encontrado', 404);
+        }
+
         try {
-            $evento = Eventos::find($id);
-
-            if (!$evento) {
-                return response()->json('Evento no encontrado', 404);
-            }
-
             $evento->update(['estado' => 'Inactivo']);
             return response()->json('Evento eliminado');
         } catch (\Exception $e) {

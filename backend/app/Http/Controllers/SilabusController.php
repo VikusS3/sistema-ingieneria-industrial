@@ -61,32 +61,37 @@ class SilabusController extends Controller
     // Crear un nuevo silabus
     public function store(Request $request)
     {
-        $request->validate([
-            'id_docente' => 'required|exists:docentes,id_docente',
-            'id_programa' => 'required|exists:programas,id_programa',
-            'id_curso' => 'required|exists:cursos,id_curso',
-            'id_semestre' => 'required|exists:semestres,id_semestre',
-            'pdf' => 'file|mimes:pdf|max:2048', // Máximo de 2 MB
-            'entregado' => 'boolean',
-        ]);
+        try {
+            $request->validate([
+                'id_docente' => 'required|exists:docentes,id_docente',
+                'id_programa' => 'required|exists:programas,id_programa',
+                'id_curso' => 'required|exists:cursos,id_curso',
+                'id_semestre' => 'required|exists:semestres,id_semestre',
+                'pdf' => 'file|mimes:pdf|max:2048', // Máximo de 2 MB
+                'entregado' => 'boolean',
+            ]);
 
-        // Guardar el archivo PDF
-        $path = $request->file('pdf') ? $request->file('pdf')->store('silabus', 'public') : '';
+            // Guardar el archivo PDF
+            $path = $request->file('pdf') ? $request->file('pdf')->store('silabus', 'public') : '';
 
-        $silabu = Silabus::create([
-            'id_docente' => $request->id_docente,
-            'id_programa' => $request->id_programa,
-            'id_curso' => $request->id_curso,
-            'id_semestre' => $request->id_semestre,
-            'pdf_path' => $path,
-            'entregado' => $request->entregado ?? false,
-        ]);
+            $silabu = Silabus::create([
+                'id_docente' => $request->id_docente,
+                'id_programa' => $request->id_programa,
+                'id_curso' => $request->id_curso,
+                'id_semestre' => $request->id_semestre,
+                'pdf_path' => $path,
+                'entregado' => $request->entregado ?? false,
+            ]);
 
-        return response()->json([
-            'message' => 'Silabus creado exitosamente',
-            'data' => $silabu,
-            'pdf_url' => $path ? asset('storage/' . $path) : '',
-        ], 201);
+            return response()->json([
+                'message' => 'Silabus creado exitosamente',
+                'data' => $silabu,
+                'pdf_url' => $path ? asset('storage/' . $path) : '',
+            ], 201);
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return response()->json(['message' => 'Error al crear el silabus'], 500);
+        }
     }
 
     // Actualizar un silabus

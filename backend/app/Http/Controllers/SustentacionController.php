@@ -77,7 +77,6 @@ class SustentacionController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        log($request);
         $sustentacion = Sustentaciones::find($id);
         if ($sustentacion === null) {
             return response()->json(['message' => 'Sustentación no encontrada'], 404);

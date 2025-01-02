@@ -30,20 +30,20 @@ class UsuarioController extends Controller
      */
     public function store(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'nombre' => 'required|max:100',
+            'apellido' => 'required|max:100',
+            'correo' => 'required|email|max:255|unique:usuarios',
+            'dni' => 'required|digits:8|unique:usuarios',
+            'estado' => 'required|in:activo,inactivo',
+            'rol' => 'required|in:admin,usuario,docente,sustentaciones'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 400);
+        }
+
         try {
-            $validator = Validator::make($request->all(), [
-                'nombre' => 'required|max:100',
-                'apellido' => 'required|max:100',
-                'correo' => 'required|email|max:255|unique:usuarios',
-                'dni' => 'required|digits:8|unique:usuarios',
-                'estado' => 'required|in:activo,inactivo',
-                'rol' => 'required|in:admin,usuario,docente,sustentaciones'
-            ]);
-
-            if ($validator->fails()) {
-                return response()->json(['errors' => $validator->errors()], 400);
-            }
-
             $usuario = Usuario::create($validator->validated());
             return response()->json($usuario, 201);
         } catch (\Exception $e) {
@@ -72,25 +72,25 @@ class UsuarioController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        $usuario = Usuario::find($id);
+        if (!$usuario) {
+            return response()->json('Usuario no encontrado', 404);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'nombre' => 'sometimes|required|max:50',
+            'apellido' => 'sometimes|required|max:50',
+            'correo' => 'sometimes|required|email|max:255|unique:usuarios,correo,' . $id . ',id_usuario',
+            'dni' => 'sometimes|required|digits:8|unique:usuarios,dni,' . $id . ',id_usuario',
+            'estado' => 'sometimes|required|in:activo,inactivo',
+            'rol' => 'sometimes|required|in:admin,usuario,docente,sustentaciones'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 400);
+        }
+
         try {
-            $usuario = Usuario::find($id);
-            if (!$usuario) {
-                return response()->json('Usuario no encontrado', 404);
-            }
-
-            $validator = Validator::make($request->all(), [
-                'nombre' => 'sometimes|required|max:50',
-                'apellido' => 'sometimes|required|max:50',
-                'correo' => 'sometimes|required|email|max:255|unique:usuarios,correo,' . $id . ',id_usuario',
-                'dni' => 'sometimes|required|digits:8|unique:usuarios,dni,' . $id . ',id_usuario',
-                'estado' => 'sometimes|required|in:activo,inactivo',
-                'rol' => 'sometimes|required|in:admin,usuario,docente,sustentaciones'
-            ]);
-
-            if ($validator->fails()) {
-                return response()->json(['errors' => $validator->errors()], 400);
-            }
-
             $usuario->update($validator->validated());
             return response()->json($usuario);
         } catch (\Exception $e) {
@@ -103,11 +103,11 @@ class UsuarioController extends Controller
      */
     public function destroy(string $id)
     {
+        $usuario = Usuario::find($id);
+        if (!$usuario) {
+            return response()->json('Usuario no encontrado', 404);
+        }
         try {
-            $usuario = Usuario::find($id);
-            if (!$usuario) {
-                return response()->json('Usuario no encontrado', 404);
-            }
             $usuario->delete();
             return response()->json('Usuario eliminado');
         } catch (\Exception $e) {

@@ -57,47 +57,7 @@ class RegistroHorarioController extends Controller
     }
 
 
-
-    // public function show(string $semana)
-    // {
-    //     try {
-    //         $registro_horario = RegistroHorario::query()
-    //             ->selectRaw('registro_horarios.id_horario, horarios.id_horario as unique_id, DATE(registro_horarios.fecha_registro) as fecha, registro_horarios.semana')
-    //             ->selectRaw('MIN(registro_horarios.hora_entrada) as hora_entrada')
-    //             ->selectRaw('MAX(registro_horarios.hora_salida) as hora_salida')
-    //             ->selectRaw('GROUP_CONCAT(DISTINCT registro_horarios.justificacion SEPARATOR "; ") as justificacion')
-    //             ->addSelect([
-    //                 'docentes.nombre as docente',
-    //                 'cursos.nombre as curso',
-    //                 'semestres.nombre as semestre'
-    //             ])
-    //             ->join('horarios', 'registro_horarios.id_horario', '=', 'horarios.id_horario')
-    //             ->join('docentes', 'horarios.id_docente', '=', 'docentes.id_docente')
-    //             ->join('cursos', 'horarios.id_curso', '=', 'cursos.id_curso')
-    //             ->join('semestres', 'horarios.id_semestre', '=', 'semestres.id_semestre')
-    //             ->where('registro_horarios.semana', $semana)
-    //             ->groupBy('registro_horarios.id_horario', 'horarios.id_horario', 'fecha', 'registro_horarios.semana', 'docentes.nombre', 'cursos.nombre', 'semestres.nombre')
-    //             ->get()
-    //             ->map(function ($registro) {
-    //                 $registro->fecha_marcacion = (new \DateTime())->setISODate(date('Y'), $registro->semana)->format('Y-m-d');
-    //                 return $registro;
-    //             });
-
-    //         if ($registro_horario->isEmpty()) {
-    //             return response()->json(['message' => 'No se encontraron registros de horarios'], 404);
-    //         }
-
-    //         return response()->json($registro_horario);
-    //     } catch (\Exception $e) {
-    //         return response()->json([
-    //             'error' => 'Error al obtener los registros de horarios',
-    //             'details' => $e->getMessage()
-    //         ], 500);
-    //     }
-    // }
-
-
-    // //! Posiblemente se cambie le $id_horario por la semana
+    // //! Posiblemente se cambie la $id_horario por la semana
     // public function updateJustificacionPorSemana(Request $request, $semana)
     // {
     //     try {
