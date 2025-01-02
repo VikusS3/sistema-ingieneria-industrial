@@ -151,14 +151,15 @@
                 <strong>Curso:</strong> {{ $asistencia['curso'] }}<br>
                 @forelse ($asistencia['registros'] as $registro)
                     <p>
-
-                        <strong>Hora Entrada:</strong> {{ $registro['hora_entrada'] ?? 'N/A' }}<br>
-                        <strong>Hora Salida:</strong> {{ $registro['hora_salida'] ?? 'N/A' }}<br>
-
+                        {{-- <strong>Fecha Registro:</strong> {{ $registro['fecha_registro'] }}<br> --}}
+                        <strong>Hora Entrada:</strong> {{ $registro['hora_entrada'] ?? '--' }}<br>
+                        <strong>Hora Salida:</strong> {{ $registro['hora_salida'] ?? '--' }}<br>
+                        <strong>Estado:</strong> {{ ucfirst($registro['estado']) }}
                     </p>
                 @empty
                     <p class="no-registros">No hay registros</p>
                 @endforelse
+                <hr>
             </div>
         @empty
             <p class="no-registros">No se encontraron registros de marcados de hora.</p>

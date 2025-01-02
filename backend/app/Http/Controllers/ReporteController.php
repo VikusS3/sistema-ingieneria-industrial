@@ -123,8 +123,6 @@ class ReporteController extends Controller
     {
         // Obtener al docente con los horarios y registros mínimos requeridos
         try {
-
-
             $docente = Docente::with([
                 'horarios' => function ($query) {
                     $query->select('id_horario', 'id_docente', 'id_curso', 'id_aula', 'dia', 'hora_inicio', 'hora_fin', 'modalidad')
@@ -147,18 +145,23 @@ class ReporteController extends Controller
 
             // Preparar datos de asistencia
             $asistencias = $docente->horarios->map(function ($horario) {
-                $asistio = $horario->registroHorario->contains(function ($registro) {
-                    return !empty($registro->hora_entrada) && $registro->estado === 'en_curso';
-                });
+                // Filtrar los dos últimos registros
+                $registros = $horario->registroHorario
+                    ->sortByDesc('fecha_registro') // Ordenar por fecha más reciente
+                    ->take(2) // Tomar los dos más recientes
+                    ->map(function ($registro) {
+                        return [
+                            'fecha_registro' => $registro->fecha_registro,
+                            'dia_semana'     => \Carbon\Carbon::parse($registro->fecha_registro)->locale('es')->dayName,
+                            'hora_entrada'   => $registro->hora_entrada,
+                            'hora_salida'    => $registro->hora_salida,
+                            'estado'         => $registro->estado,
+                        ];
+                    });
 
-                $registros = $horario->registroHorario->map(function ($registro) {
-                    return [
-                        'fecha_registro' => $registro->fecha_registro,
-                        'dia_semana'     => \Carbon\Carbon::parse($registro->fecha_registro)->locale('es')->dayName,
-                        'hora_entrada'   => $registro->hora_entrada,
-                        'hora_salida'    => $registro->hora_salida,
-                        'estado'         => $registro->estado,
-                    ];
+                // Determinar si asistió
+                $asistio = $registros->contains(function ($registro) {
+                    return !empty($registro['hora_entrada']) && $registro['estado'] === 'en_curso';
                 });
 
                 return [
@@ -184,10 +187,9 @@ class ReporteController extends Controller
                 'date'        => now()->format('d-m-Y'),
             ];
 
-            // Retornar datos como JSON (PDF deshabilitado por ahora)
+            // Retornar datos como JSON
             //return response()->json($data);
 
-            // Para generar el PDF:
             $pdf = PDF::loadView('reportes.asistenciasDocente', $data);
             return $pdf->download("reporte-asistencias-docente-{$docente->nombre}-{$docente->apellido}.pdf");
         } catch (\Exception $e) {
