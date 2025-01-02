@@ -128,7 +128,7 @@ class AlumnosInscritosController extends Controller
             return response()->json(['message' => 'Alumno inscrito no encontrado.']);
         }
 
-        $request->validate([
+        $validationRules = [
             'nro' => 'required',
             'facultad' => 'required',
             'programa' => 'required',
@@ -159,8 +159,9 @@ class AlumnosInscritosController extends Controller
             'ap_casada' => 'required',
             'discapacidad' => 'required',
             'tipo_discapacidad' => 'required',
-        ]);
+        ];
 
+        $request->validate($validationRules);
         $alumnoInscrito->update($request->all());
 
         return response()->json(['message' => 'Alumno inscrito actualizado exitosamente.']);

@@ -42,43 +42,25 @@ class DelegadoController extends Controller
      */
     public function store(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'nombre' => 'required|max:100',
+            'dni' => 'required|max:11 |min:8| unique:delegados',
+            'telefono' => 'required|max:10|min:9',
+            'semestre' => 'required|max:10',
+            'email' => 'required|max:100|unique:delegados,email',
+            'estado' => 'required|string|in:activo,inactivo',
+        ]);
+
+        //errores personalizados
+        if ($validator->fails()) {
+            $messages = collect($validator->errors()->all())->map(function ($error) {
+                return $error;
+            })->toArray();
+
+            return response()->json(['errors' => $messages], 400);
+        }
+
         try {
-            $validator = Validator::make($request->all(), [
-                'nombre' => 'required|max:100',
-                'dni' => 'required|max:11 |min:8| unique:delegados',
-                'telefono' => 'required|max:10|min:9',
-                'semestre' => 'required|max:10',
-                'email' => 'required|max:100|unique:delegados,email',
-                'estado' => 'required|string|in:activo,inactivo',
-            ]);
-
-            //errores personalizados
-            if ($validator->fails()) {
-                $errors = $validator->errors();
-                $messages = [];
-
-                if ($errors->has('nombre')) {
-                    $messages[] = 'El nombre es obligatorio y no debe exceder los 100 caracteres.';
-                }
-                if ($errors->has('dni')) {
-                    $messages[] = 'El DNI es obligatorio y no debe exceder los 11 caracteres y debe ser único.';
-                }
-                if ($errors->has('telefono')) {
-                    $messages[] = 'El teléfono es obligatorio y no debe exceder los 10 caracteres.';
-                }
-                if ($errors->has('semestre')) {
-                    $messages[] = 'El semestre es obligatorio y no debe exceder los 10 caracteres.';
-                }
-                if ($errors->has('email')) {
-                    $messages[] = 'El email es obligatorio, no debe exceder los 100 caracteres y debe ser único.';
-                }
-                if ($errors->has('estado')) {
-                    $messages[] = 'El estado es obligatorio y debe ser activo o inactivo.';
-                }
-
-                return response()->json(['errors' => $messages], 400);
-            }
-
             $delegado = Delegado::create($validator->validated());
             return response()->json($delegado, 201);
         } catch (\Exception $e) {
@@ -107,49 +89,30 @@ class DelegadoController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        $delegado = Delegado::find($id);
+
+        if (!$delegado) {
+            return response()->json('Delegado no encontrado', 404);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'nombre' => 'sometimes|required|max:100',
+            'dni' => 'sometimes|required|max:11|min:8|unique:delegados,dni,' . $id . ',id_delegado',
+            'telefono' => 'sometimes|required|max:10|min:9',
+            'semestre' => 'sometimes|required|max:10',
+            'email' => 'sometimes|required|max:100|unique:delegados,email,' . $id . ',id_delegado',
+            'estado' => 'sometimes|required|string|in:activo,inactivo',
+        ]);
+
+        if ($validator->fails()) {
+            $messages = collect($validator->errors()->all())->map(function ($error) {
+                return $error;
+            })->toArray();
+
+            return response()->json(['errors' => $messages], 400);
+        }
+
         try {
-            $delegado = Delegado::find($id);
-
-            if (!$delegado) {
-                return response()->json('Delegado no encontrado', 404);
-            }
-
-            $validator = Validator::make($request->all(), [
-                'nombre' => 'sometimes|required|max:100',
-                'dni' => 'sometimes|required|max:11|min:8|unique:delegados,dni,' . $id . ',id_delegado',
-                'telefono' => 'sometimes|required|max:10|min:9',
-                'semestre' => 'sometimes|required|max:10',
-                'email' => 'sometimes|required|max:100|unique:delegados,email,' . $id . ',id_delegado',
-                'estado' => 'sometimes|required|string|in:activo,inactivo',
-            ]);
-
-            //errores personalizados
-            if ($validator->fails()) {
-                $errors = $validator->errors();
-                $messages = [];
-
-                if ($errors->has('nombre')) {
-                    $messages[] = 'El nombre es obligatorio y no debe exceder los 100 caracteres.';
-                }
-                if ($errors->has('dni')) {
-                    $messages[] = 'El DNI es obligatorio y no debe exceder los 11 caracteres y debe ser único.';
-                }
-                if ($errors->has('telefono')) {
-                    $messages[] = 'El teléfono es obligatorio y no debe exceder los 10 caracteres.';
-                }
-                if ($errors->has('semestre')) {
-                    $messages[] = 'El semestre es obligatorio y no debe exceder los 10 caracteres.';
-                }
-                if ($errors->has('email')) {
-                    $messages[] = 'El email es obligatorio, no debe exceder los 100 caracteres y debe ser único.';
-                }
-                if ($errors->has('estado')) {
-                    $messages[] = 'El estado es obligatorio y debe ser activo o inactivo.';
-                }
-
-                return response()->json(['errors' => $messages], 400);
-            }
-
             $delegado->update($validator->validated());
             return response()->json($delegado);
         } catch (\Exception $e) {
@@ -162,14 +125,13 @@ class DelegadoController extends Controller
      */
     public function destroy(string $id)
     {
+        $delegado = Delegado::find($id);
+        if (!$delegado) {
+            return response()->json(['message' => 'Delegado no encontrado'], 404);
+        }
         try {
-            $delegado = Delegado::find($id);
-            if (!$delegado) {
-                return response()->json('Delegado no encontrado', 404);
-            }
-            $delegado->estado = 'inactivo';
-            $delegado->save();
-            return response()->json('Delegado marcado como inactivo');
+            $delegado->update(['estado' => 'inactivo']);
+            return response()->json(['message' => 'Delegado marcado como inactivo']);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al marcar el delegado como inactivo', 'details' => $e->getMessage()], 500);
         }

@@ -30,17 +30,13 @@ class AulaController extends Controller
      */
     public function store(Request $request)
     {
+        $validateData = $request->validate([
+            'nombre' => 'required|max:50',
+            'capacidad' => 'required|integer'
+        ]);
+
         try {
-            $validateData = Validator::make($request->all(), [
-                'nombre' => 'required|max:50',
-                'capacidad' => 'required|integer'
-            ]);
-
-            if ($validateData->fails()) {
-                return response()->json($validateData->errors(), 422);
-            }
-
-            $aula = Aula::create($validateData->validate());
+            $aula = Aula::create($validateData);
             return response()->json($aula, 201);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al crear el aula', 'details' => $e->getMessage()], 500);
@@ -68,21 +64,19 @@ class AulaController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        $aula = Aula::find($id);
+
+        if (!$aula) {
+            return response()->json(['message' => 'Aula no encontrada'], 404);
+        }
+
+        $validateData = $request->validate([
+            'nombre' => 'required|max:50',
+            'capacidad' => 'required|integer'
+        ]);
+
         try {
-            $aula = Aula::find($id);
-
-            if (!$aula) {
-                return response()->json('Aula no encontrada', 404);
-            }
-
-            $validateData = Validator::make($request->all(), [
-                'nombre' => 'required|max:50',
-                'capacidad' => 'required|integer'
-            ]);
-
-            $aula->update($validateData->validate());
-
-            broadcast(new AulaUpdated($aula));
+            $aula->update($validateData);
             return response()->json($aula);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al actualizar el aula', 'details' => $e->getMessage()], 500);
@@ -94,13 +88,15 @@ class AulaController extends Controller
      */
     public function destroy(string $id)
     {
+        $aula = Aula::find($id);
+
+        if (!$aula) {
+            return response()->json(['message' => 'Aula no encontrada'], 404);
+        }
+
         try {
-            $aula = Aula::find($id);
-            if (!$aula) {
-                return response()->json('Aula no encontrada', 404);
-            }
             $aula->delete();
-            return response()->json('Aula eliminada', 200);
+            return response()->json(['message' => 'Aula eliminada correctamente']);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al eliminar el aula', 'details' => $e->getMessage()], 500);
         }

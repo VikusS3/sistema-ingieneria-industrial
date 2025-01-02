@@ -24,7 +24,6 @@ export const useAulaForm = (
         try {
           if (aulaId) {
             const aula = await fetchAulaDetails(aulaId);
-            toast.success("Detalles del aula cargados correctamente");
             setNombre(aula.nombre);
             setCapacidad(aula.capacidad);
           } else {

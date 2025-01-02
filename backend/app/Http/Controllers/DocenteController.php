@@ -88,39 +88,33 @@ class DocenteController extends Controller
                 'estado' => 'required|boolean',
             ]);
 
-            //errores personalizados
             if ($validator->fails()) {
-                $messages = $validator->errors()->all();
-                return response()->json(['errors' => $messages], 400);
+                return response()->json(['errors' => $validator->errors()->all()], 400);
             }
 
             DB::beginTransaction();
 
-            $usuarioEstado = $request->estado ? 'inactivo' : 'activo';
-
-            // Crear el usuario
             $usuario = Usuario::create([
                 'nombre' => $request->nombre,
                 'apellido' => $request->apellido,
                 'correo' => $request->email,
                 'dni' => $request->dni,
-                'estado' => $usuarioEstado,
-                'rol' => 'docente', // Asignar el rol docente
+                'estado' => $request->estado ? 'inactivo' : 'activo',
+                'rol' => 'docente',
             ]);
 
-            $docente = Docente::create([
-                'id_usuario' => $usuario->id_usuario,
-                'nombre' => $request->nombre,
-                'apellido' => $request->apellido,
-                'email' => $request->email,
-                'dni' => $request->dni,
-                'telefono' => $request->telefono,
-                'cumpleanios' => $request->cumpleanios,
-                'biografia' => $request->biografia,
-                'grado_academico' => $request->grado_academico,
-                'contrato' => $request->contrato,
-                'estado' => $request->estado,
-            ]);
+            $docente = $usuario->docente()->create($request->only([
+                'nombre',
+                'apellido',
+                'email',
+                'dni',
+                'telefono',
+                'cumpleanios',
+                'biografia',
+                'grado_academico',
+                'contrato',
+                'estado'
+            ]));
 
             DB::commit();
             return response()->json($docente, 201);
@@ -154,31 +148,31 @@ class DocenteController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        $docente = Docente::find($id);
+
+        if (!$docente) {
+            return response()->json('Docente no encontrado', 404);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'nombre' => 'sometimes|required|max:100',
+            'apellido' => 'sometimes|required|max:100',
+            'email' => 'sometimes|required|max:255|unique:docentes,email,' . $id . ',id_docente',
+            'biografia' => 'sometimes|required',
+            'grado_academico' => 'sometimes|required|max:20',
+            'dni' => 'sometimes|required|max:11|min:8|unique:docentes,dni,' . $id . ',id_docente',
+            'telefono' => 'sometimes|required|max:10',
+            'cumpleanios' => 'sometimes|required|date',
+            'contrato' => 'sometimes|required|max:100|in:Contratado,Planta',
+            'estado' => 'sometimes|required|boolean',
+        ]);
+
+        if ($validator->fails()) {
+            $messages = $validator->errors()->all();
+
+            return response()->json(['errors' => $messages], 400);
+        }
         try {
-            $docente = Docente::find($id);
-
-            if (!$docente) {
-                return response()->json('Docente no encontrado', 404);
-            }
-
-            $validator = Validator::make($request->all(), [
-                'nombre' => 'sometimes|required|max:100',
-                'apellido' => 'sometimes|required|max:100',
-                'email' => 'sometimes|required|max:255|unique:docentes,email,' . $id . ',id_docente',
-                'biografia' => 'sometimes|required',
-                'grado_academico' => 'sometimes|required|max:20',
-                'dni' => 'sometimes|required|max:11|min:8|unique:docentes,dni,' . $id . ',id_docente',
-                'telefono' => 'sometimes|required|max:10',
-                'cumpleanios' => 'sometimes|required|date',
-                'contrato' => 'sometimes|required|max:100|in:Contratado,Planta',
-                'estado' => 'sometimes|required|boolean',
-            ]);
-
-            if ($validator->fails()) {
-                $messages = $validator->errors()->all();
-
-                return response()->json(['errors' => $messages], 400);
-            }
 
             $docente->update($validator->validated());
             return response()->json($docente);
@@ -193,15 +187,8 @@ class DocenteController extends Controller
     public function destroy(string $id)
     {
         try {
-            $docente = Docente::find($id);
-
-            if (!$docente) {
-                return response()->json('Docente no encontrado', 404);
-            }
-
-            $docente->estado = true;
-            $docente->save();
-
+            $docente = Docente::findOrFail($id);
+            $docente->update(['estado' => true]);
             return response()->json(['message' => 'Estado del docente cambiado correctamente']);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al cambiar el estado del docente', 'details' => $e->getMessage()], 500);

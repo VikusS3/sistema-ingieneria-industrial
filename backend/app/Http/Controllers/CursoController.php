@@ -44,20 +44,20 @@ class CursoController extends Controller
      */
     public function store(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'nombre' => 'required|string',
+            'ciclo' => 'required|string',
+            'seccion' => 'required|string',
+            'creditaje' => 'required|integer',
+            'id_programa' => 'required|integer',
+            'id_delegado' => 'required|integer',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 400);
+        }
+
         try {
-            $validator = Validator::make($request->all(), [
-                'nombre' => 'required|string',
-                'ciclo' => 'required|string',
-                'seccion' => 'required|string',
-                'creditaje' => 'required|integer',
-                'id_programa' => 'required|integer',
-                'id_delegado' => 'required|integer',
-            ]);
-
-            if ($validator->fails()) {
-                return response()->json(['errors' => $validator->errors()], 400);
-            }
-
             $curso = Curso::create($validator->validated());
             return response()->json($curso, 201);
         } catch (\Exception $e) {
@@ -86,25 +86,25 @@ class CursoController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        $curso = Curso::find($id);
+        if (!$curso) {
+            return response()->json('Curso no encontrado.', 404);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'nombre' => 'sometimes|required|string',
+            'ciclo' => 'sometimes|required|string',
+            'seccion' => 'sometimes|required|string',
+            'creditaje' => 'sometimes|required|integer',
+            'id_programa' => 'sometimes|required|integer',
+            'id_delegado' => 'sometimes|required|integer',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 400);
+        }
+
         try {
-            $curso = Curso::find($id);
-            if (!$curso) {
-                return response()->json('Curso no encontrado.', 404);
-            }
-
-            $validator = Validator::make($request->all(), [
-                'nombre' => 'sometimes|required|string',
-                'ciclo' => 'sometimes|required|string',
-                'seccion' => 'sometimes|required|string',
-                'creditaje' => 'sometimes|required|integer',
-                'id_programa' => 'sometimes|required|integer',
-                'id_delegado' => 'sometimes|required|integer',
-            ]);
-
-            if ($validator->fails()) {
-                return response()->json(['errors' => $validator->errors()], 400);
-            }
-
             $curso->update($validator->validated());
             return response()->json($curso, 200);
         } catch (\Exception $e) {
@@ -117,11 +117,11 @@ class CursoController extends Controller
      */
     public function destroy(string $id)
     {
+        $curso = Curso::find($id);
+        if (!$curso) {
+            return response()->json('Curso no encontrado.', 404);
+        }
         try {
-            $curso = Curso::find($id);
-            if (!$curso) {
-                return response()->json('Curso no encontrado.', 404);
-            }
             $curso->delete();
             return response()->json('Curso eliminado.', 200);
         } catch (\Exception $e) {
@@ -151,16 +151,13 @@ class CursoController extends Controller
         try {
             $data = Curso::select('id_programa', DB::raw('count(*) as total'))
                 ->groupBy('id_programa')
-                ->with('programa:id_programa,codigo') // Incluye el nombre del programa
+                ->with('programa:id_programa,codigo')
                 ->get();
 
-
-            $result = $data->map(function ($item) {
-                return [
-                    'programa' => $item->programa->codigo,
-                    'total' => $item->total
-                ];
-            });
+            $result = $data->map(fn($item) => [
+                'programa' => $item->programa->codigo,
+                'total' => $item->total
+            ]);
 
             return response()->json($result, 200);
         } catch (\Exception $e) {
