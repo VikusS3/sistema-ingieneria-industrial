@@ -95,13 +95,13 @@
         [x] Agregando componentes para las fechas y horas
     [x] Historico de datos de las tablas
     [x] optimizar las llamadas a la api
-    [] Que permita actualizar el silabus
     [x] Cambiar el boton de cancelar de los form o que cierre el modal directamente agregnado otro
     [x] Corregir el cuando se elimina se habre el modal
     [x] Cambiar el tipo de buscador segun el campo a buscar
-    [] Lograr que cuando se suba el archivo se recarga la lista
     [x] Que al buscar si tiene paginas, que las quite segun el los resultados
     [x] Buscar una manera de almacenar la cantidad de registros segun se suba el archivo
+    [] Lograr que cuando se suba el archivo se recarga la lista
+    [] Que permita actualizar el silabus
 
 ### COSAS POR HACER CUANDO ESTES CON LA MAQUINA EN CASA
 
