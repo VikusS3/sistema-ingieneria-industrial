@@ -9,10 +9,13 @@ const api = axios.create({
   },
 });
 
+const getToken = () => localStorage.getItem("token");
+const getRefreshToken = () => localStorage.getItem("refresh_token");
+
 api.interceptors.request.use(
   async (config) => {
     if (typeof window !== "undefined") {
-      const token = localStorage.getItem("token");
+      const token = getToken();
       if (token) {
         config.headers.Authorization = `Bearer ${token}`;
       }
@@ -33,7 +36,7 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
-      const refreshToken = localStorage.getItem("refresh_token");
+      const refreshToken = getRefreshToken();
       if (refreshToken) {
         try {
           // Solicita un nuevo token usando el refresh token
@@ -66,7 +69,7 @@ api.interceptors.response.use(
 // Función para descargar PDF
 export const downloadPDF = async (url: string, filename = "reporte.pdf") => {
   try {
-    const token = localStorage.getItem("token");
+    const token = getToken();
     const response = await api.get(url, {
       responseType: "blob", // Manejar el PDF como un archivo blob
       headers: {
@@ -88,7 +91,7 @@ export const downloadPDF = async (url: string, filename = "reporte.pdf") => {
 
 export const fetchPDFPreview = async (url: string) => {
   try {
-    const token = localStorage.getItem("token");
+    const token = getToken();
     const response = await axios.get(`http://localhost:8000/api/${url}`, {
       responseType: "blob",
       headers: {
@@ -125,7 +128,7 @@ export const fetchPDFPreview = async (url: string) => {
 
 export const uploadExcel = async (url: string, formData: FormData) => {
   try {
-    const token = localStorage.getItem("token");
+    const token = getToken();
 
     const response = await api.post(
       `http://localhost:8000/api/${url}`,
