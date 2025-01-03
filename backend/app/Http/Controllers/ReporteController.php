@@ -639,4 +639,24 @@ class ReporteController extends Controller
 
         return $pdf->download('reporte-alumnos.pdf');
     }
+
+    public function obtenerAlumnosInscritosPdfPorSemestre($semestre)
+    {
+        $alumnos = AlumnosInscritos::where('semestre', $semestre)->get();
+
+
+        $cantidad = $alumnos->count();
+
+        $data = [
+            'title' => 'Reporte de alumnos inscritos por semestre',
+            'date'  => now()->format('d-m-Y'),
+            'semestre' => $semestre,
+            'cantidad' => $cantidad,
+            'alumnos' =>  $alumnos
+        ];
+
+        $pdf = PDF::loadView('reportes.alumnosInscritosSemestre', $data);
+
+        return $pdf->download("reporte-alumnos-{$semestre}.pdf");
+    }
 }
