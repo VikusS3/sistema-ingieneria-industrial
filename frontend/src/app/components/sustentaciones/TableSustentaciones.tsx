@@ -29,13 +29,13 @@ export const TableSustentaciones: React.FC<SustentacionesTableProps> = ({
           className="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600"
           onClick={() => onSustentacionChange(params.row.id)}
         >
-          Editar
+          <Pencil size={20} />
         </button>
         <button
           className="bg-red-500 text-white px-3 py-2 rounded hover:bg-red-600"
           onClick={() => handleDelete(params.row.id)}
         >
-          Eliminar
+          <Trash2 size={20} />
         </button>
       </div>
     )),
