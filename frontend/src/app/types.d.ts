@@ -585,9 +585,6 @@ interface CursosTableProps {
 
 interface CursosTableUserProps {
   cursos: Curso[];
-  // handlePageChange: (page: number) => void;
-  // totalPages: number;
-  // currentPage: number;
 }
 
 interface MesaDeAyudaTableProps {
@@ -601,27 +598,18 @@ interface MesaDeAyudaTableProps {
 
 interface MesaDeAyudaTableUserProps {
   mesaDeAyuda: MesaDeAyuda[];
-  // handlePageChange: (page: number) => void;
-  // totalPages: number;
-  // currentPage: number;
 }
 
 interface DelegadoTableProps {
   delegados: Delegado[];
   onDelegadoChange: (id: number) => void;
   handleDelete: (id: number) => void;
-  // handlePageChange: (page: number) => void;
-  // totalPages: number;
-  // currentPage: number;
 }
 
 interface CursosTableProps {
   cursos: Curso[];
   onCursoChange: (id: number) => void;
   handleDelete: (id: number) => void;
-  // handlePageChange: (page: number) => void;
-  // totalPages: number;
-  // currentPage: number;
 }
 
 interface SustentacionesTableProps {
@@ -632,9 +620,6 @@ interface SustentacionesTableProps {
 
 interface DelegadoTableUserProps {
   delegados: Delegado[];
-  //handlePageChange: (page: number) => void;
-  // totalPages: number;
-  // currentPage: number;
 }
 
 interface EventosTableProps {
@@ -645,18 +630,12 @@ interface EventosTableProps {
 
 interface EventosTableUserProps {
   eventos: Eventos[];
-  // handlePageChange: (page: number) => void;
-  // totalPages: number;
-  // currentPage: number;
 }
 
 interface DocenteTableProps {
   docentes: Docente[];
   onDocenteChange: (id: number) => void;
   handleDelete: (id: number) => void;
-  // totalPages: number;
-  // currentPage: number;
-  // handlePageChange: (page: number) => void;
 }
 
 interface RegistroHorarioTableProps {
@@ -667,25 +646,16 @@ interface RegistroHorarioTableProps {
 
 interface AlumnosInscritosTableProps {
   alumnosInscritos: AlumnosInscritos[];
-  // handlePageChange: (page: number) => void;
-  // totalPages: number;
-  // currentPage: number;
 }
 
 interface DocenteTableUserProps {
   docentes: Docente[];
-  // handlePageChange: (page: number) => void;
-  // totalPages: number;
-  // currentPage: number;
 }
 
 interface HorarioTableProps {
   horarios: Horario[];
   onHorarioChange: (id: number) => void;
   handleDelete: (id: number) => void;
-  // totalPages: number;
-  // currentPage: number;
-  // handlePageChange: (page: number) => void;
 }
 
 interface SilabusTableProps {
@@ -696,24 +666,14 @@ interface SilabusTableProps {
 
 interface HorarioTableUserProps {
   horarios: Horario[];
-  // handlePageChange: (page: number) => void;
-  // totalPages: number;
-  // currentPage: number;
 }
 
 interface SilabusTableUserProps {
   silabus: Silabus[];
-  // handlePageChange: (page: number) => void;
-  // totalPages: number;
-  // currentPage: number;
 }
 
 interface SustentacionesTableUserProps {
   sustentaciones: Sustentaciones[];
-
-  // handlePageChange: (page: number) => void;
-  // totalPages: number;
-  // currentPage: number;
 }
 
 export interface ChartData {
