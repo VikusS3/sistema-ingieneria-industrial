@@ -42,7 +42,7 @@ api.interceptors.response.use(
         try {
           // Solicita un nuevo token usando el refresh token
           const { data } = await axios.post(
-            "http://127.0.0.1:8000/api/refresh-token",
+            `${process.env.NEXT_PUBLIC_API_BASE_URL}/refresh-token`,
             { refresh_token: refreshToken }
           );
 
@@ -93,12 +93,15 @@ export const downloadPDF = async (url: string, filename = "reporte.pdf") => {
 export const fetchPDFPreview = async (url: string) => {
   try {
     const token = getToken();
-    const response = await axios.get(`http://localhost:8000/api/${url}`, {
-      responseType: "blob",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const response = await axios.get(
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/${url}`,
+      {
+        responseType: "blob",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
 
     // Crear URL para el archivo PDF y devolverla para mostrarla en el visor
     const pdfUrl = window.URL.createObjectURL(new Blob([response.data]));
@@ -132,7 +135,7 @@ export const uploadExcel = async (url: string, formData: FormData) => {
     const token = getToken();
 
     const response = await api.post(
-      `http://localhost:8000/api/${url}`,
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/${url}`,
       formData,
       {
         headers: {
