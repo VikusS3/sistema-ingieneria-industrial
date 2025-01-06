@@ -22,7 +22,7 @@ export default function Page() {
   } = useModal(setShouldFetch);
 
   const handleEstadisticPage = () => {
-    router.push("./estadisticas/sustentaciones");
+    router.push("../estadisticas/sustentaciones/rol-sustentaciones");
   };
 
   return (

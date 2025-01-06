@@ -120,3 +120,21 @@ export const sustentacionesOptions = [
     href: "/paginas/sustentaciones/rol-sustentacion/reportes",
   },
 ];
+
+export const eventosOptions = [
+  {
+    icon: Tickets,
+    label: "Eventos",
+    href: "/paginas/eventos/rol-eventos",
+  },
+  {
+    icon: CalendarDays,
+    label: "Calendario de Eventos",
+    href: "/paginas/calendarioEventos/rol-eventos",
+  },
+  {
+    icon: ClipboardMinus,
+    label: "Reportes Eventos",
+    href: "/paginas/eventos/rol-eventos/reportes",
+  },
+];
