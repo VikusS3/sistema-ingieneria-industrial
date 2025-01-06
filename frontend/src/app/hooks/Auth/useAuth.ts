@@ -27,7 +27,7 @@ const useAuth = () => {
       setUsuarioData(JSON.parse(storedUsuario));
     }
 
-    // Si ya está autenticado y en la página de login, redirigir a dashboard segun
+    // Si ya está autenticado y en la página de login, redirigir a dashboard segun el rol
     if (pathname === "/" && storedUsuario) {
       router.replace("/paginas/dashboard");
     }
