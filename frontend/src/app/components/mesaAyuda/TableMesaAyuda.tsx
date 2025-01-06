@@ -2,6 +2,7 @@ import { Download, Pencil, Trash2 } from "lucide-react";
 import { MesaDeAyudaTableProps } from "@/src/app/types";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
+import { createColumn } from "../../utils/createColumns";
 
 export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
   mesaDeAyuda,
@@ -10,74 +11,38 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
   handleDownloadFichaTecnica,
 }) => {
   const columns: GridColDef[] = [
-    {
-      field: "nombres_apellidos",
-      headerName: "NOMBRES Y APELLIDOS",
-      width: 200,
-    },
-    {
-      field: "correo",
-      headerName: "CORREO",
-      width: 200,
-    },
-    {
-      field: "numero_celular",
-      headerName: "NÚMERO CELULAR",
-      width: 150,
-    },
+    createColumn("nombres_apellidos", "NOMBRES Y APELLIDOS", 200),
+    createColumn("correo", "CORREO", 200),
+    createColumn("numero_celular", "NÚMERO CELULAR", 150),
+    createColumn("tema", "TEMA", 200),
+    createColumn("descripcion", "DESCRIPCIÓN", 300),
+    createColumn("prioridad", "PRIORIDAD", 150),
+    createColumn("fecha_hora_atencion", "FECHA Y HORA DE ATENCIÓN", 200),
 
-    {
-      field: "tema",
-      headerName: "TEMA",
-      width: 200,
-    },
-    {
-      field: "descripcion",
-      headerName: "DESCRIPCIÓN",
-      width: 300,
-    },
-    {
-      field: "prioridad",
-      headerName: "PRIORIDAD",
-      width: 150,
-    },
-    {
-      field: "fecha_hora_atencion",
-      headerName: "FECHA Y HORA DE ATENCIÓN",
-      width: 200,
-    },
-
-    {
-      field: "actions",
-      headerName: "ACCIONES",
-      width: 150,
-      renderCell: (params) => (
-        <div className="flex space-x-2 justify-center items-center">
-          <button
-            className="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600"
-            onClick={() => onMesaDeAyudaChange(params.row.id)}
-          >
-            <Pencil size={20} />
-          </button>
-          <button
-            className="bg-red-500 text-white px-3 py-2 rounded hover:bg-red-600"
-            onClick={() => handleDelete(params.row.id)}
-          >
-            <Trash2 size={20} />
-          </button>
-          {params.row.estado === "cerrado" && (
-            <button className="bg-green-500 text-white px-3 py-2 rounded hover:bg-green-600">
-              <Download
-                size={20}
-                onClick={() =>
-                  handleDownloadFichaTecnica(params.row.nombres_apellidos)
-                }
-              />
-            </button>
-          )}
-        </div>
-      ),
-    },
+    createColumn("acciones", "ACCIONES", 150, (params) => (
+      <div className="flex justify-center gap-2">
+        <button
+          onClick={() => onMesaDeAyudaChange(params.row.id)}
+          className="p-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
+        >
+          <Pencil />
+        </button>
+        <button
+          className="px-3 py-2 rounded bg-red-500 text-white hover:bg-red-600 transition duration-200"
+          onClick={() => handleDelete(params.row.id)}
+        >
+          <Trash2 />
+        </button>
+        <button
+          className="px-3 py-2 rounded bg-green-500 text-white hover:bg-green-600 transition duration-200"
+          onClick={() =>
+            handleDownloadFichaTecnica(params.row.nombres_apellidos)
+          }
+        >
+          <Download />
+        </button>
+      </div>
+    )),
   ];
 
   const rows = mesaDeAyuda.map((mesaAyuda) => ({
@@ -93,7 +58,7 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
     estado: mesaAyuda.estado,
   }));
   return (
-    <div style={{ height: 400, width: "100%" }}>
+    <div style={{ height: "auto", width: "100%" }}>
       <DataGrid
         rows={rows}
         columns={columns}

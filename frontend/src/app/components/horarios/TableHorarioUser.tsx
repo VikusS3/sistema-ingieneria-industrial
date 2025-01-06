@@ -1,18 +1,19 @@
 import { HorarioTableUserProps } from "@/src/app/types";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
+import { createColumn } from "../../utils/createColumns";
 
 const columns: GridColDef[] = [
   // { field: "id", headerName: "ID", hideable: true, width: 50 },
-  { field: "hora_inicio", headerName: "Hora Inicio", width: 150 },
-  { field: "hora_fin", headerName: "Hora Fin", width: 150 },
-  { field: "dia", headerName: "Día", width: 100 },
-  { field: "id_aula", headerName: "Aula", width: 100 },
-  { field: "id_curso", headerName: "Curso", width: 100 },
-  { field: "id_docente", headerName: "Docente", width: 100 },
-  { field: "id_semestre", headerName: "Semestre", width: 100 },
-  { field: "estado", headerName: "Estado", width: 100 },
-  { field: "modalidad", headerName: "Modalidad", width: 150 },
+  createColumn("hora_inicio", "HORA INICIO", 150),
+  createColumn("hora_fin", "HORA FIN", 150),
+  createColumn("dia", "DÍA", 100),
+  createColumn("id_aula", "AULA", 100),
+  createColumn("id_curso", "CURSO", 250),
+  createColumn("id_docente", "DOCENTE", 200),
+  createColumn("id_semestre", "SEMESTRE", 100),
+  createColumn("estado", "ESTADO", 100),
+  createColumn("modalidad", "MODALIDAD", 150),
 ];
 
 export const TableHorarioUser: React.FC<HorarioTableUserProps> = ({

@@ -2,28 +2,21 @@
 import { SustentacionesTableUserProps } from "@/src/app/types";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
+import { createColumn } from "../../utils/createColumns";
 
 const columns: GridColDef[] = [
-  { field: "nombre_sustentador", headerName: "POST GRADUANDO", width: 200 },
-  { field: "grado_sustentar", headerName: "GRADO A OBTENER", width: 150 },
-  { field: "mencion", headerName: "MENCIÓN", width: 150 },
-  { field: "nombre_tesis", headerName: "NOMBRE DE LA TESIS", width: 250 },
-  { field: "jurado_presidente", headerName: "PRESIDENTE", width: 200 },
-  {
-    field: "jurado_examinador_1",
-    headerName: "EXAMINADOR 1",
-    width: 200,
-  },
-  {
-    field: "jurado_examinador_2",
-    headerName: "EXAMINADOR 2",
-    width: 200,
-  },
-  { field: "asesor", headerName: "ASESOR", width: 200 },
-  { field: "dia", headerName: "DÍA", width: 150 },
-  { field: "hora", headerName: "HORA", width: 150 },
-  { field: "lugar", headerName: "LUGAR", width: 200 },
-  { field: "estado", headerName: "ESTADO", width: 150 },
+  createColumn("nombre_sustentador", "POST GRADUANDO", 200),
+  createColumn("grado_sustentar", "GRADO A OBTENER", 150),
+  createColumn("mencion", "MENCIÓN", 150),
+  createColumn("nombre_tesis", "NOMBRE DE LA TESIS", 250),
+  createColumn("jurado_presidente", "PRESIDENTE", 200),
+  createColumn("jurado_examinador_1", "EXAMINADOR 1", 200),
+  createColumn("jurado_examinador_2", "EXAMINADOR 2", 200),
+  createColumn("asesor", "ASESOR", 200),
+  createColumn("dia", "DÍA", 150),
+  createColumn("hora", "HORA", 150),
+  createColumn("lugar", "LUGAR", 200),
+  createColumn("estado", "ESTADO", 150),
 ];
 
 export const TableSustentacionesUser: React.FC<

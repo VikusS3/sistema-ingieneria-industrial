@@ -4,6 +4,7 @@ import { CursosTableProps } from "@/src/app/types";
 import { Pencil, Trash2 } from "lucide-react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
+import { createColumn } from "../../utils/createColumns";
 
 const CursosTable: React.FC<CursosTableProps> = ({
   cursos,
@@ -11,33 +12,33 @@ const CursosTable: React.FC<CursosTableProps> = ({
   handleDelete,
 }) => {
   const columns: GridColDef[] = [
-    { field: "id_programa", headerName: "PROGRAMA", width: 250 },
-    { field: "nombre", headerName: "CURSO", width: 250 },
-    { field: "ciclo", headerName: "CICLO", width: 110 },
-    { field: "seccion", headerName: "SECCIÓN", width: 110 },
-    { field: "creditaje", headerName: "CRÉDITOS", width: 130 },
-    { field: "id_delegado", headerName: "DELEGADO", width: 120 },
-    {
-      field: "actions",
-      headerName: "ACCIONES",
-      width: 150,
-      renderCell: (params) => (
-        <div className="flex space-x-2 justify-center items-center">
-          <button
-            className="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600"
-            onClick={() => onCursoChange(params.row.id)}
-          >
-            <Pencil size={20} />
-          </button>
-          <button
-            className="px-3 py-2 rounded bg-red-500 text-white hover:bg-red-600"
-            onClick={() => handleDelete(params.row.id)}
-          >
-            <Trash2 size={20} />
-          </button>
-        </div>
-      ),
-    },
+    createColumn("id", "ID", 70),
+    createColumn("id_programa", "Programa", 150),
+    createColumn("nombre", "Nombre", 150),
+    createColumn("ciclo", "Ciclo", 150),
+    createColumn("seccion", "Sección", 150),
+    createColumn("creditaje", "Creditaje", 150),
+    createColumn("id_delegado", "Delegado", 150),
+    createColumn("acciones", "Acciones", 150, (params) => (
+      <div className="flex justify-center gap-2">
+        <button
+          onClick={() => {
+            onCursoChange(params.row.id);
+          }}
+          className="p-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
+        >
+          <Pencil />
+        </button>
+        <button
+          onClick={() => {
+            handleDelete(params.row.id);
+          }}
+          className="p-1 bg-red-500 text-white rounded hover:bg-red-600 transition duration-200"
+        >
+          <Trash2 />
+        </button>
+      </div>
+    )),
   ];
 
   const rows = cursos.map((curso) => ({

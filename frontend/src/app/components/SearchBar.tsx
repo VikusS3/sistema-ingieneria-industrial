@@ -27,7 +27,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ fields, onSearch }) => {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Buscar..."
-          className="w-full px-4 py-2 border rounded-md shadow-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none focus:border-indigo-500 text-gray-700"
+          className="w-full px-4 py-2 border rounded-md shadow-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none focus:border-indigo-500 text-gray-700 border-gray-400"
         />
         <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">
           🔍 {/* Icono decorativo de búsqueda */}

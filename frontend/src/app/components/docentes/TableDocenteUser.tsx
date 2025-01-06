@@ -1,17 +1,17 @@
 import { DocenteTableUserProps } from "@/src/app/types";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
+import { createColumn } from "../../utils/createColumns";
 
 const columns: GridColDef[] = [
-  { field: "nombre", headerName: "NOMBRES", width: 150 },
-  { field: "apellido", headerName: "APELLIDOS", width: 150 },
-
-  { field: "dni", headerName: "DNI", width: 130 },
-  { field: "grado_academico", headerName: "GRADO ACADÉMICO", width: 180 },
-  { field: "telefono", headerName: "TELÉFONO", width: 130 },
-  { field: "cumpleanios", headerName: "CUMPLEAÑOS", width: 130 },
-  { field: "email", headerName: "EMAIL", width: 200 },
-  { field: "contrato", headerName: "CONTRATO", width: 130 },
+  createColumn("nombre", "NOMBRES", 150),
+  createColumn("apellido", "APELLIDOS", 150),
+  createColumn("dni", "DNI", 130),
+  createColumn("grado_academico", "GRADO ACADÉMICO", 180),
+  createColumn("telefono", "TELÉFONO", 130),
+  createColumn("cumpleanios", "CUMPLEAÑOS", 130),
+  createColumn("email", "EMAIL", 200),
+  createColumn("contrato", "CONTRATO", 130),
 ];
 export const TableDocentesUser: React.FC<DocenteTableUserProps> = ({
   docentes,

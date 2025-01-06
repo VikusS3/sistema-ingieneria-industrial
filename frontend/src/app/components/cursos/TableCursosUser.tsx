@@ -2,14 +2,16 @@
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 import { CursosTableUserProps } from "@/src/app/types";
+import { createColumn } from "../../utils/createColumns";
 
 const columns: GridColDef[] = [
-  { field: "id_programa", headerName: "PROGRAMA", width: 250 },
-  { field: "nombre", headerName: "CURSO", width: 250 },
-  { field: "ciclo", headerName: "CICLO", width: 110 },
-  { field: "seccion", headerName: "SECCIÓN", width: 110 },
-  { field: "creditaje", headerName: "CRÉDITOS", width: 130 },
-  { field: "id_delegado", headerName: "DELEGADO", width: 120 },
+  createColumn("id", "ID", 70),
+  createColumn("id_programa", "Programa", 150),
+  createColumn("nombre", "Nombre", 150),
+  createColumn("ciclo", "Ciclo", 150),
+  createColumn("seccion", "Sección", 150),
+  createColumn("creditaje", "Creditaje", 150),
+  createColumn("id_delegado", "Delegado", 150),
 ];
 
 const CursosTableUser: React.FC<CursosTableUserProps> = ({ cursos }) => {

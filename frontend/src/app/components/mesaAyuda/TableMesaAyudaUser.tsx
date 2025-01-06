@@ -1,47 +1,19 @@
 import { MesaDeAyudaTableUserProps } from "@/src/app/types";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
+import { createColumn } from "../../utils/createColumns";
 
 export const TableMesaAyudaUser: React.FC<MesaDeAyudaTableUserProps> = ({
   mesaDeAyuda,
 }) => {
   const columns: GridColDef[] = [
-    {
-      field: "nombres_apellidos",
-      headerName: "NOMBRES Y APELLIDOS",
-      width: 200,
-    },
-    {
-      field: "correo",
-      headerName: "CORREO",
-      width: 200,
-    },
-    {
-      field: "numero_celular",
-      headerName: "NÚMERO CELULAR",
-      width: 150,
-    },
-
-    {
-      field: "tema",
-      headerName: "TEMA",
-      width: 200,
-    },
-    {
-      field: "descripcion",
-      headerName: "DESCRIPCIÓN",
-      width: 300,
-    },
-    {
-      field: "prioridad",
-      headerName: "PRIORIDAD",
-      width: 150,
-    },
-    {
-      field: "fecha_hora_atencion",
-      headerName: "FECHA Y HORA DE ATENCIÓN",
-      width: 200,
-    },
+    createColumn("nombres_apellidos", "NOMBRES Y APELLIDOS", 200),
+    createColumn("correo", "CORREO", 200),
+    createColumn("numero_celular", "NÚMERO CELULAR", 150),
+    createColumn("tema", "TEMA", 200),
+    createColumn("descripcion", "DESCRIPCIÓN", 300),
+    createColumn("prioridad", "PRIORIDAD", 150),
+    createColumn("fecha_hora_atencion", "FECHA Y HORA DE ATENCIÓN", 200),
   ];
 
   const rows = mesaDeAyuda.map((mesaAyuda) => ({
@@ -57,7 +29,7 @@ export const TableMesaAyudaUser: React.FC<MesaDeAyudaTableUserProps> = ({
     estado: mesaAyuda.estado,
   }));
   return (
-    <div style={{ height: 400, width: "100%" }}>
+    <div style={{ height: "auto", width: "100%" }}>
       <DataGrid
         rows={rows}
         columns={columns}
@@ -78,10 +50,38 @@ export const TableMesaAyudaUser: React.FC<MesaDeAyudaTableUserProps> = ({
         }}
       />
 
-      <div style={{ marginTop: "10px" }}>
-        <p style={{ fontSize: "0.875rem", color: "#6b7280" }}>
-          * Verde para solicitudes abiertas, rojo para solicitudes cerradas
-        </p>
+      <div
+        style={{
+          marginTop: "10px",
+          padding: "10px",
+          backgroundColor: "#f9fafb",
+          borderRadius: "8px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <div>
+            <p
+              style={{
+                fontSize: "0.875rem",
+                color: "#6b7280",
+                marginBottom: "4px",
+              }}
+            >
+              <span style={{ fontWeight: "bold", color: "#10b981" }}>●</span>{" "}
+              Verde: Solicitudes abiertas
+            </p>
+            <p style={{ fontSize: "0.875rem", color: "#6b7280" }}>
+              <span style={{ fontWeight: "bold", color: "#ef4444" }}>●</span>{" "}
+              Rojo: Solicitudes cerradas
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );

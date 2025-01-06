@@ -2,16 +2,17 @@
 import { EventosTableUserProps } from "@/src/app/types";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
+import { createColumn } from "../../utils/createColumns";
 
 const columns: GridColDef[] = [
-  { field: "tipo", headerName: "EVENTO", width: 150 },
-  { field: "nombre", headerName: "NOMBRE", width: 150 },
-  { field: "dia", headerName: "DÍA", width: 110 },
-  { field: "hora", headerName: "HORA", width: 110 },
-  { field: "lugar", headerName: "LUGAR", width: 150 },
-  { field: "ponentes", headerName: "PONENTES", width: 150 },
-  { field: "detalles", headerName: "DETALLES", width: 200 },
-  { field: "estado", headerName: "ESTADO", width: 110 },
+  createColumn("tipo", "EVENTO", 150),
+  createColumn("nombre", "NOMBRE", 150),
+  createColumn("dia", "DÍA", 150),
+  createColumn("hora", "HORA", 150),
+  createColumn("lugar", "LUGAR", 150),
+  createColumn("ponentes", "PONENTES", 150),
+  createColumn("detalles", "DETALLES", 150),
+  createColumn("estado", "ESTADO", 150),
 ];
 
 export const TableEventosUser: React.FC<EventosTableUserProps> = ({

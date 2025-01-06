@@ -3,6 +3,7 @@ import { SustentacionesTableProps } from "@/src/app/types";
 import { Pencil, Trash2 } from "lucide-react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
+import { createColumn } from "../../utils/createColumns";
 
 export const TableSustentaciones: React.FC<SustentacionesTableProps> = ({
   sustentaciones,
@@ -10,47 +11,34 @@ export const TableSustentaciones: React.FC<SustentacionesTableProps> = ({
   handleDelete,
 }) => {
   const columns: GridColDef[] = [
-    { field: "nombre_sustentador", headerName: "POST GRADUANDO", width: 200 },
-    { field: "grado_sustentar", headerName: "GRADO A OBTENER", width: 150 },
-    { field: "mencion", headerName: "MENCIÓN", width: 150 },
-    { field: "nombre_tesis", headerName: "NOMBRE DE LA TESIS", width: 250 },
-    { field: "jurado_presidente", headerName: "PRESIDENTE", width: 200 },
-    {
-      field: "jurado_examinador_1",
-      headerName: "EXAMINADOR 1",
-      width: 200,
-    },
-    {
-      field: "jurado_examinador_2",
-      headerName: "EXAMINADOR 2",
-      width: 200,
-    },
-    { field: "asesor", headerName: "ASESOR", width: 200 },
-    { field: "dia", headerName: "DÍA", width: 150 },
-    { field: "hora", headerName: "HORA", width: 150 },
-    { field: "lugar", headerName: "LUGAR", width: 200 },
-    { field: "estado", headerName: "ESTADO", width: 150 },
-    {
-      field: "actions",
-      headerName: "ACCIONES",
-      width: 150,
-      renderCell: (params) => (
-        <div className="flex space-x-2 justify-center items-center">
-          <button
-            className="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600"
-            onClick={() => onSustentacionChange(params.row.id)}
-          >
-            <Pencil size={20} />
-          </button>
-          <button
-            className="bg-red-500 text-white px-3 py-2 rounded hover:bg-red-600"
-            onClick={() => handleDelete(params.row.id)}
-          >
-            <Trash2 size={20} />
-          </button>
-        </div>
-      ),
-    },
+    createColumn("nombre_sustentador", "POST GRADUANDO", 200),
+    createColumn("grado_sustentar", "GRADO A OBTENER", 150),
+    createColumn("mencion", "MENCIÓN", 150),
+    createColumn("nombre_tesis", "NOMBRE DE LA TESIS", 250),
+    createColumn("jurado_presidente", "PRESIDENTE", 200),
+    createColumn("jurado_examinador_1", "EXAMINADOR 1", 200),
+    createColumn("jurado_examinador_2", "EXAMINADOR 2", 200),
+    createColumn("asesor", "ASESOR", 200),
+    createColumn("dia", "DÍA", 150),
+    createColumn("hora", "HORA", 150),
+    createColumn("lugar", "LUGAR", 200),
+    createColumn("estado", "ESTADO", 150),
+    createColumn("actions", "ACCIONES", 150, (params) => (
+      <div className="flex space-x-2 justify-center items-center">
+        <button
+          className="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600"
+          onClick={() => onSustentacionChange(params.row.id)}
+        >
+          Editar
+        </button>
+        <button
+          className="bg-red-500 text-white px-3 py-2 rounded hover:bg-red-600"
+          onClick={() => handleDelete(params.row.id)}
+        >
+          Eliminar
+        </button>
+      </div>
+    )),
   ];
 
   const rows = sustentaciones.map((sustentacion) => ({

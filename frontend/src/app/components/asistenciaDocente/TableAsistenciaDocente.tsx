@@ -3,35 +3,31 @@ import { RegistroHorarioTableProps } from "@/src/app/types";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 
+import { createColumn } from "../../utils/createColumns";
 export const TableRegistroAsistenciaDocente: React.FC<
   RegistroHorarioTableProps
 > = ({ registroHorarios, onRegistroHorarioChange }) => {
   const columns: GridColDef[] = [
-    { field: "fecha_exacta_inicio", headerName: "INICIO SEMANA", width: 150 },
-    { field: "semana", headerName: "SEMANA", width: 70 },
-    { field: "hora_entrada", headerName: "HORA DE ENTRADA", width: 200 },
-    { field: "hora_salida", headerName: "HORA DE SALIDA", width: 150 },
-    { field: "justificaciones", headerName: "JUSTIFICACIÓN", width: 200 },
-    { field: "docente", headerName: "DOCENTE", width: 150 },
-    { field: "curso", headerName: "CURSO", width: 150 },
-    { field: "semestre", headerName: "SEMESTRE", width: 150 },
-    {
-      field: "acciones",
-      headerName: "ACCIONES",
-      width: 150,
-      renderCell: (params) => (
-        <div className="flex justify-center gap-2">
-          <button
-            onClick={() => {
-              onRegistroHorarioChange(params.row.id_horario, params.row.semana);
-            }}
-            className="p-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
-          >
-            <Plus />
-          </button>
-        </div>
-      ),
-    },
+    createColumn("fecha_exacta_inicio", "INICIO SEMANA", 150),
+    createColumn("semana", "SEMANA", 70),
+    createColumn("hora_entrada", "HORA DE ENTRADA", 200),
+    createColumn("hora_salida", "HORA DE SALIDA", 150),
+    createColumn("justificaciones", "JUSTIFICACIÓN", 200),
+    createColumn("docente", "DOCENTE", 150),
+    createColumn("curso", "CURSO", 150),
+    createColumn("semestre", "SEMESTRE", 150),
+    createColumn("acciones", "ACCIONES", 150, (params) => (
+      <div className="flex justify-center gap-2">
+        <button
+          onClick={() => {
+            onRegistroHorarioChange(params.row.id_horario, params.row.semana);
+          }}
+          className="p-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
+        >
+          <Plus />
+        </button>
+      </div>
+    )),
   ];
 
   const rows = registroHorarios.map((registroHorarios, index) => ({

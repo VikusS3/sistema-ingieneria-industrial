@@ -2,42 +2,38 @@ import { HorarioTableProps } from "@/src/app/types";
 import { Pencil, Trash2 } from "lucide-react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
+import { createColumn } from "../../utils/createColumns";
 export const TableHorario: React.FC<HorarioTableProps> = ({
   horarios,
   onHorarioChange,
   handleDelete,
 }) => {
   const columns: GridColDef[] = [
-    { field: "hora_inicio", headerName: "HORA INICIO", width: 150 },
-    { field: "hora_fin", headerName: "HORA FIN", width: 150 },
-    { field: "dia", headerName: "DÍA", width: 100 },
-    { field: "id_aula", headerName: "AULA", width: 100 },
-    { field: "id_curso", headerName: "CURSO", width: 250 },
-    { field: "id_docente", headerName: "DOCENTE", width: 200 },
-    { field: "id_semestre", headerName: "SEMESTRE", width: 100 },
-    { field: "estado", headerName: "ESTADO", width: 100 },
-    { field: "modalidad", headerName: "MODALIDAD", width: 150 },
-    {
-      field: "acciones",
-      headerName: "ACCIONES",
-      width: 150,
-      renderCell: (params) => (
-        <div className="flex justify-center gap-2">
-          <button
-            onClick={() => onHorarioChange(params.row.id)}
-            className="p-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
-          >
-            <Pencil />
-          </button>
-          <button
-            className="px-3 py-2 rounded bg-red-500 text-white hover:bg-red-600 transition duration-200"
-            onClick={() => handleDelete(params.row.id)}
-          >
-            <Trash2 />
-          </button>
-        </div>
-      ),
-    },
+    createColumn("hora_inicio", "HORA INICIO", 150),
+    createColumn("hora_fin", "HORA FIN", 150),
+    createColumn("dia", "DÍA", 100),
+    createColumn("id_aula", "AULA", 100),
+    createColumn("id_curso", "CURSO", 250),
+    createColumn("id_docente", "DOCENTE", 200),
+    createColumn("id_semestre", "SEMESTRE", 100),
+    createColumn("estado", "ESTADO", 100),
+    createColumn("modalidad", "MODALIDAD", 150),
+    createColumn("acciones", "ACCIONES", 150, (params) => (
+      <div className="flex justify-center gap-2">
+        <button
+          onClick={() => onHorarioChange(params.row.id)}
+          className="p-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
+        >
+          <Pencil />
+        </button>
+        <button
+          className="px-3 py-2 rounded bg-red-500 text-white hover:bg-red-600 transition duration-200"
+          onClick={() => handleDelete(params.row.id)}
+        >
+          <Trash2 />
+        </button>
+      </div>
+    )),
   ];
 
   const rows = horarios.map((horario) => ({

@@ -1,27 +1,23 @@
 import { SilabusTableUserProps } from "@/src/app/types";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
+import { createColumn } from "../../utils/createColumns";
 
 const columns: GridColDef[] = [
-  { field: "id_programa", headerName: "PROGRAMA", width: 350 },
-  { field: "ciclo", headerName: "CICLO", width: 100 },
-  { field: "id_docente", headerName: "DOCENTE", width: 150 },
-  { field: "id_semestre", headerName: "SEMESTRE", width: 150 },
-  { field: "id_curso", headerName: "CURSO", width: 250 },
-  {
-    field: "pdf_path",
-    headerName: "PDF",
-    width: 200,
-    renderCell: (params) => (
-      <a
-        target="_blank"
-        href={params.value as string}
-        className="hover:underline text-blue-500"
-      >
-        Ver PDF
-      </a>
-    ),
-  },
+  createColumn("id_programa", "PROGRAMA", 350),
+  createColumn("ciclo", "CICLO", 100),
+  createColumn("id_docente", "DOCENTE", 150),
+  createColumn("id_semestre", "SEMESTRE", 150),
+  createColumn("id_curso", "CURSO", 250),
+  createColumn("pdf_path", "PDF", 200, (params) => (
+    <a
+      target="_blank"
+      href={params.value as string}
+      className="hover:underline text-blue-500"
+    >
+      Ver PDF
+    </a>
+  )),
 ];
 
 export const TableSilabusUser: React.FC<SilabusTableUserProps> = ({
