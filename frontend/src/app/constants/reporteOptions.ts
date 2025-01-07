@@ -23,9 +23,6 @@ export const reporteOptions = [
     href: "/paginas/docentes/reportes",
   },
   { icon: UserCheck, label: "Delegados", href: "/paginas/delegados/reportes" },
-  // { icon: BookOpen, label: "Programas", href: "/paginas/programas/reportes" },
-  // { icon: Sun, label: "Semestres", href: "/paginas/semestres/reportes" },
-  // { icon: School, label: "Aulas", href: "/paginas/aulas/reportes" },
   { icon: Book, label: "Cursos", href: "/paginas/cursos/reportes" },
   { icon: FileText, label: "Silabus", href: "/paginas/silabus/reportes" },
   { icon: Ticket, label: "Eventos", href: "/paginas/eventos/reportes" },
@@ -44,7 +41,6 @@ export const reporteOptions = [
     label: "Horarios",
     href: "/paginas/horario/reportes",
   },
-  // { icon: Users, label: "Usuarios", href: "/paginas/usuarios/reportes" },
 ];
 
 export const reporteButtons = [

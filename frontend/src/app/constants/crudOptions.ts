@@ -44,7 +44,6 @@ export const crudOperations = [
     label: "Calendario de Eventos",
     href: "/paginas/calendarioEventos",
   },
-  // { icon: ChartArea, label: "Estadisticas", href: "/paginas/estadisticas" },
   { icon: ClipboardMinus, label: "Reportes", href: "/paginas/reportes" },
   {
     icon: HelpCircleIcon,
