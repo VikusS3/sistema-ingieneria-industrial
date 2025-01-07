@@ -12,15 +12,14 @@ const CursosTable: React.FC<CursosTableProps> = ({
   handleDelete,
 }) => {
   const columns: GridColDef[] = [
-    createColumn("id", "ID", 70),
-    createColumn("id_programa", "Programa", 150),
-    createColumn("nombre", "Nombre", 150),
-    createColumn("ciclo", "Ciclo", 150),
-    createColumn("seccion", "Sección", 150),
-    createColumn("creditaje", "Creditaje", 150),
+    createColumn("id_programa", "Programa", 250),
+    createColumn("nombre", "Nombre", 200),
+    createColumn("ciclo", "Ciclo", 100),
+    createColumn("seccion", "Sección", 100),
+    createColumn("creditaje", "Creditaje", 100),
     createColumn("id_delegado", "Delegado", 150),
     createColumn("acciones", "Acciones", 150, (params) => (
-      <div className="flex justify-center gap-2">
+      <div className="flex justify-center gap-2 items-center">
         <button
           onClick={() => {
             onCursoChange(params.row.id);

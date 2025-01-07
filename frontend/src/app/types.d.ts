@@ -80,21 +80,21 @@ export interface AlumnosInscritos {
   telefono_fijo: string;
   telefono_celular: string;
   correo_electronico: string;
-  fecha_nacimiento: string; // formato ISO "YYYY-MM-DD"
+  fecha_nacimiento: string;
   pais: string;
   sexo: string;
   estado_civil: string;
   domicilio: string;
   bachiller: string;
   universidad_bachiller: string;
-  año_bachiller: string; // puede ser string o número según cómo lo manejes
+  año_bachiller: string;
   magister: string | null;
   universidad_magister: string | null;
-  año_magister: string; // "0" o string similar
+  año_magister: string;
   centro_laboral: string;
   cargo_actual: string;
-  año_cargo: string; // puede ser string o número según cómo lo manejes
-  fecha_hora_inscripcion: string; // formato ISO "YYYY-MM-DD HH:mm:ss"
+  año_cargo: string;
+  fecha_hora_inscripcion: string;
   ap_casada: string;
   discapacidad: string;
   tipo_discapacidad: string | null;
@@ -186,7 +186,7 @@ export interface Silabus {
   curso: Curso;
   pdf: File | null;
   entregado: boolean;
-  pdf_url?: string; // Agrega pdf_url como una propiedad opcional
+  pdf_url?: string;
 }
 
 export interface Eventos {

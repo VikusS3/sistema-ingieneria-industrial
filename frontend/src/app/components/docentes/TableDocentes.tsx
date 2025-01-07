@@ -71,9 +71,11 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
         pageSizeOptions={[8, 12, 18, 24]}
       />
       <footer className="mt-4 p-2 bg-gray-100 rounded shadow-md">
-        <p className="text-sm text-center text-gray-600">
-          * Los docentes en rojo son docentes inactivos
-        </p>
+        <div className="flex justify-center items-center">
+          <span className="px-2 py-1 bg-red-500 text-white text-sm rounded-lg">
+            Los docentes en rojo son docentes inactivos
+          </span>
+        </div>
       </footer>
     </div>
   );
