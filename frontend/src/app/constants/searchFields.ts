@@ -3,9 +3,6 @@ export const searchFieldsDocentes = [
   { label: "Apellidos", value: "apellido" },
   { label: "Email", value: "email" },
   { label: "Dni", value: "dni" },
-  // { label: "Grado Academico", value: "grado_academico" },
-  // { label: "Cumpleaños", value: "cumpleanios" },
-  // { label: "Telefono", value: "telefono" },
 ];
 
 export const searchFieldDelegados = [
@@ -22,11 +19,7 @@ export const searchFieldsUsuarios = [
   { label: "Rol", value: "rol" },
 ];
 
-export const searchFieldsSemestres = [
-  { label: "Semestre", value: "nombre" },
-  // { label: "Fecha Inicio", value: "fecha_inicio" },
-  // { label: "Fecha Fin", value: "fecha_fin" },
-];
+export const searchFieldsSemestres = [{ label: "Semestre", value: "nombre" }];
 
 export const searchFieldsAulas = [
   { label: "Nombre", value: "nombre" },
@@ -37,7 +30,6 @@ export const searchFieldsCursos = [
   { label: "Curso", value: "nombre" },
   { label: "Ciclo", value: "ciclo" },
   { label: "Seccion", value: "seccion" },
-  // { label: "Creditaje", value: "creditaje" },
   { label: "Programa", value: "programa" },
   { label: "Delegado", value: "delegado" },
 ];
@@ -50,7 +42,6 @@ export const searchFieldsHorarios = [
   { label: "Curso", value: "curso" },
   { label: "Docente", value: "docente" },
   { label: "Semestre", value: "semestre" },
-  // { label: "Estado", value: "estado" },
   { label: "Modalidad", value: "modalidad" },
 ];
 
@@ -64,7 +55,6 @@ export const searchFieldsSilabus = [
 export const searchFieldsProgramas = [
   { label: "Codigo", value: "codigo" },
   { label: "Nombre", value: "nombre" },
-  // { label: "Descripcion", value: "descripcion" },
 ];
 
 export const searchFieldsSustentaciones = [
@@ -72,7 +62,6 @@ export const searchFieldsSustentaciones = [
   { label: "Grado a Obtener", value: "grado_sustentar" },
   { label: "Mención", value: "mencion" },
   { label: "Nombre Tesis", value: "nombre_tesis" },
-
   { label: "Dia", value: "dia" },
   { label: "Hora", value: "hora" },
   { label: "Lugar", value: "lugar" },
@@ -89,19 +78,13 @@ export const searchFieldsMesaDeAyuda = [
   { label: "Nombres y Apellidos", value: "nombres_apellidos" },
   { label: "Correo", value: "correo" },
   { label: "Celular", value: "numero_celular" },
-  // { label: "Codigo", value: "codigo" },
-  // { label: "Usuario", value: "tipo_usuario" },
   { label: "Tema", value: "tema" },
   { label: "Prioridad", value: "prioridad" },
-  // { label: "Estado", value: "estado" },
   { label: "Atendido Por", value: "atendido_por" },
-  // { label: "Hora de Atencion", value: "fecha_hora_atencion" },
-  // { label: "Descripcion", value: "descripcion" },
 ];
 
 export const searchFieldsAlumnosInscritos = [
   { label: "Nro", value: "nro" },
-  // { label: "Facultad", value: "facultad" },
   { label: "Programa", value: "programa" },
   { label: "Codigo Postulante", value: "codigo_postulante" },
   { label: "Apellido Paterno", value: "apellido_paterno" },

@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 
 export const reporteOptions = [
-  // { icon: Calendar, label: "Horario", href: "/paginas/horario/reportes" },
   {
     icon: Speech,
     label: "Sustentaciones",
