@@ -4,7 +4,6 @@ import { esES } from "@mui/x-data-grid/locales";
 import { createColumn } from "../../utils/createColumns";
 
 const columns: GridColDef[] = [
-  // { field: "id", headerName: "ID", hideable: true, width: 50 },
   createColumn("hora_inicio", "HORA INICIO", 150),
   createColumn("hora_fin", "HORA FIN", 150),
   createColumn("dia", "DÍA", 100),

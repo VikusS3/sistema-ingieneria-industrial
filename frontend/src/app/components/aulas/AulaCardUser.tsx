@@ -1,5 +1,3 @@
-// AulaCard.tsx
-
 import { AulaCardUserProps } from "@/src/app/types";
 
 const AulaCardUser: React.FC<AulaCardUserProps> = ({ aula }) => {
