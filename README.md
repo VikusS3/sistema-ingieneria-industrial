@@ -84,7 +84,7 @@
     [] Tratar de que el administrar al iniciar una nueva encuesta enlazar los datos de esta a ella misma y asi con las demas
     [] Que el administrador active y desactive la encuesta (Esto seria en una tabla)
     [] mostrar los resultados de cada encuesta con graficos
-    [] Si hay una encuesta activa mostrar un mensaje
+    [] Si hay una encuesta activa mostrar un mensaje sobre que hay una nueva encuesta disponible
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico
