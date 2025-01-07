@@ -61,7 +61,7 @@ const SubirArchivo: React.FC = () => {
                   className="block text-sm font-semibold text-gray-700 mb-2"
                   htmlFor="file"
                 >
-                  Archivo de Postulantes
+                  Archivo de Postulantes formato .xlsx (Excel)
                 </label>
                 <input
                   type="file"
