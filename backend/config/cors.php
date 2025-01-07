@@ -9,7 +9,7 @@ return [
     'allowed_origins' => [
         'http://localhost:3000',
         'http://localhost:3001',
-        'https://sistema-ingieneria-industrial-chi.vercel.app'
+        'https://sistema-ingieneria-industrial-alpha.vercel.app'
     ],
 
 
