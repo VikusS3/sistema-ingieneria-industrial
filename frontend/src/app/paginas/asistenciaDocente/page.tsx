@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import AuthGuard from "@/src/app/components/AuthGuard";
 
 import { useState } from "react";
-import Modal from "@/src/app/components/Modal";
+import Modal from "@/src/app/components/modals/Modal";
 import { AsistenciaDocenteForm } from "./AsistenciaDocenteForm";
 import useModalMarcacion from "../../hooks/Modal/useModalMarcacion";
 import { ChartArea } from "lucide-react";

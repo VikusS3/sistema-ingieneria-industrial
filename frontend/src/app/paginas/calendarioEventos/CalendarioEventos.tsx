@@ -3,7 +3,7 @@ import { useEventos } from "@/src/app/hooks/Eventos/useEventos";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
-import { ModalCalendar } from "@/src/app/components/ModalCalendar";
+import { ModalCalendar } from "@/src/app/components/modals/ModalCalendar";
 import { useState } from "react";
 
 export default function CalendarioEventos({

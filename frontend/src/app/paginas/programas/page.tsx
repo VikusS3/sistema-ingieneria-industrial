@@ -3,7 +3,7 @@ import { useState } from "react";
 import ProgramaList from "./ProgramaList";
 import ProgramaForm from "./ProgramaForm";
 import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";
-import Modal from "@/src/app/components/Modal";
+import Modal from "@/src/app/components/modals/Modal";
 import useModal from "@/src/app/hooks/Modal/useModal";
 import AuthGuard from "@/src/app/components/AuthGuard";
 

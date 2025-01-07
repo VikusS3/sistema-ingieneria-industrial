@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import Modal from "@/src/app/components/Modal";
+import Modal from "@/src/app/components/modals/Modal";
 import useModal from "@/src/app/hooks/Modal/useModal";
 import AuthGuard from "@/src/app/components/AuthGuard";
 import SustentacionesList from "./SustentacionesList";

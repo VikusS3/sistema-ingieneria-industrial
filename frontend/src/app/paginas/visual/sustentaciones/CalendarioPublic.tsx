@@ -1,7 +1,7 @@
 "use client";
 
 import FullCalendar from "@fullcalendar/react";
-import { ModalCalendar } from "@/src/app/components/ModalCalendar";
+import { ModalCalendar } from "@/src/app/components/modals/ModalCalendar";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import { useState } from "react";

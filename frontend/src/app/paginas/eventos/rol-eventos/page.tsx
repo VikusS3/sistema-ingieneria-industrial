@@ -2,7 +2,7 @@
 import { useState } from "react";
 import EventoList from "./EventoList";
 import { EventoForm } from "./EventoForm";
-import Modal from "@/src/app/components/Modal";
+import Modal from "@/src/app/components/modals/Modal";
 import useModal from "@/src/app/hooks/Modal/useModal";
 import AuthGuard from "@/src/app/components/AuthGuard";
 import { useRouter } from "next/navigation";
