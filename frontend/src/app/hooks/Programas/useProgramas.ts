@@ -1,4 +1,3 @@
-// frontend/app/hooks/useAulas.ts
 import { useEffect, useState } from "react";
 import { Programa } from "@/src/app/types";
 import {

@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-// frontend/app/hooks/useAulaForm.ts
 import { useEffect, useState } from "react";
 import {
   fetchAulaDetails,

@@ -37,7 +37,7 @@ const useModalMarcacion = (setShouldFetch: SetShouldFetch) => {
     openModal,
     closeModal,
     onSubmitSuccess,
-    itemId, // Puedes devolver el id si lo necesitas en el componente
+    itemId,
     semana,
   };
 };

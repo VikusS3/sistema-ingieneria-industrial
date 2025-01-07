@@ -23,7 +23,7 @@ export const useHorarioActualizados = () => {
   const getPageInterval = useCallback(() => {
     return isWeekend()
       ? INTERVALS.pagination.weekend
-      : INTERVALS.pagination.weekday; // 2 minutos en fin de semana, 20 minutos entre semana
+      : INTERVALS.pagination.weekday;
   }, [isWeekend]);
 
   const cargarHorarios = useCallback(async () => {
@@ -57,7 +57,7 @@ export const useHorarioActualizados = () => {
     if (hasData) {
       const interval = setInterval(() => {
         cargarHorarios();
-      }, getPollingInterval()); // Intervalo de (ajusta según sea necesario)
+      }, getPollingInterval());
 
       return () => clearInterval(interval);
     }

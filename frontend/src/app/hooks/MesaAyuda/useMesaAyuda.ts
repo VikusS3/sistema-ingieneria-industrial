@@ -16,7 +16,6 @@ export const useMesaAyuda = (
   const [mesaAyuda, setMesaAyuda] = useState<MesaDeAyuda[]>([]);
   const [loading, setLoading] = useState(true);
 
-  //const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const MySwal = withReactContent(Swal);
 
   const loadMesaAyuda = useCallback(async () => {
@@ -59,7 +58,7 @@ export const useMesaAyuda = (
     });
   };
 
-  //! se le pasa el nombre y apellido del docente para descargar la ficha técnica
+  //! se le pasa el nombre y apellido del alumno para descargar la ficha técnica
   const handleDownloadFichaTecnica = async (nombres_apellidos: string) => {
     try {
       downloadPDF(
