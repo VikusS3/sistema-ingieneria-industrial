@@ -7,7 +7,7 @@ import useModal from "@/src/app/hooks/Modal/useModal";
 import AuthGuard from "@/src/app/components/AuthGuard";
 import { useRouter } from "next/navigation";
 import { ChartArea } from "lucide-react";
-import { BackToDashboardEventos } from "@/src/app/components/BackToDashboardEventos";
+import { BackToDashboardEventos } from "@/src/app/components/backButtons/BackToDashboardEventos";
 
 export default function Page() {
   const [shouldFetch, setShouldFetch] = useState(false);

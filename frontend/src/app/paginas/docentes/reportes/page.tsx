@@ -1,7 +1,7 @@
 "use client";
 
 import { Eye, DownloadIcon } from "lucide-react";
-import { BackToDashboardReportes } from "@/src/app/components/BackToDashboardReporte";
+import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackToDashboardReporte";
 import useReporteDocente from "@/src/app/hooks/Docentes/useReporteDocente";
 export default function DownloadButton() {
   const {

@@ -1,6 +1,6 @@
 "use client";
 import { Eye, DownloadIcon } from "lucide-react";
-import { BackToDashboardReportes } from "@/src/app/components/BackToDashboardReporte";
+import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackToDashboardReporte";
 import { reporteButtons } from "@/src/app/constants/reporteOptions";
 import useReporteSilabus from "@/src/app/hooks/Silabus/useReporteSilabus";
 export default function DownloadButton() {

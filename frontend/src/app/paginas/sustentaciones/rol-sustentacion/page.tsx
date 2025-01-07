@@ -6,7 +6,7 @@ import AuthGuard from "@/src/app/components/AuthGuard";
 import SustentacionesList from "./SustentacionesList";
 import SustentacionesForm from "./SustentacionesForm";
 import { useRouter } from "next/navigation";
-import { BackToDashboardSustentaciones } from "@/src/app/components/BackToDashboardSustentacion";
+import { BackToDashboardSustentaciones } from "@/src/app/components/backButtons/BackToDashboardSustentacion";
 import { ChartArea } from "lucide-react";
 
 export default function Page() {

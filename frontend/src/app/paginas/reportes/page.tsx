@@ -2,7 +2,7 @@
 import AuthGuard from "@/src/app/components/AuthGuard";
 import { reporteOptions } from "@/src/app/constants/reporteOptions";
 import CrudButton from "@/src/app/components/CrudButtons";
-import { BackToDashboard } from "@/src/app/components/BackToDashboard";
+import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";
 
 export default function Page() {
   return (

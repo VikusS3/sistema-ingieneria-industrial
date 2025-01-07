@@ -3,7 +3,7 @@
 import AuthGuard from "@/src/app/components/AuthGuard";
 
 import { RefreshCcw } from "lucide-react";
-import { BackToDashboardUsuario } from "@/src/app/components/BackToDashboardUsuario";
+import { BackToDashboardUsuario } from "@/src/app/components/backButtons/BackToDashboardUsuario";
 import AlumnosInscritosList from "../PostulantesList";
 
 const SubirArchivo: React.FC = () => {

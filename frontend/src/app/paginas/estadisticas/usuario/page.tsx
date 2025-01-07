@@ -12,7 +12,7 @@ import {
   AreaChart,
   BarChart2,
 } from "lucide-react";
-import { BackToDashboardUsuario } from "@/src/app/components/BackToDashboardUsuario";
+import { BackToDashboardUsuario } from "@/src/app/components/backButtons/BackToDashboardUsuario";
 import SustentacionesAnioChart from "../sustentaciones/SustentacionesAnioChart";
 import DelegadoSemestreChart from "../delegados/DelegadosSemestreChart";
 import CursosPorDelegadosChart from "../cursos/CursosPorDelegadosChart";

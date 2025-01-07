@@ -5,7 +5,7 @@ import { reporteSustentacionesButtons } from "@/src/app/constants/reporteOptions
 import ReporteButtonView from "@/src/app/components/reportes/ReporteButtonView";
 import ReporteButtonDownload from "@/src/app/components/reportes/ReporteButtonDownload";
 import dynamic from "next/dynamic";
-import { BackToDashboardSustentaciones } from "@/src/app/components/BackToDashboardSustentacion";
+import { BackToDashboardSustentaciones } from "@/src/app/components/backButtons/BackToDashboardSustentacion";
 export default function DownloadButton() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const PdfViewerComponent = dynamic(

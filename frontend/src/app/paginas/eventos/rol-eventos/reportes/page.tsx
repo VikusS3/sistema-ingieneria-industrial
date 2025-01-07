@@ -3,7 +3,7 @@
 import { Eye, DownloadIcon } from "lucide-react";
 import { months } from "@/src/app/constants/days";
 import useReporteEventos from "@/src/app/hooks/Eventos/useReporteEventos";
-import { BackToDashboardEventos } from "@/src/app/components/BackToDashboardEventos";
+import { BackToDashboardEventos } from "@/src/app/components/backButtons/BackToDashboardEventos";
 export default function DownloadButton() {
   const {
     PdfViewerComponent,

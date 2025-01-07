@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Eye, DownloadIcon } from "lucide-react";
-import { BackToDashboardReportes } from "@/src/app/components/BackToDashboardReporte";
+import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackToDashboardReporte";
 import { useDocentes } from "@/src/app/hooks/Docentes/useDocentes";
 import Select from "react-select";
 import { useReportesHorario } from "@/src/app/hooks/Horario/useReportesHorario";

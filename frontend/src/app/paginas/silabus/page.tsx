@@ -2,7 +2,7 @@
 import { useState } from "react";
 import SilabusList from "./SilabusList";
 import SilabusForm from "./SilabusForm";
-import { BackToDashboard } from "@/src/app/components/BackToDashboard";
+import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";
 import Modal from "@/src/app/components/Modal";
 import useModal from "@/src/app/hooks/Modal/useModal";
 import AuthGuard from "@/src/app/components/AuthGuard";

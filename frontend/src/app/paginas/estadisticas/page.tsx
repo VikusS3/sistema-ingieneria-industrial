@@ -1,6 +1,6 @@
 "use client";
 
-import { BackToDashboard } from "@/src/app/components/BackToDashboard";
+import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";
 import GradoSustentacionesChart from "./sustentaciones/GradoSustentacionesChart";
 import { BentoBox } from "@/src/app/components/BentoBox";
 import {

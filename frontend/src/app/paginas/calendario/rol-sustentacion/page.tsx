@@ -2,7 +2,7 @@
 
 import AuthGuard from "@/src/app/components/AuthGuard";
 import Calendario from "../Calendario";
-import { BackToDashboardSustentaciones } from "@/src/app/components/BackToDashboardSustentacion";
+import { BackToDashboardSustentaciones } from "@/src/app/components/backButtons/BackToDashboardSustentacion";
 
 export default function Page() {
   return (

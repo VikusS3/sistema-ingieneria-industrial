@@ -1,7 +1,7 @@
 "use client";
 
 import { usePostulantes } from "@/src/app/hooks/Postulantes/usePostulantes";
-import { BackToDashboard } from "@/src/app/components/BackToDashboard";
+import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";
 import AuthGuard from "@/src/app/components/AuthGuard";
 import AlumnosInscritosList from "./PostulantesList";
 import { ChartArea, RefreshCcw } from "lucide-react";

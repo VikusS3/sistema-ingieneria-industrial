@@ -1,7 +1,7 @@
 "use client";
 
 import { Eye, DownloadIcon } from "lucide-react";
-import { BackToDashboardReportes } from "@/src/app/components/BackToDashboardReporte";
+import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackToDashboardReporte";
 import useReportePostulantes from "@/src/app/hooks/Postulantes/useReportePostulantes";
 import { useSemestre } from "@/src/app/hooks/Semestre/useSemestre";
 import Select from "react-select";

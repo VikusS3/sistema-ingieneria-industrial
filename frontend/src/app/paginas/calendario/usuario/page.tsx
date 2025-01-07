@@ -1,7 +1,7 @@
 "use client";
 
 import AuthGuard from "@/src/app/components/AuthGuard";
-import { BackToDashboardUsuario } from "@/src/app/components/BackToDashboardUsuario";
+import { BackToDashboardUsuario } from "@/src/app/components/backButtons/BackToDashboardUsuario";
 import Calendario from "../Calendario";
 
 export default function Page() {

@@ -1,6 +1,6 @@
 "use client";
 import AuthGuard from "@/src/app/components/AuthGuard";
-import { BackToDashboardUsuario } from "@/src/app/components/BackToDashboardUsuario";
+import { BackToDashboardUsuario } from "@/src/app/components/backButtons/BackToDashboardUsuario";
 import CursoListUser from "./CursoListUser";
 
 export default function Page() {

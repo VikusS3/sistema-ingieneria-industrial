@@ -1,6 +1,6 @@
 "use client";
 import RegistroAsistenciaDocenteList from "./AsistenciaDocenteList";
-import { BackToDashboard } from "@/src/app/components/BackToDashboard";
+import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";
 import { useRouter } from "next/navigation";
 import AuthGuard from "@/src/app/components/AuthGuard";
 

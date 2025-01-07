@@ -1,6 +1,6 @@
 "use client";
 import { Eye, DownloadIcon } from "lucide-react";
-import { BackToDashboardReportes } from "@/src/app/components/BackToDashboardReporte";
+import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackToDashboardReporte";
 import { useDelegadoForm } from "@/src/app/hooks/Delegados/useDelegadoForm";
 import useReporteDelegado from "@/src/app/hooks/Delegados/useReporteDelegado";
 

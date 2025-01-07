@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import { BackToDashboardReportes } from "@/src/app/components/BackToDashboardReporte";
+import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackToDashboardReporte";
 import ReporteButtonView from "@/src/app/components/reportes/ReporteButtonView";
 import ReporteButtonDownload from "@/src/app/components/reportes/ReporteButtonDownload";
 import { reporteMesaDeAyudaButtons } from "@/src/app/constants/reporteOptions";
