@@ -76,7 +76,7 @@
     [x] el sistema de cache implementado no actualiza el horario solucionar esto
     [x] Evitar el envio masivo de petciones de solicitud de los usuarios a mensa de ayuda
     [x] mejorar el sistema de llamadas del horario
-    [x]Corregir algunos valores de los select para los buscadores
+    [x] Corregir algunos valores de los select para los buscadores
     [x] Testear en otro semana el registro de marcacion la tabla en el frontend
     [x] Manejar mas roles
     [] Crear una tabla para las encuestas
