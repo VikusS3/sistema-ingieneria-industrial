@@ -20,6 +20,16 @@ class RespuestaController extends Controller
         return response()->json($respuestas);
     }
 
+    //obtener preguntas de un formulario
+    public function getRespuestasByFormularioId($formulario_id)
+    {
+        $respuestas = Respuesta::where('formulario_id', $formulario_id)->get();
+        if ($respuestas->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron respuestas'], 404);
+        }
+        return response()->json($respuestas);
+    }
+
     /**
      * Store a newly created resource in storage.
      */
