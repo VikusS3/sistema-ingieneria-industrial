@@ -10,10 +10,14 @@ class Pregunta extends Model
 
     protected $fillable = [
         'formulario_id',
-        'texto_pregunta',
+        'pregunta',
         'tipo_pregunta',
         'opciones',
         'orden',
+    ];
+
+    protected $casts = [
+        'opciones' => 'array',  // Esto asegura que 'opciones' se maneje como un arreglo JSON
     ];
 
     public function formulario()

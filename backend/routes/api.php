@@ -10,6 +10,7 @@ use App\Http\Controllers\EventoController;
 use App\Http\Controllers\FormularioController;
 use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\MesaDeAyudaController;
+use App\Http\Controllers\PreguntaController;
 use App\Http\Controllers\ProgramaController;
 use App\Http\Controllers\RegistroHorarioController;
 use App\Http\Controllers\ReporteController;
@@ -44,6 +45,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'alumnos-inscritos' => AlumnosInscritosController::class,
         'registro-horarios' => RegistroHorarioController::class,
         'formularios' => FormularioController::class,
+        'preguntas' => PreguntaController::class,
     ];
 
     foreach ($resources as $uri => $controller) {

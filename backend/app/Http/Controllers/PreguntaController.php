@@ -1,0 +1,107 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Pregunta;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+
+class PreguntaController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $preguntas = Pregunta::all();
+        if ($preguntas->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron preguntas'], 404);
+        }
+        return response()->json($preguntas);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'formulario_id' => 'required|integer',
+            'pregunta' => 'required|string',
+            'tipo_pregunta' => 'required|in:seleccion_unica,seleccion_multiple,escala,texto',
+            'opciones' => 'nullable|array',
+            'orden' => 'required|integer',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 400);
+        }
+
+        try {
+            $pregunta = Pregunta::create($validator->validated());
+            return response()->json($pregunta, 201);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al crear la pregunta', 'details' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        $pregunta = Pregunta::find($id);
+        if (!$pregunta) {
+            return response()->json('Pregunta no encontrada', 404);
+        }
+        return response()->json($pregunta);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        $validator = Validator::make($request->all(), [
+            'formulario_id' => 'sometimes|required|integer',
+            'pregunta' => 'sometimes|required|string',
+            'tipo_pregunta' => 'sometimes|required|in:seleccion_unica,seleccion_multiple,escala,texto',
+            'opciones' => 'sometimes|nullable|array',
+            'orden' => 'sometimes|required|integer',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 400);
+        }
+
+        $pregunta = Pregunta::find($id);
+        if (!$pregunta) {
+            return response()->json('Pregunta no encontrada', 404);
+        }
+
+        try {
+            $pregunta->update($validator->validated());
+            return response()->json($pregunta);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al actualizar la pregunta', 'details' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $pregunta = Pregunta::find($id);
+        if (!$pregunta) {
+            return response()->json('Pregunta no encontrada', 404);
+        }
+
+        try {
+            $pregunta->delete();
+            return response()->json('Pregunta eliminada', 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al eliminar la pregunta', 'details' => $e->getMessage()], 500);
+        }
+    }
+}
