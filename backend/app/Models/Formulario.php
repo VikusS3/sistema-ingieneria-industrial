@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Formulario extends Model
 {
     protected $table = 'formularios';
-    protected $fillable = ['nombre', 'descripcion', 'creado_por'];
+    protected $fillable = ['nombre', 'descripcion', 'creado_por', 'estado'];
 
     public function preguntas()
     {

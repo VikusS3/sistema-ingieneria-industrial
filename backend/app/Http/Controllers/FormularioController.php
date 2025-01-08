@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Formulario;
+use Illuminate\Support\Facades\Validator;
 
 class FormularioController extends Controller
 {
@@ -28,18 +29,18 @@ class FormularioController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        $validator = Validator::make($request->all(), [
             'nombre' => 'required|string',
             'descripcion' => 'required|string',
             'creado_por' => 'required|string',
         ]);
 
-        if ($request->fails()) {
-            return response()->json(['errors' => $request->errors()], 400);
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 400);
         }
 
         try {
-            $formulario = Formulario::create($request->validated());
+            $formulario = Formulario::create($validator->validated());
             return response()->json($formulario, 201);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al crear el formulario', 'details' => $e->getMessage()], 500);
@@ -72,14 +73,19 @@ class FormularioController extends Controller
             return response()->json('Formulario no encontrado.', 404);
         }
 
-        $request->validate([
-            'nombre' => 'required|string',
-            'descripcion' => 'required|string',
-            'creado_por' => 'required|string',
+        $validator = Validator::make($request->all(), [
+            'nombre' => 'sometimes|required|string',
+            'descripcion' => 'sometimes|required|string',
+            'creado_por' => 'sometimes|required|string',
+            'estado' => 'sometimes|required|boolean',
         ]);
 
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 400);
+        }
+
         try {
-            $formulario->update($request->validated());
+            $formulario->update($validator->validated());
             return response()->json($formulario, 200);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Error al actualizar el formulario.', 'error' => $e->getMessage()], 500);
@@ -96,9 +102,10 @@ class FormularioController extends Controller
             return response()->json('Formulario no encontrado.', 404);
         }
 
+        //que cambie el estado a false
         try {
-            $formulario->delete();
-            return response()->json('Formulario eliminado.', 200);
+            $formulario->update(['estado' => false]);
+            return response()->json(['mensaje' => 'Formulario eliminado'], 200);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Error al eliminar el formulario.', 'error' => $e->getMessage()], 500);
         }
