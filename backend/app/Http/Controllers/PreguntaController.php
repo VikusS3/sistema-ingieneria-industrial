@@ -20,6 +20,24 @@ class PreguntaController extends Controller
         return response()->json($preguntas);
     }
 
+    public function storeMultiple(Request $request)
+    {
+        $data = $request->input('data');  // Obtener el array de preguntas desde la solicitud
+
+        foreach ($data as $pregunta) {
+            Pregunta::create([
+                'formulario_id' => $pregunta['formulario_id'],
+                'pregunta' => $pregunta['pregunta'],
+                'tipo_pregunta' => $pregunta['tipo_pregunta'],
+                'opciones' => json_encode($pregunta['opciones']),  // Convertir el array de opciones en JSON
+                'orden' => $pregunta['orden']
+            ]);
+        }
+
+        return response()->json(['message' => 'Preguntas creadas correctamente'], 201);
+    }
+
+
     /**
      * Store a newly created resource in storage.
      */

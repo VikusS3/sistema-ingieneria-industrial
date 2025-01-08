@@ -13,7 +13,7 @@ class RespuestaDetalleController extends Controller
      */
     public function index()
     {
-        $respuestaDetalles = RespuestaDetalle::all();
+        $respuestaDetalles = RespuestaDetalle::with('pregunta', 'respuesta')->get();
         if ($respuestaDetalles->isEmpty()) {
             return response()->json(['message' => 'No se encontraron detalles de respuestas'], 404);
         }
