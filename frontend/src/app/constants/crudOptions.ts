@@ -16,6 +16,7 @@ import {
   HelpCircleIcon,
   PencilRuler,
   CalendarCheck2,
+  BookCopy,
 } from "lucide-react";
 
 export const crudOperations = [
@@ -44,6 +45,7 @@ export const crudOperations = [
     label: "Calendario de Eventos",
     href: "/paginas/calendarioEventos",
   },
+  { icon: BookCopy, label: "Encuestas", href: "/paginas/encuestas" },
   { icon: ClipboardMinus, label: "Reportes", href: "/paginas/reportes" },
   {
     icon: HelpCircleIcon,

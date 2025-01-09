@@ -100,6 +100,14 @@ export interface AlumnosInscritos {
   tipo_discapacidad: string | null;
 }
 
+export interface Formulario {
+  id: number;
+  nombre: string;
+  descripcion: string;
+  creado_por: string;
+  estado: number;
+}
+
 export interface AlumnosInscritosResponse {
   current_page: number;
   data: AlumnosInscritos[];
@@ -603,6 +611,12 @@ interface MesaDeAyudaTableUserProps {
 interface DelegadoTableProps {
   delegados: Delegado[];
   onDelegadoChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+}
+
+interface FormularioTableProps {
+  formularios: Formulario[];
+  onFormularioChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
