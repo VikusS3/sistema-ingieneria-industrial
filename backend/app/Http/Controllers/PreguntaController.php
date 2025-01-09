@@ -37,6 +37,15 @@ class PreguntaController extends Controller
         return response()->json(['message' => 'Preguntas creadas correctamente'], 201);
     }
 
+    public function getPreguntasByFormularioId(string $formularioId)
+    {
+        $preguntas = Pregunta::where('formulario_id', $formularioId)->get();
+        if ($preguntas->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron preguntas'], 404);
+        }
+        return response()->json($preguntas);
+    }
+
 
     /**
      * Store a newly created resource in storage.

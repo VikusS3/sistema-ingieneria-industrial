@@ -1,5 +1,8 @@
 "use client";
 import FormularioTable from "@/src/app/components/formularios/TableFormularios";
+import SearchBar from "@/src/app/components/SearchBar";
+import { searchFieldFormularios } from "@/src/app/constants/searchFields";
+import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useFormularios } from "@/src/app/hooks/Formularios/useFormulario";
 
 interface FormularioListProps {
@@ -12,6 +15,10 @@ export default function FormularioList({
   onFormularioChange,
 }: FormularioListProps) {
   const { formularios, loading, handleDelete } = useFormularios(shouldRefresh);
+  const { filteredData, setQuery, setSearchField } = useFilter(
+    formularios,
+    "nombre"
+  );
 
   if (loading) {
     return <div>Loading...</div>;
@@ -20,8 +27,16 @@ export default function FormularioList({
   return (
     <div>
       <h2 className="text-xl font-bold mb-4">Lista de Formularios</h2>
+
+      <SearchBar
+        fields={searchFieldFormularios}
+        onSearch={(field, searchQuery) => {
+          setSearchField(field);
+          setQuery(searchQuery);
+        }}
+      />
       <FormularioTable
-        formularios={formularios}
+        formularios={filteredData}
         onFormularioChange={onFormularioChange}
         handleDelete={handleDelete}
       />

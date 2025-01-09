@@ -148,6 +148,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/registro-horarios/{id_horario}/{semana}', [RegistroHorarioController::class, 'updateJustificacionPorIdYSemana']);
     Route::get('/registro-horarios/{id_horario}/{semana}', [RegistroHorarioController::class, 'show']);
     Route::post('/preguntas/multiple', [PreguntaController::class, 'storeMultiple']);
+    Route::get('/preguntas/formulario/{formularioId}', [PreguntaController::class, 'getPreguntasByFormularioId']);
 });
 
 Route::post('login', [AuthController::class, 'login']);

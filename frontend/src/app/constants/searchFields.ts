@@ -12,6 +12,13 @@ export const searchFieldDelegados = [
   { label: "Semestre", value: "semestre" },
 ];
 
+export const searchFieldFormularios = [
+  { label: "Nombre", value: "nombre" },
+  { label: "Descripcion", value: "descripcion" },
+  { label: "Creado por", value: "creado_por" },
+  { label: "Estado", value: "estado" },
+];
+
 export const searchFieldsUsuarios = [
   { label: "Nombre", value: "nombre" },
   { label: "Dni", value: "dni" },

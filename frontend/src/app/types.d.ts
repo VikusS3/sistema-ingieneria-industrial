@@ -108,6 +108,25 @@ export interface Formulario {
   estado: number;
 }
 
+export interface Preguntas {
+  formulario_id: number;
+  id: number;
+  opciones: string;
+  orden: number;
+  pregunta: string;
+  tipo_pregunta: string;
+}
+
+interface PreguntaListProps {
+  formularioId: number;
+  preguntas: Pregunta[];
+  loading: boolean;
+  error?: string;
+  handleDeletePregunta: (id: number) => void;
+  handleUpdatePregunta: (id: number, pregunta: Pregunta) => void;
+  preguntaDetalles?: Pregunta;
+}
+
 export interface AlumnosInscritosResponse {
   current_page: number;
   data: AlumnosInscritos[];
