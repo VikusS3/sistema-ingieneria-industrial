@@ -17,14 +17,7 @@ export default function DelegadoList({
   onDelegadoChange,
   isModalOpen,
 }: DelegadoListProps) {
-  const {
-    loading,
-    handleDelete,
-    // currentPage,
-    // handlePageChange,
-    // totalPages,
-    delegados,
-  } = useDelegados(shouldRefresh);
+  const { loading, handleDelete, delegados } = useDelegados(shouldRefresh);
   const { filteredData, setQuery, setSearchField } = useFilter(
     delegados,
     "nombre"

@@ -2,7 +2,7 @@ import { DelegadoTableProps } from "@/src/app/types";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 import { Pencil, ShieldBan } from "lucide-react";
-import { createColumn } from "../../utils/createColumns";
+import { createColumn } from "@/src/app/utils/createColumns";
 
 const DelegadoTable: React.FC<DelegadoTableProps> = ({
   delegados,
