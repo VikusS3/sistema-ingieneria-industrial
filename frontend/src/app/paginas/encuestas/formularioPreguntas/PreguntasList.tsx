@@ -25,9 +25,7 @@ const PreguntaList: React.FC<PreguntaListProps> = ({
     return <div>Loading...</div>;
   }
   return (
-    <div>
-      <h2>Lista de Preguntas del Formulario {formularioId}</h2>
-
+    <div className="p-5 bg-gray-100 rounded-lg">
       <PreguntaListComponent
         formularioId={formularioId}
         preguntas={preguntas}

@@ -5,7 +5,7 @@ import PreguntaList from "./PreguntasList";
 import Modal from "@/src/app/components/modals/Modal";
 import useModal from "@/src/app/hooks/Modal/useModal";
 import { PreguntasForm } from "./PreguntasForm";
-import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";
+import { BackToDashboardForm } from "@/src/app/components/backButtons/BackToForms";
 
 const Page = () => {
   const searchParams = useSearchParams();
@@ -35,7 +35,7 @@ const Page = () => {
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-6xl mx-auto bg-white shadow-lg rounded-lg p-6">
         <div className="mb-8">
-          <BackToDashboard />
+          <BackToDashboardForm />
         </div>
         <div className="flex justify-between items-center mb-8 border-b pb-4">
           <h1 className="text-3xl font-semibold text-gray-800">
