@@ -79,9 +79,10 @@
     [x] Corregir algunos valores de los select para los buscadores
     [x] Testear en otro semana el registro de marcacion la tabla en el frontend
     [x] Manejar mas roles
-    [] Crear una tabla para las encuestas
-    [] Que el administrador creo para que va a ser la encuesta
-    [] Tratar de que el administrar al iniciar una nueva encuesta enlazar los datos de esta a ella misma y asi con las demas
+    [x] Crear una tabla para las encuestas
+    [x] Que el administrador creo para que va a ser la encuesta
+    [x] Tratar de que el administrar al iniciar una nueva encuesta enlazar los datos de esta a ella misma y asi con las demas
+    [] Que haga el crud de las preguntas de cada encuesta
     [] Que el administrador active y desactive la encuesta (Esto seria en una tabla)
     [] mostrar los resultados de cada encuesta con graficos
     [] Si hay una encuesta activa mostrar un mensaje sobre que hay una nueva encuesta disponible

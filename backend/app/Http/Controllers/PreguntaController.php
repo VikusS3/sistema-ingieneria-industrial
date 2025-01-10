@@ -64,6 +64,8 @@ class PreguntaController extends Controller
             return response()->json(['errors' => $validator->errors()], 400);
         }
 
+
+
         try {
             $pregunta = Pregunta::create($validator->validated());
             return response()->json($pregunta, 201);

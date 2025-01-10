@@ -119,12 +119,14 @@ export interface Preguntas {
 
 interface PreguntaListProps {
   formularioId: number;
+
   preguntas: Pregunta[];
-  loading: boolean;
+
   error?: string;
+
+  onPreguntaChange: (id: number) => void;
+
   handleDeletePregunta: (id: number) => void;
-  handleUpdatePregunta: (id: number, pregunta: Pregunta) => void;
-  preguntaDetalles?: Pregunta;
 }
 
 export interface AlumnosInscritosResponse {
