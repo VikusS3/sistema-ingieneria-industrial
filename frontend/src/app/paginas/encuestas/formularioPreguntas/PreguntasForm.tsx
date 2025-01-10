@@ -63,6 +63,7 @@ export const PreguntasForm: React.FC<PreguntasFormProps> = ({
           className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
           disabled={loading}
         >
+          <option value="">Seleccione un tipo de pregunta</option>
           {Object.entries(TIPO_PREGUNTAS).map(([key, value]) => (
             <option key={key} value={key}>
               {value}
@@ -71,19 +72,23 @@ export const PreguntasForm: React.FC<PreguntasFormProps> = ({
         </select>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor="opciones" className="font-semibold text-gray-700">
-          Opciones
-        </label>
-        <input
-          type="text"
-          id="opciones"
-          value={opciones}
-          onChange={(e) => setOpciones(e.target.value)}
-          className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-          disabled={loading}
-        />
-      </div>
+      {(tipo_pregunta === "seleccion_unica" ||
+        tipo_pregunta === "seleccion_multiple" ||
+        tipo_pregunta === "escala") && (
+        <div className="flex flex-col gap-2">
+          <label htmlFor="opciones" className="fo nt-semibold text-gray-700">
+            Opciones
+          </label>
+          <input
+            type="text"
+            id="opciones"
+            value={opciones}
+            onChange={(e) => setOpciones(e.target.value)}
+            className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            disabled={loading}
+          />
+        </div>
+      )}
 
       <div className="flex flex-col gap-2">
         <label htmlFor="orden" className="font-semibold text-gray-700">

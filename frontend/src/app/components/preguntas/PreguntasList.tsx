@@ -16,16 +16,6 @@ export default function PreguntaListComponent({
 
       <ul className="space-y-6">
         {preguntas.map((pregunta) => {
-          // Verificar si las opciones están en formato string y parsearlas
-          let opciones = [];
-          if (pregunta.opciones) {
-            try {
-              opciones = JSON.parse(pregunta.opciones); // Convertir la cadena JSON a un array
-            } catch (error) {
-              console.error("Error al parsear las opciones:", error);
-            }
-          }
-
           return (
             <li
               key={pregunta.id}
@@ -44,9 +34,7 @@ export default function PreguntaListComponent({
                 <div className="mt-2">
                   <p className="text-sm text-gray-600">
                     <span className="font-medium">Opciones: </span>
-                    {opciones.length > 0
-                      ? opciones.join(", ")
-                      : "No disponibles"}
+                    {pregunta.opciones}
                   </p>
                 </div>
 

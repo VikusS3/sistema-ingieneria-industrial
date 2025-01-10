@@ -84,7 +84,8 @@
     [x] Tratar de que el administrar al iniciar una nueva encuesta enlazar los datos de esta a ella misma y asi con las demas
     [x] Que haga el crud de las preguntas de cada encuesta
     [x] Que el administrador active y desactive la encuesta (Esto seria en una tabla)
-    [] Manejar los inputs del formulario para las preguntas
+    [x] Manejar los inputs del formulario para las preguntas
+    [] Mostrar como se ven las opciones
     [] mostrar los resultados de cada encuesta con graficos
     [] Si hay una encuesta activa mostrar un mensaje sobre que hay una nueva encuesta disponible
     [] Optimzar el sistema :
