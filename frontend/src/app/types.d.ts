@@ -108,17 +108,6 @@ export interface Formulario {
   estado: number;
 }
 
-export interface FormularioRespuesta {
-  nombre: string;
-  descripcion: string;
-  preguntas: {
-    tipo_pregunta: string;
-    id: number;
-    pregunta: string;
-    opciones: string[];
-  }[];
-}
-
 export interface FormularioPregunta {
   creado_por: string;
   nombre: string;
@@ -128,13 +117,19 @@ export interface FormularioPregunta {
   preguntas: Pregunta[];
 }
 
-export interface Preguntas {
-  formulario_id: number;
-  id: number;
-  opciones: string;
-  orden: number;
-  pregunta: string;
-  tipo_pregunta: string;
+interface FormularioEncuestaProps {
+  formulario: {
+    nombre: string;
+    preguntas: {
+      tipo_pregunta: string;
+      id: number;
+      pregunta: string;
+      opciones: string[];
+      orden: number;
+    }[];
+  };
+  onSubmit: (nombre: string, correo: string) => void;
+  handleChange: (preguntaId: number, value: string) => void;
 }
 
 export interface Pregunta {

@@ -1,19 +1,6 @@
 "use client";
 import { useState } from "react";
-
-interface FormularioEncuestaProps {
-  formulario: {
-    nombre: string;
-    preguntas: {
-      tipo_pregunta: string;
-      id: number;
-      pregunta: string;
-      opciones: string[];
-    }[];
-  };
-  onSubmit: (nombre: string, correo: string) => void;
-  handleChange: (preguntaId: number, value: string) => void;
-}
+import { FormularioEncuestaProps } from "../../types";
 
 const FormularioEncuesta: React.FC<FormularioEncuestaProps> = ({
   formulario,

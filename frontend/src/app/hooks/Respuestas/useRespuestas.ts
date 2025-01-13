@@ -1,14 +1,14 @@
-import { FormularioRespuesta } from "@/src/app/types";
+//ignora tipos en este archivo
+
 import { useState, useEffect, useCallback } from "react";
 import {
   formulariosPreguntas,
   storeRespuestas,
 } from "../../services/respuestaServices";
 import { toast } from "sonner";
+import { FormularioPregunta } from "../../types";
 export const useRespuestas = (formularioId: number) => {
-  const [formulario, setFormulario] = useState<FormularioRespuesta | null>(
-    null
-  );
+  const [formulario, setFormulario] = useState<FormularioPregunta>();
   const [respuestas, setRespuestas] = useState<{ [key: number]: string }>({});
   const [loading, setLoading] = useState(true);
 

@@ -1,4 +1,5 @@
 "use client";
+
 import { useSearchParams } from "next/navigation";
 import { useRespuestas } from "@/src/app/hooks/Respuestas/useRespuestas";
 import FormularioEncuesta from "@/src/app/components/formularios/FormularioEncuesta";
@@ -17,13 +18,11 @@ const Page = () => {
   if (!formulario) return <p>Error al cargar el formulario.</p>;
 
   return (
-    <div>
-      <FormularioEncuesta
-        formulario={formulario}
-        onSubmit={handleSubmit}
-        handleChange={handleChange}
-      />
-    </div>
+    <FormularioEncuesta
+      formulario={formulario}
+      onSubmit={handleSubmit}
+      handleChange={handleChange}
+    />
   );
 };
 export default Page;
