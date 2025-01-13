@@ -108,10 +108,39 @@ export interface Formulario {
   estado: number;
 }
 
+export interface FormularioRespuesta {
+  nombre: string;
+  descripcion: string;
+  preguntas: {
+    tipo_pregunta: string;
+    id: number;
+    pregunta: string;
+    opciones: string[];
+  }[];
+}
+
+export interface FormularioPregunta {
+  creado_por: string;
+  nombre: string;
+  descripcion: string;
+  estado: number;
+  id: number;
+  preguntas: Pregunta[];
+}
+
 export interface Preguntas {
   formulario_id: number;
   id: number;
   opciones: string;
+  orden: number;
+  pregunta: string;
+  tipo_pregunta: string;
+}
+
+export interface Pregunta {
+  formulario_id: number;
+  id: number;
+  opciones: Array<null | string>;
   orden: number;
   pregunta: string;
   tipo_pregunta: string;

@@ -12,6 +12,16 @@ export const fetchFormularios = async (): Promise<Formulario[]> => {
   }
 };
 
+export const fetchFormulariosActivos = async (): Promise<Formulario[]> => {
+  try {
+    const response = await api.get("/formularios-activos");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
 export const deleteFormulario = async (id: number): Promise<void> => {
   try {
     await api.delete(`/formularios/${id}`);

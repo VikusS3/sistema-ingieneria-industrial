@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Formulario;
 use App\Models\Respuesta;
+use App\Models\RespuestaDetalle;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 class RespuestaController extends Controller
@@ -20,6 +23,15 @@ class RespuestaController extends Controller
         return response()->json($respuestas);
     }
 
+    //funcion para obtener un formulario con sus preguntas, incluyendo sus opciones
+    public function showFormulario($id)
+    {
+        $formulario = Formulario::with('preguntas')->find($id);
+        if (!$formulario) {
+            return response()->json(['message' => 'Formulario no encontrado'], 404);
+        }
+        return response()->json($formulario);
+    }
     //obtener preguntas de un formulario
     public function getRespuestasByFormularioId($formulario_id)
     {
@@ -33,25 +45,48 @@ class RespuestaController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function storeRespuestas(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'formulario_id' => 'required|integer',
-            'nombre_encuestado' => 'required|string',
-            'correo_encuestado' => 'required|email'
+            'formulario_id' => 'required|exists:formularios,id',
+            'nombre_encuestado' => 'required|string|max:255',
+            'correo_encuestado' => 'required|email',
+            'respuestas' => 'required|array',
+            'respuestas.*.pregunta_id' => 'required|exists:preguntas,id',
+            'respuestas.*.respuesta' => 'required|string',
         ]);
+
+        // Revisar los datos enviados a través de log
+        Log::info($request->all());
 
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()], 400);
         }
 
-        try {
-            $respuesta = Respuesta::create($validator->validated());
-            return response()->json($respuesta, 201);
-        } catch (\Exception $e) {
-            return response()->json(['error' => 'Error al crear la respuesta', 'details' => $e->getMessage()], 500);
+        // Obtener los datos validados
+        $data = $validator->validated();
+
+        // Crear la respuesta principal
+        $respuesta = Respuesta::create([
+            'formulario_id' => $data['formulario_id'],
+            'nombre_encuestado' => $data['nombre_encuestado'],
+            'correo_encuestado' => $data['correo_encuestado'],
+        ]);
+
+        // Guardar los detalles de las respuestas
+        foreach ($data['respuestas'] as $detalle) {
+            RespuestaDetalle::create([
+                'respuesta_id' => $respuesta->id,
+                'pregunta_id' => $detalle['pregunta_id'],
+                'respuesta' => $detalle['respuesta'],
+            ]);
         }
+
+        return response()->json(['message' => 'Respuestas guardadas exitosamente']);
     }
+
+
+
 
     /**
      * Display the specified resource.

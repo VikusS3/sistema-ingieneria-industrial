@@ -163,3 +163,6 @@ Route::get('/horarios-actualizados', [HorarioController::class, 'obtenerHorarios
 Route::get('sustentacion/all', [SustentacionController::class, 'getSustentacionesPublic']);
 Route::get('evento/all', [EventoController::class, 'getEventosPublic']);
 Route::post('mesa-de-ayuda/solicitud', [MesaDeAyudaController::class, 'createSolicitud']);
+Route::get('/formularios-preguntas/{formularioId}', [RespuestaController::class, 'showFormulario']);
+Route::get('/formularios-activos', [FormularioController::class, 'showFormulariosActivos']);
+Route::post('/respuestas/store', [RespuestaController::class, 'storeRespuestas']);

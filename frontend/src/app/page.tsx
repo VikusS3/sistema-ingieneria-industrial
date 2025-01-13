@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, LogIn, Clock, BadgeHelp } from "lucide-react";
+import { Calendar, LogIn, Clock, BadgeHelp, ClipboardType } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import CustomButton from "./components/ButonPage";
@@ -31,6 +31,11 @@ const links = [
     path: "/paginas/visual/mesaDeAyuda/",
     label: "Mesa de Ayuda",
     icon: <BadgeHelp />,
+  },
+  {
+    path: "/paginas/visual/encuestas/",
+    label: "Encuestas",
+    icon: <ClipboardType />,
   },
 ];
 

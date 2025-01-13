@@ -39,7 +39,7 @@ class PreguntaController extends Controller
 
     public function getPreguntasByFormularioId(string $formularioId)
     {
-        $preguntas = Pregunta::where('formulario_id', $formularioId)->get();
+        $preguntas = Pregunta::where('formulario_id', $formularioId)->orderBy('orden', 'asc')->get();
         if ($preguntas->isEmpty()) {
             return response()->json(['message' => 'No se encontraron preguntas'], 404);
         }

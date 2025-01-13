@@ -33,7 +33,7 @@ const Page = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 p-8">
-      <div className="max-w-6xl mx-auto bg-white shadow-lg rounded-lg p-6">
+      <div className="max-w-6xl mx-auto bg-gray-200/50 shadow-lg rounded-lg p-6">
         <div className="mb-8">
           <BackToDashboardForm />
         </div>

@@ -24,6 +24,19 @@ class FormularioController extends Controller
         }
     }
 
+    public function showFormulariosActivos()
+    {
+        try {
+            $formulario = Formulario::where('estado', true)->get();
+            if ($formulario->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron formularios activos.'], 404);
+            }
+            return response()->json($formulario, 200);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error al obtener los formularios activos.', 'error' => $e->getMessage()], 500);
+        }
+    }
+
     /**
      * Store a newly created resource in storage.
      */
