@@ -35,11 +35,13 @@ export default function PreguntaListComponent({
                   <p className="text-sm text-gray-600">
                     <span className="font-medium">Opciones: </span>
                     {pregunta.opciones.length > 0 ? (
-                      pregunta.opciones.map((opcion: string, index: number) => (
-                        <span key={index} className="block">
-                          {opcion}
-                        </span>
-                      ))
+                      pregunta.opciones.map(
+                        (opcion: string | null, index: number) => (
+                          <span key={index} className="block">
+                            {opcion ?? "N/A"}
+                          </span>
+                        )
+                      )
                     ) : (
                       <span className="block text-gray-500">Sin opciones</span>
                     )}
