@@ -85,7 +85,8 @@
     [x] Que haga el crud de las preguntas de cada encuesta
     [x] Que el administrador active y desactive la encuesta (Esto seria en una tabla)
     [x] Manejar los inputs del formulario para las preguntas
-    [] Mostrar como se ven las opciones
+    [x] Mostrar como se ven las opciones
+    [] Corregir el error de tipos
     [] mostrar los resultados de cada encuesta con graficos
     [] Si hay una encuesta activa mostrar un mensaje sobre que hay una nueva encuesta disponible
     [] Optimzar el sistema :
