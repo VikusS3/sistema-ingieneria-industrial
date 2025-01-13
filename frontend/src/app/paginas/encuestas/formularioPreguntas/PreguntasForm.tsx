@@ -98,10 +98,11 @@ export const PreguntasForm: React.FC<PreguntasFormProps> = ({
           type="number"
           id="orden"
           value={orden}
-          onChange={(e) => setOrden(Number(e.target.value))}
+          onChange={(e) => setOrden(Math.max(0, Number(e.target.value)))}
           required
           className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
           disabled={loading}
+          min="0"
         />
       </div>
 

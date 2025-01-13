@@ -52,7 +52,7 @@ const Page = () => {
         <Modal
           isOpen={isModalOpen}
           onClose={closeModal}
-          title="Agregar/Editar Delegado"
+          title="Agregar/Editar Pregunta"
         >
           {formularioId && (
             <PreguntasForm
