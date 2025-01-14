@@ -6,11 +6,15 @@ import { toast } from "sonner";
 export const useFormulariosVisual = () => {
   const [formularios, setFormularios] = useState<Formulario[]>([]);
   const [loading, setLoading] = useState(true);
+  const [notificationMessage, setNotificationMessage] = useState<string>("");
 
   const loadFormulariosActivos = useCallback(async () => {
     try {
       const formulariosData = await fetchFormulariosActivos();
       setFormularios(formulariosData);
+      if (formulariosData.length > 0) {
+        setNotificationMessage("Hay una nueva encuesta disponible");
+      }
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar los formularios");
@@ -23,5 +27,5 @@ export const useFormulariosVisual = () => {
     loadFormulariosActivos();
   }, [loadFormulariosActivos]);
 
-  return { formularios, loading };
+  return { formularios, loading, notificationMessage, setNotificationMessage };
 };
