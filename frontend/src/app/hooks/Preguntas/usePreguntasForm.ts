@@ -17,7 +17,7 @@ export const usePreguntasForm = (
   const [formId, setFormId] = useState(formularioId);
   const [pregunta, setPregunta] = useState("");
   const [tipo_pregunta, setTipoPregunta] = useState("");
-  const [opciones, setOpciones] = useState("");
+  const [opciones, setOpciones] = useState<(string | null)[]>([]);
   const [orden, setOrden] = useState(0);
   const [loading, setLoading] = useState(false);
 

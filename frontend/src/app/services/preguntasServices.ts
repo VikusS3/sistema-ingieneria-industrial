@@ -38,21 +38,20 @@ export const createPregunta = async (
   formularioId: number,
   pregunta: string,
   tipo_pregunta: string,
-  opciones: string,
+  opciones: (string | null)[],
   orden: number
-): Promise<Pregunta> => {
+): Promise<void> => {
   try {
     const response = await api.post("/preguntas", {
       formulario_id: formularioId,
       pregunta,
       tipo_pregunta,
-      opciones: opciones.split(","),
+      opciones,
       orden,
     });
     return response.data;
   } catch (error) {
     handleError(error);
-    return {} as Pregunta;
   }
 };
 
@@ -61,9 +60,9 @@ export const updatePregunta = async (
   formularioId: number,
   pregunta: string,
   tipo_pregunta: string,
-  opciones: string,
+  opciones: (string | null)[],
   orden: number
-): Promise<Pregunta> => {
+): Promise<void> => {
   try {
     const response = await api.put(`/preguntas/${id}`, {
       formularioId,
@@ -75,7 +74,6 @@ export const updatePregunta = async (
     return response.data;
   } catch (error) {
     handleError(error);
-    return {} as Pregunta;
   }
 };
 
