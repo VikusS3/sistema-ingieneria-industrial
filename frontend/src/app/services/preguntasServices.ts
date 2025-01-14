@@ -1,8 +1,8 @@
 import api from "../lib/axiosConfig";
-import { Preguntas } from "../types";
+import { Pregunta } from "../types";
 import { handleError } from "../utils/errorHandler";
 
-export const fetchPreguntas = async (): Promise<Preguntas[]> => {
+export const fetchPreguntas = async (): Promise<Pregunta[]> => {
   try {
     const response = await api.get("/preguntas");
     return response.data;
@@ -14,7 +14,7 @@ export const fetchPreguntas = async (): Promise<Preguntas[]> => {
 
 export const fetchPreguntasByFormulario = async (
   id: number
-): Promise<Preguntas[]> => {
+): Promise<Pregunta[]> => {
   try {
     const response = await api.get(`/preguntas/formulario/${id}`);
     return response.data;
@@ -24,13 +24,13 @@ export const fetchPreguntasByFormulario = async (
   }
 };
 
-export const fetchDetailPregunta = async (id: number): Promise<Preguntas> => {
+export const fetchDetailPregunta = async (id: number): Promise<Pregunta> => {
   try {
     const response = await api.get(`/preguntas/${id}`);
     return response.data;
   } catch (error) {
     handleError(error);
-    return {} as Preguntas;
+    return {} as Pregunta;
   }
 };
 
@@ -40,7 +40,7 @@ export const createPregunta = async (
   tipo_pregunta: string,
   opciones: string,
   orden: number
-): Promise<Preguntas> => {
+): Promise<Pregunta> => {
   try {
     const response = await api.post("/preguntas", {
       formulario_id: formularioId,
@@ -52,7 +52,7 @@ export const createPregunta = async (
     return response.data;
   } catch (error) {
     handleError(error);
-    return {} as Preguntas;
+    return {} as Pregunta;
   }
 };
 
@@ -63,7 +63,7 @@ export const updatePregunta = async (
   tipo_pregunta: string,
   opciones: string,
   orden: number
-): Promise<Preguntas> => {
+): Promise<Pregunta> => {
   try {
     const response = await api.put(`/preguntas/${id}`, {
       formularioId,
@@ -75,16 +75,16 @@ export const updatePregunta = async (
     return response.data;
   } catch (error) {
     handleError(error);
-    return {} as Preguntas;
+    return {} as Pregunta;
   }
 };
 
-export const deletePregunta = async (id: number): Promise<Preguntas> => {
+export const deletePregunta = async (id: number): Promise<Pregunta> => {
   try {
     const response = await api.delete(`/preguntas/${id}`);
     return response.data;
   } catch (error) {
     handleError(error);
-    return {} as Preguntas;
+    return {} as Pregunta;
   }
 };

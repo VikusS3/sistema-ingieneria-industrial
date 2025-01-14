@@ -1,5 +1,3 @@
-//ignora tipos en este archivo
-
 import { useState, useEffect, useCallback } from "react";
 import {
   formulariosPreguntas,
@@ -8,14 +6,23 @@ import {
 import { toast } from "sonner";
 import { FormularioPregunta } from "../../types";
 export const useRespuestas = (formularioId: number) => {
-  const [formulario, setFormulario] = useState<FormularioPregunta>();
+  const [formulario, setFormulario] = useState<FormularioPregunta | null>(null); // Cambiar a un solo objeto
   const [respuestas, setRespuestas] = useState<{ [key: number]: string }>({});
   const [loading, setLoading] = useState(true);
 
   const loadFormularioPreguntas = useCallback(async () => {
     try {
       const formularioData = await formulariosPreguntas(formularioId);
-      setFormulario(formularioData);
+
+      const formularioSeleccionado = Array.isArray(formularioData)
+        ? formularioData.find((form) => form.id === formularioId)
+        : formularioData; // Asume que es un único formulario si no es un array
+
+      if (formularioSeleccionado) {
+        setFormulario(formularioSeleccionado);
+      } else {
+        throw new Error("Formulario no encontrado");
+      }
     } catch (error) {
       console.error(error);
       toast.error("No se pudieron cargar las preguntas");

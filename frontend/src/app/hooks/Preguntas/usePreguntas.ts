@@ -4,13 +4,13 @@ import {
   fetchPreguntasByFormulario,
   deletePregunta,
 } from "@/src/app/services/preguntasServices";
-import { Preguntas } from "@/src/app/types";
+import { Pregunta } from "@/src/app/types";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 
 export const usePreguntas = (shouldRefresh: boolean, formularioId: number) => {
-  const [preguntas, setPreguntas] = useState<Preguntas[]>([]);
+  const [preguntas, setPreguntas] = useState<Pregunta[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
   const MySwal = withReactContent(Swal);
