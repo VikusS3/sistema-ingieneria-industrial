@@ -87,7 +87,7 @@
     [x] Manejar los inputs del formulario para las preguntas
     [x] Mostrar como se ven las opciones
     [x] Corregir el error de tipos
-    [] Si hay una encuesta activa mostrar un mensaje sobre que hay una nueva encuesta disponible
+    [x] Si hay una encuesta activa mostrar un mensaje sobre que hay una nueva encuesta disponible
     [] mostrar los resultados de cada encuesta con graficos
     [] Optimzar el sistema :
 
