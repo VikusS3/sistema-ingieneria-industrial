@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState, useEffect, useCallback } from "react";
 import {
   formulariosPreguntas,
@@ -5,10 +6,15 @@ import {
 } from "../../services/respuestaServices";
 import { toast } from "sonner";
 import { FormularioPregunta } from "../../types";
+import Swal from "sweetalert2";
+import { useRouter } from "next/navigation";
 export const useRespuestas = (formularioId: number) => {
   const [formulario, setFormulario] = useState<FormularioPregunta | null>(null); // Cambiar a un solo objeto
   const [respuestas, setRespuestas] = useState<{ [key: number]: string }>({});
   const [loading, setLoading] = useState(true);
+  const [nombre, setNombre] = useState<string>("");
+  const [correo, setCorreo] = useState<string>("");
+  const router = useRouter();
 
   const loadFormularioPreguntas = useCallback(async () => {
     try {
@@ -37,6 +43,65 @@ export const useRespuestas = (formularioId: number) => {
 
   const handleChange = (preguntaId: number, value: string) => {
     setRespuestas((prev) => ({ ...prev, [preguntaId]: value }));
+  };
+
+  const validateForm = (
+    nombre: string,
+    correo: string,
+    preguntas: any[], // Tipo de pregunta adecuado
+    respuestas: { [key: number]: string }
+  ) => {
+    if (!nombre || !correo) {
+      toast.error("Por favor, completa tu nombre y correo.");
+      return false;
+    }
+
+    for (const pregunta of preguntas) {
+      if (pregunta.tipo_pregunta === "texto" && !respuestas[pregunta.id]) {
+        toast.error(`Por favor, responde la pregunta: "${pregunta.pregunta}"`);
+        return false;
+      }
+
+      if (pregunta.tipo_pregunta !== "texto" && !respuestas[pregunta.id]) {
+        toast.error(
+          `Por favor, selecciona una opción para la pregunta: "${pregunta.pregunta}"`
+        );
+        return false;
+      }
+    }
+
+    return true;
+  };
+
+  const handleButtonClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+
+    // Validamos antes de proceder
+    const isValid = validateForm(
+      nombre,
+      correo,
+      formulario?.preguntas || [],
+      respuestas
+    );
+    if (!isValid) return;
+
+    Swal.fire({
+      title: "¿Estás seguro?",
+      text: "¿Deseas enviar tus respuestas?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Sí, enviar",
+      cancelButtonText: "Cancelar",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        handleSubmit(nombre, correo);
+        setNombre("");
+        setCorreo("");
+        router.push("/paginas/visual/encuestas/formulario/respuesta-enviada");
+      }
+    });
   };
 
   const handleSubmit = async (
@@ -71,5 +136,11 @@ export const useRespuestas = (formularioId: number) => {
     loading,
     handleSubmit,
     handleChange,
+    validateForm,
+    handleButtonClick,
+    nombre,
+    setNombre,
+    correo,
+    setCorreo,
   };
 };
