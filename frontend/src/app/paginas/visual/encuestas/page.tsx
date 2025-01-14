@@ -1,4 +1,5 @@
 "use client";
+import { Loading } from "@/src/app/components/Loading";
 import { useFormulariosVisual } from "@/src/app/hooks/Formularios/useFormularioVisual";
 import { Formulario } from "@/src/app/types";
 import { useRouter } from "next/navigation";
@@ -11,9 +12,7 @@ export default function Page() {
       <h1 className="text-4xl font-bold text-center text-gray-800 mb-8">
         Encuestas
       </h1>
-      {loading && (
-        <p className="text-center text-gray-600 text-lg">Cargando...</p>
-      )}
+      {loading && <Loading size="lg" message="Cargando encuestas..." />}
       {!loading && (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {formularios.map((formulario: Formulario) => (

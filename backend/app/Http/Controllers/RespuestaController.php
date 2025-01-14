@@ -50,14 +50,11 @@ class RespuestaController extends Controller
         $validator = Validator::make($request->all(), [
             'formulario_id' => 'required|exists:formularios,id',
             'nombre_encuestado' => 'required|string|max:255',
-            'correo_encuestado' => 'required|email',
+            'correo_encuestado' => 'required|email|unique:respuestas,correo_encuestado',
             'respuestas' => 'required|array',
             'respuestas.*.pregunta_id' => 'required|exists:preguntas,id',
             'respuestas.*.respuesta' => 'required|string',
         ]);
-
-        // Revisar los datos enviados a través de log
-        Log::info($request->all());
 
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()], 400);
@@ -66,23 +63,33 @@ class RespuestaController extends Controller
         // Obtener los datos validados
         $data = $validator->validated();
 
-        // Crear la respuesta principal
-        $respuesta = Respuesta::create([
-            'formulario_id' => $data['formulario_id'],
-            'nombre_encuestado' => $data['nombre_encuestado'],
-            'correo_encuestado' => $data['correo_encuestado'],
-        ]);
-
-        // Guardar los detalles de las respuestas
-        foreach ($data['respuestas'] as $detalle) {
-            RespuestaDetalle::create([
-                'respuesta_id' => $respuesta->id,
-                'pregunta_id' => $detalle['pregunta_id'],
-                'respuesta' => $detalle['respuesta'],
+        try {
+            // Crear la respuesta principal
+            $respuesta = Respuesta::create([
+                'formulario_id' => $data['formulario_id'],
+                'nombre_encuestado' => $data['nombre_encuestado'],
+                'correo_encuestado' => $data['correo_encuestado'],
             ]);
-        }
 
-        return response()->json(['message' => 'Respuestas guardadas exitosamente']);
+            // Guardar los detalles de las respuestas
+            foreach ($data['respuestas'] as $detalle) {
+                RespuestaDetalle::create([
+                    'respuesta_id' => $respuesta->id,
+                    'pregunta_id' => $detalle['pregunta_id'],
+                    'respuesta' => $detalle['respuesta'],
+                ]);
+            }
+
+            return response()->json(['message' => 'Respuestas guardadas exitosamente']);
+        } catch (\Illuminate\Database\QueryException $e) {
+            // Si es un error por duplicado de correo
+            if ($e->getCode() == 23000) {
+                return response()->json(['error' => 'El correo ya ha sido registrado en otra respuesta.'], 400);
+            }
+
+            // Si es cualquier otro error, lo capturamos y mostramos un mensaje genérico
+            return response()->json(['error' => 'Hubo un problema al guardar las respuestas. Intente de nuevo más tarde.'], 500);
+        }
     }
 
 

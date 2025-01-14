@@ -2,10 +2,13 @@
 
 import { useSearchParams } from "next/navigation";
 import { useRespuestas } from "@/src/app/hooks/Respuestas/useRespuestas";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
-
+import { Loading } from "@/src/app/components/Loading";
+import Swal from "sweetalert2";
 const Page = () => {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const formularioIdParam = searchParams.get("id");
   const formularioId = formularioIdParam
     ? parseInt(formularioIdParam, 10)
@@ -16,7 +19,7 @@ const Page = () => {
 
   const [nombre, setNombre] = useState<string>("");
   const [correo, setCorreo] = useState<string>("");
-  if (loading) return <p>Cargando formulario...</p>;
+  if (loading) return <Loading message="Cargando formulario..." />;
   if (!formulario) return <p>Error al cargar el formulario.</p>;
   return (
     <div className="min-h-screen bg-gray-300 flex items-center justify-center py-12 px-6">
@@ -25,6 +28,8 @@ const Page = () => {
         onSubmit={(e) => {
           e.preventDefault();
           handleSubmit(nombre, correo);
+          setNombre("");
+          setCorreo("");
         }}
       >
         <h1 className="text-3xl font-semibold text-gray-800 mb-6 text-center">
@@ -100,6 +105,28 @@ const Page = () => {
         <button
           type="submit"
           className="w-full bg-indigo-600 text-white py-3 px-6 rounded-lg font-medium text-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 transition duration-300"
+          onClick={(e) => {
+            e.preventDefault();
+            Swal.fire({
+              title: "¿Estás seguro?",
+              text: "¿Deseas enviar tus respuestas?",
+              icon: "warning",
+              showCancelButton: true,
+              confirmButtonColor: "#3085d6",
+              cancelButtonColor: "#d33",
+              confirmButtonText: "Sí, enviar",
+              cancelButtonText: "Cancelar",
+            }).then((result) => {
+              if (result.isConfirmed) {
+                handleSubmit(nombre, correo);
+                setNombre("");
+                setCorreo("");
+                router.push(
+                  "/paginas/visual/encuestas/formulario/respuesta-enviada"
+                );
+              }
+            });
+          }}
         >
           Enviar Respuestas
         </button>
