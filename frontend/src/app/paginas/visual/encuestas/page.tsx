@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <div className="min-h-screen bg-gray-100 p-6">
       <h1 className="text-4xl font-bold text-center text-gray-800 mb-8">
-        Encuestas
+        Encuesta
       </h1>
       {loading && <Loading size="lg" message="Cargando encuestas..." />}
       {!loading && (
@@ -18,7 +18,7 @@ export default function Page() {
           {formularios.map((formulario: Formulario) => (
             <div
               key={formulario.id}
-              className="bg-white rounded-lg shadow-md p-6 border border-gray-200"
+              className="bg-white rounded-lg shadow-md p-6 border border-gray-200  col-start-2 "
             >
               <h2 className="text-2xl font-semibold text-gray-700 mb-4">
                 {formulario.nombre}
