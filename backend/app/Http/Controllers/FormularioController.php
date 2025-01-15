@@ -14,7 +14,7 @@ class FormularioController extends Controller
     public function index()
     {
         try {
-            $formulario = Formulario::all();
+            $formulario = Formulario::orderBy('created_at', 'asc')->get();
             if ($formulario->isEmpty()) {
                 return response()->json(['message' => 'No se encontraron formularios.'], 404);
             }

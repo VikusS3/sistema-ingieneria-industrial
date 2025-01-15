@@ -6,8 +6,8 @@ use App\Models\Formulario;
 use App\Models\Respuesta;
 use App\Models\RespuestaDetalle;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class RespuestaController extends Controller
 {
@@ -50,7 +50,13 @@ class RespuestaController extends Controller
         $validator = Validator::make($request->all(), [
             'formulario_id' => 'required|exists:formularios,id',
             'nombre_encuestado' => 'required|string|max:255',
-            'correo_encuestado' => 'required|email|unique:respuestas,correo_encuestado',
+            'correo_encuestado' => [
+                'required',
+                'email',
+                Rule::unique('respuestas')->where(function ($query) use ($request) {
+                    return $query->where('formulario_id', $request->formulario_id);
+                }),
+            ],
             'respuestas' => 'required|array',
             'respuestas.*.pregunta_id' => 'required|exists:preguntas,id',
             'respuestas.*.respuesta' => 'required|string',
