@@ -48,7 +48,7 @@ class EstadisticasEncuestaController extends Controller
                         ->where('respuesta', $opcion)
                         ->count();
                     $porcentaje = ($opcionContada / $totalRespuestas) * 100;
-                    $respuestasPorOpcion[$pregunta->id][$opcion] = round($porcentaje, 2);
+                    $respuestasPorOpcion[$pregunta->pregunta][$opcion] = round($porcentaje, 2);
                 }
             }
         }
@@ -78,7 +78,7 @@ class EstadisticasEncuestaController extends Controller
                     ->select('respuesta', DB::raw('count(*) as total'))
                     ->orderByDesc('total')
                     ->get();
-                $respuestasMasComunes[$pregunta->id] = $opcionesContadas;
+                $respuestasMasComunes[$pregunta->pregunta] = $opcionesContadas;
             }
         }
 
