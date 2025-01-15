@@ -1,5 +1,6 @@
 import { TIPO_PREGUNTAS } from "@/src/app/constants/preguntas";
 import { usePreguntasForm } from "@/src/app/hooks/Preguntas/usePreguntasForm";
+import OpcionesInput from "@/src/app/components/formularios/OpcionesInput";
 interface PreguntasFormProps {
   formularioId: number;
   preguntaId?: number;
@@ -79,18 +80,9 @@ export const PreguntasForm: React.FC<PreguntasFormProps> = ({
           <label htmlFor="opciones" className="fo nt-semibold text-gray-700">
             Opciones
           </label>
-          <input
-            type="text"
-            id="opciones"
-            value={opciones.join(", ")}
-            onChange={(e) =>
-              setOpciones(
-                e.target.value.split(",").map((option) => option.trim())
-              )
-            }
-            className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            disabled={loading}
-          />
+          <div className="border border-gray-300 rounded-md p-2 max-h-36 overflow-y-auto">
+            <OpcionesInput opciones={opciones} setOpciones={setOpciones} />
+          </div>
         </div>
       )}
 

@@ -64,10 +64,11 @@ class PreguntaController extends Controller
             return response()->json(['errors' => $validator->errors()], 400);
         }
 
-
+        $validatedData = $validator->validated();
+        $validatedData['pregunta'] = ucfirst(strtolower($validatedData['pregunta']));
 
         try {
-            $pregunta = Pregunta::create($validator->validated());
+            $pregunta = Pregunta::create($validatedData);
             return response()->json($pregunta, 201);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al crear la pregunta', 'details' => $e->getMessage()], 500);
