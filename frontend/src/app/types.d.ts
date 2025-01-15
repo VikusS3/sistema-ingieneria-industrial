@@ -117,7 +117,7 @@ export interface FormularioPregunta {
   preguntas: Pregunta[];
 }
 
-interface FormularioEncuestaProps {
+export interface FormularioEncuestaProps {
   formulario: {
     nombre: string;
     preguntas: {
@@ -141,7 +141,7 @@ export interface Pregunta {
   tipo_pregunta: string;
 }
 
-interface PreguntaListProps {
+export interface PreguntaListProps {
   formularioId: number;
 
   preguntas: Pregunta[];
@@ -394,7 +394,7 @@ export interface SilabusPdf {
   entregado: boolean;
 }
 
-interface SilabusFormData {
+export interface SilabusFormData {
   id_docente: number;
   id_semestre: number;
   id_programa: number;
@@ -423,7 +423,7 @@ export interface SilabusResponse {
   total: number;
 }
 
-interface Horario {
+export interface Horario {
   id_horario: number;
   hora_inicio: string;
   hora_fin: string;
@@ -442,7 +442,7 @@ interface Horario {
   curso: Curso;
 }
 
-interface Paginacion {
+export interface Paginacion {
   current_page: number;
   data: Horario[];
   first_page_url: string;
@@ -458,7 +458,7 @@ interface Paginacion {
   total: number;
 }
 
-interface HorariosResponse {
+export interface HorariosResponse {
   data: Paginacion;
   lastUpdated: string;
 }
@@ -596,53 +596,53 @@ export interface RegistroJustificacionesStats {
   horarios_sin_justificacion: number;
 }
 
-interface UserCardProps {
+export interface UserCardProps {
   usuario: Usuario[];
   onUserChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
-interface SemestreCardProps {
+export interface SemestreCardProps {
   semestre: Semestre;
   onSemestreChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
-interface SemestreCardUserProps {
+export interface SemestreCardUserProps {
   semestre: Semestre;
 }
 
-interface AulaCardProps {
+export interface AulaCardProps {
   aula: Aula;
   onAulaChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
-interface AulaCardUserProps {
+export interface AulaCardUserProps {
   aula: Aula;
 }
 
-interface ProgramaCardProps {
+export interface ProgramaCardProps {
   programa: Programa;
   onProgramaChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
-interface ProgramaCardUserProps {
+export interface ProgramaCardUserProps {
   programa: Programa;
 }
 
-interface CursosTableProps {
+export interface CursosTableProps {
   cursos: Curso[];
   onCursoChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
-interface CursosTableUserProps {
+export interface CursosTableUserProps {
   cursos: Curso[];
 }
 
-interface MesaDeAyudaTableProps {
+export interface MesaDeAyudaTableProps {
   mesaDeAyuda: MesaDeAyuda[];
   onMesaDeAyudaChange: (id: number) => void;
   handleDelete: (id: number) => void;
@@ -651,11 +651,11 @@ interface MesaDeAyudaTableProps {
   handleDownloadFichaTecnica: (nombres_apellidos: string) => void;
 }
 
-interface MesaDeAyudaTableUserProps {
+export interface MesaDeAyudaTableUserProps {
   mesaDeAyuda: MesaDeAyuda[];
 }
 
-interface DelegadoTableProps {
+export interface DelegadoTableProps {
   delegados: Delegado[];
   onDelegadoChange: (id: number) => void;
   handleDelete: (id: number) => void;
@@ -667,73 +667,73 @@ export interface FormularioTableProps {
   handleDelete: (id: number) => void;
 }
 
-interface CursosTableProps {
+export interface CursosTableProps {
   cursos: Curso[];
   onCursoChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
-interface SustentacionesTableProps {
+export interface SustentacionesTableProps {
   sustentaciones: Sustentaciones[];
   onSustentacionChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
-interface DelegadoTableUserProps {
+export interface DelegadoTableUserProps {
   delegados: Delegado[];
 }
 
-interface EventosTableProps {
+export interface EventosTableProps {
   eventos: Eventos[];
   onEventoChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
-interface EventosTableUserProps {
+export interface EventosTableUserProps {
   eventos: Eventos[];
 }
 
-interface DocenteTableProps {
+export interface DocenteTableProps {
   docentes: Docente[];
   onDocenteChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
-interface RegistroHorarioTableProps {
+export interface RegistroHorarioTableProps {
   registroHorarios: RegistroHorario[];
   onRegistroHorarioChange: (id: number, semana: number) => void;
   handleDelete: (id: number) => void;
 }
 
-interface AlumnosInscritosTableProps {
+export interface AlumnosInscritosTableProps {
   alumnosInscritos: AlumnosInscritos[];
 }
 
-interface DocenteTableUserProps {
+export interface DocenteTableUserProps {
   docentes: Docente[];
 }
 
-interface HorarioTableProps {
+export interface HorarioTableProps {
   horarios: Horario[];
   onHorarioChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
-interface SilabusTableProps {
+export interface SilabusTableProps {
   silabus: Silabus[];
   onSilabusChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
-interface HorarioTableUserProps {
+export interface HorarioTableUserProps {
   horarios: Horario[];
 }
 
-interface SilabusTableUserProps {
+export interface SilabusTableUserProps {
   silabus: Silabus[];
 }
 
-interface SustentacionesTableUserProps {
+export interface SustentacionesTableUserProps {
   sustentaciones: Sustentaciones[];
 }
 
@@ -788,5 +788,3 @@ export interface EstadisticasEncuestaResponse {
     exception: null | string;
   };
 }
-
-export default EstadisticasResponse;
