@@ -338,6 +338,8 @@ export interface CursoResponse {
   total: number;
 }
 
+export default EstadisticasResponse;
+
 export interface CursoProgramaStats {
   programa: string;
   total: number;
@@ -659,7 +661,7 @@ interface DelegadoTableProps {
   handleDelete: (id: number) => void;
 }
 
-interface FormularioTableProps {
+export interface FormularioTableProps {
   formularios: Formulario[];
   onFormularioChange: (id: number) => void;
   handleDelete: (id: number) => void;
@@ -744,3 +746,47 @@ export interface ChartData {
     hoverBackgroundColor: string[];
   }[];
 }
+
+export interface EstadisticasEncuestaResponse {
+  total_respuestas: {
+    headers: object;
+    original: {
+      total_respuestas: number;
+    };
+    exception: null | string;
+  };
+  respuestas_por_tipo: {
+    headers: object;
+    original: {
+      respuestas_por_tipo: {
+        [key: string]: number;
+      };
+    };
+    exception: null | string;
+  };
+  respuestas_por_opcion: {
+    headers: object;
+    original: {
+      respuestas_por_opcion: {
+        [key: string]: {
+          [opcion: string]: number;
+        };
+      };
+    };
+    exception: null | string;
+  };
+  respuestas_mas_comunes: {
+    headers: object;
+    original: {
+      respuestas_mas_comunes: {
+        [key: string]: Array<{
+          respuesta: string;
+          total: number;
+        }>;
+      };
+    };
+    exception: null | string;
+  };
+}
+
+export default EstadisticasResponse;
