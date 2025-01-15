@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CursoController;
 use App\Http\Controllers\DelegadoController;
 use App\Http\Controllers\DocenteController;
+use App\Http\Controllers\EstadisticasEncuestaController;
 use App\Http\Controllers\EventoController;
 use App\Http\Controllers\FormularioController;
 use App\Http\Controllers\HorarioController;
@@ -120,6 +121,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'estadistica/justificaciones' => [RegistroHorarioController::class, 'getJustificaciones'],
         'estadistica/postulantes-programa' => [AlumnosInscritosController::class, 'cantidadPorPrograma'],
         'estadistica/postulantes-semestre' => [AlumnosInscritosController::class, 'cantidadPorSemestre'],
+        '/estadistica-encuestas/{formularioId}' => [EstadisticasEncuestaController::class, 'resumenEstadisticas'],
     ];
 
     foreach ($estadisticaRoutes as $uri => $action) {
