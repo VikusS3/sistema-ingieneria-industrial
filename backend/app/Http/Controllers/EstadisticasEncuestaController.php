@@ -34,7 +34,7 @@ class EstadisticasEncuestaController extends Controller
     public function respuestasPorOpcion($formularioId)
     {
         $preguntas = Pregunta::where('formulario_id', $formularioId)
-            ->whereIn('tipo_pregunta', ['seleccion_unica', 'seleccion_multiple'])
+            ->whereIn('tipo_pregunta', ['seleccion_unica', 'seleccion_multiple', 'escala'])
             ->get();
         $respuestasPorOpcion = [];
 
@@ -47,8 +47,7 @@ class EstadisticasEncuestaController extends Controller
                     $opcionContada = RespuestaDetalle::where('pregunta_id', $pregunta->id)
                         ->where('respuesta', $opcion)
                         ->count();
-                    $porcentaje = ($opcionContada / $totalRespuestas) * 100;
-                    $respuestasPorOpcion[$pregunta->pregunta][$opcion] = round($porcentaje, 2);
+                    $respuestasPorOpcion[$pregunta->pregunta][$opcion] = $opcionContada;
                 }
             }
         }
