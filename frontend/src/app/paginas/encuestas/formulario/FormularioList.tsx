@@ -1,6 +1,7 @@
 "use client";
 import FormularioTable from "@/src/app/components/formularios/TableFormularios";
 import SearchBar from "@/src/app/components/SearchBar";
+import SkeletonFormularios from "@/src/app/components/skeletons/SkeletonFormularios";
 import { searchFieldFormularios } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useFormularios } from "@/src/app/hooks/Formularios/useFormulario";
@@ -21,7 +22,7 @@ export default function FormularioList({
   );
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <SkeletonFormularios />;
   }
 
   return (

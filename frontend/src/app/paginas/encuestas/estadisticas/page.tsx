@@ -21,6 +21,7 @@ import "tailwindcss/tailwind.css";
 import { BackButton } from "@/src/app/components/BackButton";
 import { LayoutGrid } from "lucide-react";
 import EncuestasCharts from "./EncuestasCharts";
+import { Loading } from "@/src/app/components/Loading";
 ChartJS.register(
   ArcElement,
   Tooltip,
@@ -53,7 +54,7 @@ const Page = () => {
     estadisticas?.respuestas_por_opcion.original.respuestas_por_opcion;
 
   if (loading) {
-    return <div className="text-center mt-20 text-xl">Cargando...</div>;
+    return <Loading message="Cargando Estadísticas" />;
   }
 
   return (
