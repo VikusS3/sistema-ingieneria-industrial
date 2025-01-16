@@ -84,6 +84,41 @@ class EstadisticasEncuestaController extends Controller
         return response()->json(['respuestas_mas_comunes' => $respuestasMasComunes]);
     }
 
+    public function estadisticasDocentes($formularioId)
+    {
+        // IDs de las preguntas relevantes
+        $preguntaDocenteId = 30; // ID de la pregunta "Seleccione al docente"
+        $preguntaDesempenoId = 31; // ID de la pregunta "Evalúe el desempeño"
+
+        // Obtener respuestas de ambas preguntas relacionadas
+        $respuestas = DB::table('respuestas_detalle as rd1')
+            ->join('respuestas_detalle as rd2', 'rd1.respuesta_id', '=', 'rd2.respuesta_id')
+            ->join('respuestas', 'respuestas.id', '=', 'rd1.respuesta_id')
+            ->where('respuestas.formulario_id', $formularioId)
+            ->where('rd1.pregunta_id', $preguntaDocenteId) // Respuestas de "Seleccione al docente"
+            ->where('rd2.pregunta_id', $preguntaDesempenoId) // Respuestas de "Evalúe el desempeño"
+            ->select(
+                'rd1.respuesta as docente',
+                'rd2.respuesta as desempeno'
+            )
+            ->get();
+
+        // Agrupar por docente y calcular estadísticas
+        $estadisticas = $respuestas->groupBy('docente')->map(function ($respuestasDocente) {
+            $total = $respuestasDocente->count();
+            $promedio = $respuestasDocente->avg('desempeno'); // Si las respuestas son numéricas
+            $distribucion = $respuestasDocente->groupBy('desempeno')->map->count();
+
+            return [
+                'total_respuestas' => $total,
+                'promedio' => $promedio,
+                'distribucion' => $distribucion,
+            ];
+        });
+
+        return $estadisticas;
+    }
+
     // Resumen general de estadísticas para un formulario
     public function resumenEstadisticas($formularioId)
     {
@@ -92,6 +127,7 @@ class EstadisticasEncuestaController extends Controller
             'respuestas_por_tipo' => $this->respuestasPorTipo($formularioId),
             'respuestas_por_opcion' => $this->respuestasPorOpcion($formularioId),
             'respuestas_mas_comunes' => $this->respuestasMasComunes($formularioId),
+            'estadisticas_docentes' => $this->estadisticasDocentes($formularioId),
         ]);
     }
 }

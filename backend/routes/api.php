@@ -144,6 +144,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get($uri, $action);
     }
 
+    //Rutas de funciones personalizadas
     Route::get('/docentes/{id_docente}/cursos', [DocenteController::class, 'cursos']);
     Route::get('/docentes/{id_docente}/horarios', [DocenteController::class, 'getRegistroHorarios']);
     Route::put('/horarios/{id}/update', [HorarioController::class, 'update']);
@@ -151,6 +152,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/registro-horarios/{id_horario}/{semana}', [RegistroHorarioController::class, 'show']);
     Route::post('/preguntas/multiple', [PreguntaController::class, 'storeMultiple']);
     Route::get('/preguntas/formulario/{formularioId}', [PreguntaController::class, 'getPreguntasByFormularioId']);
+    Route::get('/respuestas/formulario-desempeno/{formularioId}', [EstadisticasEncuestaController::class, 'estadisticasDocentes']);
 });
 
 Route::post('login', [AuthController::class, 'login']);
