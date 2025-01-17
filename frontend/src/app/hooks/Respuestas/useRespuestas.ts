@@ -120,7 +120,7 @@ export const useRespuestas = (formularioId: number) => {
 
     try {
       await storeRespuestas(payload);
-      toast.success("Respuestas guardadas correctamente");
+      toast.success("Respuestas enviadas correctamente");
       //limpiar respuestas
       setRespuestas({});
     } catch (error) {
