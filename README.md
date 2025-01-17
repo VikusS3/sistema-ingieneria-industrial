@@ -88,7 +88,7 @@
     [x] Mostrar como se ven las opciones
     [x] Corregir el error de tipos
     [x] Si hay una encuesta activa mostrar un mensaje sobre que hay una nueva encuesta disponible
-    [] mostrar los resultados de cada encuesta con graficos
+    [x] mostrar los resultados de cada encuesta con graficos
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico
@@ -110,6 +110,7 @@
     [x] Cambiar el tipo de buscador segun el campo a buscar
     [x] Que al buscar si tiene paginas, que las quite segun el los resultados
     [x] Buscar una manera de almacenar la cantidad de registros segun se suba el archivo
+    [] ¿Aplicar buscador en las preguntas del formulario?
     [] Lograr que cuando se suba el archivo se recarga la lista
     [] Que permita actualizar el silabus
 

@@ -14,7 +14,7 @@ export default function PreguntaListComponent({
       </h1>
       {error && <p className="text-red-600 mb-4">{error}</p>}
 
-      <ul className="space-y-6">
+      <ul className="space-y-6 overflow-y-auto max-h-96">
         {preguntas.map((pregunta) => {
           return (
             <li
