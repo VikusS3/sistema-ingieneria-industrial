@@ -7,6 +7,7 @@ import {
   PolarArea,
   Scatter,
   Line,
+  Bubble,
 } from "react-chartjs-2";
 export default function EncuestasCharts({
   respuestasPorOpcion,
@@ -26,6 +27,7 @@ export default function EncuestasCharts({
             Line,
             Scatter,
             Radar,
+            Bubble,
           ];
           const ChartComponent = chartTypes[index % chartTypes.length];
 
@@ -42,20 +44,83 @@ export default function EncuestasCharts({
                       {
                         label: "Cantidad",
                         data: Object.values(opciones),
-                        backgroundColor: [
-                          "#FF6384",
-                          "#36A2EB",
-                          "#FFCE56",
-                          "#4BC0C0",
-                          "#9966FF",
-                          "#FF9F40",
-                        ],
+                        backgroundColor:
+                          ChartComponent === Line
+                            ? "rgba(75,192,192,0.4)"
+                            : ChartComponent === Bar
+                            ? "rgba(153, 102, 255, 0.6)"
+                            : ChartComponent === Radar
+                            ? "rgba(255, 99, 132, 0.2)"
+                            : [
+                                "#FF6384",
+                                "#36A2EB",
+                                "#FFCE56",
+                                "#4BC0C0",
+                                "#9966FF",
+                                "#FF9F40",
+                              ],
+                        borderColor:
+                          ChartComponent === Line
+                            ? "rgba(75,192,192,1)"
+                            : ChartComponent === Bar
+                            ? "rgba(153, 102, 255, 1)"
+                            : ChartComponent === Radar
+                            ? "rgba(255, 99, 132, 1)"
+                            : undefined,
+                        borderWidth:
+                          ChartComponent === Line || ChartComponent === Bar
+                            ? 2
+                            : ChartComponent === Radar
+                            ? 1
+                            : undefined,
+                        pointBackgroundColor:
+                          ChartComponent === Line || ChartComponent === Radar
+                            ? [
+                                "#FF6384",
+                                "#36A2EB",
+                                "#FFCE56",
+                                "#4BC0C0",
+                                "#9966FF",
+                                "#FF9F40",
+                              ]
+                            : undefined,
                       },
                     ],
                   }}
                   options={{
                     responsive: true,
                     maintainAspectRatio: false, // Evitar altura infinita
+                    scales:
+                      ChartComponent === Bar
+                        ? {
+                            x: {
+                              beginAtZero: true,
+                            },
+                            y: {
+                              beginAtZero: true,
+                            },
+                          }
+                        : undefined,
+                    plugins:
+                      ChartComponent === Pie || ChartComponent === Doughnut
+                        ? {
+                            legend: {
+                              position: "top",
+                            },
+                            tooltip: {
+                              callbacks: {
+                                label: function (context: any) {
+                                  let label = context.label || "";
+                                  if (label) {
+                                    label += ": ";
+                                  }
+                                  label += context.raw;
+                                  return label;
+                                },
+                              },
+                            },
+                          }
+                        : undefined,
                   }}
                 />
               </div>
