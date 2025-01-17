@@ -124,3 +124,10 @@ export const searchFieldRegistroAsistenciaDocente = [
   { label: "Semestre", value: "semestre" },
   { label: "Justificación", value: "justificacion" },
 ];
+
+export const searchFieldPreguntas = [
+  { label: "Pregunta", value: "pregunta" },
+  { label: "Tipo de Pregunta", value: "tipo_pregunta" },
+  { label: "Opciones", value: "opciones" },
+  { label: "Orden", value: "orden" },
+];

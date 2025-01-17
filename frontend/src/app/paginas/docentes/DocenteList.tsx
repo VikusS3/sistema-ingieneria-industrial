@@ -44,9 +44,6 @@ export default function DocenteList({
         docentes={filteredData}
         onDocenteChange={onDocenteChange}
         handleDelete={handleDelete}
-        // currentPage={currentPage}
-        // totalPages={totalPages}
-        // handlePageChange={handlePageChange}
       />
     </div>
   );

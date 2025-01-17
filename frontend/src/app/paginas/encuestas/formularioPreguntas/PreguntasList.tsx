@@ -1,7 +1,10 @@
 "use client";
 
 import PreguntaListComponent from "@/src/app/components/preguntas/PreguntasList";
+import SearchBar from "@/src/app/components/SearchBar";
 import { usePreguntas } from "@/src/app/hooks/Preguntas/usePreguntas";
+import { searchFieldPreguntas } from "@/src/app/constants/searchFields";
+import useFilter from "@/src/app/hooks/Filtros/useFilter";
 
 interface PreguntaListProps {
   shouldRefresh: boolean;
@@ -21,14 +24,26 @@ const PreguntaList: React.FC<PreguntaListProps> = ({
     formularioId
   );
 
+  const { setSearchField, setQuery, filteredData } = useFilter(
+    preguntas,
+    "pregunta"
+  );
+
   if (loading && !isModalOpen) {
     return <div>Loading...</div>;
   }
   return (
     <div className="p-5 bg-gray-100 rounded-lg">
+      <SearchBar
+        fields={searchFieldPreguntas}
+        onSearch={(field, searchQuery) => {
+          setSearchField(field);
+          setQuery(searchQuery);
+        }}
+      />
       <PreguntaListComponent
         formularioId={formularioId}
-        preguntas={preguntas}
+        preguntas={filteredData}
         error={error}
         onPreguntaChange={onPreguntaChange}
         handleDeletePregunta={handleDeletePregunta}
