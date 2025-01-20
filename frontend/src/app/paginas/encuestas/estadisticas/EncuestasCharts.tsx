@@ -67,6 +67,24 @@ export default function EncuestasCharts({
                           ChartComponent === Line
                             ? "rgba(75,192,192,1)"
                             : undefined,
+
+                        pointHoverBackgroundColor:
+                          ChartComponent === Line
+                            ? [
+                                "#FF6384",
+                                "#36A2EB",
+                                "#FFCE56",
+                                "#4BC0C0",
+                                "#9966FF",
+                                "#FF9F40",
+                              ]
+                            : undefined,
+                        pointHoverBorderColor:
+                          ChartComponent === Line
+                            ? "rgba(75,192,192,1)"
+                            : undefined,
+                        pointRadius: ChartComponent === Line ? 6 : undefined,
+
                         pointBorderWidth:
                           ChartComponent === Line ? 1 : undefined,
                       },

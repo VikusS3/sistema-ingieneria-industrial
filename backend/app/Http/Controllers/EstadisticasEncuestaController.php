@@ -87,37 +87,67 @@ class EstadisticasEncuestaController extends Controller
     public function estadisticasDocentes($formularioId)
     {
         // IDs de las preguntas relevantes
-        $preguntaDocenteId = 30; // ID de la pregunta "Seleccione al docente"
-        $preguntaDesempenoId = 31; // ID de la pregunta "Evalúe el desempeño"
+        $preguntaDocenteId = 5; // ID de la pregunta "Seleccione al docente"
+        $preguntasRelevantes = [4, 6, 7, 8]; // IDs de las preguntas evaluativas
 
-        // Obtener respuestas de ambas preguntas relacionadas
+        // Obtener las preguntas relevantes
+        $preguntasEvaluacion = Pregunta::whereIn('id', $preguntasRelevantes)
+            ->where('formulario_id', $formularioId)
+            ->get(['id', 'pregunta', 'tipo_pregunta']);
+
+        // Obtener las respuestas para todas las preguntas evaluativas
         $respuestas = DB::table('respuestas_detalle as rd1')
             ->join('respuestas_detalle as rd2', 'rd1.respuesta_id', '=', 'rd2.respuesta_id')
             ->join('respuestas', 'respuestas.id', '=', 'rd1.respuesta_id')
             ->where('respuestas.formulario_id', $formularioId)
+            ->whereIn('rd2.pregunta_id', $preguntasEvaluacion->pluck('id')) // Incluir solo las preguntas relevantes
             ->where('rd1.pregunta_id', $preguntaDocenteId) // Respuestas de "Seleccione al docente"
-            ->where('rd2.pregunta_id', $preguntaDesempenoId) // Respuestas de "Evalúe el desempeño"
             ->select(
-                'rd1.respuesta as docente',
-                'rd2.respuesta as desempeno'
+                'rd1.respuesta as docente', // Docente evaluado
+                'rd2.respuesta as desempeno', // Calificación para cada pregunta evaluativa
+                'rd2.pregunta_id'
             )
             ->get();
 
-        // Agrupar por docente y calcular estadísticas
-        $estadisticas = $respuestas->groupBy('docente')->map(function ($respuestasDocente) {
-            $total = $respuestasDocente->count();
-            $promedio = $respuestasDocente->avg('desempeno'); // Si las respuestas son numéricas
-            $distribucion = $respuestasDocente->groupBy('desempeno')->map->count();
+        // Agrupar respuestas por docente y por cada pregunta
+        $estadisticas = $respuestas->groupBy('docente')->map(function ($respuestasDocente) use ($preguntasEvaluacion) {
+            $resultadosDocente = [];
 
-            return [
-                'total_respuestas' => $total,
-                'promedio' => $promedio,
-                'distribucion' => $distribucion,
-            ];
+            foreach ($preguntasEvaluacion as $pregunta) {
+                // Filtrar respuestas para la pregunta actual
+                $respuestasPregunta = $respuestasDocente->where('pregunta_id', $pregunta->id);
+
+                // Calcular estadísticas para la pregunta
+                $total = $respuestasPregunta->count();
+
+                // Verificar si hay respuestas antes de calcular el promedio
+                $promedio = $total > 0 ? $respuestasPregunta->avg('desempeno') : 0;
+
+                // Asegurarse de que el promedio sea numérico
+                $promedio = floatval($promedio);
+
+                // Cálculos adicionales
+                $maximo = 5; // Puntaje máximo
+                $porcentaje = $promedio ? round(($promedio * 100) / $maximo, 2) : 0;
+                $calificacionVigesimal = $promedio ? round(($promedio * 20) / $maximo, 2) : 0;
+
+                // Guardar el resultado para la pregunta actual
+                $resultadosDocente[] = [
+                    'pregunta' => $pregunta->pregunta,
+                    'total_respuestas' => $total,
+                    'maximo' => $maximo,
+                    'obtenido' => round($promedio, 2),
+                    'porcentaje' => round($porcentaje, 2) . '%',
+                    'calificacion_vigesimal' => round($calificacionVigesimal, 2),
+                ];
+            }
+
+            return $resultadosDocente;
         });
 
-        return $estadisticas;
+        return response()->json($estadisticas);
     }
+
 
     // Resumen general de estadísticas para un formulario
     public function resumenEstadisticas($formularioId)
