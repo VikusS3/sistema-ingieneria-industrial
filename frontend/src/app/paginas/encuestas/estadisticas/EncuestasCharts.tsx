@@ -1,14 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import {
-  Radar,
-  Pie,
-  Bar,
-  Doughnut,
-  PolarArea,
-  Scatter,
-  Line,
-  Bubble,
-} from "react-chartjs-2";
+import { Pie, Bar, Line } from "react-chartjs-2";
 export default function EncuestasCharts({
   respuestasPorOpcion,
 }: {
@@ -19,16 +10,7 @@ export default function EncuestasCharts({
       {/* Gráficos de Barras Horizontales - Respuestas por Opción */}
       {Object.entries(respuestasPorOpcion || []).map(
         ([pregunta, opciones]: any, index) => {
-          const chartTypes = [
-            Pie,
-            Bar,
-            Doughnut,
-            PolarArea,
-            Line,
-            Scatter,
-            Radar,
-            Bubble,
-          ];
+          const chartTypes = [Pie, Bar, Line];
           const ChartComponent = chartTypes[index % chartTypes.length];
 
           return (
@@ -52,8 +34,6 @@ export default function EncuestasCharts({
                             ? "rgba(75,192,192,0.4)"
                             : ChartComponent === Bar
                             ? "rgba(153, 102, 255, 0.6)"
-                            : ChartComponent === Radar
-                            ? "rgba(255, 99, 132, 0.2)"
                             : [
                                 "#FF6384",
                                 "#36A2EB",
@@ -67,17 +47,13 @@ export default function EncuestasCharts({
                             ? "rgba(75,192,192,1)"
                             : ChartComponent === Bar
                             ? "rgba(153, 102, 255, 1)"
-                            : ChartComponent === Radar
-                            ? "rgba(255, 99, 132, 1)"
                             : undefined,
                         borderWidth:
                           ChartComponent === Line || ChartComponent === Bar
                             ? 2
-                            : ChartComponent === Radar
-                            ? 2
                             : undefined,
                         pointBackgroundColor:
-                          ChartComponent === Line || ChartComponent === Radar
+                          ChartComponent === Line
                             ? [
                                 "#FF6384",
                                 "#36A2EB",
@@ -88,11 +64,11 @@ export default function EncuestasCharts({
                               ]
                             : undefined,
                         pointBorderColor:
-                          ChartComponent === Radar
-                            ? "rgba(255, 99, 132, 1)"
+                          ChartComponent === Line
+                            ? "rgba(75,192,192,1)"
                             : undefined,
                         pointBorderWidth:
-                          ChartComponent === Radar ? 2 : undefined,
+                          ChartComponent === Line ? 1 : undefined,
                       },
                     ],
                   }}
@@ -110,31 +86,69 @@ export default function EncuestasCharts({
                             },
                           }
                         : undefined,
-                    plugins:
-                      ChartComponent === Pie || ChartComponent === Doughnut
-                        ? {
-                            legend: {
-                              position: "top",
-                            },
-                            tooltip: {
-                              callbacks: {
-                                label: function (context: any) {
-                                  let label = context.label || "";
-                                  if (label) {
-                                    label += ": ";
+                    plugins: {
+                      legend: {
+                        position: "top",
+                        labels: {
+                          generateLabels: (chart) => {
+                            const labels = chart.data.labels;
+                            return labels
+                              ? labels.map((label, index) => {
+                                  let text = "";
+                                  switch (label) {
+                                    case "1":
+                                      text = "1 - Totalmente en desacuerdo";
+                                      break;
+                                    case "2":
+                                      text = "2 - En desacuerdo";
+                                      break;
+                                    case "3":
+                                      text = "3 - Neutral";
+                                      break;
+                                    case "4":
+                                      text = "4 - De acuerdo";
+                                      break;
+                                    case "5":
+                                      text = "5 - Totalmente de acuerdo";
+                                      break;
+                                    default:
+                                      text = label as string;
                                   }
-                                  label += context.raw;
-                                  return label;
-                                },
-                              },
-                            },
-                          }
-                        : undefined,
+                                  return {
+                                    text,
+                                    fillStyle: Array.isArray(
+                                      chart.data.datasets[0].backgroundColor
+                                    )
+                                      ? chart.data.datasets[0].backgroundColor[
+                                          index
+                                        ]
+                                      : undefined,
+                                    hidden: false,
+                                    index,
+                                  };
+                                })
+                              : [];
+                          },
+                        },
+                      },
+                      tooltip: {
+                        callbacks: {
+                          label: function (context: any) {
+                            let label = context.label || "";
+                            if (label) {
+                              label += ": ";
+                            }
+                            label += context.raw;
+                            return label;
+                          },
+                        },
+                      },
+                    },
                     elements:
-                      ChartComponent === Radar
+                      ChartComponent === Line
                         ? {
                             line: {
-                              tension: 0.4,
+                              tension: 0.2,
                             },
                           }
                         : undefined,

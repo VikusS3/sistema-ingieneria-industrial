@@ -135,3 +135,5 @@
         [] que vea su control de asistencia
         [] asociar los alumnos de ese curso
         [] permitir marcar la asistencia del alumno
+
+## Sobre las estadisticas

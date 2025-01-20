@@ -43,7 +43,7 @@ const Page = () => {
         {/* Información del encuestado */}
         <div className="mb-6">
           <label className="block text-gray-700 font-medium">
-            Nombre:
+            Nombre Completo:
             <input
               type="text"
               value={nombre}
