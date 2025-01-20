@@ -28,7 +28,7 @@ const Page = () => {
   return (
     <div className="min-h-screen bg-gray-300 flex items-center justify-center py-12 px-6">
       <form
-        className="w-full max-w-2xl p-8 bg-white shadow-lg rounded-lg"
+        className="w-full max-w-3xl p-8 bg-white shadow-lg rounded-lg"
         onSubmit={(e) => {
           e.preventDefault();
           handleSubmit(nombre, correo);
@@ -39,6 +39,7 @@ const Page = () => {
         <h1 className="text-3xl font-semibold text-gray-800 mb-6 text-center">
           {formulario.nombre}
         </h1>
+
         {/* Información del encuestado */}
         <div className="mb-6">
           <label className="block text-gray-700 font-medium">
@@ -67,6 +68,26 @@ const Page = () => {
           </label>
         </div>
 
+        {/* Guía para las preguntas con rango */}
+        <div className="mb-8">
+          <p className="text-gray-700 font-medium mb-2">
+            Guía para las respuestas:
+          </p>
+          <div className="flex justify-between text-sm text-gray-500">
+            <span>1 - Totalmente en desacuerdo</span>
+            <span>2 - En desacuerdo</span>
+            <span>3 - Neutral</span>
+            <span>4 - De acuerdo</span>
+            <span>5 - Totalmente de acuerdo</span>
+          </div>
+          <div className="mt-2 h-2 bg-gray-200 rounded-lg relative">
+            <div
+              className="absolute top-0 left-0 h-2 w-1/5 bg-indigo-500 rounded-lg"
+              style={{ width: "20%" }} // Puedes animarlo si deseas
+            />
+          </div>
+        </div>
+
         {/* Preguntas */}
         {formulario.preguntas
           .sort((a, b) => a.orden - b.orden)
@@ -84,23 +105,25 @@ const Page = () => {
                   placeholder="Tu respuesta"
                 />
               ) : (
-                pregunta.opciones.map((opcion, index) => (
-                  <label
-                    key={index}
-                    className="flex items-center mb-2 text-gray-700"
-                  >
-                    <input
-                      type="radio"
-                      name={`pregunta-${pregunta.id}`}
-                      value={opcion ?? ""}
-                      onChange={(e) =>
-                        handleChange(pregunta.id, e.target.value)
-                      }
-                      className="h-5 w-5 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded-full"
-                    />
-                    <span className="ml-3">{opcion}</span>
-                  </label>
-                ))
+                <div className="space-y-2">
+                  {pregunta.opciones.map((opcion, index) => (
+                    <label
+                      key={index}
+                      className="flex items-center mb-2 text-gray-700"
+                    >
+                      <input
+                        type="radio"
+                        name={`pregunta-${pregunta.id}`}
+                        value={opcion ?? ""}
+                        onChange={(e) =>
+                          handleChange(pregunta.id, e.target.value)
+                        }
+                        className="h-5 w-5 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded-full"
+                      />
+                      <span className="ml-3">{opcion}</span>
+                    </label>
+                  ))}
+                </div>
               )}
             </div>
           ))}
