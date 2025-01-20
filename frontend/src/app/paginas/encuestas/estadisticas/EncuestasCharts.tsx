@@ -32,11 +32,14 @@ export default function EncuestasCharts({
           const ChartComponent = chartTypes[index % chartTypes.length];
 
           return (
-            <div key={pregunta} className="bg-white p-6 rounded-lg shadow-md">
+            <div
+              key={pregunta}
+              className="bg-white p-6 rounded-lg shadow-md h-auto"
+            >
               <h3 className="text-lg font-semibold mb-4 text-center">
                 {pregunta}
               </h3>
-              <div className="relative w-full h-64">
+              <div className="relative w-full  overflow-auto h-96">
                 <ChartComponent
                   data={{
                     labels: Object.keys(opciones),
@@ -71,7 +74,7 @@ export default function EncuestasCharts({
                           ChartComponent === Line || ChartComponent === Bar
                             ? 2
                             : ChartComponent === Radar
-                            ? 1
+                            ? 2
                             : undefined,
                         pointBackgroundColor:
                           ChartComponent === Line || ChartComponent === Radar
@@ -84,6 +87,12 @@ export default function EncuestasCharts({
                                 "#FF9F40",
                               ]
                             : undefined,
+                        pointBorderColor:
+                          ChartComponent === Radar
+                            ? "rgba(255, 99, 132, 1)"
+                            : undefined,
+                        pointBorderWidth:
+                          ChartComponent === Radar ? 2 : undefined,
                       },
                     ],
                   }}
@@ -118,6 +127,14 @@ export default function EncuestasCharts({
                                   return label;
                                 },
                               },
+                            },
+                          }
+                        : undefined,
+                    elements:
+                      ChartComponent === Radar
+                        ? {
+                            line: {
+                              tension: 0.4,
                             },
                           }
                         : undefined,
