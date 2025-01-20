@@ -39,7 +39,6 @@ const Page = () => {
         <h1 className="text-3xl font-semibold text-gray-800 mb-6 text-center">
           {formulario.nombre}
         </h1>
-
         {/* Información del encuestado */}
         <div className="mb-6">
           <label className="block text-gray-700 font-medium">
