@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useSearchParams } from "next/navigation";
@@ -6,13 +7,12 @@ import { Loading } from "@/src/app/components/Loading";
 
 const Page = () => {
   const searchParams = useSearchParams();
-  //const router = useRouter();
   const formularioIdParam = searchParams.get("id");
   const formularioId = formularioIdParam
     ? parseInt(formularioIdParam, 10)
     : null;
   const {
-    formulario,
+    formulario, // Obtenemos el formulario y las preguntas (formulario.preguntas)
     handleChange,
     handleSubmit,
     loading,
@@ -21,10 +21,35 @@ const Page = () => {
     nombre,
     correo,
     handleButtonClick,
+    respuestas, // Suponiendo que 'respuestas' contiene las respuestas anteriores
   } = useRespuestas(formularioId ?? 0);
 
   if (loading) return <Loading message="Cargando formulario..." />;
   if (!formulario) return <p>Error al cargar el formulario.</p>;
+
+  // Verifica si la respuesta anterior es válida para la condición
+  const verificarCondiciones = (pregunta: any) => {
+    if (
+      !pregunta.condiciones_visibilidad ||
+      pregunta.condiciones_visibilidad.length === 0
+    ) {
+      return true; // Si no tiene condiciones, mostrar la pregunta
+    }
+
+    // Buscar la respuesta de la pregunta padre
+    const preguntaPadre = formulario.preguntas.find(
+      (p) => p.id === pregunta.pregunta_padre_id
+    );
+
+    // Si no hay respuesta previa, no mostrar la pregunta
+    if (!preguntaPadre) return false;
+
+    const respuestaPadre = respuestas[preguntaPadre.id]; // Asumiendo que `respuestas` contiene las respuestas anteriores
+
+    // Si la respuesta de la pregunta padre está en las condiciones de visibilidad
+    return pregunta.condiciones_visibilidad.includes(respuestaPadre);
+  };
+
   return (
     <div className="min-h-screen bg-gray-300 flex items-center justify-center py-12 px-6">
       <form
@@ -68,7 +93,7 @@ const Page = () => {
           </label>
         </div>
 
-        {/* Guía para las preguntas con rango */}
+        {/* Guía para las respuestas con rango */}
         <div className="mb-8">
           <p className="text-gray-700 font-medium mb-2">
             Guía para las respuestas:
@@ -88,45 +113,50 @@ const Page = () => {
           </div>
         </div>
 
-        {/* Preguntas */}
+        {/* Preguntas dinámicas */}
         {formulario.preguntas
           .sort((a, b) => a.orden - b.orden)
-          .map((pregunta) => (
-            <div key={pregunta.id} className="mb-6">
-              <p className="text-gray-800 font-medium mb-3">
-                {pregunta.pregunta}
-              </p>
-              {pregunta.tipo_pregunta === "texto" ? (
-                <input
-                  type="text"
-                  onChange={(e) => handleChange(pregunta.id, e.target.value)}
-                  required
-                  className="block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-                  placeholder="Tu respuesta"
-                />
-              ) : (
-                <div className="space-y-2">
-                  {pregunta.opciones.map((opcion, index) => (
-                    <label
-                      key={index}
-                      className="flex items-center mb-2 text-gray-700"
-                    >
-                      <input
-                        type="radio"
-                        name={`pregunta-${pregunta.id}`}
-                        value={opcion ?? ""}
-                        onChange={(e) =>
-                          handleChange(pregunta.id, e.target.value)
-                        }
-                        className="h-5 w-5 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded-full"
-                      />
-                      <span className="ml-3">{opcion}</span>
-                    </label>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
+          .map((pregunta) => {
+            // Verificar condiciones de visibilidad
+            if (!verificarCondiciones(pregunta)) return null; // No mostrar la pregunta si no cumple la condición
+
+            return (
+              <div key={pregunta.id} className="mb-6">
+                <p className="text-gray-800 font-medium mb-3">
+                  {pregunta.pregunta}
+                </p>
+                {pregunta.tipo_pregunta === "texto" ? (
+                  <input
+                    type="text"
+                    onChange={(e) => handleChange(pregunta.id, e.target.value)}
+                    required
+                    className="block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                    placeholder="Tu respuesta"
+                  />
+                ) : (
+                  <div className="space-y-2">
+                    {pregunta.opciones.map((opcion, index) => (
+                      <label
+                        key={index}
+                        className="flex items-center mb-2 text-gray-700"
+                      >
+                        <input
+                          type="radio"
+                          name={`pregunta-${pregunta.id}`}
+                          value={opcion ?? ""}
+                          onChange={(e) =>
+                            handleChange(pregunta.id, e.target.value)
+                          }
+                          className="h-5 w-5 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded-full"
+                        />
+                        <span className="ml-3">{opcion}</span>
+                      </label>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
 
         <button
           type="submit"
@@ -139,4 +169,5 @@ const Page = () => {
     </div>
   );
 };
+
 export default Page;
