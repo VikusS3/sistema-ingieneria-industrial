@@ -19,6 +19,10 @@ export const usePreguntasForm = (
   const [tipo_pregunta, setTipoPregunta] = useState("");
   const [opciones, setOpciones] = useState<(string | null)[]>([]);
   const [orden, setOrden] = useState(0);
+  const [preguntaPadreId, setPreguntaPadreId] = useState<number | null>(null);
+  const [condicionesVisibilidad, setCondicionesVisibilidad] = useState<
+    string[]
+  >([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -31,6 +35,8 @@ export const usePreguntasForm = (
           setTipoPregunta(pregunta.tipo_pregunta);
           setOpciones(pregunta.opciones);
           setOrden(pregunta.orden);
+          setPreguntaPadreId(pregunta.pregunta_padre_id || null);
+          setCondicionesVisibilidad(pregunta.condiciones_visibilidad || []);
         } catch (error: any) {
           console.error(error);
           toast.error(error.message || "Error al cargar los datos");
@@ -57,11 +63,21 @@ export const usePreguntasForm = (
           pregunta,
           tipo_pregunta,
           opciones,
-          orden
+          orden,
+          preguntaPadreId || undefined,
+          condicionesVisibilidad
         );
         toast.success("Pregunta actualizada correctamente");
       } else {
-        await createPregunta(formId, pregunta, tipo_pregunta, opciones, orden);
+        await createPregunta(
+          formId,
+          pregunta,
+          tipo_pregunta,
+          opciones,
+          orden,
+          preguntaPadreId || undefined,
+          condicionesVisibilidad
+        );
         toast.success("Pregunta creada correctamente");
       }
 
@@ -89,11 +105,15 @@ export const usePreguntasForm = (
     opciones,
     formId,
     orden,
+    preguntaPadreId,
+    condicionesVisibilidad,
     loading,
     setOrden,
     setPregunta,
     setTipoPregunta,
     setOpciones,
+    setPreguntaPadreId,
+    setCondicionesVisibilidad,
     handleSubmit,
     handleCancel,
     setFormId,

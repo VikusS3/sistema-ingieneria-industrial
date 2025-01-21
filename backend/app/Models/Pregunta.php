@@ -14,10 +14,13 @@ class Pregunta extends Model
         'tipo_pregunta',
         'opciones',
         'orden',
+        'pregunta_padre_id',
+        'condiciones_visibilidad',
     ];
 
     protected $casts = [
         'opciones' => 'array',  // Esto asegura que 'opciones' se maneje como un arreglo JSON
+        'condiciones_visibilidad' => 'array',  // Esto asegura que 'condiciones_visibilidad' se maneje como un arreglo JSON
     ];
 
     public function formulario()
@@ -28,5 +31,21 @@ class Pregunta extends Model
     public function respuestas()
     {
         return $this->hasMany(RespuestaDetalle::class, 'pregunta_id');
+    }
+
+    /**
+     * Relación con la pregunta padre.
+     */
+    public function preguntaPadre()
+    {
+        return $this->belongsTo(Pregunta::class, 'pregunta_padre_id');
+    }
+
+    /**
+     * Relación con las preguntas hijas.
+     */
+    public function preguntasHijas()
+    {
+        return $this->hasMany(Pregunta::class, 'pregunta_padre_id');
     }
 }

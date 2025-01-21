@@ -1,6 +1,8 @@
 import { TIPO_PREGUNTAS } from "@/src/app/constants/preguntas";
 import { usePreguntasForm } from "@/src/app/hooks/Preguntas/usePreguntasForm";
 import OpcionesInput from "@/src/app/components/formularios/OpcionesInput";
+import { usePreguntas } from "@/src/app/hooks/Preguntas/usePreguntas";
+import { useEffect, useState } from "react";
 interface PreguntasFormProps {
   formularioId: number;
   preguntaId?: number;
@@ -24,6 +26,10 @@ export const PreguntasForm: React.FC<PreguntasFormProps> = ({
     setOpciones,
     orden,
     setOrden,
+    condicionesVisibilidad,
+    preguntaPadreId,
+    setCondicionesVisibilidad,
+    setPreguntaPadreId,
     loading,
     handleSubmit,
     handleCancel,
@@ -33,6 +39,26 @@ export const PreguntasForm: React.FC<PreguntasFormProps> = ({
     onPreguntaChange,
     onSubmitSuccess
   );
+  const { preguntas } = usePreguntas(false, formularioId);
+  const [opcionesPreguntaPadre, setOpcionesPreguntaPadre] = useState<string[]>(
+    []
+  );
+
+  // Actualizar las opciones de la pregunta padre seleccionada
+  useEffect(() => {
+    if (preguntaPadreId) {
+      const preguntaSeleccionada = preguntas.find(
+        (p) => p.id === preguntaPadreId
+      );
+      if (preguntaSeleccionada) {
+        setOpcionesPreguntaPadre(
+          (preguntaSeleccionada.opciones || []).filter(
+            (opcion): opcion is string => opcion !== null
+          )
+        );
+      }
+    }
+  }, [preguntaPadreId, preguntas]);
 
   return (
     <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-6">
@@ -100,6 +126,59 @@ export const PreguntasForm: React.FC<PreguntasFormProps> = ({
           disabled={loading}
           min="1"
         />
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <label
+          htmlFor="preguntaPadreId"
+          className="font-semibold text-gray-700"
+        >
+          Pregunta Padre
+        </label>
+        <select
+          id="preguntaPadreId"
+          value={preguntaPadreId || ""}
+          onChange={(e) => setPreguntaPadreId(Number(e.target.value) || null)}
+          className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          disabled={loading}
+        >
+          <option value="">Ninguna</option>
+          {preguntas.map((pregunta) => (
+            <option key={pregunta.id} value={pregunta.id}>
+              {pregunta.pregunta}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <label
+          htmlFor="condiciones_visibilidad"
+          className="font-semibold text-gray-700"
+        >
+          Condiciones de Visibilidad
+        </label>
+        <div className="flex flex-wrap gap-2">
+          {opcionesPreguntaPadre.map((opcion, index) => (
+            <div
+              key={index}
+              onClick={() => {
+                setCondicionesVisibilidad((prev) =>
+                  prev.includes(opcion)
+                    ? prev.filter((item) => item !== opcion)
+                    : [...prev, opcion]
+                );
+              }}
+              className={`cursor-pointer px-4 py-2 rounded-full border ${
+                condicionesVisibilidad.includes(opcion)
+                  ? "bg-blue-500 text-white"
+                  : "bg-gray-100 text-gray-700"
+              }`}
+            >
+              {opcion}
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="flex gap-4">

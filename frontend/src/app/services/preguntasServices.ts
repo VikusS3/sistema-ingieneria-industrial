@@ -39,7 +39,9 @@ export const createPregunta = async (
   pregunta: string,
   tipo_pregunta: string,
   opciones: (string | null)[],
-  orden: number
+  orden: number,
+  pregunta_padre_id?: number,
+  condiciones_visibilidad?: string[]
 ): Promise<void> => {
   try {
     const response = await api.post("/preguntas", {
@@ -48,6 +50,8 @@ export const createPregunta = async (
       tipo_pregunta,
       opciones,
       orden,
+      pregunta_padre_id,
+      condiciones_visibilidad,
     });
     return response.data;
   } catch (error) {
@@ -61,7 +65,9 @@ export const updatePregunta = async (
   pregunta: string,
   tipo_pregunta: string,
   opciones: (string | null)[],
-  orden: number
+  orden: number,
+  pregunta_padre_id?: number,
+  condiciones_visibilidad?: string[]
 ): Promise<void> => {
   try {
     const response = await api.put(`/preguntas/${id}`, {
@@ -70,6 +76,8 @@ export const updatePregunta = async (
       tipo_pregunta,
       opciones,
       orden,
+      pregunta_padre_id,
+      condiciones_visibilidad,
     });
     return response.data;
   } catch (error) {

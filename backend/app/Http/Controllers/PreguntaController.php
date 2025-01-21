@@ -22,15 +22,17 @@ class PreguntaController extends Controller
 
     public function storeMultiple(Request $request)
     {
-        $data = $request->input('data');  // Obtener el array de preguntas desde la solicitud
+        $data = $request->input('data'); // Array de preguntas desde la solicitud
 
         foreach ($data as $pregunta) {
             Pregunta::create([
                 'formulario_id' => $pregunta['formulario_id'],
                 'pregunta' => $pregunta['pregunta'],
                 'tipo_pregunta' => $pregunta['tipo_pregunta'],
-                'opciones' => json_encode($pregunta['opciones']),  // Convertir el array de opciones en JSON
-                'orden' => $pregunta['orden']
+                'opciones' => json_encode($pregunta['opciones']), // Convertir el array a JSON
+                'orden' => $pregunta['orden'],
+                'pregunta_padre_id' => $pregunta['pregunta_padre_id'] ?? null, // Campo opcional
+                'condiciones_visibilidad' => json_encode($pregunta['condiciones_visibilidad'] ?? []), // Campo opcional
             ]);
         }
 
@@ -39,10 +41,15 @@ class PreguntaController extends Controller
 
     public function getPreguntasByFormularioId(string $formularioId)
     {
-        $preguntas = Pregunta::where('formulario_id', $formularioId)->orderBy('orden', 'asc')->get();
+        $preguntas = Pregunta::where('formulario_id', $formularioId)
+            ->with('preguntasHijas') // Cargar preguntas hijas
+            ->orderBy('orden', 'asc')
+            ->get();
+
         if ($preguntas->isEmpty()) {
             return response()->json(['message' => 'No se encontraron preguntas'], 404);
         }
+
         return response()->json($preguntas);
     }
 
@@ -58,6 +65,8 @@ class PreguntaController extends Controller
             'tipo_pregunta' => 'required|in:seleccion_unica,seleccion_multiple,escala,texto',
             'opciones' => 'nullable|array',
             'orden' => 'required|integer',
+            'pregunta_padre_id' => 'nullable|integer|exists:preguntas,id',
+            'condiciones_visibilidad' => 'nullable|array',
         ]);
 
         if ($validator->fails()) {
@@ -66,6 +75,7 @@ class PreguntaController extends Controller
 
         $validatedData = $validator->validated();
         $validatedData['pregunta'] = ucfirst(strtolower($validatedData['pregunta']));
+        $validatedData['condiciones_visibilidad'] = $validatedData['condiciones_visibilidad'] ?? [];
 
         try {
             $pregunta = Pregunta::create($validatedData);
@@ -98,6 +108,8 @@ class PreguntaController extends Controller
             'tipo_pregunta' => 'sometimes|required|in:seleccion_unica,seleccion_multiple,escala,texto',
             'opciones' => 'sometimes|nullable|array',
             'orden' => 'sometimes|required|integer',
+            'pregunta_padre_id' => 'sometimes|nullable|integer|exists:preguntas,id',
+            'condiciones_visibilidad' => 'sometimes|nullable|array',
         ]);
 
         if ($validator->fails()) {
@@ -110,7 +122,9 @@ class PreguntaController extends Controller
         }
 
         try {
-            $pregunta->update($validator->validated());
+            $data = $validator->validated();
+            $data['condiciones_visibilidad'] = $data['condiciones_visibilidad'] ?? [];
+            $pregunta->update($data);
             return response()->json($pregunta);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al actualizar la pregunta', 'details' => $e->getMessage()], 500);
