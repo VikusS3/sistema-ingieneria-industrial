@@ -89,6 +89,7 @@
     [x] Corregir el error de tipos
     [x] Si hay una encuesta activa mostrar un mensaje sobre que hay una nueva encuesta disponible
     [x] mostrar los resultados de cada encuesta con graficos
+    [] mostrar lo que le corresponde sus preguntas segun su respuesta qu escoga el usuario
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico
