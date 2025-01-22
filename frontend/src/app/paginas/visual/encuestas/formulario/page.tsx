@@ -21,34 +21,11 @@ const Page = () => {
     nombre,
     correo,
     handleButtonClick,
-    respuestas, // Suponiendo que 'respuestas' contiene las respuestas anteriores
+    verificarCondiciones, // Función para verificar las condiciones
   } = useRespuestas(formularioId ?? 0);
 
   if (loading) return <Loading message="Cargando formulario..." />;
   if (!formulario) return <p>Error al cargar el formulario.</p>;
-
-  // Verifica si la respuesta anterior es válida para la condición
-  const verificarCondiciones = (pregunta: any) => {
-    if (
-      !pregunta.condiciones_visibilidad ||
-      pregunta.condiciones_visibilidad.length === 0
-    ) {
-      return true; // Si no tiene condiciones, mostrar la pregunta
-    }
-
-    // Buscar la respuesta de la pregunta padre
-    const preguntaPadre = formulario.preguntas.find(
-      (p) => p.id === pregunta.pregunta_padre_id
-    );
-
-    // Si no hay respuesta previa, no mostrar la pregunta
-    if (!preguntaPadre) return false;
-
-    const respuestaPadre = respuestas[preguntaPadre.id]; // Asumiendo que `respuestas` contiene las respuestas anteriores
-
-    // Si la respuesta de la pregunta padre está en las condiciones de visibilidad
-    return pregunta.condiciones_visibilidad.includes(respuestaPadre);
-  };
 
   return (
     <div className="min-h-screen bg-gray-300 flex items-center justify-center py-12 px-6">

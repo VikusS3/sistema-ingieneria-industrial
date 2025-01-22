@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { FormularioPregunta } from "../../types";
 import Swal from "sweetalert2";
 import { useRouter } from "next/navigation";
+
 export const useRespuestas = (formularioId: number) => {
   const [formulario, setFormulario] = useState<FormularioPregunta | null>(null); // Cambiar a un solo objeto
   const [respuestas, setRespuestas] = useState<{ [key: number]: string }>({});
@@ -42,30 +43,43 @@ export const useRespuestas = (formularioId: number) => {
   }, [formularioId, loadFormularioPreguntas]);
 
   const handleChange = (preguntaId: number, value: string) => {
-    setRespuestas((prev) => ({ ...prev, [preguntaId]: value }));
+    setRespuestas((prev) => {
+      const nuevasRespuestas = { ...prev, [preguntaId]: value };
+
+      // Aquí limpiamos las respuestas de las preguntas dependientes cuando cambiamos la selección de la pregunta padre
+      formulario?.preguntas.forEach((pregunta) => {
+        if (pregunta.pregunta_padre_id === preguntaId) {
+          // Eliminar las respuestas de las preguntas dependientes
+          delete nuevasRespuestas[pregunta.id];
+        }
+      });
+
+      return nuevasRespuestas;
+    });
   };
 
+  //Esto valida que responda todas las preguntas
   const validateForm = (
     nombre: string,
     correo: string,
     preguntas: any[], // Tipo de pregunta adecuado
-    respuestas: { [key: number]: string }
+    respuestas: { [key: number]: string },
+    verificarCondiciones: (pregunta: any) => boolean // Pasamos la función como parámetro
   ) => {
     if (!nombre || !correo) {
       toast.error("Por favor, completa tu nombre y correo.");
       return false;
     }
 
-    for (const pregunta of preguntas) {
-      if (pregunta.tipo_pregunta === "texto" && !respuestas[pregunta.id]) {
-        toast.error(`Por favor, responde la pregunta: "${pregunta.pregunta}"`);
-        return false;
-      }
+    const preguntasVisibles = preguntas.filter(verificarCondiciones); // Filtrar preguntas visibles
 
-      if (pregunta.tipo_pregunta !== "texto" && !respuestas[pregunta.id]) {
-        toast.error(
-          `Por favor, selecciona una opción para la pregunta: "${pregunta.pregunta}"`
-        );
+    for (const pregunta of preguntasVisibles) {
+      if (!respuestas[pregunta.id]) {
+        const mensaje =
+          pregunta.tipo_pregunta === "texto"
+            ? `Por favor, responde la pregunta: "${pregunta.pregunta}"`
+            : `Por favor, selecciona una opción para la pregunta: "${pregunta.pregunta}"`;
+        toast.error(mensaje);
         return false;
       }
     }
@@ -73,18 +87,40 @@ export const useRespuestas = (formularioId: number) => {
     return true;
   };
 
+  // Verifica si la respuesta anterior es válida para la condición
+  const verificarCondiciones = (pregunta: any) => {
+    if (
+      !pregunta.condiciones_visibilidad ||
+      pregunta.condiciones_visibilidad.length === 0
+    ) {
+      return true; // Si no tiene condiciones, mostrar la pregunta
+    }
+
+    // Buscar la respuesta de la pregunta padre
+    const preguntaPadre = formulario?.preguntas.find(
+      (p) => p.id === pregunta.pregunta_padre_id
+    );
+
+    // Si no hay respuesta previa, no mostrar la pregunta
+    if (!preguntaPadre) return false;
+
+    const respuestaPadre = respuestas[preguntaPadre.id]; // Asumiendo que `respuestas` contiene las respuestas anteriores
+
+    // Si la respuesta de la pregunta padre está en las condiciones de visibilidad
+    return pregunta.condiciones_visibilidad.includes(respuestaPadre);
+  };
+
   const handleButtonClick = (e: React.MouseEvent) => {
     e.preventDefault();
-
-    // Validamos antes de proceder
     const isValid = validateForm(
       nombre,
       correo,
-      formulario?.preguntas || [],
-      respuestas
+      formulario?.preguntas ?? [],
+      respuestas,
+      verificarCondiciones
     );
-    if (!isValid) return;
 
+    if (!isValid) return;
     Swal.fire({
       title: "¿Estás seguro?",
       text: "¿Deseas enviar tus respuestas?",
@@ -142,5 +178,6 @@ export const useRespuestas = (formularioId: number) => {
     setNombre,
     correo,
     setCorreo,
+    verificarCondiciones,
   };
 };
