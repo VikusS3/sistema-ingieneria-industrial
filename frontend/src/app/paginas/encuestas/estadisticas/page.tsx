@@ -52,7 +52,6 @@ const Page = () => {
     estadisticas?.total_respuestas.original.total_respuestas;
   const respuestasPorOpcion =
     estadisticas?.respuestas_por_opcion.original.respuestas_por_opcion;
-
   if (loading) {
     return <Loading message="Cargando Estadísticas" />;
   }

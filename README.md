@@ -90,7 +90,8 @@
     [x] Si hay una encuesta activa mostrar un mensaje sobre que hay una nueva encuesta disponible
     [x] mostrar los resultados de cada encuesta con graficos
     [x] mostrar lo que le corresponde sus preguntas segun su respuesta qu escoga el usuario
-    [] Hacer que solo se envie en la que ha marcado el usuario
+    [x] Hacer que solo se envie en la que ha marcado el usuario
+    [] Probar con mas preguntas hijas
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico

@@ -2,10 +2,10 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import PreguntaList from "./PreguntasList";
-import Modal from "@/src/app/components/modals/Modal";
 import useModal from "@/src/app/hooks/Modal/useModal";
 import { PreguntasForm } from "./PreguntasForm";
 import { BackToDashboardForm } from "@/src/app/components/backButtons/BackToForms";
+import ModalEncuesta from "@/src/app/components/modals/ModalEncuesta";
 
 const Page = () => {
   const searchParams = useSearchParams();
@@ -49,7 +49,7 @@ const Page = () => {
           </button>
         </div>
 
-        <Modal
+        <ModalEncuesta
           isOpen={isModalOpen}
           onClose={closeModal}
           title="Agregar/Editar Pregunta"
@@ -62,7 +62,7 @@ const Page = () => {
               onSubmitSuccess={onSubmitSuccess}
             />
           )}
-        </Modal>
+        </ModalEncuesta>
 
         {formularioId && (
           <PreguntaList
