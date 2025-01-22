@@ -2,6 +2,7 @@ import { TIPO_PREGUNTAS } from "@/src/app/constants/preguntas";
 import { usePreguntasForm } from "@/src/app/hooks/Preguntas/usePreguntasForm";
 import OpcionesInput from "@/src/app/components/formularios/OpcionesInput";
 import { usePreguntas } from "@/src/app/hooks/Preguntas/usePreguntas";
+import Select from "react-select";
 import { useEffect, useState } from "react";
 interface PreguntasFormProps {
   formularioId: number;
@@ -141,20 +142,28 @@ export const PreguntasForm: React.FC<PreguntasFormProps> = ({
             Pregunta Padre
           </label>
 
-          <select
+          <Select
             id="preguntaPadreId"
-            value={preguntaPadreId || ""}
-            onChange={(e) => setPreguntaPadreId(Number(e.target.value) || null)}
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            disabled={loading}
-          >
-            <option value="">Ninguna</option>
-            {preguntas.map((pregunta) => (
-              <option key={pregunta.id} value={pregunta.id}>
-                {pregunta.pregunta}
-              </option>
-            ))}
-          </select>
+            options={preguntas.map((pregunta) => ({
+              value: pregunta.id,
+              label: pregunta.pregunta,
+            }))}
+            value={
+              preguntaPadreId
+                ? preguntas.find((p) => p.id === preguntaPadreId) && {
+                    value: preguntaPadreId,
+                    label: preguntas.find((p) => p.id === preguntaPadreId)
+                      ?.pregunta,
+                  }
+                : null
+            }
+            onChange={(selectedOption) =>
+              setPreguntaPadreId(selectedOption?.value || null)
+            }
+            isDisabled={loading}
+            placeholder="Seleccione una pregunta padre"
+            classNamePrefix="react-select"
+          />
         </div>
 
         <div className="flex flex-col gap-2 md:col-span-2">
