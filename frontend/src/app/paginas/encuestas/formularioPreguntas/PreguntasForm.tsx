@@ -144,7 +144,7 @@ export const PreguntasForm: React.FC<PreguntasFormProps> = ({
 
           <Select
             id="preguntaPadreId"
-            options={preguntas.map((pregunta) => ({
+            options={preguntas.slice(0, 7).map((pregunta) => ({
               value: pregunta.id,
               label: pregunta.pregunta,
             }))}
