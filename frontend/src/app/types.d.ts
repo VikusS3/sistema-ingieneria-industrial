@@ -805,3 +805,18 @@ export interface ResponseWrapper<T> {
   original: T;
   exception: null | string;
 }
+
+export interface EstadisticaDesempenoDocente {
+  [key: string]: {
+    pregunta: string;
+    total_respuestas: number;
+    maximo: number;
+    obtenido: number;
+    porcentaje: number;
+    calificacion_vigesimal: number;
+  }[];
+}
+
+export interface DesempenoCursos {
+  [curso: string]: EstadisticaDesempenoDocente[];
+}

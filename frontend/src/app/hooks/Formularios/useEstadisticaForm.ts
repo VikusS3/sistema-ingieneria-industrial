@@ -1,26 +1,56 @@
 import { useState, useEffect } from "react";
-import { EstadisticasEncuestaResponse } from "../../types";
-import { obtenerEstadisticasEncuesta } from "../../services/estadisticaEncuestaServices";
+import {
+  EstadisticasEncuestaResponse,
+  EstadisticaDesempenoDocente,
+} from "../../types";
+import {
+  obtenerEstadisticasEncuesta,
+  obtenerEstadisticaDesempenoDocente,
+} from "../../services/estadisticaEncuestaServices";
 
 export const useEstadisticaForm = (formularioid: number | null) => {
   const [estadisticas, setEstadisticas] =
     useState<EstadisticasEncuestaResponse | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [estadisticaDesempenoDocente, setEstadisticaDesempenoDocente] =
+    useState<EstadisticaDesempenoDocente | null>(null);
+  const [loadingEstadisticas, setLoadingEstadisticas] = useState<boolean>(true);
+  const [loadingDesempeno, setLoadingDesempeno] = useState<boolean>(true);
 
   useEffect(() => {
     if (formularioid !== null) {
-      // Solo hacer la llamada si el formularioId no es null
+      // Llamada para obtener las estadísticas de la encuesta
+      setLoadingEstadisticas(true);
       obtenerEstadisticasEncuesta(formularioid)
         .then((data) => {
           setEstadisticas(data);
-          setLoading(false);
         })
         .catch((error) => {
-          console.error(error);
-          setLoading(false);
-        });
-    }
-  }, [formularioid]); // Dependencia en formularioid para realizar la llamada
+          console.error("Error obteniendo estadísticas de encuesta:", error);
+        })
+        .finally(() => setLoadingEstadisticas(false));
 
-  return { estadisticas, loading };
+      // Llamada para obtener las estadísticas de desempeño docente
+      setLoadingDesempeno(true);
+      obtenerEstadisticaDesempenoDocente(formularioid)
+        .then((data) => {
+          setEstadisticaDesempenoDocente(data);
+        })
+        .catch((error) => {
+          console.error(
+            "Error obteniendo estadísticas de desempeño docente:",
+            error
+          );
+        })
+        .finally(() => setLoadingDesempeno(false));
+    }
+  }, [formularioid]);
+
+  // Estado general de carga (opcional: si necesitas un solo estado de carga)
+  const loading = loadingEstadisticas || loadingDesempeno;
+
+  return {
+    estadisticas,
+    estadisticaDesempenoDocente,
+    loading, // O devuelve loadingEstadisticas y loadingDesempeno si necesitas más control
+  };
 };

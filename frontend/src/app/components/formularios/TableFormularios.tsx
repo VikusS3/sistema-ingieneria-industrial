@@ -2,7 +2,13 @@
 import { FormularioTableProps } from "@/src/app/types";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
-import { ChartArea, Pencil, Plus, ShieldBan } from "lucide-react";
+import {
+  ChartArea,
+  GraduationCap,
+  Pencil,
+  Plus,
+  ShieldBan,
+} from "lucide-react";
 import { createColumn } from "@/src/app/utils/createColumns";
 import { useRouter } from "next/navigation";
 
@@ -17,6 +23,11 @@ const FormularioTable: React.FC<FormularioTableProps> = ({
   };
   const handleNavigateToEstadisticas = (formularioId: number) => {
     router.push(`/paginas/encuestas/estadisticas/?id=${formularioId}`);
+  };
+  const handleNavigateToDesempenoDocente = (formularioId: number) => {
+    router.push(
+      `/paginas/encuestas/estadisticas-desempeno/?id=${formularioId}`
+    );
   };
   const columns: GridColDef[] = [
     createColumn("nombre", "NOMBRE", 300),
@@ -36,6 +47,12 @@ const FormularioTable: React.FC<FormularioTableProps> = ({
           className="bg-yellow-500 text-white px-3 py-2 rounded hover:bg-yellow-600"
         >
           <ChartArea size={20} />
+        </button>
+        <button
+          onClick={() => handleNavigateToDesempenoDocente(params.row.id)}
+          className="bg-yellow-500 text-white px-3 py-2 rounded hover:bg-yellow-600"
+        >
+          <GraduationCap size={20} />
         </button>
         <button
           className="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600"
