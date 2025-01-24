@@ -64,9 +64,14 @@ const Page = () => {
               value={correo}
               onChange={(e) => setCorreo(e.target.value)}
               required
+              pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
               className="mt-2 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
               placeholder="Escribe tu correo electrónico"
             />
+            {correo.length > 0 &&
+              !/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(correo) && (
+                <p className="text-red-500">El correo no es válido</p>
+              )}
           </label>
         </div>
 

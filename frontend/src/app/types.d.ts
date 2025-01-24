@@ -789,19 +789,19 @@ export interface EstadisticasEncuestaResponse {
     };
     exception: null | string;
   };
-  estadisticas_docentes: {
-    headers: object;
-    original: {
-      estadisticas_docentes: {
-        [docente: string]: {
-          total_respuestas: number;
-          promedio: number;
-          distribucion: {
-            [key: string]: number;
-          };
-        };
+  estadisticas_docentes: ResponseWrapper<{
+    estadisticas_docentes: {
+      [docente: string]: {
+        total_respuestas: number;
+        promedio: number;
+        distribucion: { [key: string]: number };
       };
     };
-    exception: null | string;
-  };
+  }>;
+}
+
+export interface ResponseWrapper<T> {
+  headers: object;
+  original: T;
+  exception: null | string;
 }

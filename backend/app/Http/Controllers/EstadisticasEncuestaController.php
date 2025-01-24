@@ -24,30 +24,51 @@ class EstadisticasEncuestaController extends Controller
         $respuestasPorTipo = [];
 
         foreach ($preguntas as $pregunta) {
-            $respuestasPorTipo[$pregunta->tipo_pregunta] = RespuestaDetalle::where('pregunta_id', $pregunta->id)->count();
+            if ($this->esVisible($pregunta)) {
+                $respuestasPorTipo[$pregunta->tipo_pregunta] = RespuestaDetalle::where('pregunta_id', $pregunta->id)->count();
+            }
         }
 
         return response()->json(['respuestas_por_tipo' => $respuestasPorTipo]);
     }
 
-    // Porcentaje de respuestas por opción para preguntas de selección (única o múltiple)
+    private function esVisible($pregunta)
+    {
+        // Verificar condiciones de visibilidad (ejemplo simplificado)
+        if ($pregunta->condiciones_visibilidad) {
+            foreach ($pregunta->condiciones_visibilidad as $condicion) {
+                if (!$this->cumpleCondicion($condicion)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private function cumpleCondicion($condicion)
+    {
+        // Lógica para validar condiciones específicas
+        return true; // Implementar según tus reglas de negocio
+    }
+
+
     public function respuestasPorOpcion($formularioId)
     {
         $preguntas = Pregunta::where('formulario_id', $formularioId)
-            ->whereIn('tipo_pregunta', ['seleccion_unica', 'seleccion_multiple', 'escala'])
+            ->whereIn('tipo_pregunta', ['seleccion_unica', 'escala'])
             ->get();
         $respuestasPorOpcion = [];
 
         foreach ($preguntas as $pregunta) {
-            $totalRespuestas = RespuestaDetalle::where('pregunta_id', $pregunta->id)->count();
-            if ($totalRespuestas > 0) {
-                $opciones = $pregunta->opciones; // Ya es un array, no necesitas json_decode()
-
-                foreach ($opciones as $opcion) {
-                    $opcionContada = RespuestaDetalle::where('pregunta_id', $pregunta->id)
-                        ->where('respuesta', $opcion)
-                        ->count();
-                    $respuestasPorOpcion[$pregunta->pregunta][$opcion] = $opcionContada;
+            if ($this->esVisible($pregunta)) {
+                $totalRespuestas = RespuestaDetalle::where('pregunta_id', $pregunta->id)->count();
+                if ($totalRespuestas > 0) {
+                    foreach ($pregunta->opciones as $opcion) {
+                        $opcionContada = RespuestaDetalle::where('pregunta_id', $pregunta->id)
+                            ->where('respuesta', $opcion)
+                            ->count();
+                        $respuestasPorOpcion[$pregunta->pregunta][$opcion] = $opcionContada;
+                    }
                 }
             }
         }
@@ -63,21 +84,13 @@ class EstadisticasEncuestaController extends Controller
 
         $preguntas = Pregunta::where('formulario_id', $formularioId)->get();
         foreach ($preguntas as $pregunta) {
-            if ($pregunta->tipo_pregunta != 'seleccion_unica' && $pregunta->tipo_pregunta != 'seleccion_multiple') {
-                // Para preguntas no de selección, simplemente mostramos las respuestas
-                $respuestasMasComunes[$pregunta->id] = RespuestaDetalle::where('pregunta_id', $pregunta->id)
+            if ($this->esVisible($pregunta)) {
+                $respuestas = RespuestaDetalle::where('pregunta_id', $pregunta->id)
                     ->groupBy('respuesta')
                     ->select('respuesta', DB::raw('count(*) as total'))
                     ->orderByDesc('total')
                     ->get();
-            } else {
-                // Para preguntas de selección (única o múltiple), contamos las opciones seleccionadas
-                $opcionesContadas = RespuestaDetalle::where('pregunta_id', $pregunta->id)
-                    ->groupBy('respuesta')
-                    ->select('respuesta', DB::raw('count(*) as total'))
-                    ->orderByDesc('total')
-                    ->get();
-                $respuestasMasComunes[$pregunta->pregunta] = $opcionesContadas;
+                $respuestasMasComunes[$pregunta->pregunta] = $respuestas;
             }
         }
 
@@ -86,22 +99,23 @@ class EstadisticasEncuestaController extends Controller
 
     public function estadisticasDocentes($formularioId)
     {
-        // IDs de las preguntas relevantes
-        $preguntaDocenteId = 5; // ID de la pregunta "Seleccione al docente"
-        $preguntasRelevantes = [4, 6, 7, 8]; // IDs de las preguntas evaluativas
+        // Obtener preguntas evaluativas (orden del 4 al 12)
+        $preguntasEvaluacion = Pregunta::where('formulario_id', $formularioId)
+            ->whereBetween('orden', [4, 12])
+            ->get(['id', 'pregunta', 'tipo_pregunta', 'orden']);
 
-        // Obtener las preguntas relevantes
-        $preguntasEvaluacion = Pregunta::whereIn('id', $preguntasRelevantes)
-            ->where('formulario_id', $formularioId)
-            ->get(['id', 'pregunta', 'tipo_pregunta']);
+        // Obtener preguntas relacionadas con docentes (orden 3)
+        $preguntasDocentes = Pregunta::where('formulario_id', $formularioId)
+            ->where('orden', 3)
+            ->get(['id', 'pregunta', 'condiciones_visibilidad']);
 
-        // Obtener las respuestas para todas las preguntas evaluativas
+        // Obtener las respuestas asociadas al formulario
         $respuestas = DB::table('respuestas_detalle as rd1')
             ->join('respuestas_detalle as rd2', 'rd1.respuesta_id', '=', 'rd2.respuesta_id')
             ->join('respuestas', 'respuestas.id', '=', 'rd1.respuesta_id')
             ->where('respuestas.formulario_id', $formularioId)
-            ->whereIn('rd2.pregunta_id', $preguntasEvaluacion->pluck('id')) // Incluir solo las preguntas relevantes
-            ->where('rd1.pregunta_id', $preguntaDocenteId) // Respuestas de "Seleccione al docente"
+            ->whereIn('rd2.pregunta_id', $preguntasEvaluacion->pluck('id')) // Preguntas evaluativas
+            ->whereIn('rd1.pregunta_id', $preguntasDocentes->pluck('id')) // Preguntas de docentes
             ->select(
                 'rd1.respuesta as docente', // Docente evaluado
                 'rd2.respuesta as desempeno', // Calificación para cada pregunta evaluativa
@@ -109,21 +123,16 @@ class EstadisticasEncuestaController extends Controller
             )
             ->get();
 
-        // Agrupar respuestas por docente y por cada pregunta
-        $estadisticas = $respuestas->groupBy('docente')->map(function ($respuestasDocente) use ($preguntasEvaluacion) {
-            $resultadosDocente = [];
 
-            foreach ($preguntasEvaluacion as $pregunta) {
+        // Agrupar las respuestas por docente y calcular estadísticas
+        $estadisticas = $respuestas->groupBy('docente')->map(function ($respuestasDocente) use ($preguntasEvaluacion) {
+            return $preguntasEvaluacion->map(function ($pregunta) use ($respuestasDocente) {
                 // Filtrar respuestas para la pregunta actual
                 $respuestasPregunta = $respuestasDocente->where('pregunta_id', $pregunta->id);
 
                 // Calcular estadísticas para la pregunta
                 $total = $respuestasPregunta->count();
-
-                // Verificar si hay respuestas antes de calcular el promedio
                 $promedio = $total > 0 ? $respuestasPregunta->avg('desempeno') : 0;
-
-                // Asegurarse de que el promedio sea numérico
                 $promedio = floatval($promedio);
 
                 // Cálculos adicionales
@@ -132,7 +141,7 @@ class EstadisticasEncuestaController extends Controller
                 $calificacionVigesimal = $promedio ? round(($promedio * 20) / $maximo, 2) : 0;
 
                 // Guardar el resultado para la pregunta actual
-                $resultadosDocente[] = [
+                return [
                     'pregunta' => $pregunta->pregunta,
                     'total_respuestas' => $total,
                     'maximo' => $maximo,
@@ -140,9 +149,7 @@ class EstadisticasEncuestaController extends Controller
                     'porcentaje' => round($porcentaje, 2) . '%',
                     'calificacion_vigesimal' => round($calificacionVigesimal, 2),
                 ];
-            }
-
-            return $resultadosDocente;
+            });
         });
 
         return response()->json($estadisticas);

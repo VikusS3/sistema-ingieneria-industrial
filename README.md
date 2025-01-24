@@ -91,7 +91,9 @@
     [x] mostrar los resultados de cada encuesta con graficos
     [x] mostrar lo que le corresponde sus preguntas segun su respuesta qu escoga el usuario
     [x] Hacer que solo se envie en la que ha marcado el usuario
-    [] Probar con mas preguntas hijas
+    [x] Probar con mas preguntas hijas
+    [x] Completar mas preguntas hijas
+    [] Obtener las estadisticas de los docentes
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico
