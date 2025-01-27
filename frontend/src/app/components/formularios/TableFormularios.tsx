@@ -31,10 +31,10 @@ const FormularioTable: React.FC<FormularioTableProps> = ({
   };
   const columns: GridColDef[] = [
     createColumn("nombre", "NOMBRE", 300),
-    createColumn("descripcion", "DESCRIPCIÓN", 250),
+    createColumn("descripcion", "DESCRIPCIÓN", 200),
     createColumn("creado_por", "CREADO POR", 150),
     createColumn("estado", "ESTADO", 150),
-    createColumn("acciones", "ACCIONES", 200, (params) => (
+    createColumn("acciones", "ACCIONES", 280, (params) => (
       <div className="flex space-x-2 justify-center items-center">
         <button
           onClick={() => handleNavigateToPreguntas(params.row.id)}
@@ -50,7 +50,7 @@ const FormularioTable: React.FC<FormularioTableProps> = ({
         </button>
         <button
           onClick={() => handleNavigateToDesempenoDocente(params.row.id)}
-          className="bg-yellow-500 text-white px-3 py-2 rounded hover:bg-yellow-600"
+          className="bg-orange-500 text-white px-3 py-2 rounded hover:bg-yellow-600"
         >
           <GraduationCap size={20} />
         </button>

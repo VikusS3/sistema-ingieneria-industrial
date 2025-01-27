@@ -123,10 +123,17 @@ class EstadisticasEncuestaController extends Controller
             )
             ->get();
 
-
         // Agrupar las respuestas por docente y calcular estadísticas
         $estadisticas = $respuestas->groupBy('docente')->map(function ($respuestasDocente) use ($preguntasEvaluacion) {
-            return $preguntasEvaluacion->map(function ($pregunta) use ($respuestasDocente) {
+            // Inicializar las variables de totales por docente
+            $totalMaximos = 45; // 9 preguntas * 5 máximo por pregunta
+            $totalObtenidos = 0;
+            $totalPromedio = 0;
+            $totalPorcentaje = 0;
+            $totalCalificacionVigesimal = 0;
+
+            // Procesar las respuestas para cada pregunta
+            $preguntasEstadisticas = $preguntasEvaluacion->map(function ($pregunta) use ($respuestasDocente, &$totalObtenidos, &$totalPromedio, &$totalPorcentaje, &$totalCalificacionVigesimal) {
                 // Filtrar respuestas para la pregunta actual
                 $respuestasPregunta = $respuestasDocente->where('pregunta_id', $pregunta->id);
 
@@ -140,6 +147,12 @@ class EstadisticasEncuestaController extends Controller
                 $porcentaje = $promedio ? round(($promedio * 100) / $maximo, 2) : 0;
                 $calificacionVigesimal = $promedio ? round(($promedio * 20) / $maximo, 2) : 0;
 
+                // Acumular los totales para el docente
+                $totalObtenidos += $promedio;
+                $totalPromedio += $promedio;
+                $totalPorcentaje += $porcentaje;
+                $totalCalificacionVigesimal += $calificacionVigesimal;
+
                 // Guardar el resultado para la pregunta actual
                 return [
                     'pregunta' => $pregunta->pregunta,
@@ -150,10 +163,28 @@ class EstadisticasEncuestaController extends Controller
                     'calificacion_vigesimal' => round($calificacionVigesimal, 2),
                 ];
             });
+
+            // Calcular los totales generales por docente
+            $porcentajeGeneral = $totalObtenidos ? round(($totalObtenidos * 100) / $totalMaximos, 2) : 0;
+            $calificacionVigesimalGeneral = $totalObtenidos ? round(($totalObtenidos * 20) / $totalMaximos, 2) : 0;
+
+            // Agregar los totales al resultado
+            return [
+                'estadisticas' => $preguntasEstadisticas,
+                'resultado_final' => [
+                    'total_maximos' => $totalMaximos,
+                    'total_obtenidos' => round($totalObtenidos, 2),
+                    'porcentaje_general' => $porcentajeGeneral . '%',
+                    'calificacion_vigesimal_general' => $calificacionVigesimalGeneral,
+                ]
+            ];
         });
 
+        // Devolver la respuesta con las estadísticas y los totales por docente
         return response()->json($estadisticas);
     }
+
+
 
 
     // Resumen general de estadísticas para un formulario

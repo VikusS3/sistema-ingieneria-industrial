@@ -1,0 +1,37 @@
+import { useState } from "react";
+import { downloadPDF, fetchPDFPreview } from "../../lib/axiosConfig";
+import dynamic from "next/dynamic";
+
+export const useEvaluacionDocente = () => {
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+
+  const PdfViewerComponent = dynamic(
+    () => import("@/src/app/components/PdfViewerComponent")
+  );
+
+  const handleDownload = (formularioId: string) => {
+    downloadPDF(
+      `reporte/evaluacion-docente/${formularioId}`,
+      "reporte-evaluacion-docente.pdf"
+    );
+  };
+
+  const handlePreview = async (formularioId: string) => {
+    const result = await fetchPDFPreview(
+      `reporte/evaluacion-docente/${formularioId}`
+    );
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
+    }
+  };
+
+  return {
+    pdfUrl,
+    PdfViewerComponent,
+    handleDownload,
+    handlePreview,
+  };
+};

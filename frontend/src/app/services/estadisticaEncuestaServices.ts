@@ -25,7 +25,6 @@ export const obtenerEstadisticaDesempenoDocente = async (
     const response = await api.get(
       `/respuestas/formulario-desempeno/${formularioid}`
     );
-    console.log(response.data);
     return response.data;
   } catch (error) {
     console.error(error);

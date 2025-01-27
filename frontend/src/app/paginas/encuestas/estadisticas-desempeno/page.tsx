@@ -6,6 +6,7 @@ import { useEstadisticaForm } from "@/src/app/hooks/Formularios/useEstadisticaFo
 import { BackButton } from "@/src/app/components/BackButton";
 import { Loading } from "@/src/app/components/Loading";
 import { LayoutGrid } from "lucide-react";
+import { useEvaluacionDocente } from "@/src/app/hooks/Formularios/useEvaluacionDocente";
 
 const Page = () => {
   const searchParams = useSearchParams();
@@ -18,8 +19,10 @@ const Page = () => {
     }
   }, [searchParams]);
 
-  const { loading, estadisticaDesempenoDocente } =
-    useEstadisticaForm(formularioId);
+  const { PdfViewerComponent, handleDownload, handlePreview, pdfUrl } =
+    useEvaluacionDocente();
+
+  const { loading } = useEstadisticaForm(formularioId);
 
   if (loading) {
     return <Loading message="Cargando Estadísticas" />;
@@ -41,8 +44,36 @@ const Page = () => {
         </div>
         <BackButton title="Volver a Encuestas" href="/paginas/encuestas" />
       </header>
+
+      <div className="flex items-center gap-4">
+        <button
+          onClick={async () =>
+            await handlePreview(formularioId?.toString() ?? "")
+          }
+          className="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600"
+        >
+          Ver Reporte
+        </button>
+        <button
+          onClick={() => handleDownload(formularioId?.toString() ?? "")}
+          className="bg-green-500 text-white px-3 py-2 rounded hover:bg-green-600"
+        >
+          Descargar Reporte
+        </button>
+      </div>
+
       <div className="max-w-[1450px] mx-auto p-4">
-        {estadisticaDesempenoDocente &&
+        {pdfUrl && (
+          <div className="bg-white border w-full border-gray-200 rounded-lg shadow p-4 mt-6">
+            <h3 className="text-lg font-medium text-gray-600 mb-4 text-center">
+              Vista Previa del Reporte de Docentes
+            </h3>
+            <div className="h-[750px]">
+              <PdfViewerComponent pdfUrl={pdfUrl} />
+            </div>
+          </div>
+        )}
+        {/* {estadisticaDesempenoDocente &&
           Object.keys(estadisticaDesempenoDocente).map((curso) => (
             <div key={curso} className="my-4">
               <h2 className="text-xl font-bold">{curso}</h2>
@@ -77,7 +108,7 @@ const Page = () => {
                 </tbody>
               </table>
             </div>
-          ))}
+          ))} */}
       </div>
     </div>
   );
