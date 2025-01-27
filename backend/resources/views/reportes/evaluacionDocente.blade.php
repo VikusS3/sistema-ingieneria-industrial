@@ -92,7 +92,7 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <th>Pregunta</th>
+                        <th>Sobre el Docente</th>
                         <th>Máximo</th>
                         <th>Obtenido</th>
                         <th>Porcentaje</th>
