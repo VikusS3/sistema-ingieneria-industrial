@@ -99,10 +99,11 @@ class EstadisticasEncuestaController extends Controller
 
     public function estadisticasDocentes($formularioId)
     {
-        // Obtener preguntas evaluativas y de curso
+        // Obtener preguntas evaluativas, de curso y de sugerencias
         $preguntasEvaluacion = Pregunta::where('formulario_id', $formularioId)->whereBetween('orden', [4, 12])->get(['id', 'pregunta', 'tipo_pregunta', 'orden']);
         $preguntasCurso = Pregunta::where('formulario_id', $formularioId)->whereBetween('orden', [13, 17])->get(['id', 'pregunta', 'tipo_pregunta', 'orden']);
         $preguntasDocentes = Pregunta::where('formulario_id', $formularioId)->where('orden', 3)->get(['id', 'pregunta', 'condiciones_visibilidad']);
+        $preguntaSugerencia = Pregunta::where('formulario_id', $formularioId)->where('orden', 18)->first(['id', 'pregunta', 'condiciones_visibilidad']);
 
         // Obtener las respuestas asociadas al formulario
         $respuestas = DB::table('respuestas_detalle as rd1')
@@ -114,8 +115,16 @@ class EstadisticasEncuestaController extends Controller
             ->select('rd1.respuesta as docente', 'rd2.respuesta as desempeno', 'rd2.pregunta_id')
             ->get();
 
+        // Obtener las respuestas de sugerencias
+        $respuestasSugerencias = DB::table('respuestas_detalle')
+            ->where('pregunta_id', $preguntaSugerencia->id)
+            ->pluck('respuesta'); // Solo extraemos las respuestas de texto
+
         // Agrupar las respuestas por docente y calcular estadísticas
-        $estadisticas = $respuestas->groupBy('docente')->map(function ($respuestasDocente) use ($preguntasEvaluacion, $preguntasCurso) {
+        $estadisticas = $respuestas->groupBy('docente')->map(function ($respuestasDocente) use (
+            $preguntasEvaluacion,
+            $preguntasCurso
+        ) {
             $totalMaximosEvaluacion = 45; // 9 preguntas * 5 máximo por pregunta
             $totalMaximosCurso = 25; // 5 preguntas * 5 máximo por pregunta
             $totalObtenidosEvaluacion = 0;
@@ -175,13 +184,16 @@ class EstadisticasEncuestaController extends Controller
                     'total_obtenidos' => round($totalObtenidosEvaluacion + $totalObtenidosCurso, 2),
                     'porcentaje_general' => $porcentajeGeneral . '%',
                     'calificacion_vigesimal_general' => $calificacionVigesimalGeneral,
-
                 ],
             ];
         });
 
-        return response()->json($estadisticas);
+        return response()->json([
+            'estadisticas' => $estadisticas,
+            'sugerencias' => $respuestasSugerencias, // Añadimos las respuestas de sugerencias como un campo separado
+        ]);
     }
+
 
 
 

@@ -671,6 +671,7 @@ class ReporteController extends Controller
         $preguntasEvaluacion = Pregunta::where('formulario_id', $formularioId)->whereBetween('orden', [4, 12])->get(['id', 'pregunta', 'tipo_pregunta', 'orden']);
         $preguntasCurso = Pregunta::where('formulario_id', $formularioId)->whereBetween('orden', [13, 17])->get(['id', 'pregunta', 'tipo_pregunta', 'orden']);
         $preguntasDocentes = Pregunta::where('formulario_id', $formularioId)->where('orden', 3)->get(['id', 'pregunta', 'condiciones_visibilidad']);
+        $preguntaSugerencia = Pregunta::where('formulario_id', $formularioId)->where('orden', 18)->first(['id', 'pregunta', 'condiciones_visibilidad']);
 
         // Obtener las respuestas asociadas al formulario
         $respuestas = DB::table('respuestas_detalle as rd1')
@@ -681,6 +682,11 @@ class ReporteController extends Controller
             ->whereIn('rd1.pregunta_id', $preguntasDocentes->pluck('id'))
             ->select('rd1.respuesta as docente', 'rd2.respuesta as desempeno', 'rd2.pregunta_id')
             ->get();
+
+        // Obtener las respuestas de sugerencias
+        $respuestasSugerencias = DB::table('respuestas_detalle')
+            ->where('pregunta_id', $preguntaSugerencia->id)
+            ->pluck('respuesta'); // Solo extraemos las respuestas de texto
 
         // Agrupar las respuestas por docente y calcular estadísticas
         $estadisticas = $respuestas->groupBy('docente')->map(function ($respuestasDocente) use ($preguntasEvaluacion, $preguntasCurso) {
@@ -741,8 +747,8 @@ class ReporteController extends Controller
                 'resultado_final' => [
                     'total_maximos' => $totalMaximosEvaluacion + $totalMaximosCurso,
                     'total_obtenidos' => round($totalObtenidosEvaluacion + $totalObtenidosCurso, 2),
-                    'porcentaje_general' => $porcentajeGeneral . '%',
-                    'calificacion_vigesimal_general' => $calificacionVigesimalGeneral,
+                    'porcentaje_general' => round($porcentajeGeneral, 2) . '%',
+                    'calificacion_vigesimal_general' => round($calificacionVigesimalGeneral, 2),
                 ],
             ];
         });
@@ -752,7 +758,7 @@ class ReporteController extends Controller
             'title' => 'Reporte de Evaluación Docente',
             'date'  => now()->format('d-m-Y'),
             'estadisticas' => $estadisticas,
-
+            'preguntas_sugerencia' => $respuestasSugerencias,
         ];
 
         // Generar el PDF
