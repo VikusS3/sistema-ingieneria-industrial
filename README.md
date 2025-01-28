@@ -93,7 +93,8 @@
     [x] Hacer que solo se envie en la que ha marcado el usuario
     [x] Probar con mas preguntas hijas
     [x] Completar mas preguntas hijas
-    [] Obtener las estadisticas de los docentes
+    [x] Obtener las estadisticas de los docentes
+    [] Hacer que la evaluacion tambien cuente el curso
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico

@@ -1,98 +1,85 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }}</title>
     <style>
         body {
             font-family: Arial, sans-serif;
             margin: 0;
-            padding: 0;
-            font-size: 12px;
-        }
-
-        .container {
-            width: 100%;
-            margin: 0 auto;
             padding: 20px;
         }
-
+        h1 {
+            text-align: center;
+            color: #333;
+        }
         .header {
             text-align: center;
             margin-bottom: 20px;
         }
-
-        .header h1 {
-            font-size: 18px;
-            margin: 0;
-        }
-
         .header p {
-            font-size: 12px;
-            margin: 0;
+            margin: 5px 0;
         }
-
+        .section {
+            margin-bottom: 30px;
+            page-break-after: always; /* Forzar salto de página después de cada docente */
+        }
+        .section:last-child {
+            page-break-after: auto; /* Evitar salto de página después del último docente */
+        }
+        .section h2 {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-left: 5px solid #333;
+        }
         .table {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
         }
-
-        .table th,
-        .table td {
-            border: 1px solid #000;
-            padding: 5px;
-            text-align: left;
-        }
-
-        .table th {
-            background-color: #f0f0f0;
-            font-weight: bold;
-        }
-
-        .section {
-            page-break-before: always;
-        }
-
-        .section-title {
-            font-size: 14px;
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
-
-        .footer {
+        .table th, .table td {
+            border: 1px solid #ddd;
+            padding: 8px;
             text-align: center;
-            font-size: 10px;
-            margin-top: 20px;
-            border-top: 1px solid #000;
-            padding-top: 10px;
         }
-
-        .summary {
-            margin-top: 20px;
-            font-weight: bold;
+        .table th {
+            background-color: #f4f4f4;
         }
-
-        .summary p {
+        .table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .table tr:hover {
+            background-color: #f1f1f1;
+        }
+        .resultado-final {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f4f4f4;
+            border-left: 5px solid #333;
+        }
+        .resultado-final p {
             margin: 5px 0;
         }
     </style>
 </head>
-
 <body>
-    @foreach ($estadisticas as $docente => $data)
-        <div class="container section">
-            <div class="header">
-                <h1>{{ $title }}</h1>
-                <p>Fecha: {{ $date }}</p>
-            </div>
+   
 
-            <h2 class="section-title">Docente: {{ $docente }}</h2>
+    @foreach($estadisticas as $docente => $estadistica)
+    <div class="header">
+        <h1>{{ $title }}</h1>
+        <p>Fecha: {{ $date }}</p>
+    </div>
+        <div class="section">
+            <h2>Docente: {{ $docente }}</h2>
+
+            <h3>Evaluación Docente</h3>
             <table class="table">
                 <thead>
                     <tr>
-                        <th>Sobre el Docente</th>
+                        <th>Pregunta</th>
+                        <th>Total Respuestas</th>
                         <th>Máximo</th>
                         <th>Obtenido</th>
                         <th>Porcentaje</th>
@@ -100,32 +87,81 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($data['estadisticas'] as $estadistica)
+                    @foreach($estadistica['estadisticas_evaluacion'] as $pregunta)
                         <tr>
-                            <td>{{ $estadistica['pregunta'] }}</td>
-                            <td>{{ $estadistica['maximo'] }}</td>
-                            <td>{{ $estadistica['obtenido'] }}</td>
-                            <td>{{ $estadistica['porcentaje'] }}</td>
-                            <td>{{ $estadistica['calificacion_vigesimal'] }}</td>
+                            <td>{{ $pregunta['pregunta'] }}</td>
+                            <td>{{ $pregunta['total_respuestas'] }}</td>
+                            <td>{{ $pregunta['maximo'] }}</td>
+                            <td>{{ $pregunta['obtenido'] }}</td>
+                            <td>{{ $pregunta['porcentaje'] }}</td>
+                            <td>{{ $pregunta['calificacion_vigesimal'] }}</td>
                         </tr>
                     @endforeach
                 </tbody>
-                <tfoot>
-                    <tr>
-                        <th colspan="1"><strong>Porcentaje del Docente:</strong></th>
-                        <td>{{ $data['resultado_final']['total_maximos'] }}</td>
-                        <td>{{ $data['resultado_final']['total_obtenidos'] }}</td>
-                        <td>{{ $data['resultado_final']['porcentaje_general'] }}%</td>
-                        <td>{{ $data['resultado_final']['calificacion_vigesimal_general'] }}</td>
-                    </tr>
-                </tfoot>
             </table>
 
-            <div class="footer">
-                <p>Reporte generado automáticamente por el sistema.</p>
-            </div>
+            <h3>Evaluación del Curso</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Pregunta</th>
+                        <th>Total Respuestas</th>
+                        <th>Máximo</th>
+                        <th>Obtenido</th>
+                        <th>Porcentaje</th>
+                        <th>Calificación Vigesimal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($estadistica['estadisticas_curso'] as $pregunta)
+                        <tr>
+                            <td>{{ $pregunta['pregunta'] }}</td>
+                            <td>{{ $pregunta['total_respuestas'] }}</td>
+                            <td>{{ $pregunta['maximo'] }}</td>
+                            <td>{{ $pregunta['obtenido'] }}</td>
+                            <td>{{ $pregunta['porcentaje'] }}</td>
+                            <td>{{ $pregunta['calificacion_vigesimal'] }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+
+            <h3>Resultados Finales</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Total Máximos</th>
+                        <th>Total Obtenidos</th>
+                        <th>Porcentaje General</th>
+                        <th>Calificación Vigesimal General</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Evaluación Docente</td>
+                        <td>{{ $estadistica['resultado_final_evaluacion']['total_maximos'] }}</td>
+                        <td>{{ $estadistica['resultado_final_evaluacion']['total_obtenidos'] }}</td>
+                        <td>{{ $estadistica['resultado_final_evaluacion']['porcentaje_general'] }}</td>
+                        <td>{{ $estadistica['resultado_final_evaluacion']['calificacion_vigesimal_general'] }}</td>
+                    </tr>
+                    <tr>
+                        <td>Curso</td>
+                        <td>{{ $estadistica['resultado_final_curso']['total_maximos'] }}</td>
+                        <td>{{ $estadistica['resultado_final_curso']['total_obtenidos'] }}</td>
+                        <td>{{ $estadistica['resultado_final_curso']['porcentaje_general'] }}</td>
+                        <td>{{ $estadistica['resultado_final_curso']['calificacion_vigesimal_general'] }}</td>
+                    </tr>
+                    <tr>
+                        <td>General</td>
+                        <td>{{ $estadistica['resultado_final']['total_maximos'] }}</td>
+                        <td>{{ $estadistica['resultado_final']['total_obtenidos'] }}</td>
+                        <td>{{ $estadistica['resultado_final']['porcentaje_general'] }}</td>
+                        <td>{{ $estadistica['resultado_final']['calificacion_vigesimal_general'] }}</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     @endforeach
 </body>
-
 </html>

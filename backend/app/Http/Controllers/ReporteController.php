@@ -667,85 +667,82 @@ class ReporteController extends Controller
     /*Reporte para la evaluacion docente  PDF*/
     public function obtenerEvaluacionDocentePdf($formularioId)
     {
-
-        // Obtener preguntas evaluativas (orden del 4 al 12)
-        $preguntasEvaluacion = Pregunta::where('formulario_id', $formularioId)
-            ->whereBetween('orden', [4, 12])
-            ->get(['id', 'pregunta', 'tipo_pregunta', 'orden']);
-
-        // Obtener preguntas relacionadas con docentes (orden 3)
-        $preguntasDocentes = Pregunta::where('formulario_id', $formularioId)
-            ->where('orden', 3)
-            ->get(['id', 'pregunta', 'condiciones_visibilidad']);
+        // Obtener preguntas evaluativas y de curso
+        $preguntasEvaluacion = Pregunta::where('formulario_id', $formularioId)->whereBetween('orden', [4, 12])->get(['id', 'pregunta', 'tipo_pregunta', 'orden']);
+        $preguntasCurso = Pregunta::where('formulario_id', $formularioId)->whereBetween('orden', [13, 17])->get(['id', 'pregunta', 'tipo_pregunta', 'orden']);
+        $preguntasDocentes = Pregunta::where('formulario_id', $formularioId)->where('orden', 3)->get(['id', 'pregunta', 'condiciones_visibilidad']);
 
         // Obtener las respuestas asociadas al formulario
         $respuestas = DB::table('respuestas_detalle as rd1')
             ->join('respuestas_detalle as rd2', 'rd1.respuesta_id', '=', 'rd2.respuesta_id')
             ->join('respuestas', 'respuestas.id', '=', 'rd1.respuesta_id')
             ->where('respuestas.formulario_id', $formularioId)
-            ->whereIn('rd2.pregunta_id', $preguntasEvaluacion->pluck('id')) // Preguntas evaluativas
-            ->whereIn('rd1.pregunta_id', $preguntasDocentes->pluck('id')) // Preguntas de docentes
-            ->select(
-                'rd1.respuesta as docente', // Docente evaluado
-                'rd2.respuesta as desempeno', // Calificación para cada pregunta evaluativa
-                'rd2.pregunta_id'
-            )
+            ->whereIn('rd2.pregunta_id', $preguntasEvaluacion->pluck('id')->merge($preguntasCurso->pluck('id')))
+            ->whereIn('rd1.pregunta_id', $preguntasDocentes->pluck('id'))
+            ->select('rd1.respuesta as docente', 'rd2.respuesta as desempeno', 'rd2.pregunta_id')
             ->get();
 
         // Agrupar las respuestas por docente y calcular estadísticas
-        $estadisticas = $respuestas->groupBy('docente')->map(function ($respuestasDocente) use ($preguntasEvaluacion) {
-            // Inicializar las variables de totales por docente
-            $totalMaximos = 45; // 9 preguntas * 5 máximo por pregunta
-            $totalObtenidos = 0;
-            $totalPromedio = 0;
-            $totalPorcentaje = 0;
-            $totalCalificacionVigesimal = 0;
+        $estadisticas = $respuestas->groupBy('docente')->map(function ($respuestasDocente) use ($preguntasEvaluacion, $preguntasCurso) {
+            $totalMaximosEvaluacion = 45; // 9 preguntas * 5 máximo por pregunta
+            $totalMaximosCurso = 25; // 5 preguntas * 5 máximo por pregunta
+            $totalObtenidosEvaluacion = 0;
+            $totalObtenidosCurso = 0;
 
-            // Procesar las respuestas para cada pregunta
-            $preguntasEstadisticas = $preguntasEvaluacion->map(function ($pregunta) use ($respuestasDocente, &$totalObtenidos, &$totalPromedio, &$totalPorcentaje, &$totalCalificacionVigesimal) {
-                // Filtrar respuestas para la pregunta actual
-                $respuestasPregunta = $respuestasDocente->where('pregunta_id', $pregunta->id);
+            // Función para calcular estadísticas por pregunta
+            $calcularEstadisticas = function ($preguntas, &$totalObtenidos) use ($respuestasDocente) {
+                return $preguntas->map(function ($pregunta) use ($respuestasDocente, &$totalObtenidos) {
+                    $respuestasPregunta = $respuestasDocente->where('pregunta_id', $pregunta->id);
+                    $total = $respuestasPregunta->count();
+                    $promedio = $total > 0 ? floatval($respuestasPregunta->avg('desempeno')) : 0;
+                    $maximo = 5;
+                    $porcentaje = $promedio ? round(($promedio * 100) / $maximo, 2) : 0;
+                    $calificacionVigesimal = $promedio ? round(($promedio * 20) / $maximo, 2) : 0;
+                    $totalObtenidos += $promedio;
 
-                // Calcular estadísticas para la pregunta
-                $total = $respuestasPregunta->count();
-                $promedio = $total > 0 ? $respuestasPregunta->avg('desempeno') : 0;
-                $promedio = floatval($promedio);
+                    return [
+                        'pregunta' => $pregunta->pregunta,
+                        'total_respuestas' => $total,
+                        'maximo' => $maximo,
+                        'obtenido' => round($promedio, 2),
+                        'porcentaje' => $porcentaje . '%',
+                        'calificacion_vigesimal' => $calificacionVigesimal,
+                    ];
+                });
+            };
 
-                // Cálculos adicionales
-                $maximo = 5; // Puntaje máximo
-                $porcentaje = $promedio ? round(($promedio * 100) / $maximo, 2) : 0;
-                $calificacionVigesimal = $promedio ? round(($promedio * 20) / $maximo, 2) : 0;
+            $preguntasEstadisticasEvaluacion = $calcularEstadisticas($preguntasEvaluacion, $totalObtenidosEvaluacion);
+            $preguntasEstadisticasCurso = $calcularEstadisticas($preguntasCurso, $totalObtenidosCurso);
 
-                // Acumular los totales para el docente
-                $totalObtenidos += $promedio;
-                $totalPromedio += $promedio;
-                $totalPorcentaje += $porcentaje;
-                $totalCalificacionVigesimal += $calificacionVigesimal;
+            $porcentajeGeneralEvaluacion = $totalObtenidosEvaluacion ? round(($totalObtenidosEvaluacion * 100) / $totalMaximosEvaluacion, 2) : 0;
+            $calificacionVigesimalGeneralEvaluacion = $totalObtenidosEvaluacion ? round(($totalObtenidosEvaluacion * 20) / $totalMaximosEvaluacion, 2) : 0;
+            $porcentajeGeneralCurso = $totalObtenidosCurso ? round(($totalObtenidosCurso * 100) / $totalMaximosCurso, 2) : 0;
+            $calificacionVigesimalGeneralCurso = $totalObtenidosCurso ? round(($totalObtenidosCurso * 20) / $totalMaximosCurso, 2) : 0;
 
-                // Guardar el resultado para la pregunta actual
-                return [
-                    'pregunta' => $pregunta->pregunta,
-                    'total_respuestas' => $total,
-                    'maximo' => $maximo,
-                    'obtenido' => round($promedio, 2),
-                    'porcentaje' => round($porcentaje, 2) . '%',
-                    'calificacion_vigesimal' => round($calificacionVigesimal, 2),
-                ];
-            });
+            $porcentajeGeneral = ($porcentajeGeneralEvaluacion + $porcentajeGeneralCurso) / 2;
+            $calificacionVigesimalGeneral = ($calificacionVigesimalGeneralEvaluacion + $calificacionVigesimalGeneralCurso) / 2;
 
-            // Calcular los totales generales por docente
-            $porcentajeGeneral = $totalObtenidos ? round(($totalObtenidos * 100) / $totalMaximos, 2) : 0;
-            $calificacionVigesimalGeneral = $totalObtenidos ? round(($totalObtenidos * 20) / $totalMaximos, 2) : 0;
-
-            // Agregar los totales al resultado
             return [
-                'estadisticas' => $preguntasEstadisticas,
+                'estadisticas_evaluacion' => $preguntasEstadisticasEvaluacion,
+                'resultado_final_evaluacion' => [
+                    'total_maximos' => $totalMaximosEvaluacion,
+                    'total_obtenidos' => round($totalObtenidosEvaluacion, 2),
+                    'porcentaje_general' => $porcentajeGeneralEvaluacion . '%',
+                    'calificacion_vigesimal_general' => $calificacionVigesimalGeneralEvaluacion,
+                ],
+                'estadisticas_curso' => $preguntasEstadisticasCurso,
+                'resultado_final_curso' => [
+                    'total_maximos' => $totalMaximosCurso,
+                    'total_obtenidos' => round($totalObtenidosCurso, 2),
+                    'porcentaje_general' => $porcentajeGeneralCurso . '%',
+                    'calificacion_vigesimal_general' => $calificacionVigesimalGeneralCurso,
+                ],
                 'resultado_final' => [
-                    'total_maximos' => $totalMaximos,
-                    'total_obtenidos' => round($totalObtenidos, 2),
+                    'total_maximos' => $totalMaximosEvaluacion + $totalMaximosCurso,
+                    'total_obtenidos' => round($totalObtenidosEvaluacion + $totalObtenidosCurso, 2),
                     'porcentaje_general' => $porcentajeGeneral . '%',
                     'calificacion_vigesimal_general' => $calificacionVigesimalGeneral,
-                ]
+                ],
             ];
         });
 
@@ -757,6 +754,7 @@ class ReporteController extends Controller
         ];
 
         // Generar el PDF
+
         //return response()->json($data);
         $pdf = PDF::loadView('reportes.evaluacionDocente', $data);
         return $pdf->download('reporte-evaluacion-docente.pdf');
