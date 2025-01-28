@@ -155,6 +155,7 @@ class EstadisticasEncuestaController extends Controller
             $calificacionVigesimalGeneral = ($calificacionVigesimalGeneralEvaluacion + $calificacionVigesimalGeneralCurso) / 2;
 
             return [
+                'total_respuestas' => $respuestasDocente->groupBy('respuesta_id')->count(),
                 'estadisticas_evaluacion' => $preguntasEstadisticasEvaluacion,
                 'resultado_final_evaluacion' => [
                     'total_maximos' => $totalMaximosEvaluacion,
@@ -174,6 +175,7 @@ class EstadisticasEncuestaController extends Controller
                     'total_obtenidos' => round($totalObtenidosEvaluacion + $totalObtenidosCurso, 2),
                     'porcentaje_general' => $porcentajeGeneral . '%',
                     'calificacion_vigesimal_general' => $calificacionVigesimalGeneral,
+
                 ],
             ];
         });

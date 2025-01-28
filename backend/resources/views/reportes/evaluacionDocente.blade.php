@@ -70,9 +70,19 @@
     <div class="header">
         <h1>{{ $title }}</h1>
         <p>Fecha: {{ $date }}</p>
+        <p>
+            Total de respuestas: {{ $estadistica['total_respuestas'] }} |
+        </p>
     </div>
         <div class="section">
             <h2>Docente: {{ $docente }}</h2>
+            @php
+                $last_dash_pos = strrpos($docente, ' - ');
+                $curso = substr($docente, 0, $last_dash_pos);
+                $nombre_docente = substr($docente, $last_dash_pos + 3);    
+            @endphp
+            <p>Curso: {{ $curso }}</p>
+            <p>Docente: {{ $nombre_docente }}</p>
 
             <h3>Evaluación Docente</h3>
             <table class="table">

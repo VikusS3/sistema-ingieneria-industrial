@@ -723,6 +723,7 @@ class ReporteController extends Controller
             $calificacionVigesimalGeneral = ($calificacionVigesimalGeneralEvaluacion + $calificacionVigesimalGeneralCurso) / 2;
 
             return [
+                'total_respuestas' => $respuestasDocente->groupBy('respuesta_id')->count(),
                 'estadisticas_evaluacion' => $preguntasEstadisticasEvaluacion,
                 'resultado_final_evaluacion' => [
                     'total_maximos' => $totalMaximosEvaluacion,
@@ -751,6 +752,7 @@ class ReporteController extends Controller
             'title' => 'Reporte de Evaluación Docente',
             'date'  => now()->format('d-m-Y'),
             'estadisticas' => $estadisticas,
+
         ];
 
         // Generar el PDF
