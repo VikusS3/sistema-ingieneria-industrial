@@ -17,6 +17,7 @@
         .header {
             text-align: center;
             margin-bottom: 20px;
+            font-size: 12px;
         }
         .header p {
             margin: 5px 0;
@@ -61,6 +62,19 @@
         .resultado-final p {
             margin: 5px 0;
         }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .info-table th, .info-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .info-table th {
+            background-color: #f4f4f4;
+        }
     </style>
 </head>
 <body>
@@ -68,23 +82,64 @@
 
     @foreach($estadisticas as $docente => $estadistica)
     <div class="header">
-        <h1>{{ $title }}</h1>
+        <h1>RESULTADOS DE LA ENCUESTA DE SATISFACCIÓN FINAL DE SEMESTRES – UPG – FII - UNMSM</h1>
         <p>Fecha: {{ $date }}</p>
-        <p>
-            Total de respuestas: {{ $estadistica['total_respuestas'] }} |
-        </p>
     </div>
         <div class="section">
-            <h2>Docente: {{ $docente }}</h2>
+
             @php
                 $last_dash_pos = strrpos($docente, ' - ');
                 $curso = substr($docente, 0, $last_dash_pos);
                 $nombre_docente = substr($docente, $last_dash_pos + 3);    
             @endphp
-            <p>Curso: {{ $curso }}</p>
-            <p>Docente: {{ $nombre_docente }}</p>
 
-            <h3>Evaluación Docente</h3>
+            <table class="info-table">
+                <tbody>
+                    <tr>
+                        <th>PROGRAMA</th>
+                        <td>{{ $estadistica['programa'] ?? 'na' }}</td>
+                    </tr>
+                    <tr>
+                        <th>CURSO</th>
+                        <td>{{ $curso }} </td>
+                    </tr>
+                    <tr>
+                        <th>SEMESTRE</th>
+                        <td>{{ $estadistica['semestre'] ?? 'na' }}</td>
+                    </tr>
+                    <tr>
+                        <th>PROFESOR</th>
+                        <td>{{ $nombre_docente }}</td>
+                    </tr>
+                    <tr>
+                        <th>PORCENTAJE OBTENIDO</th>
+                        <td>{{ $estadistica['resultado_final']['porcentaje_general'] }}</td>
+                    </tr>
+                    <tr>
+                        <th>PORCENTAJE MÍNIMO</th>
+                        <td>{{ $estadistica['porcentaje_minimo'] ?? '75.00' }}</td>
+                    </tr>
+                    <tr>
+                        <th>TOTAL DE ALUMNOS</th>
+                        <td>{{ $estadistica['total_respuestas'] }}</td>
+                    </tr>
+                    <tr>
+                        <th>PORCENTAJE ENCUESTADOS</th>
+                        <td>{{ $estadistica['porcentaje_encuestados'] ?? 'na' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="resultado-final">
+                <p><strong>Estimado Docente.</strong></p>
+                <p>
+                    Se le hace llegar los resultados de la Encuesta de Satisfacción a los alumnos del curso bajo su cargo; como parte de las políticas de nuestra unidad de posgrado. Recomendamos que tome las medidas de mejora en los distintos aspectos de su evaluación durante el desarrollo de las actividades académicas:
+                </p>
+            </div>
+
+            <h3>
+                Evaluación del Docente
+            </h3>
             <table class="table">
                 <thead>
                     <tr>
