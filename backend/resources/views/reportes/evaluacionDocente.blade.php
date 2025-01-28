@@ -228,8 +228,5 @@
             </table>
         </div>
     @endforeach
-
-
-
 </body>
 </html>
