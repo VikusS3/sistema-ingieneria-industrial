@@ -671,7 +671,7 @@ class ReporteController extends Controller
         $preguntasEvaluacion = Pregunta::where('formulario_id', $formularioId)->whereBetween('orden', [4, 12])->get(['id', 'pregunta', 'tipo_pregunta', 'orden']);
         $preguntasCurso = Pregunta::where('formulario_id', $formularioId)->whereBetween('orden', [13, 17])->get(['id', 'pregunta', 'tipo_pregunta', 'orden']);
         $preguntasDocentes = Pregunta::where('formulario_id', $formularioId)->where('orden', 3)->get(['id', 'pregunta', 'condiciones_visibilidad']);
-        $preguntaSugerencia = Pregunta::where('formulario_id', $formularioId)->where('orden', 18)->first(['id', 'pregunta', 'condiciones_visibilidad']);
+        $preguntaSugerencia = Pregunta::where('formulario_id', $formularioId)->where('orden', 29)->first(['id', 'pregunta', 'condiciones_visibilidad']);
         $preguntaMaestria = Pregunta::where('formulario_id', $formularioId)->where('orden', 1)->first(['id', 'pregunta', 'condiciones_visibilidad']);
 
         // Obtener las respuestas asociadas al formulario

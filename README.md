@@ -94,8 +94,8 @@
     [x] Probar con mas preguntas hijas
     [x] Completar mas preguntas hijas
     [x] Obtener las estadisticas de los docentes
-    [] Hacer que la evaluacion tambien cuente el curso
-    [] Obtener opiniones
+    [x] Hacer que la evaluacion tambien cuente el curso
+    [x] Obtener opiniones
     [] Obtener datos de la facultad
     [] Optimzar el sistema :
 

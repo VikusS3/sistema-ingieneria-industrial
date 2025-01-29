@@ -115,7 +115,11 @@
                 $nombre_docente = substr($docente, $last_dash_pos + 3);
 
                 $estadistica['maestrias'] = str_replace(['["', '"]'], '', $estadistica['maestrias']);
-                $estadistica['maestrias'] = str_replace('\u00cd', 'Í', $estadistica['maestrias']);
+                $estadistica['maestrias'] = str_replace(
+                    ['\u00cd', '\u00c1', '\u00c9', '\u00d3', '\u00da'],
+                    ['Í', 'Á', 'É', 'Ó', 'Ú'],
+                    $estadistica['maestrias'],
+                );
 
             @endphp
 
