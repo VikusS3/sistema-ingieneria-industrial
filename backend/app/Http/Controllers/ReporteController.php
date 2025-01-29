@@ -784,9 +784,12 @@ class ReporteController extends Controller
         ];
 
         // Generar el PDF
-
         //return response()->json($data);
+        //Pner UTF-8 al final
+
         $pdf = PDF::loadView('reportes.evaluacionDocente', $data);
+
+
         return $pdf->download('reporte-evaluacion-docente.pdf');
     }
 }

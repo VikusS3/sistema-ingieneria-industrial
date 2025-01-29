@@ -113,13 +113,19 @@
                 $last_dash_pos = strrpos($docente, ' - ');
                 $curso = substr($docente, 0, $last_dash_pos);
                 $nombre_docente = substr($docente, $last_dash_pos + 3);
+
+                $estadistica['maestrias'] = str_replace(['["', '"]'], '', $estadistica['maestrias']);
+                $estadistica['maestrias'] = str_replace('\u00cd', 'Í', $estadistica['maestrias']);
+
             @endphp
+
+
 
             <table class="info-table">
                 <tbody>
                     <tr>
                         <th>PROGRAMA</th>
-                        <td>{{ str_replace(['["', '"]'], '', $estadistica['maestrias'] ?? 'na') }}</td>
+                        <td>{{ $estadistica['maestrias'] ?? 'na' }}</td>
                     </tr>
                     <tr>
                         <th>CURSO</th>
@@ -169,7 +175,6 @@
                 <thead>
                     <tr>
                         <th>Pregunta</th>
-                        <th>Total Respuestas</th>
                         <th>Máximo</th>
                         <th>Obtenido</th>
                         <th>Porcentaje</th>
@@ -180,7 +185,6 @@
                     @foreach ($estadistica['estadisticas_evaluacion'] as $pregunta)
                         <tr>
                             <td>{{ $pregunta['pregunta'] }}</td>
-                            <td>{{ $pregunta['total_respuestas'] }}</td>
                             <td>{{ $pregunta['maximo'] }}</td>
                             <td>{{ $pregunta['obtenido'] }}</td>
                             <td>{{ $pregunta['porcentaje'] }}</td>
@@ -195,7 +199,6 @@
                 <thead>
                     <tr>
                         <th>Pregunta</th>
-                        <th>Total Respuestas</th>
                         <th>Máximo</th>
                         <th>Obtenido</th>
                         <th>Porcentaje</th>
@@ -206,7 +209,6 @@
                     @foreach ($estadistica['estadisticas_curso'] as $pregunta)
                         <tr>
                             <td>{{ $pregunta['pregunta'] }}</td>
-                            <td>{{ $pregunta['total_respuestas'] }}</td>
                             <td>{{ $pregunta['maximo'] }}</td>
                             <td>{{ $pregunta['obtenido'] }}</td>
                             <td>{{ $pregunta['porcentaje'] }}</td>
@@ -251,6 +253,12 @@
                     </tr>
                 </tbody>
             </table>
+            <div class="resultado-final">
+                <p><strong>Observaciones:</strong></p>
+                <p>
+                    {{ str_replace(['["', '"]'], '', $estadistica['sugerencias'] ?? 'no pre') }}
+                </p>
+            </div>
         </div>
     @endforeach
 </body>
