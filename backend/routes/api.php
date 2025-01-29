@@ -154,6 +154,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/preguntas/multiple', [PreguntaController::class, 'storeMultiple']);
     Route::get('/preguntas/formulario/{formularioId}', [PreguntaController::class, 'getPreguntasByFormularioId']);
     Route::get('/respuestas/formulario-desempeno/{formularioId}', [EstadisticasEncuestaController::class, 'estadisticasDocentes']);
+    Route::get('respuestas/formulario-desempeno-mesa/{formularioId}', [EstadisticasEncuestaController::class, 'estadisticasMesaDePartes']);
 });
 
 Route::post('login', [AuthController::class, 'login']);
