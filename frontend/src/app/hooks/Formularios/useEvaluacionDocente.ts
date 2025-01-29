@@ -28,10 +28,31 @@ export const useEvaluacionDocente = () => {
     }
   };
 
+  const handleDownloadMesaEvaluacion = (formularioId: string) => {
+    downloadPDF(
+      `reporte/evaluacion-mesa/${formularioId}`,
+      "reporte-mesa-evaluacion.pdf"
+    );
+  };
+
+  const handlePreviewMesaEvaluacion = async (formularioId: string) => {
+    const result = await fetchPDFPreview(
+      `reporte/evaluacion-mesa/${formularioId}`
+    );
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
+    }
+  };
+
   return {
     pdfUrl,
     PdfViewerComponent,
     handleDownload,
     handlePreview,
+    handleDownloadMesaEvaluacion,
+    handlePreviewMesaEvaluacion,
   };
 };

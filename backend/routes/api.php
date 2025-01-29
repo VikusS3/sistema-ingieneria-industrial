@@ -92,6 +92,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'reporte/alumnos-inscritos-pdf' => 'obtenerAlumnosInscritosPdf',
         'reporte/alumnos-inscritos/{semestre}' => 'obtenerAlumnosInscritosPdfPorSemestre',
         'reporte/evaluacion-docente/{formularioId}' => 'obtenerEvaluacionDocentePdf',
+        'reporte/evaluacion-mesa/{formularioId}' => 'obtenerEvaluacionMesaPdf',
     ];
 
     foreach ($reportRoutes as $uri => $method) {

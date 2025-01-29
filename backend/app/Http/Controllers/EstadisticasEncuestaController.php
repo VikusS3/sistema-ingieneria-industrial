@@ -277,9 +277,7 @@ class EstadisticasEncuestaController extends Controller
             ],
         ]);
 
-        return response()->json([
-            'estadisticas' => $estadisticas,
-        ]);
+        return response()->json($estadisticas);
     }
 
     // Resumen general de estadísticas para un formulario

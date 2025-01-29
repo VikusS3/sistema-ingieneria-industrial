@@ -785,11 +785,78 @@ class ReporteController extends Controller
 
         // Generar el PDF
         //return response()->json($data);
-        //Pner UTF-8 al final
-
         $pdf = PDF::loadView('reportes.evaluacionDocente', $data);
-
-
         return $pdf->download('reporte-evaluacion-docente.pdf');
+    }
+
+
+    public function obtenerEvaluacionMesaPdf($formularioId)
+    {
+        // Obtener las preguntas dentro del rango
+        $preguntasEvalucacionMesaDePartes = Pregunta::where('formulario_id', $formularioId)
+            ->whereBetween('orden', [18, 28])
+            ->get(['id', 'pregunta', 'tipo_pregunta', 'orden']);
+
+        // Obtener las respuestas asociadas al formulario (sin agrupar por docente)
+        $respuestas = DB::table('respuestas_detalle as rd1')
+            ->join('respuestas_detalle as rd2', 'rd1.respuesta_id', '=', 'rd2.respuesta_id')
+            ->join('respuestas', 'respuestas.id', '=', 'rd1.respuesta_id')
+            ->where('respuestas.formulario_id', $formularioId)
+            ->whereIn('rd2.pregunta_id', $preguntasEvalucacionMesaDePartes->pluck('id'))
+            ->select('rd2.respuesta as desempeno', 'rd2.pregunta_id', 'rd1.respuesta_id')
+            ->get();
+
+        // Función para calcular las estadísticas generales de las respuestas
+        $totalMaximosEvaluacion = 55; // 11 preguntas * 5 máximo por pregunta
+        $totalObtenidosEvaluacion = 0;
+
+        $calcularEstadisticas = function ($preguntas, &$totalObtenidos) use ($respuestas) {
+            return $preguntas->map(function ($pregunta) use ($respuestas, &$totalObtenidos) {
+                $respuestasPregunta = $respuestas->where('pregunta_id', $pregunta->id);
+                $total = $respuestasPregunta->count();
+                $promedio = $total > 0 ? floatval($respuestasPregunta->avg('desempeno')) : 0;
+                $maximo = 5;
+                $porcentaje = $promedio ? round(($promedio * 100) / $maximo, 2) : 0;
+                $calificacionVigesimal = $promedio ? round(($promedio * 20) / $maximo, 2) : 0;
+                $totalObtenidos += $promedio;
+
+                return [
+                    'pregunta' => $pregunta->pregunta,
+                    'total_respuestas' => $total,
+                    'maximo' => $maximo,
+                    'obtenido' => round($promedio, 2),
+                    'porcentaje' => $porcentaje . '%',
+                    'calificacion_vigesimal' => $calificacionVigesimal,
+                ];
+            });
+        };
+
+        // Calcular estadísticas para las preguntas del rango
+        $preguntasEstadisticasEvaluacion = $calcularEstadisticas($preguntasEvalucacionMesaDePartes, $totalObtenidosEvaluacion);
+
+        // Calcular los resultados generales
+        $porcentajeGeneralEvaluacion = $totalObtenidosEvaluacion ? round(($totalObtenidosEvaluacion * 100) / $totalMaximosEvaluacion, 2) : 0;
+        $calificacionVigesimalGeneralEvaluacion = $totalObtenidosEvaluacion ? round(($totalObtenidosEvaluacion * 20) / $totalMaximosEvaluacion, 2) : 0;
+
+
+
+        // Datos para el reporte
+        $data = [
+            'title' => 'Reporte de Evaluación Mesa de Partes',
+            'date'  => now()->format('d-m-Y'),
+            'estadisticas' => [
+                'estadisticas_evaluacion' => $preguntasEstadisticasEvaluacion,
+                'resultado_final_evaluacion' => [
+                    'total_maximos' => $totalMaximosEvaluacion,
+                    'total_obtenidos' => round($totalObtenidosEvaluacion, 2),
+                    'porcentaje_general' => $porcentajeGeneralEvaluacion . '%',
+                    'calificacion_vigesimal_general' => $calificacionVigesimalGeneralEvaluacion,
+                ],
+            ],
+        ];
+
+        // Generar el PDF
+        $pdf = PDF::loadView('reportes.evaluacionMesaDePartes', $data);
+        return $pdf->download('reporte-evaluacion-mesa-de-partes.pdf');
     }
 }

@@ -19,8 +19,14 @@ const Page = () => {
     }
   }, [searchParams]);
 
-  const { PdfViewerComponent, handleDownload, handlePreview, pdfUrl } =
-    useEvaluacionDocente();
+  const {
+    PdfViewerComponent,
+    handleDownload,
+    handlePreview,
+    pdfUrl,
+    handleDownloadMesaEvaluacion,
+    handlePreviewMesaEvaluacion,
+  } = useEvaluacionDocente();
 
   const { loading } = useEstadisticaForm(formularioId);
 
@@ -45,20 +51,37 @@ const Page = () => {
         <BackButton title="Volver a Encuestas" href="/paginas/encuestas" />
       </header>
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col md:flex-row items-center gap-4 mb-8">
         <button
           onClick={async () =>
             await handlePreview(formularioId?.toString() ?? "")
           }
-          className="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600"
+          className="bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition duration-300"
         >
           Ver Reporte
         </button>
         <button
           onClick={() => handleDownload(formularioId?.toString() ?? "")}
-          className="bg-green-500 text-white px-3 py-2 rounded hover:bg-green-600"
+          className="bg-green-500 text-white px-4 py-2 rounded-lg shadow hover:bg-green-600 transition duration-300"
         >
           Descargar Reporte
+        </button>
+
+        <button
+          onClick={async () =>
+            await handlePreviewMesaEvaluacion(formularioId?.toString() ?? "")
+          }
+          className="bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition duration-300"
+        >
+          Ver Reporte de Mesa de Evaluación
+        </button>
+        <button
+          onClick={() =>
+            handleDownloadMesaEvaluacion(formularioId?.toString() ?? "")
+          }
+          className="bg-green-500 text-white px-4 py-2 rounded-lg shadow hover:bg-green-600 transition duration-300"
+        >
+          Descargar Reporte de Mesa de Evaluación
         </button>
       </div>
 
@@ -73,42 +96,6 @@ const Page = () => {
             </div>
           </div>
         )}
-        {/* {estadisticaDesempenoDocente &&
-          Object.keys(estadisticaDesempenoDocente).map((curso) => (
-            <div key={curso} className="my-4">
-              <h2 className="text-xl font-bold">{curso}</h2>
-              <table className="min-w-full table-auto border-collapse mt-4">
-                <thead>
-                  <tr>
-                    <th className="border p-2">Pregunta</th>
-                    <th className="border p-2">Total Respuestas</th>
-                    <th className="border p-2">Máximo</th>
-                    <th className="border p-2">Obtenido</th>
-                    <th className="border p-2">Porcentaje</th>
-                    <th className="border p-2">Calificación Vigesimal</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {estadisticaDesempenoDocente[curso].map(
-                    (respuesta: any, index: number) => (
-                      <tr key={index}>
-                        <td className="border p-2">{respuesta.pregunta}</td>
-                        <td className="border p-2">
-                          {respuesta.total_respuestas}
-                        </td>
-                        <td className="border p-2">{respuesta.maximo}</td>
-                        <td className="border p-2">{respuesta.obtenido}</td>
-                        <td className="border p-2">{respuesta.porcentaje}</td>
-                        <td className="border p-2">
-                          {respuesta.calificacion_vigesimal}
-                        </td>
-                      </tr>
-                    )
-                  )}
-                </tbody>
-              </table>
-            </div>
-          ))} */}
       </div>
     </div>
   );
