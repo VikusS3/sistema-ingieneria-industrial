@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,94 +11,115 @@
             margin: 0;
             padding: 20px;
         }
+
         h1 {
             text-align: center;
             color: #333;
         }
+
         .header {
             text-align: center;
             margin-bottom: 20px;
             font-size: 12px;
         }
+
         .header p {
             margin: 5px 0;
         }
+
         .section {
             margin-bottom: 30px;
-            page-break-after: always; /* Forzar salto de página después de cada docente */
+            page-break-after: always;
+            /* Forzar salto de página después de cada docente */
         }
+
         .section:last-child {
-            page-break-after: auto; /* Evitar salto de página después del último docente */
+            page-break-after: auto;
+            /* Evitar salto de página después del último docente */
         }
+
         .section h2 {
             background-color: #f4f4f4;
             padding: 10px;
             border-left: 5px solid #333;
         }
+
         .table {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
         }
-        .table th, .table td {
+
+        .table th,
+        .table td {
             border: 1px solid #ddd;
             padding: 8px;
             text-align: center;
         }
+
         .table th {
             background-color: #f4f4f4;
         }
+
         .table tr:nth-child(even) {
             background-color: #f9f9f9;
         }
+
         .table tr:hover {
             background-color: #f1f1f1;
         }
+
         .resultado-final {
             margin-top: 20px;
             padding: 15px;
             background-color: #f4f4f4;
             border-left: 5px solid #333;
         }
+
         .resultado-final p {
             margin: 5px 0;
         }
+
         .info-table {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
         }
-        .info-table th, .info-table td {
+
+        .info-table th,
+        .info-table td {
             border: 1px solid #ddd;
             padding: 8px;
             text-align: left;
         }
+
         .info-table th {
             background-color: #f4f4f4;
         }
     </style>
 </head>
-<body>
-   
 
-    @foreach($estadisticas as $docente => $estadistica)
-    <div class="header">
-        <h1>RESULTADOS DE LA ENCUESTA DE SATISFACCIÓN FINAL DE SEMESTRES – UPG – FII - UNMSM</h1>
-        <p>Fecha: {{ $date }}</p>
-    </div>
+<body>
+
+
+    @foreach ($estadisticas as $docente => $estadistica)
+        <div class="header">
+            <h1>RESULTADOS DE LA ENCUESTA DE SATISFACCIÓN FINAL DE SEMESTRES – UPG – FII - UNMSM</h1>
+            <p>Fecha: {{ $date }}</p>
+        </div>
         <div class="section">
 
             @php
                 $last_dash_pos = strrpos($docente, ' - ');
                 $curso = substr($docente, 0, $last_dash_pos);
-                $nombre_docente = substr($docente, $last_dash_pos + 3);    
+                $nombre_docente = substr($docente, $last_dash_pos + 3);
             @endphp
 
             <table class="info-table">
                 <tbody>
                     <tr>
                         <th>PROGRAMA</th>
-                        <td>{{ $estadistica['programa'] ?? 'na' }}</td>
+                        <td>{{ str_replace(['["', '"]'], '', $estadistica['maestrias'] ?? 'na') }}</td>
                     </tr>
                     <tr>
                         <th>CURSO</th>
@@ -133,7 +155,10 @@
             <div class="resultado-final">
                 <p><strong>Estimado Docente.</strong></p>
                 <p>
-                    Se le hace llegar los resultados de la Encuesta de Satisfacción a los alumnos del curso bajo su cargo; como parte de las políticas de nuestra unidad de posgrado. Recomendamos que tome las medidas de mejora en los distintos aspectos de su evaluación durante el desarrollo de las actividades académicas:
+                    Se le hace llegar los resultados de la Encuesta de Satisfacción a los alumnos del curso bajo su
+                    cargo; como parte de las políticas de nuestra unidad de posgrado. Recomendamos que tome las medidas
+                    de mejora en los distintos aspectos de su evaluación durante el desarrollo de las actividades
+                    académicas:
                 </p>
             </div>
 
@@ -152,7 +177,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($estadistica['estadisticas_evaluacion'] as $pregunta)
+                    @foreach ($estadistica['estadisticas_evaluacion'] as $pregunta)
                         <tr>
                             <td>{{ $pregunta['pregunta'] }}</td>
                             <td>{{ $pregunta['total_respuestas'] }}</td>
@@ -178,7 +203,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($estadistica['estadisticas_curso'] as $pregunta)
+                    @foreach ($estadistica['estadisticas_curso'] as $pregunta)
                         <tr>
                             <td>{{ $pregunta['pregunta'] }}</td>
                             <td>{{ $pregunta['total_respuestas'] }}</td>
@@ -229,4 +254,5 @@
         </div>
     @endforeach
 </body>
+
 </html>

@@ -672,6 +672,7 @@ class ReporteController extends Controller
         $preguntasCurso = Pregunta::where('formulario_id', $formularioId)->whereBetween('orden', [13, 17])->get(['id', 'pregunta', 'tipo_pregunta', 'orden']);
         $preguntasDocentes = Pregunta::where('formulario_id', $formularioId)->where('orden', 3)->get(['id', 'pregunta', 'condiciones_visibilidad']);
         $preguntaSugerencia = Pregunta::where('formulario_id', $formularioId)->where('orden', 18)->first(['id', 'pregunta', 'condiciones_visibilidad']);
+        $preguntaMaestria = Pregunta::where('formulario_id', $formularioId)->where('orden', 1)->first(['id', 'pregunta', 'condiciones_visibilidad']);
 
         // Obtener las respuestas asociadas al formulario
         $respuestas = DB::table('respuestas_detalle as rd1')
@@ -680,16 +681,25 @@ class ReporteController extends Controller
             ->where('respuestas.formulario_id', $formularioId)
             ->whereIn('rd2.pregunta_id', $preguntasEvaluacion->pluck('id')->merge($preguntasCurso->pluck('id')))
             ->whereIn('rd1.pregunta_id', $preguntasDocentes->pluck('id'))
-            ->select('rd1.respuesta as docente', 'rd2.respuesta as desempeno', 'rd2.pregunta_id')
+            ->select('rd1.respuesta as docente', 'rd2.respuesta as desempeno', 'rd2.pregunta_id', 'rd1.respuesta_id')
             ->get();
 
-        // Obtener las respuestas de sugerencias
+        // Obtener las sugerencias asociadas a cada respuesta
         $respuestasSugerencias = DB::table('respuestas_detalle')
             ->where('pregunta_id', $preguntaSugerencia->id)
-            ->pluck('respuesta'); // Solo extraemos las respuestas de texto
+            ->select('respuesta_id', 'respuesta')
+            ->get()
+            ->groupBy('respuesta_id'); // Agrupar por respuesta_id para asociarlas a cada respuesta
+
+        //Obtener las maestrias asociadas a cada respuesta
+        $respuestasMaestrias = DB::table('respuestas_detalle')
+            ->where('pregunta_id', $preguntaMaestria->id)
+            ->select('respuesta_id', 'respuesta')
+            ->get()
+            ->groupBy('respuesta_id'); // Agrupar por respuesta_id para asociarlas a cada respuesta
 
         // Agrupar las respuestas por docente y calcular estadísticas
-        $estadisticas = $respuestas->groupBy('docente')->map(function ($respuestasDocente) use ($preguntasEvaluacion, $preguntasCurso) {
+        $estadisticas = $respuestas->groupBy('docente')->map(function ($respuestasDocente) use ($preguntasEvaluacion, $preguntasCurso, $respuestasSugerencias, $respuestasMaestrias) {
             $totalMaximosEvaluacion = 45; // 9 preguntas * 5 máximo por pregunta
             $totalMaximosCurso = 25; // 5 preguntas * 5 máximo por pregunta
             $totalObtenidosEvaluacion = 0;
@@ -728,6 +738,17 @@ class ReporteController extends Controller
             $porcentajeGeneral = ($porcentajeGeneralEvaluacion + $porcentajeGeneralCurso) / 2;
             $calificacionVigesimalGeneral = ($calificacionVigesimalGeneralEvaluacion + $calificacionVigesimalGeneralCurso) / 2;
 
+
+            // Obtener sugerencias asociadas al docente
+            $sugerenciasDocente = $respuestasDocente->pluck('respuesta_id')->map(function ($respuestaId) use ($respuestasSugerencias) {
+                return $respuestasSugerencias->get($respuestaId, collect())->pluck('respuesta')->toArray();
+            })->collapse()->unique()->values(); // Eliminar duplicados y mantener valores ordenados
+
+            // Obtener maestrias asociadas al docente
+            $maestriasDocente = $respuestasDocente->pluck('respuesta_id')->map(function ($respuestaId) use ($respuestasMaestrias) {
+                return $respuestasMaestrias->get($respuestaId, collect())->pluck('respuesta')->toArray();
+            })->collapse()->unique()->values(); // Eliminar duplicados y mantener valores ordenados
+
             return [
                 'total_respuestas' => $respuestasDocente->groupBy('respuesta_id')->count(),
                 'estadisticas_evaluacion' => $preguntasEstadisticasEvaluacion,
@@ -750,6 +771,8 @@ class ReporteController extends Controller
                     'porcentaje_general' => round($porcentajeGeneral, 2) . '%',
                     'calificacion_vigesimal_general' => round($calificacionVigesimalGeneral, 2),
                 ],
+                'sugerencias' => $sugerenciasDocente,
+                'maestrias' => $maestriasDocente,
             ];
         });
 
@@ -758,7 +781,6 @@ class ReporteController extends Controller
             'title' => 'Reporte de Evaluación Docente',
             'date'  => now()->format('d-m-Y'),
             'estadisticas' => $estadisticas,
-            'preguntas_sugerencia' => $respuestasSugerencias,
         ];
 
         // Generar el PDF
