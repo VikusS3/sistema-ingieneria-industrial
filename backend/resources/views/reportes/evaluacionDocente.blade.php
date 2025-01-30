@@ -8,72 +8,71 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
+            font-size: 14px;
+            margin: 10px;
+            padding: 10px;
         }
 
         h1 {
             text-align: center;
             color: #333;
+            font-weight: bold;
+            margin-bottom: 20px;
         }
 
         .header {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             font-size: 12px;
         }
 
         .header p {
-            margin: 5px 0;
+            margin: 2px 0;
         }
 
         .section {
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             page-break-after: always;
-            /* Forzar salto de página después de cada docente */
         }
 
         .section:last-child {
             page-break-after: auto;
-            /* Evitar salto de página después del último docente */
         }
 
         .section h2 {
             background-color: #f4f4f4;
             padding: 10px;
-            border-left: 5px solid #333;
+            border-left: 4px solid #333;
+            font-size: 16px;
         }
 
         .table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .table th,
         .table td {
-            border: 1px solid #ddd;
-            padding: 8px;
+            border: 1px solid #bbb;
+            padding: 6px;
             text-align: center;
         }
 
         .table th {
-            background-color: #f4f4f4;
+            background-color: #eaeaea;
+            font-weight: bold;
         }
 
         .table tr:nth-child(even) {
             background-color: #f9f9f9;
         }
 
-        .table tr:hover {
-            background-color: #f1f1f1;
-        }
-
         .resultado-final {
-            margin-top: 20px;
-            padding: 15px;
+            margin-top: 15px;
+            padding: 10px;
             background-color: #f4f4f4;
-            border-left: 5px solid #333;
+            border-left: 4px solid #333;
         }
 
         .resultado-final p {
@@ -83,32 +82,32 @@
         .info-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .info-table th,
         .info-table td {
-            border: 1px solid #ddd;
-            padding: 8px;
+            border: 1px solid #bbb;
+            padding: 6px;
             text-align: left;
         }
 
         .info-table th {
-            background-color: #f4f4f4;
+            background-color: #eaeaea;
+            font-weight: bold;
         }
     </style>
 </head>
 
 <body>
 
-
     @foreach ($estadisticas as $docente => $estadistica)
         <div class="header">
-            <h1>RESULTADOS DE LA ENCUESTA DE SATISFACCIÓN FINAL DE SEMESTRES – UPG – FII - UNMSM</h1>
+            <h1>RESULTADOS DE LA ENCUESTA DE SATISFACCIÓN FINAL</h1>
             <p>Fecha: {{ $date }}</p>
         </div>
-        <div class="section">
 
+        <div class="section">
             @php
                 $last_dash_pos = strrpos($docente, ' - ');
                 $curso = substr($docente, 0, $last_dash_pos);
@@ -120,24 +119,21 @@
                     ['Í', 'Á', 'É', 'Ó', 'Ú'],
                     $estadistica['maestrias'],
                 );
-
             @endphp
-
-
 
             <table class="info-table">
                 <tbody>
                     <tr>
                         <th>PROGRAMA</th>
-                        <td>{{ $estadistica['maestrias'] ?? 'na' }}</td>
+                        <td>{{ $estadistica['maestrias'] ?? 'N/A' }}</td>
                     </tr>
                     <tr>
                         <th>CURSO</th>
-                        <td>{{ $curso }} </td>
+                        <td>{{ $curso }}</td>
                     </tr>
                     <tr>
                         <th>SEMESTRE</th>
-                        <td>{{ $estadistica['semestre'] ?? 'na' }}</td>
+                        <td>{{ $estadistica['semestre'] ?? 'N/A' }}</td>
                     </tr>
                     <tr>
                         <th>PROFESOR</th>
@@ -157,24 +153,22 @@
                     </tr>
                     <tr>
                         <th>PORCENTAJE ENCUESTADOS</th>
-                        <td>{{ $estadistica['porcentaje_encuestados'] ?? 'na' }}</td>
+                        <td>{{ $estadistica['porcentaje_encuestados'] ?? 'N/A' }}</td>
                     </tr>
                 </tbody>
             </table>
 
             <div class="resultado-final">
-                <p><strong>Estimado Docente.</strong></p>
+                <p><strong>Estimado Docente,</strong></p>
                 <p>
                     Se le hace llegar los resultados de la Encuesta de Satisfacción a los alumnos del curso bajo su
-                    cargo; como parte de las políticas de nuestra unidad de posgrado. Recomendamos que tome las medidas
-                    de mejora en los distintos aspectos de su evaluación durante el desarrollo de las actividades
-                    académicas:
+                    cargo.
+                    Como parte de las políticas de nuestra unidad de posgrado, recomendamos que tome medidas de mejora
+                    en los distintos aspectos evaluados.
                 </p>
             </div>
 
-            <h3>
-                Evaluación del Docente
-            </h3>
+            <h3>Evaluación del Docente</h3>
             <table class="table">
                 <thead>
                     <tr>
@@ -187,30 +181,6 @@
                 </thead>
                 <tbody>
                     @foreach ($estadistica['estadisticas_evaluacion'] as $pregunta)
-                        <tr>
-                            <td>{{ $pregunta['pregunta'] }}</td>
-                            <td>{{ $pregunta['maximo'] }}</td>
-                            <td>{{ $pregunta['obtenido'] }}</td>
-                            <td>{{ $pregunta['porcentaje'] }}</td>
-                            <td>{{ $pregunta['calificacion_vigesimal'] }}</td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-
-            <h3>Evaluación del Curso</h3>
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>Pregunta</th>
-                        <th>Máximo</th>
-                        <th>Obtenido</th>
-                        <th>Porcentaje</th>
-                        <th>Calificación Vigesimal</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($estadistica['estadisticas_curso'] as $pregunta)
                         <tr>
                             <td>{{ $pregunta['pregunta'] }}</td>
                             <td>{{ $pregunta['maximo'] }}</td>
@@ -257,14 +227,14 @@
                     </tr>
                 </tbody>
             </table>
+
             <div class="resultado-final">
                 <p><strong>Observaciones:</strong></p>
-                <p>
-                    {{ str_replace(['["', '"]'], '', $estadistica['sugerencias'] ?? 'no pre') }}
-                </p>
+                <p>{{ str_replace(['["', '"]'], '', $estadistica['sugerencias'] ?? 'No hay observaciones') }}</p>
             </div>
         </div>
     @endforeach
+
 </body>
 
 </html>

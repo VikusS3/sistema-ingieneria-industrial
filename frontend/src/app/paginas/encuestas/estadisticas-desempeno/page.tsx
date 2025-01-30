@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEstadisticaForm } from "@/src/app/hooks/Formularios/useEstadisticaForm";
 import { BackButton } from "@/src/app/components/BackButton";
 import { Loading } from "@/src/app/components/Loading";
-import { LayoutGrid } from "lucide-react";
+import { Clipboard } from "lucide-react";
 import { useEvaluacionDocente } from "@/src/app/hooks/Formularios/useEvaluacionDocente";
 
 const Page = () => {
@@ -35,43 +35,39 @@ const Page = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
-      <header className="mb-8 flex justify-between w-full">
-        <div>
-          <div className="flex items-center gap-3">
-            <LayoutGrid className="w-8 h-8 text-indigo-600" />
-            <h1 className="text-3xl font-bold text-gray-800">
-              Dashboard de Estadísticas de la Encuesta
-            </h1>
-          </div>
-          <p className="text-gray-600 mt-2">
-            Tus métricas y estadísticas más importantes en un solo lugar
-          </p>
+    <div className="min-h-screen bg-gray-50 p-8">
+      {/* Encabezado */}
+      <header className="mb-8 flex flex-col md:flex-row justify-between items-center w-full bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+        <div className="flex items-center gap-4 mb-4 md:mb-0">
+          <Clipboard className="w-10 h-10 text-indigo-600" />
+          <h1 className="text-3xl font-bold text-gray-800">
+            Generar Reportes de la Encuesta
+          </h1>
         </div>
         <BackButton title="Volver a Encuestas" href="/paginas/encuestas" />
       </header>
 
-      <div className="flex flex-col md:flex-row items-center gap-4 mb-8">
+      {/* Botones de acción */}
+      <div className="flex flex-wrap justify-center gap-4 mb-8">
         <button
           onClick={async () =>
             await handlePreview(formularioId?.toString() ?? "")
           }
-          className="bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition duration-300"
+          className="bg-blue-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-all duration-300"
         >
           Ver Reporte
         </button>
         <button
           onClick={() => handleDownload(formularioId?.toString() ?? "")}
-          className="bg-green-500 text-white px-4 py-2 rounded-lg shadow hover:bg-green-600 transition duration-300"
+          className="bg-green-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all duration-300"
         >
           Descargar Reporte
         </button>
-
         <button
           onClick={async () =>
             await handlePreviewMesaEvaluacion(formularioId?.toString() ?? "")
           }
-          className="bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition duration-300"
+          className="bg-blue-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-all duration-300"
         >
           Ver Reporte de Mesa de Evaluación
         </button>
@@ -79,19 +75,20 @@ const Page = () => {
           onClick={() =>
             handleDownloadMesaEvaluacion(formularioId?.toString() ?? "")
           }
-          className="bg-green-500 text-white px-4 py-2 rounded-lg shadow hover:bg-green-600 transition duration-300"
+          className="bg-green-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all duration-300"
         >
           Descargar Reporte de Mesa de Evaluación
         </button>
       </div>
 
-      <div className="max-w-[1450px] mx-auto p-4">
+      {/* Vista previa del PDF */}
+      <div className="max-w-6xl mx-auto p-6">
         {pdfUrl && (
-          <div className="bg-white border w-full border-gray-200 rounded-lg shadow p-4 mt-6">
-            <h3 className="text-lg font-medium text-gray-600 mb-4 text-center">
+          <div className="bg-white border border-gray-200 rounded-xl shadow-md p-6 mt-6">
+            <h3 className="text-lg font-semibold text-gray-700 text-center mb-4">
               Vista Previa del Reporte de Docentes
             </h3>
-            <div className="h-[750px]">
+            <div className="h-[750px] overflow-hidden rounded-lg border border-gray-300">
               <PdfViewerComponent pdfUrl={pdfUrl} />
             </div>
           </div>

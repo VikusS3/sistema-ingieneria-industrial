@@ -6,14 +6,19 @@
     <title>{{ $title }}</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: Georgia, serif;
             margin: 0;
-            padding: 0;
-            font-size: 12px;
+            padding: 20px;
+            font-size: 14px;
+            line-height: 1.5;
         }
 
         .container {
+            width: 80%;
+            margin: 0 auto;
             padding: 20px;
+            border: 1px solid #ddd;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
         }
 
         .header {
@@ -22,36 +27,42 @@
         }
 
         .header h1 {
-            margin: 0;
-            font-size: 24px;
+            font-size: 22px;
+            margin-bottom: 10px;
         }
 
         .header p {
-            margin: 0;
             font-size: 14px;
+            color: #555;
         }
 
         .table {
             width: 100%;
-            border-collapse: collapse;
+            border-spacing: 0;
             margin-bottom: 20px;
         }
 
         .table th,
         .table td {
             border: 1px solid #000;
-            padding: 8px;
-            text-align: left;
+            padding: 10px;
+            text-align: center;
         }
 
         .table th {
             background-color: #f2f2f2;
         }
 
+        .table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
         .footer {
             text-align: center;
-            margin-top: 20px;
             font-size: 12px;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
         }
     </style>
 </head>
@@ -63,49 +74,56 @@
             <p>Fecha: {{ $date }}</p>
         </div>
 
-        <h2>Estadísticas de Evaluación</h2>
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>Pregunta</th>
-                    <th>Máximo</th>
-                    <th>Obtenido</th>
-                    <th>Porcentaje</th>
-                    <th>Calificación Vigesimal</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($estadisticas['estadisticas_evaluacion'] as $estadistica)
+        @if (isset($estadisticas['estadisticas_evaluacion']) && count($estadisticas['estadisticas_evaluacion']) > 0)
+            <h3>Estadísticas de Evaluación</h3>
+            <table class="table">
+                <thead>
                     <tr>
-                        <td>{{ $estadistica['pregunta'] }}</td>
-                        <td>{{ $estadistica['maximo'] }}</td>
-                        <td>{{ $estadistica['obtenido'] }}</td>
-                        <td>{{ $estadistica['porcentaje'] }}</td>
-                        <td>{{ $estadistica['calificacion_vigesimal'] }}</td>
+                        <th>Pregunta</th>
+                        <th>Máximo</th>
+                        <th>Obtenido</th>
+                        <th>Porcentaje</th>
+                        <th>Calificación Vigesimal</th>
                     </tr>
-                @endforeach
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach ($estadisticas['estadisticas_evaluacion'] as $estadistica)
+                        <tr>
+                            <td>{{ $estadistica['pregunta'] ?? 'N/A' }}</td>
+                            <td>{{ $estadistica['maximo'] ?? 'N/A' }}</td>
+                            <td>{{ $estadistica['obtenido'] ?? 'N/A' }}</td>
+                            <td>{{ $estadistica['porcentaje'] ?? 'N/A' }}</td>
+                            <td>{{ $estadistica['calificacion_vigesimal'] ?? 'N/A' }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        @else
+            <p><strong>No hay datos disponibles para la evaluación.</strong></p>
+        @endif
 
-        <h2>Resultado Final de Evaluación</h2>
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>Total Máximos</th>
-                    <th>Total Obtenidos</th>
-                    <th>Porcentaje General</th>
-                    <th>Calificación Vigesimal General</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>{{ $estadisticas['resultado_final_evaluacion']['total_maximos'] }}</td>
-                    <td>{{ $estadisticas['resultado_final_evaluacion']['total_obtenidos'] }}</td>
-                    <td>{{ $estadisticas['resultado_final_evaluacion']['porcentaje_general'] }}</td>
-                    <td>{{ $estadisticas['resultado_final_evaluacion']['calificacion_vigesimal_general'] }}</td>
-                </tr>
-            </tbody>
-        </table>
+        @isset($estadisticas['resultado_final_evaluacion'])
+            <h3>Resultado Final de Evaluación</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Total Máximos</th>
+                        <th>Total Obtenidos</th>
+                        <th>Porcentaje General</th>
+                        <th>Calificación Vigesimal General</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{ $estadisticas['resultado_final_evaluacion']['total_maximos'] ?? 'N/A' }}</td>
+                        <td>{{ $estadisticas['resultado_final_evaluacion']['total_obtenidos'] ?? 'N/A' }}</td>
+                        <td>{{ $estadisticas['resultado_final_evaluacion']['porcentaje_general'] ?? 'N/A' }}</td>
+                        <td>{{ $estadisticas['resultado_final_evaluacion']['calificacion_vigesimal_general'] ?? 'N/A' }}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        @endisset
     </div>
 
     <div class="footer">
