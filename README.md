@@ -96,7 +96,7 @@
     [x] Obtener las estadisticas de los docentes
     [x] Hacer que la evaluacion tambien cuente el curso
     [x] Obtener opiniones
-    [] Obtener datos de la facultad
+    [x] Obtener datos de la facultad
     [] Optimzar el sistema :
 
         [x] Reporte de docentes por grado academico
