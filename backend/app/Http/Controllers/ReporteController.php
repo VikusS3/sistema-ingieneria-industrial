@@ -662,8 +662,6 @@ class ReporteController extends Controller
         return $pdf->download("reporte-alumnos-{$semestre}.pdf");
     }
 
-
-
     /*Reporte para la evaluacion docente  PDF*/
     public function obtenerEvaluacionDocentePdf($formularioId)
     {
@@ -788,6 +786,8 @@ class ReporteController extends Controller
         $pdf = PDF::loadView('reportes.evaluacionDocente', $data);
         return $pdf->download('reporte-evaluacion-docente.pdf');
     }
+
+
 
 
     public function obtenerEvaluacionMesaPdf($formularioId)
