@@ -33,14 +33,16 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
         >
           <Trash2 />
         </button>
-        <button
-          className="px-3 py-2 rounded bg-green-500 text-white hover:bg-green-600 transition duration-200"
-          onClick={() =>
-            handleDownloadFichaTecnica(params.row.nombres_apellidos)
-          }
-        >
-          <Download />
-        </button>
+        {params.row.estado === "cerrado" && (
+          <button
+            className="px-3 py-2 rounded bg-green-500 text-white hover:bg-green-600 transition duration-200"
+            onClick={() =>
+              handleDownloadFichaTecnica(params.row.nombres_apellidos)
+            }
+          >
+            <Download />
+          </button>
+        )}
       </div>
     )),
   ];
