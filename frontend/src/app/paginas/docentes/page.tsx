@@ -6,11 +6,11 @@ import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboar
 import Modal from "@/src/app/components/modals/Modal";
 import useModal from "@/src/app/hooks/Modal/useModal";
 import AuthGuard from "@/src/app/components/AuthGuard";
-import { useRouter } from "next/navigation";
+import { useNavigateTo } from "../../utils/navigationUtils";
 import { ChartArea } from "lucide-react";
 export default function Page() {
   const [shouldFetch, setShouldFetch] = useState(false);
-  const router = useRouter();
+  const { navigateTo } = useNavigateTo();
   const {
     isModalOpen,
     handleChange,
@@ -21,7 +21,7 @@ export default function Page() {
   } = useModal(setShouldFetch);
 
   const handleEstadisticPage = () => {
-    router.push("./estadisticas/docentes");
+    navigateTo("./estadisticas/docentes");
   };
 
   return (

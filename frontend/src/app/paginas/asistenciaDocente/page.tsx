@@ -1,9 +1,8 @@
 "use client";
 import RegistroAsistenciaDocenteList from "./AsistenciaDocenteList";
 import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";
-import { useRouter } from "next/navigation";
 import AuthGuard from "@/src/app/components/AuthGuard";
-
+import { useNavigateTo } from "@/src/app/utils/navigationUtils";
 import { useState } from "react";
 import Modal from "@/src/app/components/modals/Modal";
 import { AsistenciaDocenteForm } from "./AsistenciaDocenteForm";
@@ -11,7 +10,7 @@ import useModalMarcacion from "../../hooks/Modal/useModalMarcacion";
 import { ChartArea } from "lucide-react";
 
 export default function Page() {
-  const router = useRouter();
+  const { navigateTo } = useNavigateTo();
   const [shouldFetch, setShouldFetch] = useState(false);
   const {
     isModalOpen,
@@ -23,7 +22,7 @@ export default function Page() {
   } = useModalMarcacion(setShouldFetch);
 
   const handleEstadisticPage = () => {
-    router.push("./estadisticas/asistenciaDocente");
+    navigateTo("./estadisticas/asistenciaDocente");
   };
 
   return (

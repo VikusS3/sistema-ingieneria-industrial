@@ -5,13 +5,14 @@ import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboar
 import AuthGuard from "@/src/app/components/AuthGuard";
 import AlumnosInscritosList from "./PostulantesList";
 import { ChartArea, RefreshCcw } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useNavigateTo } from "../../utils/navigationUtils";
+
 const SubirArchivo: React.FC = () => {
   const { handleFileChange, handleSubmit, setSemestre, semestre, loading } =
     usePostulantes();
-  const router = useRouter();
+  const { navigateTo } = useNavigateTo();
   const handleEstadisticPage = () => {
-    router.push("./estadisticas/postulantes");
+    navigateTo("./estadisticas/postulantes");
   };
 
   return (

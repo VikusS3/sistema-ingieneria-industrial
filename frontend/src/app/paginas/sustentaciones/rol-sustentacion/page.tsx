@@ -5,13 +5,13 @@ import useModal from "@/src/app/hooks/Modal/useModal";
 import AuthGuard from "@/src/app/components/AuthGuard";
 import SustentacionesList from "./SustentacionesList";
 import SustentacionesForm from "./SustentacionesForm";
-import { useRouter } from "next/navigation";
+import { useNavigateTo } from "@/src/app/utils/navigationUtils";
 import { BackToDashboardSustentaciones } from "@/src/app/components/backButtons/BackToDashboardSustentacion";
 import { ChartArea } from "lucide-react";
 
 export default function Page() {
   const [shouldFetch, setShouldFetch] = useState(false);
-  const router = useRouter();
+  const { navigateTo } = useNavigateTo();
   const {
     isModalOpen,
     handleChange,
@@ -22,7 +22,7 @@ export default function Page() {
   } = useModal(setShouldFetch);
 
   const handleEstadisticPage = () => {
-    router.push("../estadisticas/sustentaciones/rol-sustentaciones");
+    navigateTo("../estadisticas/sustentaciones/rol-sustentaciones");
   };
 
   return (

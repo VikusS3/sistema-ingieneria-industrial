@@ -5,13 +5,13 @@ import { EventoForm } from "./EventoForm";
 import Modal from "@/src/app/components/modals/Modal";
 import useModal from "@/src/app/hooks/Modal/useModal";
 import AuthGuard from "@/src/app/components/AuthGuard";
-import { useRouter } from "next/navigation";
+import { useNavigateTo } from "@/src/app/utils/navigationUtils";
 import { ChartArea } from "lucide-react";
 import { BackToDashboardEventos } from "@/src/app/components/backButtons/BackToDashboardEventos";
 
 export default function Page() {
   const [shouldFetch, setShouldFetch] = useState(false);
-  const router = useRouter();
+  const { navigateTo } = useNavigateTo();
   const {
     isModalOpen,
     handleChange,
@@ -22,7 +22,7 @@ export default function Page() {
   } = useModal(setShouldFetch);
 
   const handleEstadisticPage = () => {
-    router.push("../estadisticas/eventos/rol-eventos");
+    navigateTo("./estadisticas/eventos");
   };
 
   return (
