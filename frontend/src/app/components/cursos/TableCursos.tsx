@@ -24,7 +24,7 @@ const CursosTable: React.FC<CursosTableProps> = ({
           onClick={() => {
             onCursoChange(params.row.id);
           }}
-          className="p-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
+          className="p-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
         >
           <Pencil />
         </button>
@@ -32,7 +32,7 @@ const CursosTable: React.FC<CursosTableProps> = ({
           onClick={() => {
             handleDelete(params.row.id);
           }}
-          className="p-1 bg-red-500 text-white rounded hover:bg-red-600 transition duration-200"
+          className="p-2 bg-red-500 text-white rounded hover:bg-red-600 transition duration-200"
         >
           <Trash2 />
         </button>
