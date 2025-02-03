@@ -6,10 +6,10 @@
     <title>{{ $title }}</title>
     <style>
         body {
-            font-family: Georgia, serif;
+            font-family: Arial, Helvetica, sans-serif,serif;
             margin: 0;
             padding: 20px;
-            font-size: 14px;
+            font-size: 12px;
             line-height: 1.5;
         }
 
