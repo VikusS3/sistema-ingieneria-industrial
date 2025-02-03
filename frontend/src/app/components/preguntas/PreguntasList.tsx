@@ -12,6 +12,28 @@ export default function PreguntaListComponent({
       <h1 className="text-3xl font-semibold mb-6 text-gray-800">
         Preguntas del Formulario #{formularioId}
       </h1>
+
+      <details className="mb-6 p-4 bg-blue-50 border-l-4 border-blue-500 text-blue-700">
+        <summary className="text-xl font-semibold mb-2 cursor-pointer">
+          Guía para el orden de las preguntas:
+        </summary>
+        <ul className="list-disc list-inside mt-2">
+          <li>
+            Pregunta para poner al docente es el orden <strong>3</strong>
+          </li>
+          <li>
+            Preguntas para evaluar al docente <strong>4-12</strong> (orden 4-12)
+          </li>
+          <li>
+            Preguntas para evaluar la materia <strong>13-21</strong> (orden
+            13-17)
+          </li>
+          <li>
+            Pregunta para las opiniones finales <strong>29</strong> (orden 29)
+          </li>
+        </ul>
+      </details>
+
       {error && <p className="text-red-600 mb-4">{error}</p>}
 
       <ul className="space-y-6 overflow-y-auto max-h-96">
