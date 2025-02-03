@@ -39,24 +39,28 @@ const FormularioTable: React.FC<FormularioTableProps> = ({
         <button
           onClick={() => handleNavigateToPreguntas(params.row.id)}
           className="bg-green-500 text-white px-3 py-2 rounded hover:bg-green-600"
+          title="Agregar Preguntas"
         >
           <Plus size={20} />
         </button>
         <button
           onClick={() => handleNavigateToEstadisticas(params.row.id)}
           className="bg-yellow-500 text-white px-3 py-2 rounded hover:bg-yellow-600"
+          title="Ver Estadísticas"
         >
           <ChartArea size={20} />
         </button>
         <button
           onClick={() => handleNavigateToDesempenoDocente(params.row.id)}
           className="bg-orange-500 text-white px-3 py-2 rounded hover:bg-yellow-600"
+          title="Ver Desempeño Docente"
         >
           <GraduationCap size={20} />
         </button>
         <button
           className="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600"
           onClick={() => onFormularioChange(params.row.id)}
+          title="Editar Formulario"
         >
           <Pencil size={20} />
         </button>
@@ -70,6 +74,7 @@ const FormularioTable: React.FC<FormularioTableProps> = ({
             params.row.estado === "Activo" && handleDelete(params.row.id)
           }
           disabled={params.row.estado !== "Activo"}
+          title="Terminar Encuesta"
         >
           <ShieldBan size={20} />
         </button>
