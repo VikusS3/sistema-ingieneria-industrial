@@ -31,9 +31,12 @@ export default function UserForm({
   } = useUserForm(userId, onUserChange, onSubmitSuccess);
 
   return (
-    <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-4">
+    <form
+      onSubmit={handleSubmit}
+      className="grid grid-cols-2 gap-6 p-2 bg-white shadow-md rounded-md"
+    >
       <div className="col-span-2">
-        <label>
+        <label className="block text-sm font-medium text-gray-700">
           Nombre
           <input
             type="text"
@@ -41,13 +44,13 @@ export default function UserForm({
             onChange={(e) => setNombre(e.target.value)}
             required
             disabled={loading}
-            className="w-full p-2 border border-gray-400 rounded"
+            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
           />
         </label>
       </div>
 
       <div className="col-span-2">
-        <label>
+        <label className="block text-sm font-medium text-gray-700">
           Apellido
           <input
             type="text"
@@ -55,13 +58,13 @@ export default function UserForm({
             onChange={(e) => setApellido(e.target.value)}
             required
             disabled={loading}
-            className="w-full p-2 border border-gray-400 rounded"
+            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
           />
         </label>
       </div>
 
       <div className="col-span-2">
-        <label>
+        <label className="block text-sm font-medium text-gray-700">
           Email
           <input
             type="email"
@@ -69,13 +72,13 @@ export default function UserForm({
             disabled={loading}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full p-2 border border-gray-400 rounded"
+            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
           />
         </label>
       </div>
 
       <div className="col-span-2">
-        <label>
+        <label className="block text-sm font-medium text-gray-700">
           DNI
           <input
             type="text"
@@ -89,22 +92,24 @@ export default function UserForm({
             }}
             required
             max={11}
-            className="w-full p-2 border border-gray-400 rounded"
+            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
           />
           {dni && dni.length > 0 && dni.length < 8 && (
-            <p className="text-red-500">El DNI debe tener 8 dígitos</p>
-          )}{" "}
+            <p className="text-red-500 text-sm mt-1">
+              El DNI debe tener 8 dígitos
+            </p>
+          )}
         </label>
       </div>
 
       <div className="col-span-1">
-        <label>
+        <label className="block text-sm font-medium text-gray-700">
           Rol
           <select
             value={rol}
             onChange={(e) => setRol(e.target.value)}
             disabled={loading}
-            className="w-full p-2 border border-gray-400 rounded"
+            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
             required
           >
             <option value="">Seleccione un rol</option>
@@ -118,14 +123,14 @@ export default function UserForm({
       </div>
 
       <div className="col-span-1">
-        <label>
+        <label className="block text-sm font-medium text-gray-700">
           Estado
           <select
             value={estado}
             onChange={(e) => setEstado(e.target.value)}
             required
             disabled={loading}
-            className="w-full p-2 border border-gray-400 rounded"
+            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
           >
             <option value="">Seleccione un estado</option>
             <option value="activo">Activo</option>
@@ -134,17 +139,17 @@ export default function UserForm({
         </label>
       </div>
 
-      <div className="col-span-2 flex gap-4">
+      <div className="col-span-2 flex gap-4 justify-end">
         <button
           type="submit"
-          className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+          className="bg-green-500 text-white px-4 py-2 rounded-md shadow-sm hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
         >
           {loading ? "Guardando..." : "Guardar"}
         </button>
         <button
           type="button"
           onClick={handleCancel}
-          className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
+          className="bg-red-500 text-white px-4 py-2 rounded-md shadow-sm hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
         >
           Limpiar
         </button>
