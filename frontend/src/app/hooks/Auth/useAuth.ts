@@ -68,6 +68,8 @@ const useAuth = () => {
         router.push("/paginas/dashboard/mesa_ayuda");
       else if (usuarioData.rol === "eventos")
         router.push("/paginas/dashboard/eventos");
+      else if (usuarioData.rol === "encuestas")
+        router.push("/paginas/dashboard/encuestas");
     } catch (error) {
       handleError(error); // Maneja el error según tu lógica
       toast.error("Error al iniciar sesión"); // Muestra un mensaje de error

@@ -5,4 +5,5 @@ export const ROLES = {
   SUSTENTACIONES: "sustentaciones",
   MESA_AYUDA: "mesa_ayuda",
   EVENTO: "eventos",
+  ENCUESTA: "encuestas",
 };

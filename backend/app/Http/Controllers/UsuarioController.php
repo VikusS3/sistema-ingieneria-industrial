@@ -36,7 +36,7 @@ class UsuarioController extends Controller
             'correo' => 'required|email|max:255|unique:usuarios',
             'dni' => 'required|digits:8|unique:usuarios',
             'estado' => 'required|in:activo,inactivo',
-            'rol' => 'required|in:admin,usuario,docente,sustentaciones,mesa_ayuda,eventos'
+            'rol' => 'required|in:admin,usuario,docente,sustentaciones,mesa_ayuda,eventos,encuestas'
         ]);
 
         if ($validator->fails()) {
@@ -83,7 +83,7 @@ class UsuarioController extends Controller
             'correo' => 'sometimes|required|email|max:255|unique:usuarios,correo,' . $id . ',id_usuario',
             'dni' => 'sometimes|required|digits:8|unique:usuarios,dni,' . $id . ',id_usuario',
             'estado' => 'sometimes|required|in:activo,inactivo',
-            'rol' => 'sometimes|required|in:admin,usuario,docente,sustentaciones,mesa_ayuda,eventos'
+            'rol' => 'sometimes|required|in:admin,usuario,docente,sustentaciones,mesa_ayuda,eventos,encuestas'
         ]);
 
         if ($validator->fails()) {

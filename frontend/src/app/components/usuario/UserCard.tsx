@@ -80,7 +80,7 @@ const UserCard: React.FC<UserCardProps> = ({
         rows={rows}
         columns={columns}
         initialState={{
-          pagination: { paginationModel: { pageSize: 6, page: 0 } },
+          pagination: { paginationModel: { pageSize: 8, page: 0 } },
         }}
         sx={{
           "& .active-row": {
@@ -94,7 +94,7 @@ const UserCard: React.FC<UserCardProps> = ({
           },
         }}
         pagination
-        pageSizeOptions={[6, 12, 18, 24]}
+        pageSizeOptions={[8, 12, 18, 24]}
         localeText={esES.components.MuiDataGrid.defaultProps.localeText}
         getRowClassName={getRowClassName}
       />
