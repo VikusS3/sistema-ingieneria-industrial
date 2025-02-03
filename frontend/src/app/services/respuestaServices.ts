@@ -1,7 +1,6 @@
-import api from "../lib/axiosConfig";
-import { FormularioPregunta } from "../types";
+import api from "@/src/app/lib/axiosConfig";
+import { FormularioPregunta } from "@/src/app/types";
 import { handleError } from "../utils/errorHandler";
-
 export const formulariosPreguntas = async (
   id: number
 ): Promise<FormularioPregunta[]> => {

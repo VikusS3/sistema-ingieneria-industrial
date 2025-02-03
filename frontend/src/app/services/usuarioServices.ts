@@ -1,5 +1,5 @@
-import api from "../lib/axiosConfig";
-import { Usuario } from "../types";
+import api from "@/src/app/lib/axiosConfig";
+import { Usuario } from "@/src/app/types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchUsuarios = async (): Promise<Usuario[]> => {

@@ -1,12 +1,12 @@
-import api from "../lib/axiosConfig";
+import api from "@/src/app/lib/axiosConfig";
 import {
   Curso,
   CursoDelegadoStats,
   CursoProgramaStats,
   CursoResponse,
-} from "../types";
+} from "@/src/app/types";
 
-import { handleError } from "../utils/errorHandler";
+import { handleError } from "@/src/app/utils/errorHandler";
 
 export const fetchCursos = async (page: number): Promise<CursoResponse> => {
   try {

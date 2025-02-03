@@ -1,5 +1,5 @@
-import api from "../lib/axiosConfig";
-import { Semestre } from "../types";
+import api from "@/src/app/lib/axiosConfig";
+import { Semestre } from "@/src/app/types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchSemestres = async (): Promise<Semestre[]> => {

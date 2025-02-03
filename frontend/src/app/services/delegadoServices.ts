@@ -1,7 +1,7 @@
-import api from "../lib/axiosConfig";
-import { Delegado, DelegadoSemestreStats } from "../types";
+import api from "@/src/app/lib/axiosConfig";
+import { Delegado, DelegadoSemestreStats } from "@/src/app/types";
 
-import { handleError } from "../utils/errorHandler";
+import { handleError } from "@/src/app/utils/errorHandler";
 
 export const fetchDelegados = async (): Promise<Delegado[]> => {
   try {

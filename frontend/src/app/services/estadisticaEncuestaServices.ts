@@ -1,9 +1,9 @@
-import api from "../lib/axiosConfig";
-import { handleError } from "../utils/errorHandler";
+import api from "@/src/app/lib/axiosConfig";
+import { handleError } from "@/src/app/utils/errorHandler";
 import {
   EstadisticasEncuestaResponse,
   EstadisticaDesempenoDocente,
-} from "../types";
+} from "@/src/app/types";
 
 export const obtenerEstadisticasEncuesta = async (
   formularioid: number

@@ -1,4 +1,4 @@
-import api from "../lib/axiosConfig";
+import api from "@/src/app/lib/axiosConfig";
 import {
   GradoSustentacionesStats,
   Sustentaciones,
@@ -6,7 +6,7 @@ import {
   SustentacionesDocentesStats,
   SustentacionesMencionStats,
   SustentacionesResponse,
-} from "../types";
+} from "@/src/app/types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchSustentaciones = async (

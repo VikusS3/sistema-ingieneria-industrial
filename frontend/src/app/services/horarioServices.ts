@@ -1,7 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import api from "../lib/axiosConfig";
-import { Horario, HorarioCargaDocenteStats, HorariosResponse } from "../types";
-import { handleError } from "../utils/errorHandler";
+import api from "@/src/app/lib/axiosConfig";
+import {
+  Horario,
+  HorarioCargaDocenteStats,
+  HorariosResponse,
+} from "@/src/app/types";
+import { handleError } from "@/src/app/utils/errorHandler";
 
 export const fetchHorarios = async (
   page: number,

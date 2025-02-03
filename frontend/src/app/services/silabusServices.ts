@@ -1,12 +1,12 @@
 // frontend/app/services/silabusServices.ts
-import api from "../lib/axiosConfig";
+import api from "@/src/app/lib/axiosConfig";
 import {
   Silabus,
   SilabusPdf,
   SIlabusProgramaStats,
   SilabusResponse,
   SilabusSemestreStats,
-} from "../types";
+} from "@/src/app/types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchSilabus = async (page: number): Promise<SilabusResponse> => {

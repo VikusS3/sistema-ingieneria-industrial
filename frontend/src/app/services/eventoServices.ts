@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import api from "../lib/axiosConfig";
+import api from "@/src/app/lib/axiosConfig";
 import {
   EventosResponse,
   Eventos,
   EventosTipoStats,
   EventosAnioStats,
   EventosMesStats,
-} from "../types";
-import { handleError } from "../utils/errorHandler";
+} from "@/src/app/types";
+import { handleError } from "@/src/app/utils/errorHandler";
 
 export const fetchEventos = async (page: number): Promise<EventosResponse> => {
   try {

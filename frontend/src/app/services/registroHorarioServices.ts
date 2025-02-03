@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import api from "../lib/axiosConfig";
-import { RegistroHorario, RegistroJustificacionesStats } from "../types";
+import api from "@/src/app/lib/axiosConfig";
+import { RegistroHorario, RegistroJustificacionesStats } from "@/src/app/types";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchRegistroHorario = async (): Promise<RegistroHorario[]> => {

@@ -1,10 +1,10 @@
-import api from "../lib/axiosConfig";
+import api from "@/src/app/lib/axiosConfig";
 import {
   AlumnosInscritos,
   PostulanteProgramaStats,
   PostulanteSemestreStats,
-} from "../types";
-import { handleError } from "../utils/errorHandler";
+} from "@/src/app/types";
+import { handleError } from "@/src/app/utils/errorHandler";
 
 export const fetchAlumnosInscritos = async (): Promise<AlumnosInscritos[]> => {
   try {
