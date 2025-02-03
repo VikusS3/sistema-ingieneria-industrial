@@ -223,7 +223,7 @@
                         <td>{{ $estadistica['resultado_final']['total_maximos'] }}</td>
                         <td>{{ $estadistica['resultado_final']['total_obtenidos'] }}</td>
                         <td>{{ $estadistica['resultado_final']['porcentaje_general'] }}</td>
-                        <td>{{ $estadistica['resultado_final']['calificacion_vigesimal_general'] }}</td>
+                        <td><strong>{{ $estadistica['resultado_final']['calificacion_vigesimal_general'] }}</strong></td>
                     </tr>
                 </tbody>
             </table>
