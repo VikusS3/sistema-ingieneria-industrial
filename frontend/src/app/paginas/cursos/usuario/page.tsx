@@ -13,8 +13,6 @@ export default function Page() {
             <BackToDashboardUsuario />
           </div>
 
-          {/* Título y botón para abrir el modal */}
-
           {/* Lista de aulas */}
           <div className="flex flex-col gap-4">
             <CursoListUser
