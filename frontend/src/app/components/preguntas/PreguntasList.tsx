@@ -25,8 +25,12 @@ export default function PreguntaListComponent({
             Preguntas para evaluar al docente <strong>4-12</strong> (orden 4-12)
           </li>
           <li>
-            Preguntas para evaluar la materia <strong>13-21</strong> (orden
+            Preguntas para evaluar la materia <strong>13-17</strong> (orden
             13-17)
+          </li>
+          <li>
+            Preguntas para evaluar la unidad de postgrado <strong>18-28</strong>{" "}
+            (orden 18-28)
           </li>
           <li>
             Pregunta para las opiniones finales <strong>29</strong> (orden 29)
