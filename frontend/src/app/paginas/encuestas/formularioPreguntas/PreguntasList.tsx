@@ -47,6 +47,8 @@ const PreguntaList: React.FC<PreguntaListProps> = ({
         error={error}
         onPreguntaChange={onPreguntaChange}
         handleDeletePregunta={handleDeletePregunta}
+        shouldRefresh={shouldRefresh}
+        isModalOpen={isModalOpen}
       />
     </div>
   );
