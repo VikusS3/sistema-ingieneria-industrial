@@ -1,11 +1,11 @@
-import { useRouter } from "next/navigation";
+import { useNavigateTo } from "@/src/app/utils/navigationUtils";
 import { ArrowLeftCircle } from "lucide-react";
 
 export const BackToDashboardUsuario: React.FC = () => {
-  const router = useRouter();
+  const { navigateTo } = useNavigateTo();
 
   const handleClick = () => {
-    router.push("/paginas/dashboard/usuario");
+    navigateTo("/paginas/dashboard/usuario");
   };
   return (
     <button

@@ -32,7 +32,6 @@ export const TableRegistroAsistenciaDocente: React.FC<
 
   const rows = registroHorarios.map((registroHorarios, index) => ({
     id: index + 1,
-    // id_horario: registroHorarios.id_horario,
     ...registroHorarios,
   }));
 

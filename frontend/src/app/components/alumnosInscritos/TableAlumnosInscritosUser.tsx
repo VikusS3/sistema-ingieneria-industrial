@@ -5,7 +5,6 @@ import { createColumn } from "../../utils/createColumns";
 
 const columns: GridColDef[] = [
   createColumn("nro", "Nro", 70),
-  // createColumn("facultad", "Facultad", 150),
   createColumn("programa", "Programa", 150),
   createColumn("semestre", "Semestre", 150),
   createColumn("codigo_postulante", "Código Postulante", 150),
@@ -42,7 +41,6 @@ const PostulantesTable: React.FC<AlumnosInscritosTableProps> = ({
   const rows = alumnosInscritos.map((alumno, index) => ({
     id: index + 1,
     nro: index + 1,
-    // facultad: alumno.facultad,
     programa: alumno.programa,
     semestre: alumno.semestre,
     codigo_postulante: alumno.codigo_postulante,
