@@ -158,11 +158,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('respuestas/formulario-desempeno-mesa/{formularioId}', [EstadisticasEncuestaController::class, 'estadisticasMesaDePartes']);
 });
 
+//Rutas de la API para el login
 Route::post('login', [AuthController::class, 'login']);
 Route::post('logout', [AuthController::class, 'logout']);
 Route::post('refresh-token', [AuthController::class, 'refreshToken']);
-//Rutas de la API para el login
-
 
 //Rutas de funciones personalizadas
 Route::get('horario/{dia?}', [HorarioController::class, 'showHorarioPublic']);
