@@ -1,12 +1,7 @@
 "use client";
 
 import { useAulaForm } from "@/src/app/hooks/Aulas/useAulaForm";
-
-interface AulaFormProps {
-  aulaId?: number; // Para distinguir entre crear y editar
-  onAulaChange: (id?: number) => void; // Prop para notificar al padre que se cambió el aula
-  onSubmitSuccess?: () => void; // Prop para notificar al padre que se guardó el aula
-}
+import { AulaFormProps } from "../../types";
 
 const AulaForm: React.FC<AulaFormProps> = ({
   aulaId,

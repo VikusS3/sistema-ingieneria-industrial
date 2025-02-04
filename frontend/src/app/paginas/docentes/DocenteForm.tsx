@@ -6,11 +6,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import dayjs from "dayjs";
-interface DocenteFormProps {
-  docenteId?: number; // Para distinguir entre crear y editar
-  onDocenteChange: (id?: number) => void; // Prop para notificar al padre que se cambió el docente
-  onSubmitSuccess?: () => void; // Prop para notificar al padre que se guardó el docente
-}
+import { DocenteFormProps } from "../../types";
 
 export const DocenteForm: React.FC<DocenteFormProps> = ({
   docenteId,

@@ -10,24 +10,22 @@ import {
   ShieldBan,
 } from "lucide-react";
 import { createColumn } from "@/src/app/utils/createColumns";
-import { useRouter } from "next/navigation";
+import { useNavigateTo } from "../../utils/navigationUtils";
 
 const FormularioTable: React.FC<FormularioTableProps> = ({
   formularios,
   handleDelete,
   onFormularioChange,
 }) => {
-  const router = useRouter();
+  const { navigateTo } = useNavigateTo();
   const handleNavigateToPreguntas = (formularioId: number) => {
-    router.push(`/paginas/encuestas/formularioPreguntas/?id=${formularioId}`);
+    navigateTo(`/paginas/encuestas/formularioPreguntas/?id=${formularioId}`);
   };
   const handleNavigateToEstadisticas = (formularioId: number) => {
-    router.push(`/paginas/encuestas/estadisticas/?id=${formularioId}`);
+    navigateTo(`/paginas/encuestas/estadisticas/?id=${formularioId}`);
   };
   const handleNavigateToDesempenoDocente = (formularioId: number) => {
-    router.push(
-      `/paginas/encuestas/estadisticas-desempeno/?id=${formularioId}`
-    );
+    navigateTo(`/paginas/encuestas/estadisticas-desempeno/?id=${formularioId}`);
   };
   const columns: GridColDef[] = [
     createColumn("nombre", "NOMBRE", 300),

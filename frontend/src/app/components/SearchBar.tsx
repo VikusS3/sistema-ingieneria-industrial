@@ -1,14 +1,5 @@
 import React, { useState, useEffect } from "react";
-
-interface SearchField {
-  label: string;
-  value: string; // Cambiado a string
-}
-
-interface SearchBarProps {
-  fields: SearchField[];
-  onSearch: (field: string, query: string) => void;
-}
+import { SearchBarProps } from "../types";
 
 const SearchBar: React.FC<SearchBarProps> = ({ fields, onSearch }) => {
   const [selectedField, setSelectedField] = useState<string>(fields[0].value);

@@ -340,8 +340,6 @@ export interface CursoResponse {
   total: number;
 }
 
-export default EstadisticasResponse;
-
 export interface CursoProgramaStats {
   programa: string;
   total: number;
@@ -819,4 +817,79 @@ export interface EstadisticaDesempenoDocente {
 
 export interface DesempenoCursos {
   [curso: string]: EstadisticaDesempenoDocente[];
+}
+
+export interface OpcionesInputProps {
+  opciones: (string | null)[];
+  setOpciones: React.Dispatch<React.SetStateAction<(string | null)[]>>;
+}
+
+export interface SearchField {
+  label: string;
+  value: string; // Cambiado a string
+}
+
+export interface SearchBarProps {
+  fields: SearchField[];
+  onSearch: (field: string, query: string) => void;
+}
+
+export interface AsistenciaDocenteFormProps {
+  registroId?: number;
+  selectedSemana?: number | null;
+  onJustificacionChange?: () => void;
+  onSubmitSuccess?: () => void;
+}
+
+export interface RegistroAsistenciaDocenteListProps {
+  shouldRefresh: boolean;
+  onAsistenciaDocenteChange: (id?: number) => void;
+  isModalOpen?: boolean;
+}
+
+export interface AulaFormProps {
+  aulaId?: number; // Para distinguir entre crear y editar
+  onAulaChange: (id?: number) => void; // Prop para notificar al padre que se cambió el aula
+  onSubmitSuccess?: () => void; // Prop para notificar al padre que se guardó el aula
+}
+
+export interface AulaListProps {
+  shouldRefresh: boolean;
+  onAulaChange: (id?: number) => void;
+  isModalOpen: boolean; // Nuevo prop para saber si el modal está abierto
+}
+
+export interface DelegadoFormProps {
+  delegadoId?: number; // Para distinguir entre crear y editar
+  onDelegadoChange: (id?: number) => void; // Prop para notificar al padre que se cambió el delegado
+  onSubmitSuccess?: () => void; // Prop para notificar al padre que se creó o editó el delegado
+}
+
+export interface DelegadoListProps {
+  shouldRefresh: boolean;
+  onDelegadoChange: (id?: number) => void;
+  isModalOpen: boolean;
+}
+
+export interface DelegadoListUserProps {
+  shouldRefresh: boolean;
+  onDelegadoChange: (id?: number) => void;
+}
+
+export interface DocenteListProps {
+  shouldRefresh: boolean;
+  onDocenteChange: (id?: number) => void;
+  isModalOpen?: boolean;
+}
+
+export interface DocenteFormProps {
+  docenteId?: number; // Para distinguir entre crear y editar
+  onDocenteChange: (id?: number) => void; // Prop para notificar al padre que se cambió el docente
+  onSubmitSuccess?: () => void; // Prop para notificar al padre que se guardó el docente
+}
+
+export interface DocenteListProps {
+  shouldRefresh: boolean;
+  onDocenteChange: (id?: number) => void;
+  isModalOpen?: boolean;
 }

@@ -1,10 +1,5 @@
 import React, { useState } from "react";
-
-interface OpcionesInputProps {
-  opciones: (string | null)[];
-  setOpciones: React.Dispatch<React.SetStateAction<(string | null)[]>>;
-}
-
+import { OpcionesInputProps } from "@/src/app/types";
 const OpcionesInput: React.FC<OpcionesInputProps> = ({
   opciones,
   setOpciones,

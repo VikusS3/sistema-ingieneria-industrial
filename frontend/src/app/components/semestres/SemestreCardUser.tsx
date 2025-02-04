@@ -1,5 +1,4 @@
 // SemestreCard.tsx
-
 import { SemestreCardUserProps } from "@/src/app/types";
 
 const SemestreCardUser: React.FC<SemestreCardUserProps> = ({ semestre }) => {

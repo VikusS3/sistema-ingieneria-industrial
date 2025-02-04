@@ -1,19 +1,13 @@
 "use client";
-
 import { TableDocentesUser } from "@/src/app/components/docentes/TableDocenteUser";
 import SearchBar from "@/src/app/components/SearchBar";
 import SkeletonDocentes from "@/src/app/components/skeletons/SkeletonDocentes";
 import { searchFieldsDocentes } from "@/src/app/constants/searchFields";
 import { useDocentesForUser } from "@/src/app/hooks/Docentes/useDocentes";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
+import { DocenteListProps } from "@/src/app/types";
 import { RefreshCcw } from "lucide-react";
 import { useState } from "react";
-
-interface DocenteListProps {
-  shouldRefresh: boolean;
-  onDocenteChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
 
 export default function DocenteListUser({
   shouldRefresh,

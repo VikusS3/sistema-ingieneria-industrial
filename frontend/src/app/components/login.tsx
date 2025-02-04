@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import useAuth from "../hooks/Auth/useAuth";
 import Image from "next/image";

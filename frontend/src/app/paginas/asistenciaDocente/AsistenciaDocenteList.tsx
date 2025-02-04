@@ -4,12 +4,7 @@ import SearchBar from "@/src/app/components/SearchBar";
 import { searchFieldRegistroAsistenciaDocente } from "@/src/app/constants/searchFields";
 import { useAsistenciaDocente } from "@/src/app/hooks/AsistenciaDocente/useAsistenciaDocente";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
-
-interface RegistroAsistenciaDocenteListProps {
-  shouldRefresh: boolean;
-  onAsistenciaDocenteChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
+import { RegistroAsistenciaDocenteListProps } from "../../types";
 
 export default function RegistroAsistenciaDocenteList({
   shouldRefresh,

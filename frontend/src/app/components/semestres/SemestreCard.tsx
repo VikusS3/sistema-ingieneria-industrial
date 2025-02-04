@@ -1,5 +1,4 @@
 // SemestreCard.tsx
-
 import { SemestreCardProps } from "@/src/app/types";
 import { Pencil, Trash2 } from "lucide-react";
 

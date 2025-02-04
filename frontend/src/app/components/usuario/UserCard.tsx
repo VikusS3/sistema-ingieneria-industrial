@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // @/app/components/UserCard.tsx
-
 "use client";
 import { UserCardProps } from "@/src/app/types";
 import { Pencil, Trash2 } from "lucide-react";

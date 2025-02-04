@@ -6,12 +6,7 @@ import SkeletonAulaList from "@/src/app/components/skeletons/SkeletonAulaList";
 import { searchFieldsAulas } from "@/src/app/constants/searchFields";
 import { useAulas } from "@/src/app/hooks/Aulas/useAulas";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
-
-interface AulaListProps {
-  shouldRefresh: boolean;
-  onAulaChange: (id?: number) => void;
-  isModalOpen: boolean; // Nuevo prop para saber si el modal está abierto
-}
+import { AulaListProps } from "../../types";
 
 export default function AulaList({
   shouldRefresh,

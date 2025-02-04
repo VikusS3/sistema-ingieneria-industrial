@@ -5,13 +5,9 @@ import SkeletonDelegadoList from "@/src/app/components/skeletons/SkeletonDelegad
 import { searchFieldDelegados } from "@/src/app/constants/searchFields";
 import { useDelegadosForUser } from "@/src/app/hooks/Delegados/useDelegado";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
+import { DelegadoListUserProps } from "@/src/app/types";
 import { RefreshCcw } from "lucide-react";
 import { useState } from "react";
-
-interface DelegadoListUserProps {
-  shouldRefresh: boolean;
-  onDelegadoChange: (id?: number) => void;
-}
 
 export default function DelegadoListUser({
   shouldRefresh,

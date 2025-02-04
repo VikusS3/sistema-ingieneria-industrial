@@ -5,12 +5,7 @@ import SkeletonDelegadoList from "@/src/app/components/skeletons/SkeletonDelegad
 import { searchFieldDelegados } from "@/src/app/constants/searchFields";
 import { useDelegados } from "@/src/app/hooks/Delegados/useDelegado";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
-
-interface DelegadoListProps {
-  shouldRefresh: boolean;
-  onDelegadoChange: (id?: number) => void;
-  isModalOpen: boolean;
-}
+import { DelegadoListProps } from "../../types";
 
 export default function DelegadoList({
   shouldRefresh,

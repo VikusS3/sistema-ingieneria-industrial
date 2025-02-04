@@ -1,12 +1,6 @@
 "use client";
 import { useAsistenciaDocenteForm } from "@/src/app/hooks/AsistenciaDocente/useAsistenciaDocenteForm";
-
-interface AsistenciaDocenteFormProps {
-  registroId?: number;
-  selectedSemana?: number | null;
-  onJustificacionChange?: () => void;
-  onSubmitSuccess?: () => void;
-}
+import { AsistenciaDocenteFormProps } from "../../types";
 
 export const AsistenciaDocenteForm: React.FC<AsistenciaDocenteFormProps> = ({
   registroId,

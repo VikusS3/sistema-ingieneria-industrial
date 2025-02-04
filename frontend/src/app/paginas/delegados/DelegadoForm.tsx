@@ -1,12 +1,7 @@
 "use client";
 
 import { useDelegadoForm } from "@/src/app/hooks/Delegados/useDelegadoForm";
-
-interface DelegadoFormProps {
-  delegadoId?: number; // Para distinguir entre crear y editar
-  onDelegadoChange: (id?: number) => void; // Prop para notificar al padre que se cambió el delegado
-  onSubmitSuccess?: () => void; // Prop para notificar al padre que se creó o editó el delegado
-}
+import { DelegadoFormProps } from "../../types";
 
 const DelegadoForm: React.FC<DelegadoFormProps> = ({
   delegadoId,
