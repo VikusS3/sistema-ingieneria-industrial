@@ -4,12 +4,7 @@ import SkeletonProgramaList from "@/src/app/components/skeletons/SkeletonProgram
 import { searchFieldsProgramas } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useProgramas } from "@/src/app/hooks/Programas/useProgramas";
-
-interface ProgramaListProps {
-  shouldRefresh: boolean;
-  onProgramaChange: (id?: number) => void;
-  isModalOpen: boolean;
-}
+import { ProgramaListProps } from "../../types";
 
 export default function ProgramaList({
   shouldRefresh,

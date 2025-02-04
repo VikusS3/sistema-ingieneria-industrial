@@ -1,14 +1,7 @@
 "use client";
 import { useMesaAyudaForm } from "@/src/app/hooks/MesaAyuda/useMesaAyudaForm";
 import { useEffect } from "react";
-
-interface MesaAyudaFormProps {
-  mesaDeAyudaId?: number; // Para distinguir entre crear y editar
-  onMesaDeAyudaChange?: (id?: number) => void; // Prop para notificar al padre que se cambió el docente
-  onSubmitSuccess?: () => void; // Prop para notificar al padre que se guardó el docente
-  editableFields?: string[]; // Lista de campos editables
-  className?: string;
-}
+import { MesaAyudaFormProps } from "../../types";
 
 export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
   mesaDeAyudaId,

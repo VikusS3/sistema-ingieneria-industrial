@@ -937,3 +937,52 @@ export interface HorarioFormProps {
   onHorarioChange: (id?: number) => void;
   onSubmitSuccess?: () => void;
 }
+
+export interface MesaDeAyudaListUserProps {
+  shouldRefresh: boolean;
+  onMesaDeAyudaChange: (id?: number) => void;
+  isModalOpen?: boolean;
+}
+
+export interface MesaAyudaFormProps {
+  mesaDeAyudaId?: number; // Para distinguir entre crear y editar
+  onMesaDeAyudaChange?: (id?: number) => void; // Prop para notificar al padre que se cambió el docente
+  onSubmitSuccess?: () => void; // Prop para notificar al padre que se guardó el docente
+  editableFields?: string[]; // Lista de campos editables
+  className?: string;
+}
+
+export interface MesaAyudaListProps {
+  shouldRefresh: boolean;
+  onMesaAyudaChange: (id?: number) => void;
+  isModalOpen?: boolean;
+}
+
+export interface ProgramaFormProps {
+  programaId?: number;
+  onProgramaChange: (id?: number) => void;
+  onSubmitSuccess?: () => void;
+}
+
+export interface ProgramaListProps {
+  shouldRefresh: boolean;
+  onProgramaChange: (id?: number) => void;
+  isModalOpen: boolean;
+}
+
+export interface SemestreListProps {
+  shouldRefresh: boolean;
+  onSemestreChange: (id?: number) => void;
+}
+
+export interface SemestreFormProps {
+  semestreId?: number;
+  onSemestreChange?: (id?: number) => void;
+  onSubmitSuccess?: () => void;
+}
+
+export interface SemestreListProps {
+  shouldRefresh: boolean;
+  onSemestreChange: (id?: number) => void;
+  isModalOpen: boolean;
+}

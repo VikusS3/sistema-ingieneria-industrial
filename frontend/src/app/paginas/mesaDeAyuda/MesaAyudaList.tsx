@@ -1,20 +1,12 @@
 "use client";
-
 import { TableMesaAyuda } from "@/src/app/components/mesaAyuda/TableMesaAyuda";
 import SearchBar from "@/src/app/components/SearchBar";
-
 import { searchFieldsMesaDeAyuda } from "@/src/app/constants/searchFields";
 import { useMesaAyuda } from "@/src/app/hooks/MesaAyuda/useMesaAyuda";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
-
 import { RefreshCcw } from "lucide-react";
 import SkeletonMesaDeAyuda from "@/src/app/components/skeletons/SkeletonMesaDeAyuda";
-
-interface MesaAyudaListProps {
-  shouldRefresh: boolean;
-  onMesaAyudaChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
+import { MesaAyudaListProps } from "../../types";
 
 export default function MesaAyudaList({
   shouldRefresh,

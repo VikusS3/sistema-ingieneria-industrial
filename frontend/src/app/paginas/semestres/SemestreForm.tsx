@@ -6,12 +6,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import dayjs from "../../lib/daysConfig";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-
-interface SemestreFormProps {
-  semestreId?: number;
-  onSemestreChange?: (id?: number) => void;
-  onSubmitSuccess?: () => void;
-}
+import { SemestreFormProps } from "../../types";
 
 export default function SemestreForm({
   semestreId,

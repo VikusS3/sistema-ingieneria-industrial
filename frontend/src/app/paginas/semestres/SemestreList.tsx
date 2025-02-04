@@ -6,12 +6,7 @@ import SkeletonSemestre from "@/src/app/components/skeletons/SkeletonSemestre";
 import { searchFieldsSemestres } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useSemestre } from "@/src/app/hooks/Semestre/useSemestre";
-
-interface SemestreListProps {
-  shouldRefresh: boolean;
-  onSemestreChange: (id?: number) => void;
-  isModalOpen: boolean;
-}
+import { SemestreListProps } from "../../types";
 
 export default function SemestreList({
   shouldRefresh,

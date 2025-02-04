@@ -1,11 +1,6 @@
 "use client";
 import { useProgramaForm } from "@/src/app/hooks/Programas/useProgramaForm";
-
-interface ProgramaFormProps {
-  programaId?: number;
-  onProgramaChange: (id?: number) => void;
-  onSubmitSuccess?: () => void;
-}
+import { ProgramaFormProps } from "../../types";
 
 export default function ProgramaForm({
   programaId,
