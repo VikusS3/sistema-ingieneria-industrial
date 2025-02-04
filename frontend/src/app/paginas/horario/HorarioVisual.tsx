@@ -5,7 +5,6 @@ import { HorarioEstados } from "@/src/app/constants/horarioEstados";
 import { useHorarioActualizados } from "@/src/app/hooks/Horario/useHorarioActualizados";
 import { useCurrentTime } from "@/src/app/lib/currentTime";
 import Image from "next/image";
-// import { useEffect, useState } from "react";
 
 export default function HorarioVisual() {
   const { currentTime, date } = useCurrentTime();

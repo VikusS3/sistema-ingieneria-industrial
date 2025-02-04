@@ -913,3 +913,27 @@ export interface PreguntaListProps {
   onPreguntaChange: (id?: number) => void;
   isModalOpen: boolean;
 }
+
+export interface EventoFormProps {
+  eventoId?: number; // Para distinguir entre crear y editar
+  onEventoChange: (id?: number) => void; // Prop para notificar al padre que se cambió el evento
+  onSubmitSuccess?: () => void; // Prop para notificar al padre que se guardó el evento
+}
+
+export interface EventoListProps {
+  shouldRefresh: boolean;
+  onEventoChange: (id?: number) => void;
+  isModalOpen?: boolean;
+}
+
+export interface HorarioListProps {
+  shouldRefresh: boolean;
+  onHorarioChange: (id?: number) => void;
+  isModalOpen?: boolean;
+}
+
+export interface HorarioFormProps {
+  horarioId?: number;
+  onHorarioChange: (id?: number) => void;
+  onSubmitSuccess?: () => void;
+}

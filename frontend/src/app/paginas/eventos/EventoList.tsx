@@ -6,12 +6,7 @@ import SkeletonTableEventos from "@/src/app/components/skeletons/SkeletonEventos
 import { searchFieldEventos } from "@/src/app/constants/searchFields";
 import { useEventos } from "@/src/app/hooks/Eventos/useEventos";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
-
-interface EventoListProps {
-  shouldRefresh: boolean;
-  onEventoChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
+import { EventoListProps } from "../../types";
 
 export default function EventoList({
   shouldRefresh,

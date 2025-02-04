@@ -7,11 +7,7 @@ import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import { EVENTOS } from "@/src/app/constants/eventos";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "../../../lib/daysConfig";
-interface EventoFormProps {
-  eventoId?: number; // Para distinguir entre crear y editar
-  onEventoChange: (id?: number) => void; // Prop para notificar al padre que se cambió el evento
-  onSubmitSuccess?: () => void; // Prop para notificar al padre que se guardó el evento
-}
+import { EventoFormProps } from "@/src/app/types";
 
 export const EventoForm = ({
   eventoId,

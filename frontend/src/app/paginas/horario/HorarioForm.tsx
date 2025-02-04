@@ -1,19 +1,13 @@
 "use client";
 import { useHorarioForm } from "@/src/app/hooks/Horario/useHorarioForm";
 import { useEffect, useState } from "react";
-// import { useRouter } from "next/navigation";
-// import { Plus } from "lucide-react";
 import Select from "react-select";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import dayjs from "dayjs";
-interface HorarioFormProps {
-  horarioId?: number;
-  onHorarioChange: (id?: number) => void;
-  onSubmitSuccess?: () => void;
-}
+import { HorarioFormProps } from "../../types";
 
 export default function HorarioForm({
   horarioId,

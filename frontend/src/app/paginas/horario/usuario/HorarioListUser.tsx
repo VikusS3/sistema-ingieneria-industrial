@@ -7,14 +7,9 @@ import { relatedFieldsHorarios } from "@/src/app/constants/relatedFields";
 import { searchFieldsHorarios } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useHorariosForUser } from "@/src/app/hooks/Horario/useHorario";
+import { HorarioListProps } from "@/src/app/types";
 import { RefreshCcw } from "lucide-react";
 import { useState } from "react";
-
-interface HorarioListProps {
-  shouldRefresh: boolean;
-  onHorarioChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
 
 export default function HorarioListUser({
   shouldRefresh,
