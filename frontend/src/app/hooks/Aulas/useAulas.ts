@@ -5,10 +5,7 @@ import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 
-export const useAulas = (
-  shouldRefresh: boolean
-  // onAulaChange: (id?: number) => void
-) => {
+export const useAulas = (shouldRefresh: boolean) => {
   const [aulas, setAulas] = useState<Aula[]>([]);
   const [loading, setLoading] = useState(true);
   const MySwal = withReactContent(Swal);

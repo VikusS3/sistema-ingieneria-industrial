@@ -8,15 +8,16 @@ import { toast } from "sonner";
 import { Usuario } from "@/src/app/types";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
+import { useNavigateTo } from "../../utils/navigationUtils";
 
 const useAuth = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [loading, setLoading] = useState(true);
-
   const [usuarioData, setUsuarioData] = useState<Usuario | null>(null);
   const router = useRouter();
   const pathname = usePathname();
   const MySwal = withReactContent(Swal);
+  const { redirectToDashboard } = useNavigateTo();
 
   useEffect(() => {
     const storedUsuario = localStorage.getItem("usuario");
@@ -56,20 +57,7 @@ const useAuth = () => {
         confirmButtonText: "Aceptar",
       });
 
-      // Redirigir a su página correspondiente según su rol
-      if (usuarioData.rol === "admin") router.push("/paginas/dashboard");
-      else if (usuarioData.rol === "usuario")
-        router.push("/paginas/dashboard/usuario");
-      else if (usuarioData.rol === "docente")
-        router.push("/paginas/dashboard/docente");
-      else if (usuarioData.rol === "sustentaciones")
-        router.push("/paginas/dashboard/sustentaciones");
-      else if (usuarioData.rol === "mesa_ayuda")
-        router.push("/paginas/dashboard/mesa_ayuda");
-      else if (usuarioData.rol === "eventos")
-        router.push("/paginas/dashboard/eventos");
-      else if (usuarioData.rol === "encuestas")
-        router.push("/paginas/dashboard/encuestas");
+      redirectToDashboard(usuarioData.rol);
     } catch (error) {
       handleError(error); // Maneja el error según tu lógica
       toast.error("Error al iniciar sesión"); // Muestra un mensaje de error
