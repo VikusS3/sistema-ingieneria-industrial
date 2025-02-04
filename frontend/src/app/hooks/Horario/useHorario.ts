@@ -8,10 +8,7 @@ import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 
-export const useHorarios = (
-  shouldRefresh: boolean
-  // onHorarioChange: (id?: number) => void
-) => {
+export const useHorarios = (shouldRefresh: boolean) => {
   const [horarios, setHorarios] = useState<Horario[]>([]);
   const [loading, setLoading] = useState(true);
   const MySwal = withReactContent(Swal);

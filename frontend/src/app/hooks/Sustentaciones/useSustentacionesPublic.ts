@@ -4,10 +4,7 @@ import { Sustentaciones } from "@/src/app/types";
 
 import { toast } from "sonner";
 
-export const useSustentacionesPublic = (
-  shouldRefresh: boolean
-  // onSustentacionChange: (id?: number) => void
-) => {
+export const useSustentacionesPublic = (shouldRefresh: boolean) => {
   const [sustentaciones, setSustentaciones] = useState<Sustentaciones[]>([]);
   const [loading, setLoading] = useState(true);
 

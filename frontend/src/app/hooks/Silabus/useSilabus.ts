@@ -9,10 +9,7 @@ import { useCallback } from "react";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 
-export const useSilabus = (
-  shouldRefresh: boolean
-  // onSilabusChange: (id?: number) => void
-) => {
+export const useSilabus = (shouldRefresh: boolean) => {
   const [silabus, setSilabus] = useState<Silabus[]>([]);
   const [loading, setLoading] = useState(true);
 

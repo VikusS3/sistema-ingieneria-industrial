@@ -9,10 +9,7 @@ import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 
-export const useUsuarios = (
-  shouldRefresh: boolean
-  // onUsuarioChange: (id?: number) => void
-) => {
+export const useUsuarios = (shouldRefresh: boolean) => {
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
   const [loading, setLoading] = useState(true);
   const MySwal = withReactContent(Swal);

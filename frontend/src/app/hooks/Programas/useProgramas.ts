@@ -8,10 +8,7 @@ import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 
-export const useProgramas = (
-  shouldRefresh: boolean
-  // onAulaChange: (id?: number) => void
-) => {
+export const useProgramas = (shouldRefresh: boolean) => {
   const [programas, setProgramas] = useState<Programa[]>([]);
   const [loading, setLoading] = useState(true);
   const MySwal = withReactContent(Swal);

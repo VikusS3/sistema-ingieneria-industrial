@@ -8,10 +8,7 @@ import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 import { toast } from "sonner";
 
-export const useSustentaciones = (
-  shouldRefresh: boolean
-  // onSustentacionChange: (id?: number) => void
-) => {
+export const useSustentaciones = (shouldRefresh: boolean) => {
   const [sustentaciones, setSustentaciones] = useState<Sustentaciones[]>([]);
   const [loading, setLoading] = useState(true);
 

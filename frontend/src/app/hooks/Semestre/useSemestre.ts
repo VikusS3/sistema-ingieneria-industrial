@@ -8,10 +8,7 @@ import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 
-export const useSemestre = (
-  shouldRefresh: boolean
-  // onSemestreChange: (id?: number) => void
-) => {
+export const useSemestre = (shouldRefresh: boolean) => {
   const [semestres, setSemestres] = useState<Semestre[]>([]);
   const [loading, setLoading] = useState(true);
   const MySwal = withReactContent(Swal);

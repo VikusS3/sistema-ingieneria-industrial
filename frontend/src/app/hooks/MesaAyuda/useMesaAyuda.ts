@@ -9,10 +9,7 @@ import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 import { downloadPDF } from "@/src/app/lib/axiosConfig";
 
-export const useMesaAyuda = (
-  shouldRefresh: boolean
-  // onMesaAyudaChange: (id?: number) => void
-) => {
+export const useMesaAyuda = (shouldRefresh: boolean) => {
   const [mesaAyuda, setMesaAyuda] = useState<MesaDeAyuda[]>([]);
   const [loading, setLoading] = useState(true);
 

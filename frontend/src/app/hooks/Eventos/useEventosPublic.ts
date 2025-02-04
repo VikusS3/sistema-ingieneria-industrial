@@ -3,10 +3,7 @@ import { fetchEventosAll } from "@/src/app/services/eventoServices";
 import { Eventos } from "@/src/app/types";
 import { toast } from "sonner";
 
-export const useEventosPublic = (
-  shouldRefresh: boolean
-  // onEventoChange: (id?: number) => void
-) => {
+export const useEventosPublic = (shouldRefresh: boolean) => {
   const [eventos, setEventos] = useState<Eventos[]>([]);
   const [loading, setLoading] = useState(true);
 
