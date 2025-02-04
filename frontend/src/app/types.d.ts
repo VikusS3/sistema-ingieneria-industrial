@@ -893,3 +893,23 @@ export interface DocenteListProps {
   onDocenteChange: (id?: number) => void;
   isModalOpen?: boolean;
 }
+
+export interface FormularioListProps {
+  formularioId?: number;
+  onFormularioChange: (id?: number) => void;
+  onSubmitSuccess: () => void;
+}
+
+export interface PreguntasFormProps {
+  formularioId: number;
+  preguntaId?: number;
+  onPreguntaChange: (id?: number) => void;
+  onSubmitSuccess?: () => void;
+}
+
+export interface PreguntaListProps {
+  shouldRefresh: boolean;
+  formularioId: number;
+  onPreguntaChange: (id?: number) => void;
+  isModalOpen: boolean;
+}

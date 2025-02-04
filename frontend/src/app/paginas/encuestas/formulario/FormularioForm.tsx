@@ -1,11 +1,6 @@
 "use client";
 import { useFormularios } from "@/src/app/hooks/Formularios/useFormulario";
-
-interface FormularioListProps {
-  formularioId?: number;
-  onFormularioChange: (id?: number) => void;
-  onSubmitSuccess: () => void;
-}
+import { FormularioListProps } from "@/src/app/types";
 
 export const FormularioForm: React.FC<FormularioListProps> = ({
   formularioId,
