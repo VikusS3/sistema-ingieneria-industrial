@@ -3,7 +3,6 @@ import axios from "axios";
 
 //recordar cambar esto por la url de tu backend
 const api = axios.create({
-  // baseURL: "http://127.0.0.1:8000/api", // Cambia esta URL según el backend
   baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
