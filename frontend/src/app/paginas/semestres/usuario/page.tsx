@@ -18,6 +18,7 @@ export default function Page() {
             <SemestreListUser
               shouldRefresh={false} // Prop para refrescar la lista
               onSemestreChange={() => {}} // Prop para actualizar la lista
+              isModalOpen={false} // Prop para indicar si el modal está abierto
             />
           </div>
         </div>

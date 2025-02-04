@@ -986,3 +986,33 @@ export interface SemestreListProps {
   onSemestreChange: (id?: number) => void;
   isModalOpen: boolean;
 }
+
+export interface SilabusListUserProps {
+  shouldRefresh: boolean;
+  onSilabusChange: (id?: number) => void;
+  isModalOpen?: boolean;
+}
+
+export interface SilabusFormProps {
+  silabusId?: number;
+  onSilabusChange: (id?: number) => void;
+  onSubmitSuccess?: () => void;
+}
+
+export interface SilabusListProps {
+  shouldRefresh: boolean;
+  onSilabusChange: (id?: number) => void;
+  isModalOpen?: boolean;
+}
+
+export interface SustentacionesFormProps {
+  sustentacionId?: number;
+  onSustentacionChange: (id?: number) => void;
+  onSubmitSuccess?: () => void;
+}
+
+export interface SustentacionesListProps {
+  shouldRefresh: boolean;
+  onSustentacionChange: (id?: number) => void;
+  isModalOpen?: boolean;
+}

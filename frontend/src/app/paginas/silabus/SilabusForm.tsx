@@ -2,12 +2,7 @@
 import { useSilabusForm } from "@/src/app/hooks/Silabus/useSilabusForm";
 import { Eye } from "lucide-react";
 import Select from "react-select";
-
-interface SilabusFormProps {
-  silabusId?: number;
-  onSilabusChange: (id?: number) => void;
-  onSubmitSuccess?: () => void;
-}
+import { SilabusFormProps } from "../../types";
 
 export default function SilabusForm({
   silabusId,

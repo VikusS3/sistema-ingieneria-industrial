@@ -8,12 +8,7 @@ import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { relatedFieldsSilabus } from "@/src/app/constants/relatedFields";
 import { useState } from "react";
 import { RefreshCcw } from "lucide-react";
-
-interface SilabusListUserProps {
-  shouldRefresh: boolean;
-  onSilabusChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
+import { SilabusListUserProps } from "@/src/app/types";
 
 export default function SilabusListUser({
   shouldRefresh,

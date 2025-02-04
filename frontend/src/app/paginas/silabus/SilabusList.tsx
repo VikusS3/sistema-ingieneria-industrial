@@ -6,12 +6,7 @@ import { searchFieldsSilabus } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useSilabus } from "@/src/app/hooks/Silabus/useSilabus";
 import SkeletonHorario from "@/src/app/components/skeletons/SkeletonHorario";
-
-interface SilabusListProps {
-  shouldRefresh: boolean;
-  onSilabusChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
+import { SilabusListProps } from "../../types";
 
 export default function SilabusList({
   shouldRefresh,

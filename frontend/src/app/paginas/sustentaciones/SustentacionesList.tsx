@@ -6,12 +6,7 @@ import { searchFieldsSustentaciones } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useSustentaciones } from "@/src/app/hooks/Sustentaciones/useSustentaciones";
 import SkeletonSustentaciones from "@/src/app/components/skeletons/SkeletonSustentaciones";
-
-interface SustentacionesListProps {
-  shouldRefresh: boolean;
-  onSustentacionChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
+import { SustentacionesListProps } from "../../types";
 
 export default function SustentacionesList({
   shouldRefresh,
