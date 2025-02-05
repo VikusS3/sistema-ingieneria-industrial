@@ -21,6 +21,7 @@ export const useAulaForm = (
     setNombre("");
     setCapacidad(0);
   };
+
   useEffect(() => {
     if (!aulaId) {
       resetForm();

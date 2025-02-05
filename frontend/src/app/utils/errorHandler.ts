@@ -1,4 +1,16 @@
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+import { toast } from "sonner";
+
+export const handleFetchError = (error: unknown) => {
+  console.error(error);
+  toast.error(
+    error instanceof Error
+      ? error.message
+      : "Error al cargar los detalles del aula"
+  );
+};
+
 export const handleError = (error: any): Error => {
   if (error.response) {
     const { status, data } = error.response;
