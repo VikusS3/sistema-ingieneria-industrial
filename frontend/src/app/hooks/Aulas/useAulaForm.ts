@@ -6,6 +6,7 @@ import {
   updateAula,
 } from "@/src/app/services/aulaServices";
 import { toast } from "sonner";
+import { handleFetchError } from "../../utils/errorHandler";
 
 export const useAulaForm = (
   aulaId?: number,
@@ -16,60 +17,59 @@ export const useAulaForm = (
   const [capacidad, setCapacidad] = useState(0);
   const [loading, setLoading] = useState(false);
 
+  const resetForm = () => {
+    setNombre("");
+    setCapacidad(0);
+  };
   useEffect(() => {
-    if (aulaId) {
-      setLoading(true);
-      const fetchDetails = async () => {
-        try {
-          if (aulaId) {
-            const aula = await fetchAulaDetails(aulaId);
-            setNombre(aula.nombre);
-            setCapacidad(aula.capacidad);
-          } else {
-            setNombre("");
-            setCapacidad(0);
-          }
-        } catch (error: any) {
-          console.error(error);
-          toast.error(error.message || "Error al cargar los detalles del aula");
-        } finally {
-          setLoading(false);
-        }
-      };
-      if (aulaId) fetchDetails();
-    } else {
-      setNombre("");
-      setCapacidad(0);
+    if (!aulaId) {
+      resetForm();
+      return;
     }
+
+    const fetchDetails = async () => {
+      setLoading(true);
+      try {
+        const aula = await fetchAulaDetails(aulaId);
+        setNombre(aula.nombre);
+        setCapacidad(aula.capacidad);
+      } catch (error) {
+        handleFetchError(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchDetails();
   }, [aulaId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+
     try {
       if (aulaId) {
         await updateAula(aulaId, nombre, capacidad);
-        toast.success("Aula actualizada correctamente");
       } else {
         await createAula(nombre, capacidad);
-        toast.success("Aula creada correctamente");
       }
 
-      if (onSubmitSuccess) onSubmitSuccess();
-      setNombre("");
-      setCapacidad(0);
-    } catch (error: any) {
+      toast.success(`Aula ${aulaId ? "actualizada" : "creada"} correctamente`);
+      resetForm();
+      onSubmitSuccess?.();
+    } catch (error) {
       console.error(error);
-      toast.error(error.message || "Error al guardar el aula");
+      toast.error(
+        error instanceof Error ? error.message : "Error al guardar el aula"
+      );
     } finally {
       setLoading(false);
     }
   };
 
   const handleCancel = () => {
-    setNombre("");
-    setCapacidad(0);
-    if (onAulaChange) onAulaChange();
+    resetForm();
+    onAulaChange?.();
   };
 
   return {
