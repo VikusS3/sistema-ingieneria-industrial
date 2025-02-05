@@ -6,7 +6,7 @@ import {
   updateEvento,
 } from "@/src/app/services/eventoServices";
 import { toast } from "sonner";
-import { handleError } from "@/src/app/utils/errorHandler";
+import { handleFetchError } from "@/src/app/utils/errorHandler";
 
 export const useEventosForm = (
   eventoId?: number,
@@ -23,60 +23,46 @@ export const useEventosForm = (
   const [estado, setEstado] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const resetForm = () => {
+    setTipo("");
+    setNombre("");
+    setDia("");
+    setHora("");
+    setLugar("");
+    setPonentes("");
+    setDetalles("");
+    setEstado("");
+  };
+
   useEffect(() => {
-    if (eventoId) {
-      setLoading(true);
-      const fetchDetails = async () => {
-        try {
-          if (eventoId) {
-            const evento = await fetchEventoDetails(eventoId);
-            setTipo(evento.tipo);
-            setNombre(evento.nombre);
-            setDia(evento.dia);
-            setHora(evento.hora);
-            setLugar(evento.lugar);
-            setPonentes(evento.ponentes);
-            setDetalles(evento.detalles);
-            setEstado(evento.estado);
-          } else {
-            setTipo("");
-            setNombre("");
-            setDia("");
-            setHora("");
-            setLugar("");
-            setPonentes("");
-            setDetalles("");
-            setEstado("");
-          }
-        } catch (error: any) {
-          console.error(error);
-          toast.error(
-            error.message || "Error al cargar los detalles del evento"
-          );
-          handleError(error);
-        } finally {
-          setLoading(false);
-        }
-      };
-      if (eventoId) {
-        fetchDetails();
-      }
-    } else {
-      setTipo("");
-      setNombre("");
-      setDia("");
-      setHora("");
-      setLugar("");
-      setPonentes("");
-      setDetalles("");
-      setEstado("");
+    if (!eventoId) {
+      resetForm();
+      return;
     }
+
+    const fetchData = async () => {
+      try {
+        const evento = await fetchEventoDetails(eventoId);
+        setTipo(evento.tipo);
+        setNombre(evento.nombre);
+        setDia(evento.dia);
+        setHora(evento.hora);
+        setLugar(evento.lugar);
+        setPonentes(evento.ponentes);
+        setDetalles(evento.detalles);
+        setEstado(evento.estado);
+      } catch (error: any) {
+        handleFetchError(error);
+      }
+    };
+
+    fetchData();
   }, [eventoId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setLoading(true);
     try {
-      setLoading(true);
       if (eventoId) {
         await updateEvento(
           eventoId,
@@ -89,7 +75,6 @@ export const useEventosForm = (
           detalles,
           estado
         );
-        toast.success("Evento actualizado correctamente");
       } else {
         await createEvento(
           tipo,
@@ -101,37 +86,26 @@ export const useEventosForm = (
           detalles,
           estado
         );
-        toast.success("Evento creado correctamente");
       }
+      toast.success(eventoId ? "Evento actualizado" : "Evento creado");
+      resetForm();
       if (onSubmitSuccess) {
         onSubmitSuccess();
       }
-      setTipo("");
-      setNombre("");
-      setDia("");
-      setHora("");
-      setLugar("");
-      setPonentes("");
-      setDetalles("");
-      setEstado("");
-    } catch (error: any) {
+    } catch (error) {
       console.error(error);
-      toast.error(error.message || "Error al guardar el evento");
-      handleError(error);
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Ocurrió un error al guardar el evento"
+      );
     } finally {
       setLoading(false);
     }
   };
 
   const handleCancel = () => {
-    setTipo("");
-    setNombre("");
-    setDia("");
-    setHora("");
-    setLugar("");
-    setPonentes("");
-    setDetalles("");
-    setEstado("");
+    resetForm();
     if (onEventoChange) {
       onEventoChange();
     }

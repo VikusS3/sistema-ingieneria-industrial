@@ -36,6 +36,14 @@ export const useSilabusForm = (
   const [loading, setLoading] = useState(false);
 
   // Fetch docentes, semestres, programas and cursos data
+  const resetForm = () => {
+    setIdDocente(0);
+    setIdSemestre(0);
+    setIdPrograma(0);
+    setIdCurso(0);
+    setPdf(null);
+    setEntregado(0);
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -61,36 +69,34 @@ export const useSilabusForm = (
   }, []);
 
   useEffect(() => {
-    if (silabusId) {
-      setLoading(true);
-      const fetchDetails = async () => {
-        try {
-          if (silabusId) {
-            const {
-              id_docente,
-              id_semestre,
-              id_programa,
-              id_curso,
-              pdf_url,
-              entregado,
-            } = await fetchSilabusDetails(silabusId);
-            setIdDocente(id_docente);
-            setIdSemestre(id_semestre);
-            setIdPrograma(id_programa);
-            setIdCurso(id_curso);
-            setPdfUrl(pdf_url ?? null);
-            setEntregado(entregado ? 1 : 0);
-          }
-        } catch (error) {
-          console.error(error);
-          toast.error("Error al cargar los datos del silabus");
-        } finally {
-          setLoading(false);
-        }
-      };
+    if (!silabusId) return;
 
-      fetchDetails();
-    }
+    setLoading(true);
+    const fetchDetails = async () => {
+      try {
+        const {
+          id_docente,
+          id_semestre,
+          id_programa,
+          id_curso,
+          pdf_url,
+          entregado,
+        } = await fetchSilabusDetails(silabusId);
+        setIdDocente(id_docente);
+        setIdSemestre(id_semestre);
+        setIdPrograma(id_programa);
+        setIdCurso(id_curso);
+        setPdfUrl(pdf_url ?? null);
+        setEntregado(entregado ? 1 : 0);
+      } catch (error) {
+        console.error(error);
+        toast.error("Error al cargar los datos del silabus");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchDetails();
   }, [silabusId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -129,12 +135,7 @@ export const useSilabusForm = (
   };
 
   const handleCancel = () => {
-    setIdDocente(0);
-    setIdSemestre(0);
-    setIdPrograma(0);
-    setIdCurso(0);
-    setPdf(null);
-    setEntregado(0);
+    resetForm();
     onSilabusChange?.();
     if (onSubmitSuccess) onSubmitSuccess();
   };

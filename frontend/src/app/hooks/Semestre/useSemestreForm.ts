@@ -18,38 +18,32 @@ export const useSemestreForm = (
   const [estado, setEstado] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const resetForm = () => {
+    setNombre("");
+    setFechaInicio("");
+    setFechaFin("");
+    setEstado("");
+  };
+
   useEffect(() => {
-    if (semestreId) {
-      setLoading(true);
-      const fetchDetails = async () => {
-        try {
-          if (semestreId) {
-            const semestre = await fetchSemestreDetails(semestreId);
-            setNombre(semestre.nombre);
-            setFechaInicio(semestre.fecha_inicio);
-            setFechaFin(semestre.fecha_fin);
-            setEstado(semestre.estado);
-          } else {
-            setNombre("");
-            setFechaInicio("");
-            setFechaFin("");
-          }
-        } catch (error: any) {
-          console.error(error);
-          toast.error(
-            error.message || "Error al cargar los detalles del semestre"
-          );
-        } finally {
-          setLoading(false);
-        }
-      };
-      if (semestreId) fetchDetails();
-    } else {
-      setNombre("");
-      setFechaInicio("");
-      setFechaFin("");
-      setEstado("");
+    if (!semestreId) {
+      resetForm();
+      return;
     }
+
+    const fetchData = async () => {
+      try {
+        const semestre = await fetchSemestreDetails(semestreId);
+        setNombre(semestre.nombre);
+        setFechaInicio(semestre.fecha_inicio);
+        setFechaFin(semestre.fecha_fin);
+        setEstado(semestre.estado);
+      } catch (error: any) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
   }, [semestreId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -58,28 +52,26 @@ export const useSemestreForm = (
     try {
       if (semestreId) {
         await updateSemestre(semestreId, nombre, fechaInicio, fechaFin, estado);
-        toast.success("Semestre actualizado correctamente");
       } else {
         await createSemestre(nombre, fechaInicio, fechaFin, estado);
-        toast.success("Semestre creado correctamente");
       }
+      toast.success(
+        `El semestre ${semestreId ? "se ha actualizado" : "se ha creado"}`
+      );
       if (onSubmitSuccess) onSubmitSuccess();
-      setNombre("");
-      setFechaInicio("");
-      setFechaFin("");
-      setEstado("");
-    } catch (error: any) {
+      resetForm();
+    } catch (error) {
       console.error(error);
-      toast.error(error.message || "Error al guardar el semestre");
+      toast.error(
+        error instanceof Error ? error.message : "Ha ocurrido un error"
+      );
     } finally {
       setLoading(false);
     }
   };
 
   const handleCancel = () => {
-    setNombre("");
-    setFechaInicio("");
-    setFechaFin("");
+    resetForm();
     if (onSemestreChange) onSemestreChange();
   };
 

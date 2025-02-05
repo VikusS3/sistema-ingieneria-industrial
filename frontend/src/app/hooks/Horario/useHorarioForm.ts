@@ -14,6 +14,7 @@ import { fetchDocentesActivos } from "@/src/app/services/docenteService";
 import { Docente } from "@/src/app/types";
 import { fetchSemestres } from "@/src/app/services/semestreServices";
 import { Semestre } from "@/src/app/types";
+import { handleFetchError } from "../../utils/errorHandler";
 
 export const useHorarioForm = (
   horarioId?: number,
@@ -34,6 +35,18 @@ export const useHorarioForm = (
   const [docentes, setDocentes] = useState<Docente[]>([]);
   const [semestres, setSemestres] = useState<Semestre[]>([]);
   const [loading, setLoading] = useState(false);
+
+  const resetForm = () => {
+    setHoraInicio("");
+    setHoraFin("");
+    setDia("");
+    setIdAula(0);
+    setIdCurso(0);
+    setIdDocente(0);
+    setIdSemestre(0);
+    setEstado("");
+    setModalidad("");
+  };
 
   // Fetch aulas, cursos, docentes y semestres data
   useEffect(() => {
@@ -60,53 +73,32 @@ export const useHorarioForm = (
   }, []);
 
   useEffect(() => {
-    if (horarioId) {
-      setLoading(true);
-      const fetchDetails = async () => {
-        try {
-          if (horarioId) {
-            const horario = await fetchHorarioDetails(horarioId);
-            setHoraInicio(horario.hora_inicio);
-            setHoraFin(horario.hora_fin);
-            setDia(horario.dia);
-            setIdAula(horario.aula.id_aula);
-            setIdCurso(horario.curso.id_curso);
-            setIdDocente(horario.docente.id_docente);
-            setIdSemestre(horario.semestre.id_semestre);
-            setEstado(horario.estado);
-            setModalidad(horario.modalidad);
-          } else {
-            setHoraInicio("");
-            setHoraFin("");
-            setDia("");
-            setIdAula(0);
-            setIdCurso(0);
-            setIdDocente(0);
-            setIdSemestre(0);
-            setEstado("");
-            setModalidad("");
-          }
-        } catch (error: any) {
-          console.error(error);
-          toast.error(
-            error.message || "Error al cargar los detalles del horario"
-          );
-        } finally {
-          setLoading(false);
-        }
-      };
-      if (horarioId) fetchDetails();
-    } else {
-      setHoraInicio("");
-      setHoraFin("");
-      setDia("");
-      setIdAula(0);
-      setIdCurso(0);
-      setIdDocente(0);
-      setIdSemestre(0);
-      setEstado("");
-      setModalidad("");
+    if (!horarioId) {
+      resetForm();
+      return;
     }
+
+    const fetchDetails = async () => {
+      setLoading(true);
+      try {
+        const horario = await fetchHorarioDetails(horarioId);
+        setHoraInicio(horario.hora_inicio);
+        setHoraFin(horario.hora_fin);
+        setDia(horario.dia);
+        setIdAula(horario.aula.id_aula);
+        setIdCurso(horario.curso.id_curso);
+        setIdDocente(horario.docente.id_docente);
+        setIdSemestre(horario.semestre.id_semestre);
+        setEstado(horario.estado);
+        setModalidad(horario.modalidad);
+      } catch (error) {
+        handleFetchError(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchDetails();
   }, [horarioId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -126,7 +118,6 @@ export const useHorarioForm = (
           estado,
           modalidad
         );
-        toast.success("Horario actualizado correctamente");
       } else {
         await createHorario(
           hora_inicio,
@@ -139,36 +130,24 @@ export const useHorarioForm = (
           estado,
           modalidad
         );
-        toast.success("Horario creado correctamente");
       }
+      toast.success(
+        `Horario ${horarioId ? "actualizado" : "creado"} correctamente`
+      );
+      resetForm();
       if (onSubmitSuccess) onSubmitSuccess();
-      setHoraInicio("");
-      setHoraFin("");
-      setDia("");
-      setIdAula(0);
-      setIdCurso(0);
-      setIdDocente(0);
-      setIdSemestre(0);
-      setEstado("");
-      setModalidad("");
-    } catch (error: any) {
+    } catch (error) {
       console.error(error);
-      toast.error("Error al guardar el horario");
+      toast.error(
+        error instanceof Error ? error.message : "Error al guardar el horario"
+      );
     } finally {
       setLoading(false);
     }
   };
 
   const handleCancel = () => {
-    setHoraInicio("");
-    setHoraFin("");
-    setDia("");
-    setIdAula(0);
-    setIdCurso(0);
-    setIdDocente(0);
-    setIdSemestre(0);
-    setEstado("");
-    setModalidad("");
+    resetForm();
     if (onHorarioChange) onHorarioChange();
     if (onSubmitSuccess) onSubmitSuccess(); // Assuming this closes the modal
   };

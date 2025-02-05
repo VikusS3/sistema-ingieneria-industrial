@@ -1,10 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { useEffect, useState } from "react";
-
 import { toast } from "sonner";
 import { handleError } from "@/src/app/utils/errorHandler";
-
 import {
   fetchMesaDeAyudaDetails,
   createMesaDeAyuda,
@@ -17,6 +15,7 @@ import {
 } from "@/src/app/constants/mesaDeAyuda";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
+
 export const useMesaAyudaForm = (
   mesaDeAyudaId?: number,
   onMesaDeAyudaChange?: (id?: number) => void,
@@ -31,7 +30,6 @@ export const useMesaAyudaForm = (
   const [prioridad, setPrioridad] = useState("");
   const [fechaHoraRegistro, setFechaHoraRegistro] = useState("");
   const [fechaHoraAtencion, setFechaHoraAtencion] = useState("");
-
   const [atendidoPor, setAtendidoPor] = useState("");
   const [calificacion, setCalificacion] = useState("");
   const [informacion_de_tecnico, setInformacionDeTecnico] = useState("");
@@ -44,47 +42,51 @@ export const useMesaAyudaForm = (
 
   const MySwal = withReactContent(Swal);
 
+  const resetFormFields = () => {
+    setNombresApellidos("");
+    setCorreo("");
+    setNumeroCelular("");
+    setTipoUsuario("");
+    setTema("");
+    setDescripcion("");
+    setPrioridad("");
+    setFechaHoraAtencion("");
+    setAtendidoPor("");
+    setCalificacion("");
+    setInformacionDeTecnico("");
+    setEstado("");
+  };
+
   useEffect(() => {
-    if (mesaDeAyudaId) {
-      setLoading(true);
-      const fetchDetails = async () => {
-        try {
-          const mesaDeAyuda = await fetchMesaDeAyudaDetails(mesaDeAyudaId);
-          setNombresApellidos(mesaDeAyuda.nombres_apellidos);
-          setCorreo(mesaDeAyuda.correo);
-          setNumeroCelular(mesaDeAyuda.numero_celular);
-          setTipoUsuario(mesaDeAyuda.tipo_usuario);
-          setTema(mesaDeAyuda.tema);
-          setDescripcion(mesaDeAyuda.descripcion);
-          setPrioridad(mesaDeAyuda.prioridad);
-          setFechaHoraRegistro(mesaDeAyuda.fecha_hora_registro);
-          setFechaHoraAtencion(mesaDeAyuda.fecha_hora_atencion);
-          setAtendidoPor(mesaDeAyuda.atendido_por);
-          setCalificacion(mesaDeAyuda.calificacion);
-          setInformacionDeTecnico(mesaDeAyuda.informacion_de_tecnico);
-          setEstado(mesaDeAyuda.estado);
-        } catch (error: any) {
-          console.error(error);
-          toast.error(
-            error.message || "Error al cargar los detalles de la solicitud"
-          );
-          handleError(error);
-        } finally {
-          setLoading(false);
-        }
-      };
-      fetchDetails();
-    } else {
-      setNombresApellidos("");
-      setCorreo("");
-      setNumeroCelular("");
-      setTipoUsuario("");
-      setTema("");
-      setDescripcion("");
-      setPrioridad("");
-      setFechaHoraAtencion("");
-      setAtendidoPor("");
+    if (!mesaDeAyudaId) {
+      resetFormFields();
+      return;
     }
+
+    const fetchDetails = async () => {
+      setLoading(true);
+      try {
+        const mesaAyuda = await fetchMesaDeAyudaDetails(mesaDeAyudaId);
+        setNombresApellidos(mesaAyuda.nombres_apellidos);
+        setCorreo(mesaAyuda.correo);
+        setNumeroCelular(mesaAyuda.numero_celular);
+        setTipoUsuario(mesaAyuda.tipo_usuario);
+        setTema(mesaAyuda.tema);
+        setDescripcion(mesaAyuda.descripcion);
+        setPrioridad(mesaAyuda.prioridad);
+        setFechaHoraAtencion(mesaAyuda.fecha_hora_atencion);
+        setAtendidoPor(mesaAyuda.atendido_por);
+        setCalificacion(mesaAyuda.calificacion);
+        setInformacionDeTecnico(mesaAyuda.informacion_de_tecnico);
+        setEstado(mesaAyuda.estado);
+      } catch (error: any) {
+        handleError(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchDetails();
   }, [mesaDeAyudaId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -200,28 +202,8 @@ export const useMesaAyudaForm = (
     }
   };
 
-  const resetFormFields = () => {
-    setNombresApellidos("");
-    setCorreo("");
-    setNumeroCelular("");
-    setTipoUsuario("");
-    setTema("");
-    setDescripcion("");
-    setPrioridad("");
-    setFechaHoraAtencion("");
-    setAtendidoPor("");
-  };
-
   const handleCancel = () => {
-    setNombresApellidos("");
-    setCorreo("");
-    setNumeroCelular("");
-    setTipoUsuario("");
-    setTema("");
-    setDescripcion("");
-    setPrioridad("");
-    setFechaHoraAtencion("");
-    setAtendidoPor("");
+    resetFormFields();
     if (onMesaDeAyudaChange) onMesaDeAyudaChange();
     if (onSubmitSuccess) onSubmitSuccess();
   };

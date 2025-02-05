@@ -8,6 +8,7 @@ import {
 import { toast } from "sonner";
 import { fetchSemestres } from "@/src/app/services/semestreServices";
 import { Semestre } from "@/src/app/types";
+import { handleFetchError } from "../../utils/errorHandler";
 
 export const useDelegadoForm = (
   delegadoId?: number,
@@ -23,45 +24,37 @@ export const useDelegadoForm = (
   const [estado, setEstado] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const resetForm = () => {
+    setNombre("");
+    setDni("");
+    setTelefono("");
+    setSemestre("");
+    setEmail("");
+    setEstado("");
+  };
+
   useEffect(() => {
-    if (delegadoId) {
-      setLoading(true);
-      const fetchDetails = async () => {
-        try {
-          if (delegadoId) {
-            const delegado = await fetchDelegadoDetails(delegadoId);
-            setNombre(delegado.nombre);
-            setDni(delegado.dni);
-            setTelefono(delegado.telefono);
-            setSemestre(delegado.semestre);
-            setEmail(delegado.email);
-            setEstado(delegado.estado);
-          } else {
-            setNombre("");
-            setDni("");
-            setTelefono("");
-            setSemestre("");
-            setEmail("");
-            setEstado("");
-          }
-        } catch (error: any) {
-          console.error(error);
-          toast.error(
-            error.message || "Error al cargar los detalles del delegado"
-          );
-        } finally {
-          setLoading(false);
-        }
-      };
-      if (delegadoId) fetchDetails();
-    } else {
-      setNombre("");
-      setDni("");
-      setTelefono("");
-      setSemestre("");
-      setEmail("");
-      setEstado("");
+    if (!delegadoId) {
+      resetForm();
+      return;
     }
+
+    const fetchDetails = async () => {
+      try {
+        const delegadoData = await fetchDelegadoDetails(delegadoId);
+        setNombre(delegadoData.nombre);
+        setDni(delegadoData.dni);
+        setTelefono(delegadoData.telefono);
+        setSemestre(delegadoData.semestre);
+        setEmail(delegadoData.email);
+        setEstado(delegadoData.estado);
+      } catch (error) {
+        handleFetchError(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchDetails();
   }, [delegadoId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -78,19 +71,21 @@ export const useDelegadoForm = (
           email,
           estado
         );
-        toast.success("Delegado actualizado correctamente");
       } else {
         await createDelegado(nombre, dni, telefono, semestre, email, estado);
-        toast.success("Delegado creado correctamente");
       }
+      toast.success(
+        delegadoId
+          ? "Delegado actualizado exitosamente"
+          : "Delegado creado exitosamente"
+      );
+      resetForm();
       if (onSubmitSuccess) onSubmitSuccess();
-      setNombre("");
-      setDni("");
-      setTelefono("");
-      setEmail("");
-    } catch (error: any) {
+    } catch (error) {
       console.error(error);
-      toast.error(error.message || "Error al guardar el delegado");
+      toast.error(
+        error instanceof Error ? error.message : "Error al guardar el aula"
+      );
     } finally {
       setLoading(false);
     }
@@ -111,11 +106,7 @@ export const useDelegadoForm = (
   }, []);
 
   const handleCancel = () => {
-    setNombre("");
-    setDni("");
-    setTelefono("");
-    setSemestre("");
-    setEmail("");
+    resetForm();
     if (onDelegadoChange) onDelegadoChange();
     if (onSubmitSuccess) onSubmitSuccess();
   };

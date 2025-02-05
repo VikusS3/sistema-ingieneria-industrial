@@ -6,7 +6,7 @@ import {
   updateDocente,
 } from "@/src/app/services/docenteService";
 import { toast } from "sonner";
-import { handleError } from "@/src/app/utils/errorHandler";
+import { handleFetchError } from "@/src/app/utils/errorHandler";
 
 export const useDocenteForm = (
   docenteId?: number,
@@ -25,56 +25,44 @@ export const useDocenteForm = (
   const [estado, setEstado] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const resetForm = () => {
+    setNombre("");
+    setApellido("");
+    setBiografia("");
+    setDni("");
+    setGrado_academico("");
+    setTelefono("");
+    setCumpleanios("");
+    setEmail("");
+    setEstado("");
+  };
+
   useEffect(() => {
-    if (docenteId) {
-      setLoading(true);
-      const fetchDetails = async () => {
-        try {
-          if (docenteId) {
-            const docente = await fetchDocenteDetails(docenteId);
-            setNombre(docente.nombre);
-            setApellido(docente.apellido);
-            setBiografia(docente.biografia);
-            setDni(docente.dni);
-            setGrado_academico(docente.grado_academico);
-            setTelefono(docente.telefono);
-            setCumpleanios(docente.cumpleanios);
-            setEmail(docente.email);
-            setContrato(docente.contrato);
-            setEstado(docente.estado);
-          } else {
-            setNombre("");
-            setApellido("");
-            setBiografia("");
-            setDni("");
-            setGrado_academico("");
-            setTelefono("");
-            setCumpleanios("");
-            setEmail("");
-            setEstado("");
-          }
-        } catch (error: any) {
-          console.error(error);
-          toast.error(
-            error.message || "Error al cargar los detalles del docente"
-          );
-          handleError(error);
-        } finally {
-          setLoading(false);
-        }
-      };
-      if (docenteId) fetchDetails();
-    } else {
-      setNombre("");
-      setApellido("");
-      setBiografia("");
-      setDni("");
-      setGrado_academico("");
-      setTelefono("");
-      setCumpleanios("");
-      setEmail("");
-      setEstado("");
+    if (!docenteId) {
+      resetForm();
+      return;
     }
+
+    const fetchDetails = async () => {
+      try {
+        const docenteData = await fetchDocenteDetails(docenteId);
+        setNombre(docenteData.nombre);
+        setApellido(docenteData.apellido);
+        setBiografia(docenteData.biografia);
+        setDni(docenteData.dni);
+        setGrado_academico(docenteData.grado_academico);
+        setTelefono(docenteData.telefono);
+        setCumpleanios(docenteData.cumpleanios);
+        setEmail(docenteData.email);
+        setContrato(docenteData.contrato);
+        setEstado(docenteData.estado);
+      } catch (error) {
+        handleFetchError(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchDetails();
   }, [docenteId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -95,7 +83,6 @@ export const useDocenteForm = (
           contrato,
           estado
         );
-        toast.success("Docente actualizado correctamente");
       } else {
         await createDocente(
           nombre,
@@ -109,36 +96,28 @@ export const useDocenteForm = (
           contrato,
           estado
         );
-        toast.success("Docente creado correctamente");
       }
+      toast.success(
+        docenteId
+          ? "Docente actualizado exitosamente"
+          : "Docente creado exitosamente"
+      );
+      resetForm();
       if (onSubmitSuccess) onSubmitSuccess();
-      setNombre("");
-      setApellido("");
-      setBiografia("");
-      setDni("");
-      setGrado_academico("");
-      setTelefono("");
-      setCumpleanios("");
-      setEmail("");
-      setEstado("");
-    } catch (error: any) {
+    } catch (error) {
       console.error(error);
-      toast.error(error.message || "Error al guardar el docente");
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Ocurrió un error al guardar el docente"
+      );
     } finally {
       setLoading(false);
     }
   };
 
   const handleCancel = () => {
-    setNombre("");
-    setApellido("");
-    setBiografia("");
-    setDni("");
-    setGrado_academico("");
-    setTelefono("");
-    setCumpleanios("");
-    setEmail("");
-    setEstado("");
+    resetForm();
     if (onDocenteChange) onDocenteChange();
     if (onSubmitSuccess) onSubmitSuccess();
   };

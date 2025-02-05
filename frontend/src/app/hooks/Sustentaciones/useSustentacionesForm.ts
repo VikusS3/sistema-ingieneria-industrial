@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import {
   createSustentacion,
@@ -7,6 +8,7 @@ import {
 import { toast } from "sonner";
 import { fetchDocentesActivos } from "@/src/app/services/docenteService";
 import { Docente } from "@/src/app/types";
+import { handleFetchError } from "../../utils/errorHandler";
 
 export const useSustentacionesForm = (
   sustentacionId?: number,
@@ -28,6 +30,21 @@ export const useSustentacionesForm = (
   const [docentes, setDocentes] = useState<Docente[]>([]);
   const [loading, setLoading] = useState(false);
 
+  const resetForm = () => {
+    setNombreSustentador("");
+    setGradoSustentar("");
+    setMencion("");
+    setNombreTesis("");
+    setJuradoPresidente(0);
+    setJuradoExaminador1(0);
+    setJuradoExaminador2(0);
+    setAsesor(0);
+    setDia("");
+    setHora("");
+    setLugar("");
+    setEstado("");
+  };
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -43,32 +60,32 @@ export const useSustentacionesForm = (
   }, []);
 
   useEffect(() => {
-    if (sustentacionId) {
-      setLoading(true);
-      const fetchData = async () => {
-        try {
-          const sustentacion = await fetchSustentacionDetails(sustentacionId);
-          setNombreSustentador(sustentacion.nombre_sustentador);
-          setGradoSustentar(sustentacion.grado_sustentar);
-          setMencion(sustentacion.mencion);
-          setNombreTesis(sustentacion.nombre_tesis);
-          setJuradoPresidente(sustentacion.jurado_presidente.id_docente);
-          setJuradoExaminador1(sustentacion.jurado_examinador_1.id_docente);
-          setJuradoExaminador2(sustentacion.jurado_examinador_2.id_docente);
-          setAsesor(sustentacion.asesor.id_docente);
-          setDia(sustentacion.dia);
-          setHora(sustentacion.hora);
-          setLugar(sustentacion.lugar);
-          setEstado(sustentacion.estado);
-        } catch (error) {
-          console.error(error);
-          toast.error("Error al cargar los datos");
-        } finally {
-          setLoading(false);
-        }
-      };
-      fetchData();
+    if (!sustentacionId) {
+      resetForm();
+      return;
     }
+
+    const fetchData = async () => {
+      try {
+        const sustentacion = await fetchSustentacionDetails(sustentacionId);
+        setNombreSustentador(sustentacion.nombre_sustentador);
+        setGradoSustentar(sustentacion.grado_sustentar);
+        setMencion(sustentacion.mencion);
+        setNombreTesis(sustentacion.nombre_tesis);
+        setJuradoPresidente(sustentacion.jurado_presidente.id_docente);
+        setJuradoExaminador1(sustentacion.jurado_examinador_1.id_docente);
+        setJuradoExaminador2(sustentacion.jurado_examinador_2.id_docente);
+        setAsesor(sustentacion.asesor.id_docente);
+        setDia(sustentacion.dia);
+        setHora(sustentacion.hora);
+        setLugar(sustentacion.lugar);
+        setEstado(sustentacion.estado);
+      } catch (error: any) {
+        handleFetchError(error);
+      }
+    };
+
+    fetchData();
   }, [sustentacionId]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -91,7 +108,6 @@ export const useSustentacionesForm = (
           lugar,
           estado
         );
-        console.log("Sustentación actualizada correctamente");
       } else {
         await createSustentacion(
           nombre_sustentador,
@@ -108,44 +124,27 @@ export const useSustentacionesForm = (
           estado
         );
       }
-      toast.success("Sustentación guardada correctamente");
-
+      toast.success(
+        `La sustentación ${
+          sustentacionId ? "se ha actualizado" : "se ha creado"
+        }`
+      );
+      resetForm();
       if (onSubmitSuccess) {
         onSubmitSuccess();
       }
-      setAsesor(0);
-      setDia("");
-      setEstado("");
-      setGradoSustentar("");
-      setHora("");
-      setJuradoExaminador1(0);
-      setJuradoExaminador2(0);
-      setJuradoPresidente(0);
-      setLugar("");
-      setMencion("");
-      setNombreSustentador("");
-      setNombreTesis("");
     } catch (error) {
       console.error(error);
-      toast.error("Error al guardar la sustentación");
+      toast.error(
+        error instanceof Error ? error.message : "Ha ocurrido un error"
+      );
     } finally {
       setLoading(false);
     }
   };
 
   const handleCancel = () => {
-    setAsesor(0);
-    setDia("");
-    setEstado("");
-    setGradoSustentar("");
-    setHora("");
-    setJuradoExaminador1(0);
-    setJuradoExaminador2(0);
-    setJuradoPresidente(0);
-    setLugar("");
-    setMencion("");
-    setNombreSustentador("");
-    setNombreTesis("");
+    resetForm();
     if (onSustentacionChange) {
       onSustentacionChange();
     }
