@@ -27,7 +27,7 @@ export const useMarcacion = (initialCursos: CursoHorario[]) => {
   const confirmarMarcacion = async (horarioId: string, estado: string) => {
     const result = await MySwal.fire({
       title: "¿Estás seguro?",
-      text: `¿Quieres marcar el curso como ${estado}?`,
+      text: `¿Quieres iniciar tú clase?`,
       icon: "warning",
       showCancelButton: true,
       confirmButtonText: "Sí, marcar",
