@@ -39,7 +39,14 @@ export default function EventosSwiper() {
     onNextButtonClick,
   } = usePrevNextButtons(emblaApi, onNavButtonClick);
 
-  if (loading) return <p>Cargando...</p>;
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-64">
+        <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-blue-500 border-solid"></div>
+        <p className="ml-4 text-white text-lg">Cargando...</p>
+      </div>
+    );
+  }
   return (
     <div>
       {/* Carrusel principal */}

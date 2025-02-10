@@ -18,7 +18,7 @@ export default function Modal({
 
   return (
     <div className="fixed inset-0 bg-gray-900 bg-opacity-50 flex justify-center items-center z-10 overflow-auto">
-      <div className="bg-white rounded-lg shadow-lg w-full max-w-[38rem] p-6 mx-4 sm:mx-6 md:mx-8 lg:mx-10">
+      <div className="bg-white rounded-lg shadow-lg w-full max-w-[45rem] p-6 mx-4 sm:mx-6 md:mx-8 lg:mx-10">
         {/* Header del modal */}
         <div className="flex justify-between items-center border-b pb-4 mb-4">
           <h2 className="text-2xl font-semibold text-gray-800">{title}</h2>
