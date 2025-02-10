@@ -1,5 +1,4 @@
 "use client";
-
 import { Calendar, LogIn, Clock, BadgeHelp, ClipboardType } from "lucide-react";
 import Image from "next/image";
 import { useNavigateTo } from "./utils/navigationUtils";
