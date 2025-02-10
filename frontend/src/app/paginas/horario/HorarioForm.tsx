@@ -90,6 +90,7 @@ export default function HorarioForm({
                   setHoraInicio(newValue ? newValue.format("HH:mm:ss") : "")
                 }
                 disabled={loading}
+                className="w-full"
               />
             </DemoContainer>
           </LocalizationProvider>
@@ -104,6 +105,7 @@ export default function HorarioForm({
                     setHoraFin(newValue ? newValue.format("HH:mm:ss") : "")
                   }
                   disabled={loading}
+                  className="w-full"
                 />
               </DemoContainer>
               {horaError && (

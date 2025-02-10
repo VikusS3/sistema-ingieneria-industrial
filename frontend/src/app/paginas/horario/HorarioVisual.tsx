@@ -33,12 +33,6 @@ export default function HorarioVisual() {
           <label htmlFor="autoPaginate" className="mr-2">
             Auto Paginación
           </label>
-          {/* <input
-            type="checkbox"
-            id="autoPaginate"
-            checked={autoPaginate}
-            onChange={handleAutoPaginate}
-          /> */}
         </div>
         <div className="text-right text-gray-600 mb-4 md:mb-0 font-semibold text-xl md:text-3xl">
           Hora Actual: <span className="font-bold">{currentTime} </span>
