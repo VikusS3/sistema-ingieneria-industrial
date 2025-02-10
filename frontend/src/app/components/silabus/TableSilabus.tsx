@@ -10,12 +10,12 @@ export const TableSilabus: React.FC<SilabusTableProps> = ({
   handleDelete,
 }) => {
   const columns: GridColDef[] = [
-    createColumn("id_programa", "PROGRAMA", 350),
-    createColumn("ciclo", "CICLO", 100),
+    createColumn("id_programa", "PROGRAMA", 320),
+    createColumn("ciclo", "CICLO", 80),
     createColumn("id_docente", "DOCENTE", 150),
-    createColumn("id_semestre", "SEMESTRE", 150),
+    createColumn("id_semestre", "SEMESTRE", 120),
     createColumn("id_curso", "CURSO", 250),
-    createColumn("pdf_path", "PDF", 200, (params) => (
+    createColumn("pdf_path", "PDF", 100, (params) => (
       <a
         target="_blank"
         href={params.value as string}

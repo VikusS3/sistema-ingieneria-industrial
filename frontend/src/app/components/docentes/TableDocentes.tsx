@@ -23,7 +23,7 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
       <div className="flex justify-center gap-2">
         <button
           onClick={() => onDocenteChange(params.row.id)}
-          className="p-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
+          className="p-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
         >
           <Pencil />
         </button>
