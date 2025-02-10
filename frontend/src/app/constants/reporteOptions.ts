@@ -49,6 +49,7 @@ export const reporteButtons = [
   { code: "MPRLA", title: "MPRLA" },
   { code: "DII", title: "DII" },
   { code: "DGE", title: "DGE" },
+  { code: "MPM", title: "MPM" },
 ];
 
 export const reporteMesaDeAyudaButtons = [
