@@ -35,7 +35,6 @@ export const useSilabusForm = (
   const [cursos, setCursos] = useState<Curso[]>([]);
   const [loading, setLoading] = useState(false);
 
-  // Fetch docentes, semestres, programas and cursos data
   const resetForm = () => {
     setIdDocente(0);
     setIdSemestre(0);
@@ -45,6 +44,7 @@ export const useSilabusForm = (
     setEntregado(0);
   };
 
+  // Fetch docentes, semestres, programas and cursos data
   useEffect(() => {
     const fetchData = async () => {
       try {

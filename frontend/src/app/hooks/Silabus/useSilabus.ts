@@ -61,10 +61,7 @@ export const useSilabus = (shouldRefresh: boolean) => {
   };
 };
 
-export const useSilabusForUser = (
-  shouldRefresh: boolean
-  // onSilabusChange: (id?: number) => void
-) => {
+export const useSilabusForUser = (shouldRefresh: boolean) => {
   const [silabusForUser, setsilabusForUser] = useState<Silabus[]>([]);
   const [loading, setLoading] = useState(true);
 

@@ -61,10 +61,7 @@ export const useSustentaciones = (shouldRefresh: boolean) => {
   };
 };
 
-export const useSustentacionesForUser = (
-  shouldRefresh: boolean
-  // onSustentacionChange: (id?: number) => void
-) => {
+export const useSustentacionesForUser = (shouldRefresh: boolean) => {
   const [sustentacionesForUser, setsustentacionesForUser] = useState<
     Sustentaciones[]
   >([]);

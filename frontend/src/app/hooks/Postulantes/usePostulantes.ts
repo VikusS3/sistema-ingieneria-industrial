@@ -67,7 +67,6 @@ export const usePostulantes = () => {
     try {
       const alumnosInscritosData = await fetchAlumnosInscritos();
       setAlumnosInscritos(alumnosInscritosData);
-      // setTotalPages(alumnosInscritosData.last_page);
     } catch (error) {
       console.error(error);
     } finally {
