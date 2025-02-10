@@ -19,10 +19,10 @@ export const TableSustentaciones: React.FC<SustentacionesTableProps> = ({
     createColumn("jurado_examinador_1", "EXAMINADOR 1", 200),
     createColumn("jurado_examinador_2", "EXAMINADOR 2", 200),
     createColumn("asesor", "ASESOR", 200),
-    createColumn("dia", "DÍA", 150),
-    createColumn("hora", "HORA", 150),
+    createColumn("dia", "DÍA", 110),
+    createColumn("hora", "HORA", 100),
     createColumn("lugar", "LUGAR", 200),
-    createColumn("estado", "ESTADO", 150),
+    createColumn("estado", "ESTADO", 110),
     createColumn("actions", "ACCIONES", 150, (params) => (
       <div className="flex space-x-2 justify-center items-center">
         <button
