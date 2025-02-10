@@ -22,13 +22,13 @@ export const TableEventos: React.FC<EventosTableProps> = ({
     createColumn("acciones", "ACCIONES", 150, (params) => (
       <div className="flex space-x-2 justify-center items-center">
         <button
-          className="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600"
+          className="bg-blue-500 text-white p-2 rounded hover:bg-blue-600"
           onClick={() => onEventoChange(params.row.id)}
         >
           <Pencil size={20} />
         </button>
         <button
-          className={`px-3 py-2 rounded ${
+          className={`p-2 rounded ${
             params.row.estado === "Activo"
               ? "bg-red-500 text-white hover:bg-red-600"
               : "bg-gray-400 text-gray-200 cursor-not-allowed"

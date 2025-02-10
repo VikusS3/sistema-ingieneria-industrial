@@ -28,14 +28,14 @@ export const TableMesaAyuda: React.FC<MesaDeAyudaTableProps> = ({
           <Pencil />
         </button>
         <button
-          className="px-3 py-2 rounded bg-red-500 text-white hover:bg-red-600 transition duration-200"
+          className="p-2 rounded bg-red-500 text-white hover:bg-red-600 transition duration-200"
           onClick={() => handleDelete(params.row.id)}
         >
           <Trash2 />
         </button>
         {params.row.estado === "cerrado" && (
           <button
-            className="px-3 py-2 rounded bg-green-500 text-white hover:bg-green-600 transition duration-200"
+            className="p-2 rounded bg-green-500 text-white hover:bg-green-600 transition duration-200"
             onClick={() =>
               handleDownloadFichaTecnica(params.row.nombres_apellidos)
             }

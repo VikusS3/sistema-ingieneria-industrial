@@ -22,7 +22,7 @@ export const TableRegistroAsistenciaDocente: React.FC<
           onClick={() => {
             onRegistroHorarioChange(params.row.id_horario, params.row.semana);
           }}
-          className="p-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
+          className="p-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
         >
           <Plus />
         </button>

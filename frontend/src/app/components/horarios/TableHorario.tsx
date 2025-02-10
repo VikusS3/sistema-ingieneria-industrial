@@ -27,7 +27,7 @@ export const TableHorario: React.FC<HorarioTableProps> = ({
           <Pencil />
         </button>
         <button
-          className="px-3 py-2 rounded bg-red-500 text-white hover:bg-red-600 transition duration-200"
+          className="p-2 rounded bg-red-500 text-white hover:bg-red-600 transition duration-200"
           onClick={() => handleDelete(params.row.id)}
         >
           <Trash2 />

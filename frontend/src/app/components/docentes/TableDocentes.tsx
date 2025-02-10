@@ -28,7 +28,7 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
           <Pencil />
         </button>
         <button
-          className={`px-3 py-2 rounded ${
+          className={`p-2 rounded ${
             params.row.estado === 0
               ? "bg-red-500 text-white hover:bg-red-600"
               : "bg-gray-400 text-gray-200 cursor-not-allowed"
