@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useNavigateTo } from "./utils/navigationUtils";
 import CustomButton from "./components/ButonPage";
 import { useFormulariosVisual } from "./hooks/Formularios/useFormularioVisual";
+import { Message } from "./components/Message";
 
 // Definir los enlaces en una constante
 const links = [
@@ -57,27 +58,7 @@ export default function Home() {
       }}
     >
       {/* Notification Message */}
-      {notificationMessage && (
-        <div className="absolute top-0 left-0 right-0 bg-indigo-600 text-white text-sm p-4 text-center shadow-xl rounded-md mx-4 my-6 transform transition-all duration-300 ease-in-out w-96">
-          <div className="flex items-center justify-center space-x-2">
-            <svg
-              className="w-5 h-5 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M12 8c2.21 0 4 1.79 4 4s-1.79 4-4 4-4-1.79-4-4 1.79-4 4-4zm0 0V4m0 4l4 4m-4-4L8 8"
-              />
-            </svg>
-            <p className="flex-1">{notificationMessage}</p>
-          </div>
-        </div>
-      )}
+      {notificationMessage && <Message mensaje={notificationMessage} />}
       {/* Main Content Container */}
       <div className="max-w-3xl w-full text-center space-y-8">
         {/* Logo and Text Section */}
