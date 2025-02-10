@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { DelegadoTableUserProps } from "@/src/app/types";
 import { esES } from "@mui/x-data-grid/locales";
@@ -21,7 +22,6 @@ const DelegadoTableUser: React.FC<DelegadoTableUserProps> = ({ delegados }) => {
     estado: delegado.estado,
   }));
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const getRowClassForDelegado = (params: any) => {
     return params.row.estado === "activo" ? "active-row" : "inactive-row";
   };

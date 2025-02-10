@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { DocenteTableUserProps } from "@/src/app/types";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
@@ -30,7 +31,6 @@ export const TableDocentesUser: React.FC<DocenteTableUserProps> = ({
     estado: docente.estado,
   }));
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const getRowClassForDocente = (params: any) => {
     return params.row.estado === 0 ? "active-row" : "inactive-row";
   };
