@@ -1,6 +1,6 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { downloadPDF, fetchPDFPreview } from "../../lib/axiosConfig";
+import { downloadPDF, fetchPDFPreview } from "@/src/app/lib/axiosConfig";
 
 export default function useReporteDelegado() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);

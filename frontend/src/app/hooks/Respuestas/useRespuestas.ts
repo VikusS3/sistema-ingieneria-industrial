@@ -3,9 +3,9 @@ import { useState, useEffect, useCallback } from "react";
 import {
   formulariosPreguntas,
   storeRespuestas,
-} from "../../services/respuestaServices";
+} from "@/src/app/services/respuestaServices";
 import { toast } from "sonner";
-import { FormularioPregunta } from "../../types";
+import { FormularioPregunta } from "@/src/app/types";
 import Swal from "sweetalert2";
 import { useRouter } from "next/navigation";
 

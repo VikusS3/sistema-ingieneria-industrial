@@ -4,9 +4,9 @@ import {
   fetchDetailPregunta,
   createPregunta,
   updatePregunta,
-} from "../../services/preguntasServices";
+} from "@/src/app/services/preguntasServices";
 import { toast } from "sonner";
-import { handleError } from "../../utils/errorHandler";
+import { handleError } from "@/src/app/utils/errorHandler";
 
 export const usePreguntasForm = (
   formularioId: number,

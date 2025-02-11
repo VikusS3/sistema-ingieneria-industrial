@@ -6,7 +6,7 @@ import {
   updateAula,
 } from "@/src/app/services/aulaServices";
 import { toast } from "sonner";
-import { handleFetchError } from "../../utils/errorHandler";
+import { handleFetchError } from "@/src/app/utils/errorHandler";
 
 export const useAulaForm = (
   aulaId?: number,

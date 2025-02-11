@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import Swal from "sweetalert2";
-import { downloadPDF, fetchPDFPreview } from "../../lib/axiosConfig";
+import { downloadPDF, fetchPDFPreview } from "@/src/app/lib/axiosConfig";
 import { useCallback, useState } from "react";
 import dynamic from "next/dynamic";
 

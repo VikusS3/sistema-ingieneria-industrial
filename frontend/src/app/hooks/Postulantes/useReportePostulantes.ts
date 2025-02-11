@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { downloadPDF, fetchPDFPreview } from "../../lib/axiosConfig";
+import { downloadPDF, fetchPDFPreview } from "@/src/app/lib/axiosConfig";
 import dynamic from "next/dynamic";
 
 export default function useReportePostulantes() {

@@ -2,11 +2,11 @@ import { useState, useEffect } from "react";
 import {
   EstadisticasEncuestaResponse,
   EstadisticaDesempenoDocente,
-} from "../../types";
+} from "@/src/app/types";
 import {
   obtenerEstadisticasEncuesta,
   obtenerEstadisticaDesempenoDocente,
-} from "../../services/estadisticaEncuestaServices";
+} from "@/src/app/services/estadisticaEncuestaServices";
 
 export const useEstadisticaForm = (formularioid: number | null) => {
   const [estadisticas, setEstadisticas] =

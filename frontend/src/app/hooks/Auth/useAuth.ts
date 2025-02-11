@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { Usuario } from "@/src/app/types";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
-import { useNavigateTo } from "../../utils/navigationUtils";
+import { useNavigateTo } from "@/src/app/utils/navigationUtils";
 
 const useAuth = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
