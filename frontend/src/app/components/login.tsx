@@ -2,17 +2,25 @@
 import { useState } from "react";
 import useAuth from "../hooks/Auth/useAuth";
 import Image from "next/image";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function Login() {
   const [dni, setDni] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuth();
+  //estado para mostrar y ocultar contraseña
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
     await login(dni);
     setIsLoading(false);
+  };
+
+  //funcion para mostrar y ocultar contraseña
+  const handleShowPassword = () => {
+    setShowPassword(!showPassword);
   };
 
   return (
@@ -34,7 +42,7 @@ export default function Login() {
           Iniciar sesión
         </h1>
         <form onSubmit={handleLogin}>
-          <div className="mb-4">
+          <div className="mb-4 relative">
             <label
               htmlFor="dni"
               className="block text-sm font-medium text-gray-700 mb-2"
@@ -42,15 +50,22 @@ export default function Login() {
               Contraseña
             </label>
             <input
-              type="text"
+              type={showPassword ? "text" : "password"}
               id="dni"
+              name="dni"
               value={dni}
               onChange={(e) => setDni(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="Ingrese su contraseña"
-              autoComplete="off"
-              maxLength={9}
+              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              placeholder="Contraseña"
+              required
             />
+            <button
+              type="button"
+              className="absolute right-3 top-9 text-gray-500"
+              onClick={handleShowPassword}
+            >
+              {showPassword ? <EyeOff /> : <Eye />}
+            </button>
           </div>
           <button
             type="submit"
