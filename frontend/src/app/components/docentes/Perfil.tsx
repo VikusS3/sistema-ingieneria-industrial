@@ -46,7 +46,7 @@ export default function Perfil({
       ) : (
         <div>
           <h2 className="text-3xl font-semibold mb-6 text-gray-800">
-            Cursos Disponibles {docente}
+            Cursos Programados - {docente}
           </h2>
           {cursos.length > 0 ? (
             <ul className="space-y-6">
@@ -110,7 +110,7 @@ export default function Perfil({
                         !esDiaCorrecto(curso.dia)
                       }
                     >
-                      Marcar como en curso
+                      Iniciar clase
                     </button>
                     <button
                       onClick={() => {
@@ -133,7 +133,7 @@ export default function Perfil({
                         !esDiaCorrecto(curso.dia)
                       }
                     >
-                      Marcar como finalizado
+                      Finalizar clase
                     </button>
                   </div>
                 </li>
