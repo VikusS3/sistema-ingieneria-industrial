@@ -30,58 +30,31 @@ export const useHorarios = (shouldRefresh: boolean) => {
   }, [shouldRefresh, loadHorarios]);
 
   const handleDelete = async (id: number) => {
-    MySwal.fire({
+    const result = await MySwal.fire({
       title: "¿Estás seguro de eliminar este horario?",
       icon: "warning",
       showCancelButton: true,
       confirmButtonText: "Sí, eliminar",
       cancelButtonText: "Cancelar",
-    }).then(async (result) => {
-      if (result.isConfirmed) {
-        try {
-          await deleteHorario(id);
-          setHorarios((prev) =>
-            prev.filter((horario) => horario.id_horario !== id)
-          );
-          toast.warning("Horario eliminado correctamente");
-          loadHorarios();
-        } catch (error) {
-          console.error(error);
-          toast.error("No se pudo eliminar el horario");
-        }
-      }
     });
+
+    if (result.isConfirmed) {
+      try {
+        await deleteHorario(id);
+        setHorarios((prev) =>
+          prev.filter((horario) => horario.id_horario !== id)
+        );
+        toast.warning("Horario eliminado correctamente");
+      } catch (error) {
+        console.error(error);
+        toast.error("No se pudo eliminar el horario");
+      }
+    }
   };
 
   return {
     horarios,
     loading,
     handleDelete,
-  };
-};
-
-export const useHorariosForUser = (shouldRefresh: boolean) => {
-  const [horariosForUser, setHorariosForUser] = useState<Horario[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  const loadHorariosForUser = useCallback(async () => {
-    try {
-      const horariosData = await fetchHorarioForUser();
-      setHorariosForUser(horariosData);
-    } catch (error) {
-      console.error(error);
-      toast.error("No se pudieron cargar los horarios");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadHorariosForUser();
-  }, [shouldRefresh, loadHorariosForUser]);
-
-  return {
-    horariosForUser,
-    loading,
   };
 };

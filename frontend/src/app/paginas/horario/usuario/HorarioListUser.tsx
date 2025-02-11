@@ -6,7 +6,8 @@ import SkeletonHorario from "@/src/app/components/skeletons/SkeletonHorario";
 import { relatedFieldsHorarios } from "@/src/app/constants/relatedFields";
 import { searchFieldsHorarios } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
-import { useHorariosForUser } from "@/src/app/hooks/Horario/useHorario";
+import { useHorarios } from "@/src/app/hooks/Horario/useHorario";
+
 import { HorarioListProps } from "@/src/app/types";
 import { RefreshCcw } from "lucide-react";
 import { useState } from "react";
@@ -16,12 +17,10 @@ export default function HorarioListUser({
   isModalOpen,
 }: HorarioListProps) {
   const [refreshKey, setRefreshKey] = useState(0);
-  const { loading, horariosForUser } = useHorariosForUser(
-    refreshKey > 0 || shouldRefresh
-  );
+  const { loading, horarios } = useHorarios(refreshKey > 0 || shouldRefresh);
 
   const { filteredData, setQuery, setSearchField } = useFilter(
-    horariosForUser,
+    horarios,
     "hora_inicio",
     relatedFieldsHorarios
   );
