@@ -78,8 +78,8 @@
             <thead>
                 <tr>
                     <th>Programa</th>
-                    <th>Total Postulantes</th>
                     <th>Vacantes Disponibles</th>
+                    <th>Postulantes Inscritos</th>
                     <th>Porcentaje de Cumplimiento</th>
                 </tr>
             </thead>
@@ -87,8 +87,8 @@
                 @foreach ($reporte as $item)
                     <tr>
                         <td>{{ $item['programa'] }}</td>
-                        <td>{{ $item['total_postulantes'] }}</td>
                         <td>{{ $item['vacantes'] }}</td>
+                        <td>{{ $item['total_postulantes'] }}</td>
                         <td>{{ $item['porcentaje_cumplimiento'] }}%</td>
                     </tr>
                 @endforeach
