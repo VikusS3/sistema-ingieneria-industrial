@@ -69,18 +69,18 @@ export default function DownloadButton() {
             />
           </div>
         </div>
-      </div>
 
-      {pdfUrl && (
-        <div className="bg-gray-50 border border-gray-300 rounded-lg shadow-lg p-6 mt-8">
-          <h3 className="text-xl font-semibold text-gray-700 mb-6 text-center">
-            Vista Previa del Reporte de Delegados
-          </h3>
-          <div className="w-full h-full rounded-lg overflow-hidden">
-            <PdfViewerComponent pdfUrl={pdfUrl} />
+        {pdfUrl && (
+          <div className="bg-gray-50 border border-gray-300 rounded-lg shadow-lg p-6 mt-8">
+            <h3 className="text-xl font-semibold text-gray-700 mb-6 text-center">
+              Vista Previa del Reporte de Delegados
+            </h3>
+            <div className="w-full h-full rounded-lg overflow-hidden">
+              <PdfViewerComponent pdfUrl={pdfUrl} />
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
