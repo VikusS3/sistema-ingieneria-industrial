@@ -37,11 +37,24 @@ export default function useReportePostulantes() {
     }
   };
 
+  const handlePreviewPostulantesSemestreVacantes = async (semestre: string) => {
+    const result = await fetchPDFPreview(
+      `reporte/alumnos-programa-inscritos-semestre-pdf/${semestre}`
+    );
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
+    }
+  };
+
   return {
     pdfUrl,
     handleDownload,
     handlePreview,
     PdfViewerComponent,
     handlePreviewPostulantesSemestre,
+    handlePreviewPostulantesSemestreVacantes,
   };
 }

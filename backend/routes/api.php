@@ -93,6 +93,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'reporte/alumnos-inscritos/{semestre}' => 'obtenerAlumnosInscritosPdfPorSemestre',
         'reporte/evaluacion-docente/{formularioId}' => 'obtenerEvaluacionDocentePdf',
         'reporte/evaluacion-mesa/{formularioId}' => 'obtenerEvaluacionMesaPdf',
+        'reporte/alumnos-programa-inscritos-semestre-pdf/{semestre}' => 'obtenerAlumnosInscritosPorProgramaSemestrePdf',
     ];
 
     foreach ($reportRoutes as $uri => $method) {
@@ -156,6 +157,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/preguntas/formulario/{formularioId}', [PreguntaController::class, 'getPreguntasByFormularioId']);
     Route::get('/respuestas/formulario-desempeno/{formularioId}', [EstadisticasEncuestaController::class, 'estadisticasDocentes']);
     Route::get('respuestas/formulario-desempeno-mesa/{formularioId}', [EstadisticasEncuestaController::class, 'estadisticasMesaDePartes']);
+    Route::get('reporte/alumnos-programa-inscritos-semestre/{semestre}', [ReporteController::class, 'obtenerAlumnosInscritosPorProgramaSemestre']);
 });
 
 //Rutas de la API para el login

@@ -12,6 +12,7 @@ use App\Models\Silabus;
 use App\Models\Sustentaciones;
 use App\Models\MesaDeAyuda;
 use App\Models\Pregunta;
+use App\Models\Vacante;
 use Barryvdh\DomPDF\Facade\Pdf as PDF;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -642,6 +643,70 @@ class ReporteController extends Controller
         return $pdf->download('reporte-alumnos.pdf');
     }
 
+    public function obtenerAlumnosInscritosPorProgramaSemestre($semestre)
+    {
+        $reporte = DB::table('alumnos_inscritos as a')
+            ->selectRaw('TRIM(BOTH " -" FROM a.programa) as programa, COUNT(*) as total_postulantes')
+            ->where('a.semestre', $semestre)
+            ->groupBy('programa')
+            ->get();
+
+        $reporte = $reporte->map(function ($item) {
+            $programaLimpio = preg_replace('/\s*-\s*$/', '', trim($item->programa)); // Eliminar guiones y espacios al final
+
+            $vacantes = Vacante::where('programa', $programaLimpio)->first();
+            $vacantesDisponibles = $vacantes ? $vacantes->vacantes_disponibles : 0;
+            $porcentaje = $vacantesDisponibles > 0 ? ($item->total_postulantes / $vacantesDisponibles) * 100 : 0;
+
+            return [
+                'programa' => $programaLimpio,
+                'total_postulantes' => $item->total_postulantes,
+                'vacantes' => $vacantesDisponibles,
+                'porcentaje_cumplimiento' => round($porcentaje, 2) . '%',
+            ];
+        });
+
+        return response()->json($reporte);
+    }
+
+    public function obtenerAlumnosInscritosPorProgramaSemestrePdf($semestre)
+    {
+        $reporte = DB::table('alumnos_inscritos as a')
+            ->selectRaw('TRIM(BOTH " -" FROM a.programa) as programa, COUNT(*) as total_postulantes')
+            ->where('a.semestre', $semestre)
+            ->groupBy('programa')
+            ->get();
+
+        $reporte = $reporte->map(function ($item) {
+            $programaLimpio = preg_replace('/\s*-\s*$/', '', trim($item->programa)); // Eliminar guiones y espacios al final
+
+            $vacantes = Vacante::where('programa', $programaLimpio)->first();
+            $vacantesDisponibles = $vacantes ? $vacantes->vacantes_disponibles : 0;
+            $porcentaje = $vacantesDisponibles > 0 ? ($item->total_postulantes / $vacantesDisponibles) * 100 : 0;
+
+            return [
+                'programa' => $programaLimpio,
+                'total_postulantes' => $item->total_postulantes,
+                'vacantes' => $vacantesDisponibles,
+                'porcentaje_cumplimiento' => round($porcentaje, 2)
+            ];
+        });
+
+        $data = [
+            'title' => 'Reporte Vacantes Semestre',
+            'date'  => now()->format('d-m-Y'),
+            'semestre' => $semestre,
+            'reporte' => $reporte
+        ];
+
+        $pdf = PDF::loadView('reportes.alumnosInscritosProgramaSemestreVacantes', $data);
+
+        return $pdf->download("reporte-alumnos-{$semestre}.pdf");
+    }
+
+    /* ==================================================================================================== 
+    */
+
     public function obtenerAlumnosInscritosPdfPorSemestre($semestre)
     {
         $alumnos = AlumnosInscritos::where('semestre', $semestre)->get();
@@ -786,9 +851,6 @@ class ReporteController extends Controller
         $pdf = PDF::loadView('reportes.evaluacionDocente', $data);
         return $pdf->download('reporte-evaluacion-docente.pdf');
     }
-
-
-
 
     public function obtenerEvaluacionMesaPdf($formularioId)
     {
