@@ -17,6 +17,7 @@ import {
   PencilRuler,
   CalendarCheck2,
   BookCopy,
+  TicketsPlane,
 } from "lucide-react";
 
 export const crudOperations = [
@@ -54,6 +55,11 @@ export const crudOperations = [
   },
   { icon: PencilRuler, label: "Postulantes", href: "/paginas/postulantes" },
   { icon: Users, label: "Usuarios", href: "/paginas/usuarios" },
+  {
+    icon: TicketsPlane,
+    label: "Vacantes",
+    href: "/paginas/vacantes",
+  },
 ];
 
 export const visualOptions = [

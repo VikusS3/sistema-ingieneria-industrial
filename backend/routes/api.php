@@ -22,6 +22,7 @@ use App\Http\Controllers\SilabusController;
 use App\Http\Controllers\SustentacionController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\VacantesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -51,6 +52,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'preguntas' => PreguntaController::class,
         'respuestas' => RespuestaController::class,
         'respuestaDetalles' => RespuestaDetalleController::class,
+        'vacantes' => VacantesController::class,
     ];
 
     foreach ($resources as $uri => $controller) {

@@ -11,6 +11,12 @@ export interface Programa {
   descripcion: string;
 }
 
+export interface Vacantes {
+  id: number;
+  programa: string;
+  vacantes_disponibles: number;
+}
+
 export interface Delegado {
   id_delegado: number;
   nombre: string;
@@ -628,6 +634,12 @@ export interface ProgramaCardProps {
   handleDelete: (id: number) => void;
 }
 
+export interface VacantesCardProps {
+  vacante: Vacantes;
+  onVacanteChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+}
+
 export interface ProgramaCardUserProps {
   programa: Programa;
 }
@@ -987,6 +999,16 @@ export interface SemestreListProps {
   isModalOpen: boolean;
 }
 
+export interface VacantesFormProps {
+  vacanteId?: number;
+  onVacanteChange: (id?: number) => void;
+  onSubmitSuccess?: () => void;
+}
+export interface VacantesListProps {
+  shouldRefresh: boolean;
+  onVacanteChange: (id?: number) => void;
+  isModalOpen?: boolean;
+}
 export interface SilabusListUserProps {
   shouldRefresh: boolean;
   onSilabusChange: (id?: number) => void;

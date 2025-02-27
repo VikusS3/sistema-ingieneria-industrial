@@ -1,0 +1,83 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { useEffect, useState } from "react";
+import {
+  createVacante,
+  updateVacante,
+  fetchVacanteDetails,
+} from "@/src/app/services/vacantesServices";
+import { toast } from "sonner";
+
+export const useVacanteForm = (
+  vacanteId?: number,
+  onVacanteChange?: (id?: number) => void,
+  onSubmitSuccess?: () => void
+) => {
+  const [programa, setPrograma] = useState("");
+  const [vacantes_disponibles, setVacantes_disponibles] = useState(0);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (vacanteId) {
+      setLoading(true);
+      const fetchDetails = async () => {
+        try {
+          if (vacanteId) {
+            const vacante = await fetchVacanteDetails(vacanteId);
+            setPrograma(vacante.programa);
+            setVacantes_disponibles(vacante.vacantes_disponibles);
+          } else {
+            setPrograma("");
+            setVacantes_disponibles(0);
+          }
+        } catch (error: any) {
+          console.error(error);
+          toast.error(
+            error.message || "Error al cargar los detalles de la vacante"
+          );
+        } finally {
+          setLoading(false);
+        }
+      };
+      if (vacanteId) fetchDetails();
+    } else {
+      setPrograma("");
+      setVacantes_disponibles(0);
+    }
+  }, [vacanteId]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      if (vacanteId) {
+        await updateVacante(vacanteId, programa, vacantes_disponibles);
+        toast.success("Vacante actualizada correctamente");
+      } else {
+        await createVacante(programa, vacantes_disponibles);
+        toast.success("Vacante creada correctamente");
+      }
+      if (onSubmitSuccess) onSubmitSuccess();
+    } catch (error: any) {
+      console.error(error);
+      toast.error(error.message || "Error al intentar guardar la vacante");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCancel = () => {
+    setPrograma("");
+    setVacantes_disponibles(0);
+    if (onVacanteChange) onVacanteChange();
+  };
+
+  return {
+    programa,
+    vacantes_disponibles,
+    setPrograma,
+    setVacantes_disponibles,
+    loading,
+    handleSubmit,
+    handleCancel,
+  };
+};

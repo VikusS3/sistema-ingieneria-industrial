@@ -64,6 +64,11 @@ export const searchFieldsProgramas = [
   { label: "Nombre", value: "nombre" },
 ];
 
+export const searchFieldsVacantes = [
+  { label: "Vacantes", value: "vacantes_disponibles" },
+  { label: "Programa", value: "programa" },
+];
+
 export const searchFieldsSustentaciones = [
   { label: "Post Graduando", value: "nombre_sustentador" },
   { label: "Grado a Obtener", value: "grado_sustentar" },
