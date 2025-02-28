@@ -13,26 +13,30 @@ export default function Page() {
   const [semestre, setSemestre] = useState<string | null>(null);
   const { semestres } = useSemestre(false);
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
-      <header className="mb-8 flex justify-between w-full">
-        <div>
-          <div className="flex items-center gap-3">
-            <LayoutGrid className="w-8 h-8 text-indigo-600" />
-            <h1 className="text-3xl font-bold text-gray-800">
-              Dashboard de Estadísticas de Postulantes
-            </h1>
+    <div className="min-h-screen bg-gray-50 p-8">
+      <div className="max-w-7xl mx-auto">
+        {/* Encabezado */}
+        <header className="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center w-full bg-white p-6 rounded-xl shadow-md">
+          <div className="flex items-center gap-4">
+            <LayoutGrid className="w-10 h-10 text-indigo-600" />
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900">
+                Dashboard de Estadísticas de Postulantes
+              </h1>
+              <p className="text-gray-600 mt-1">
+                Tus métricas y estadísticas más importantes en un solo lugar
+              </p>
+            </div>
           </div>
-          <p className="text-gray-600 mt-2">
-            Tus métricas y estadísticas más importantes en un solo lugar
-          </p>
-        </div>
+          <BackButton
+            title="Volver a Postulantes"
+            href="/paginas/postulantes"
+          />
+        </header>
 
-        <BackButton title="Volver a Postulantes" href="/paginas/postulantes" />
-      </header>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <h2 className="text-xl font-semibold text-gray-800">
+        {/* Tarjeta de Filtro */}
+        <div className="bg-white p-6 rounded-xl shadow-md">
+          <h2 className="text-xl font-semibold text-gray-800 mb-4">
             Filtrar por Semestre
           </h2>
           <Select
@@ -45,19 +49,28 @@ export default function Page() {
             }
             placeholder="Seleccione un semestre"
             isClearable
+            className="w-full sm:w-96"
           />
         </div>
-      </div>
-      {semestre ? (
-        <div>
-          <p className="text-gray-800 mt-6">
-            Mostrando datos para el semestre: {semestre}
-          </p>
-          <GraficosSemestre semestre={semestre} />
+
+        {/* Gráficos */}
+        <div className="mt-8">
+          {semestre ? (
+            <>
+              <p className="text-gray-700 text-lg font-medium">
+                Mostrando datos para el semestre:
+                <span className="text-indigo-600 font-semibold">
+                  {" "}
+                  {semestre}
+                </span>
+              </p>
+              <GraficosSemestre semestre={semestre} />
+            </>
+          ) : (
+            <GraficosGenerales />
+          )}
         </div>
-      ) : (
-        <GraficosGenerales />
-      )}
+      </div>
     </div>
   );
 }
