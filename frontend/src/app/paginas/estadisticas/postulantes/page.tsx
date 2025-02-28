@@ -1,12 +1,17 @@
 "use client";
 
-import { BentoBox } from "@/src/app/components/BentoBox";
-import { LayoutGrid, BarChart2, LineChart } from "lucide-react";
-import PostulantesPorgramaChart from "./PostulantesPorgramaChart";
+import { LayoutGrid } from "lucide-react";
 import { BackButton } from "@/src/app/components/BackButton";
-import { PostulantesSemestreChart } from "./PostulantesSemestreChart";
+
+import { useSemestre } from "@/src/app/hooks/Semestre/useSemestre";
+import Select from "react-select";
+import GraficosGenerales from "@/src/app/components/alumnosInscritos/GraficosGenerales";
+import { useState } from "react";
+import GraficosSemestre from "./semestre/GraficosSemestre";
 
 export default function Page() {
+  const [semestre, setSemestre] = useState<string | null>(null);
+  const { semestres } = useSemestre(false);
   return (
     <div className="min-h-screen bg-gray-100 p-6">
       <header className="mb-8 flex justify-between w-full">
@@ -14,7 +19,7 @@ export default function Page() {
           <div className="flex items-center gap-3">
             <LayoutGrid className="w-8 h-8 text-indigo-600" />
             <h1 className="text-3xl font-bold text-gray-800">
-              Dashboard de Estadísticas de Cursos
+              Dashboard de Estadísticas de Postulantes
             </h1>
           </div>
           <p className="text-gray-600 mt-2">
@@ -25,22 +30,34 @@ export default function Page() {
         <BackButton title="Volver a Postulantes" href="/paginas/postulantes" />
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
-        <BentoBox title="Postulantes Por Programa" className="h-[300px] ">
-          <div className="flex items-center gap-2 mb-2">
-            <BarChart2 className="w-4 h-4 text-purple-500" />
-            <span className="text-sm text-gray-600">Por Pograma</span>
-          </div>
-          <PostulantesPorgramaChart />
-        </BentoBox>
-        <BentoBox title="Postulantes Por Semestre" className="h-[300px] ">
-          <div className="flex items-center gap-2 mb-2">
-            <LineChart className="w-4 h-4 text-purple-500" />
-            <span className="text-sm text-gray-600">Por Semestre</span>
-          </div>
-          <PostulantesSemestreChart />
-        </BentoBox>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <h2 className="text-xl font-semibold text-gray-800">
+            Filtrar por Semestre
+          </h2>
+          <Select
+            options={semestres.map((semestre) => ({
+              value: semestre.nombre,
+              label: semestre.nombre,
+            }))}
+            onChange={(selectedOption) =>
+              setSemestre(selectedOption?.value as string)
+            }
+            placeholder="Seleccione un semestre"
+            isClearable
+          />
+        </div>
       </div>
+      {semestre ? (
+        <div>
+          <p className="text-gray-800 mt-6">
+            Mostrando datos para el semestre: {semestre}
+          </p>
+          <GraficosSemestre semestre={semestre} />
+        </div>
+      ) : (
+        <GraficosGenerales />
+      )}
     </div>
   );
 }

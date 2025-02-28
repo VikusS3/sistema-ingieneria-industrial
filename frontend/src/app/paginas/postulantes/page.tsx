@@ -6,10 +6,19 @@ import AuthGuard from "@/src/app/components/AuthGuard";
 import AlumnosInscritosList from "./PostulantesList";
 import { ChartArea, RefreshCcw } from "lucide-react";
 import { useNavigateTo } from "../../utils/navigationUtils";
+import { useSemestre } from "../../hooks/Semestre/useSemestre";
+import Select from "react-select";
 
 const SubirArchivo: React.FC = () => {
-  const { handleFileChange, handleSubmit, setSemestre, semestre, loading } =
-    usePostulantes();
+  const {
+    handleFileChange,
+    handleSubmit,
+    setSemestre,
+    semestre,
+    loading,
+    deleteAlumnos,
+  } = usePostulantes();
+  const { semestres } = useSemestre(false);
   const { navigateTo } = useNavigateTo();
   const handleEstadisticPage = () => {
     navigateTo("./estadisticas/postulantes");
@@ -45,14 +54,19 @@ const SubirArchivo: React.FC = () => {
                 >
                   Semestre
                 </label>
-                <input
-                  type="text"
+                <Select
                   id="semestre"
                   name="semestre"
-                  value={semestre}
-                  onChange={(e) => setSemestre(e.target.value)}
-                  placeholder="Ejemplo: 2024-1"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                  value={semestres.find(
+                    (s) => s.nombre === semestre || s.id_semestre === +semestre
+                  )}
+                  onChange={(selected) => {
+                    setSemestre(selected?.nombre || "");
+                  }}
+                  options={semestres}
+                  getOptionLabel={(option) => option.nombre}
+                  getOptionValue={(option) => option.nombre}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-600 hover:file:bg-indigo-100"
                   required
                 />
               </div>
@@ -93,6 +107,14 @@ const SubirArchivo: React.FC = () => {
                 >
                   <RefreshCcw size={16} className="inline-block mr-2" />
                   Refrescar
+                </button>
+
+                <button
+                  onClick={() => deleteAlumnos(semestre)}
+                  type="button"
+                  className="w-full py-2 px-4 text-sm font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 shadow-md transition duration-300"
+                >
+                  Eliminar Alumnos
                 </button>
               </div>
             </form>

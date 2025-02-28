@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Imports\AlumnosInscritosImport;
 use App\Models\AlumnosInscritos;
 use App\Models\CantidadPostulantes;
+use App\Models\Vacante;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -187,14 +188,122 @@ class AlumnosInscritosController extends Controller
         return response()->json(['message' => 'Todos los alumnos inscritos han sido eliminados.']);
     }
 
+    public function deletePostulantesPorSemestre($semestre)
+    {
+        $cantidadPostulantes = CantidadPostulantes::where('nombre', $semestre)->first();
+
+        if (!$cantidadPostulantes) {
+            return response()->json(['message' => 'No hay registros de cantidad de postulantes.']);
+        }
+
+        AlumnosInscritos::where('semestre', $semestre)->delete();
+        $cantidadPostulantes->delete();
+
+        return response()->json(['message' => 'Todos los postulantes del semestre han sido
+        eliminados.']);
+    }
+
     /*
-        Estadisticas de alumnos inscritos
+        Estadisticas de alumnos inscritos generales
     */
 
     public function cantidadPorPrograma()
     {
         $cantidadPorPrograma = AlumnosInscritos::select('programa')
             ->selectRaw('count(*) as cantidad')
+            ->groupBy('programa')
+            ->orderBy('programa', 'asc')
+            ->get()
+            ->map(function ($item) {
+                $item->programa = preg_replace('/[^A-Z]/', '', $item->programa);
+                return $item;
+            });
+
+        return response()->json($cantidadPorPrograma);
+    }
+
+    public function cantidadPorSexo()
+    {
+        $cantidadPorSexo = AlumnosInscritos::select('sexo')
+            ->selectRaw('count(*) as cantidad')
+            ->groupBy('sexo')
+            ->get();
+
+        return response()->json($cantidadPorSexo);
+    }
+
+    public function cantidadPorEstadoCivil()
+    {
+        $cantidadPorEstadoCivil = AlumnosInscritos::select('estado_civil')
+            ->selectRaw('count(*) as cantidad')
+            ->groupBy('estado_civil')
+            ->get();
+
+        return response()->json($cantidadPorEstadoCivil);
+    }
+
+    public function cantidadPorDiscapacidad()
+    {
+        $cantidadPorDiscapacidad = AlumnosInscritos::select('discapacidad')
+            ->selectRaw('count(*) as cantidad')
+            ->groupBy('discapacidad')
+            ->get();
+
+        return response()->json($cantidadPorDiscapacidad);
+    }
+
+    public function cantidadPorPais()
+    {
+        $cantidadPorPais = AlumnosInscritos::select('pais')
+            ->selectRaw('count(*) as cantidad')
+            ->groupBy('pais')
+            ->get();
+
+        return response()->json($cantidadPorPais);
+    }
+
+    public function edadPromedio()
+    {
+        $edadPromedio = AlumnosInscritos::selectRaw('AVG(YEAR(CURDATE()) - YEAR(fecha_nacimiento)) as edad_promedio')
+            ->first();
+
+        return response()->json($edadPromedio);
+    }
+
+    public function distribucionPorEdad()
+    {
+        $edades = AlumnosInscritos::selectRaw('
+        CASE 
+            WHEN YEAR(CURDATE()) - YEAR(fecha_nacimiento) < 25 THEN "Menos de 25"
+            WHEN YEAR(CURDATE()) - YEAR(fecha_nacimiento) BETWEEN 25 AND 30 THEN "25-30"
+            WHEN YEAR(CURDATE()) - YEAR(fecha_nacimiento) BETWEEN 31 AND 40 THEN "31-40"
+            ELSE "Más de 40"
+        END as rango_edad, COUNT(*) as total')
+            ->groupBy('rango_edad')
+            ->get();
+
+        return response()->json($edades);
+    }
+
+    public function cantidadPorSemestre()
+    {
+        $cantidadPorSemestre = CantidadPostulantes::select('nombre', 'cantidad_registros')
+            ->orderByRaw("SUBSTRING_INDEX(nombre, '-', 1) ASC, SUBSTRING_INDEX(nombre, '-', -1) ASC")
+            ->get();
+
+        if ($cantidadPorSemestre->isEmpty()) {
+            return response()->json(['message' => 'No hay registros de cantidad de postulantes.']);
+        }
+
+        return response()->json($cantidadPorSemestre);
+    }
+
+    /*Estadisticas de postulantes por semestre */
+    public function cantidadPorProgramaSemestre($semestre)
+    {
+        $cantidadPorPrograma = AlumnosInscritos::select('programa')
+            ->selectRaw('count(*) as cantidad')
+            ->where('semestre', $semestre)
             ->groupBy('programa')
             ->get()
             ->map(function ($item) {
@@ -205,15 +314,98 @@ class AlumnosInscritosController extends Controller
         return response()->json($cantidadPorPrograma);
     }
 
-
-    public function cantidadPorSemestre()
+    public function cantidadPorSexoSemestre($semestre)
     {
-        $cantidadPorSemestre = CantidadPostulantes::select('nombre', 'cantidad_registros')->get();
+        $cantidadPorSexo = AlumnosInscritos::select('sexo')
+            ->selectRaw('count(*) as cantidad')
+            ->where('semestre', $semestre)
+            ->groupBy('sexo')
+            ->get();
 
-        if ($cantidadPorSemestre->isEmpty()) {
-            return response()->json(['message' => 'No hay registros de cantidad de postulantes.']);
-        }
+        return response()->json($cantidadPorSexo);
+    }
 
-        return response()->json($cantidadPorSemestre);
+    public function cantidadPorEstadoCivilSemestre($semestre)
+    {
+        $cantidadPorEstadoCivil = AlumnosInscritos::select('estado_civil')
+            ->selectRaw('count(*) as cantidad')
+            ->where('semestre', $semestre)
+            ->groupBy('estado_civil')
+            ->get();
+
+        return response()->json($cantidadPorEstadoCivil);
+    }
+
+    public function cantidadPorDiscapacidadSemestre($semestre)
+    {
+        $cantidadPorDiscapacidad = AlumnosInscritos::select('discapacidad')
+            ->selectRaw('count(*) as cantidad')
+            ->where('semestre', $semestre)
+            ->groupBy('discapacidad')
+            ->get();
+
+        return response()->json($cantidadPorDiscapacidad);
+    }
+
+    public function cantidadPorPaisSemestre($semestre)
+    {
+        $cantidadPorPais = AlumnosInscritos::select('pais')
+            ->selectRaw('count(*) as cantidad')
+            ->where('semestre', $semestre)
+            ->groupBy('pais')
+            ->get();
+
+        return response()->json($cantidadPorPais);
+    }
+
+    public function edadPromedioSemestre($semestre)
+    {
+        $edadPromedio = AlumnosInscritos::selectRaw('AVG(YEAR(CURDATE()) - YEAR(fecha_nacimiento)) as edad_promedio')
+            ->where('semestre', $semestre)
+            ->first();
+
+        return response()->json($edadPromedio);
+    }
+
+    public function distribucionPorEdadSemestre($semestre)
+    {
+        $edades = AlumnosInscritos::selectRaw('
+        CASE 
+            WHEN YEAR(CURDATE()) - YEAR(fecha_nacimiento) < 25 THEN "Menos de 25"
+            WHEN YEAR(CURDATE()) - YEAR(fecha_nacimiento) BETWEEN 25 AND 30 THEN "25-30"
+            WHEN YEAR(CURDATE()) - YEAR(fecha_nacimiento) BETWEEN 31 AND 40 THEN "31-40"
+            ELSE "Más de 40"
+        END as rango_edad, COUNT(*) as total')
+            ->where('semestre', $semestre)
+            ->groupBy('rango_edad')
+            ->get();
+
+        return response()->json($edades);
+    }
+
+
+    public function tasaCumplimientoVacantes($semestre)
+    {
+        $reporte = AlumnosInscritos::select('programa')
+            ->selectRaw('TRIM(BOTH " -" FROM programa) as programa, COUNT(*) as total_postulantes')
+            ->where('semestre', $semestre)
+            ->groupBy('programa')
+            ->get();
+
+        $reporte = $reporte->map(function ($item) {
+            $programaLimpio = trim($item->programa, " -");
+            $vacantes = Vacante::where('programa', $programaLimpio)->first();
+            $vacantesDisponibles = $vacantes ? $vacantes->vacantes_disponibles : 0;
+            $porcentaje = $vacantesDisponibles > 0 ? ($item->total_postulantes / $vacantesDisponibles) * 100 : 0;
+
+            return [
+                'programa' => $programaLimpio,
+                'total_postulantes' => $item->total_postulantes,
+                'vacantes' => $vacantesDisponibles,
+                'porcentaje_cumplimiento' => round($porcentaje, 2) . '%',
+            ];
+        });
+
+        return response()->json($reporte);
     }
 }

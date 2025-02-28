@@ -124,9 +124,26 @@ Route::middleware('auth:sanctum')->group(function () {
         'estadistica/mesa-de-ayuda-solicitudes-mes' => [MesaDeAyudaController::class, 'getSolicitudesPorMes'],
         'estadistica/mesa-de-ayuda-solicitudes-anio' => [MesaDeAyudaController::class, 'getSolicitudesPorAnio'],
         'estadistica/justificaciones' => [RegistroHorarioController::class, 'getJustificaciones'],
-        'estadistica/postulantes-programa' => [AlumnosInscritosController::class, 'cantidadPorPrograma'],
-        'estadistica/postulantes-semestre' => [AlumnosInscritosController::class, 'cantidadPorSemestre'],
         '/estadistica-encuestas/{formularioId}' => [EstadisticasEncuestaController::class, 'resumenEstadisticas'],
+        /* estadisitcas generales de alumnos_inscritos */
+        'estadistica/postulantes-semestre' => [AlumnosInscritosController::class, 'cantidadPorSemestre'],
+        'estadistica/postulantes-programa' => [AlumnosInscritosController::class, 'cantidadPorPrograma'],
+        'estadistica/postulantes-sexo' => [AlumnosInscritosController::class, 'cantidadPorSexo'],
+        'estadistica/postulantes-estado' => [AlumnosInscritosController::class, 'cantidadPorEstadoCivil'],
+        'estadistica/postulantes-discapacidad' => [AlumnosInscritosController::class, 'cantidadPorDiscapacidad'],
+        'estadistica/postulantes-pais' => [AlumnosInscritosController::class, 'cantidadPorPais'],
+        'estadistica/postulantes-edad-promedio' => [AlumnosInscritosController::class, 'edadPromedio'],
+        'estadistica/postulantes-distribucion-edad' => [AlumnosInscritosController::class, 'distribucionPorEdad'],
+        /* estadisticas de alumnos_inscritos por semestre */
+        'estadistica/postulantes-semestre-programa/{semestre}' => [AlumnosInscritosController::class, 'cantidadPorProgramaSemestre'],
+        'estadistica/postulantes-sexo-semestre/{semestre}' => [AlumnosInscritosController::class, 'cantidadPorSexoSemestre'],
+        'estadistica/postulantes-estado-semestre/{semestre}' => [AlumnosInscritosController::class, 'cantidadPorEstadoCivilSemestre'],
+        'estadistica/postulantes-discapacidad-semestre/{semestre}' => [AlumnosInscritosController::class, 'cantidadPorDiscapacidadSemestre'],
+        'estadistica/postulantes-pais-semestre/{semestre}' => [AlumnosInscritosController::class, 'cantidadPorPaisSemestre'],
+        'estadistica/postulantes-edad-promedio-semestre/{semestre}' => [AlumnosInscritosController::class, 'edadPromedioSemestre'],
+        'estadistica/postulantes-distribucion-edad-semestre/{semestre}' => [AlumnosInscritosController::class, 'distribucionPorEdadSemestre'],
+        'estadistica/postulantes-tasa-cumplimiento/{semestre}' => [AlumnosInscritosController::class, 'tasaCumplimientoVacantes'],
+
     ];
 
     foreach ($estadisticaRoutes as $uri => $action) {
@@ -160,6 +177,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/respuestas/formulario-desempeno/{formularioId}', [EstadisticasEncuestaController::class, 'estadisticasDocentes']);
     Route::get('respuestas/formulario-desempeno-mesa/{formularioId}', [EstadisticasEncuestaController::class, 'estadisticasMesaDePartes']);
     Route::get('reporte/alumnos-programa-inscritos-semestre/{semestre}', [ReporteController::class, 'obtenerAlumnosInscritosPorProgramaSemestre']);
+    Route::delete('postulantes-semestre-delete/{semestre}', [AlumnosInscritosController::class, 'deletePostulantesPorSemestre']);
 });
 
 //Rutas de la API para el login

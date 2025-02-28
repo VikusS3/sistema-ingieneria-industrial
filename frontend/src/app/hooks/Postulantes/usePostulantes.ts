@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { uploadExcel } from "@/src/app/lib/axiosConfig";
-import { fetchAlumnosInscritos } from "@/src/app/services/alumnosServices";
+import {
+  fetchAlumnosInscritos,
+  deleteAlumnosSemestre,
+} from "@/src/app/services/alumnosServices";
 import { useCallback } from "react";
 import { AlumnosInscritos } from "@/src/app/types";
 import Swal from "sweetalert2";
@@ -74,6 +77,23 @@ export const usePostulantes = () => {
     }
   }, []);
 
+  const deleteAlumnos = async (semestre: string) => {
+    try {
+      await deleteAlumnosSemestre(semestre);
+      MySwal.fire({
+        title: "Alumnos eliminados correctamente",
+        icon: "success",
+      });
+      loadAlumnosInscritos();
+    } catch (error) {
+      console.error(error);
+      MySwal.fire({
+        title: "Error al eliminar alumnos",
+        icon: "error",
+      });
+    }
+  };
+
   useEffect(() => {
     loadAlumnosInscritos();
   }, [loadAlumnosInscritos]);
@@ -87,5 +107,6 @@ export const usePostulantes = () => {
     semestre,
     alumnosInscritos,
     loading,
+    deleteAlumnos,
   };
 };

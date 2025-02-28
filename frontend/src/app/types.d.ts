@@ -366,6 +366,41 @@ export interface PostulanteSemestreStats {
   cantidad_registros: number;
 }
 
+export interface PostulanteSexoStats {
+  cantidad: number;
+  sexo: string;
+}
+
+export interface PostulantesEstadoStats {
+  estado_civil: string;
+  cantidad: number;
+}
+
+export interface PostulantesDiscapacidadStats {
+  cantidad: number;
+  discapacidad: string;
+}
+
+export interface PostulantesPaisStats {
+  cantidad: number;
+  pais: string;
+}
+export interface PostulantesEdadPromedioStats {
+  edad_promedio: string;
+}
+
+export interface PostulantesDistribucionEdadStats {
+  rango_edad: string;
+  total: number;
+}
+
+export interface PostulantesTasaVacantesStats {
+  porcentaje_cumplimiento: string;
+  programa: string;
+  total_postulantes: number;
+  vacantes: number;
+}
+
 export interface SustentacionesResponse {
   current_page: number;
   data: Sustentaciones[];
@@ -756,6 +791,20 @@ export interface ChartData {
     data: number[];
     backgroundColor: string[];
     hoverBackgroundColor: string[];
+  }[];
+}
+
+export interface ChartData2<T extends keyof ChartTypeRegistry = "bar"> {
+  labels: string[];
+  datasets: {
+    label: string;
+    data: number[];
+    backgroundColor: string[];
+    hoverBackgroundColor?: string[];
+    borderColor: string[];
+    borderWidth?: number;
+    yAxisID: string;
+    type?: T; // Hacer el tipo opcional y basado en el genérico
   }[];
 }
 
