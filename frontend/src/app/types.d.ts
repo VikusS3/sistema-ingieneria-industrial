@@ -376,6 +376,10 @@ export interface PostulantesEstadoStats {
   cantidad: number;
 }
 
+export interface PostulantesInscritosPorDiaStats {
+  cantidad: number;
+  fecha: string;
+}
 export interface PostulantesDiscapacidadStats {
   cantidad: number;
   discapacidad: string;

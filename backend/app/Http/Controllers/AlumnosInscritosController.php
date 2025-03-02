@@ -408,4 +408,15 @@ class AlumnosInscritosController extends Controller
 
         return response()->json($reporte);
     }
+
+    public function estadisticasInscripciones($semestre)
+    {
+        $inscripciones = AlumnosInscritos::selectRaw('DATE(fecha_hora_inscripcion) as fecha, COUNT(*) as cantidad')
+            ->where('semestre', $semestre)
+            ->groupBy('fecha')
+            ->orderBy('fecha', 'ASC')
+            ->get();
+
+        return response()->json($inscripciones);
+    }
 }
