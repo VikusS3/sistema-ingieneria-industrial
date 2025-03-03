@@ -419,4 +419,43 @@ class AlumnosInscritosController extends Controller
 
         return response()->json($inscripciones);
     }
+
+    public function estadisticasInscripcionesUniversidad($semestre)
+    {
+        $inscripciones = AlumnosInscritos::selectRaw('IFNULL(universidad_bachiller, "Sin especificar") as universidad_bachiller, COUNT(*) as cantidad')
+            ->where('semestre', $semestre)
+            ->groupBy('universidad_bachiller')
+            ->get()
+            ->map(function ($item) {
+                $item->universidad_bachiller = $this->generarAbreviatura($item->universidad_bachiller);
+                return $item;
+            });
+
+        return response()->json($inscripciones);
+    }
+
+    /**
+     * Genera una abreviatura automática a partir del nombre de la universidad.
+     */
+    private function generarAbreviatura($nombre)
+    {
+        if ($nombre === "Sin especificar") {
+            return "S/E";
+        }
+
+        // Palabras que se ignoran en la abreviatura
+        $excluir = ['de', 'del', 'la', 'las', 'los', 'el', 'y'];
+
+        // Dividir el nombre en palabras y filtrar las no significativas
+        $palabras = explode(' ', $nombre);
+        $siglas = '';
+
+        foreach ($palabras as $palabra) {
+            if (!in_array(strtolower($palabra), $excluir)) {
+                $siglas .= strtoupper(mb_substr($palabra, 0, 1));
+            }
+        }
+
+        return $siglas;
+    }
 }

@@ -11,6 +11,7 @@ import {
   PostulantesTasaVacantesStats,
   PostulantesEdadPromedioStats,
   PostulantesInscritosPorDiaStats,
+  PostulantesUniversidadStats,
 } from "@/src/app/types";
 import { handleError } from "@/src/app/utils/errorHandler";
 
@@ -254,6 +255,20 @@ export const fetchCantidadAlumnosInscritosByDiaSemestre = async (
   try {
     const response = await api.get(
       `estadistica/postulantes-inscripciones/${semestre}`
+    );
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const fetchAlumnosUniversidadSemestre = async (
+  semestre: string
+): Promise<PostulantesUniversidadStats[]> => {
+  try {
+    const response = await api.get(
+      `/estadistica/postulantes-inscripciones-universidad/${semestre}`
     );
     return response.data;
   } catch (error) {

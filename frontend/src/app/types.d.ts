@@ -384,6 +384,10 @@ export interface PostulantesDiscapacidadStats {
   cantidad: number;
   discapacidad: string;
 }
+export interface PostulantesUniversidadStats {
+  cantidad: number;
+  universidad_bachiller: string;
+}
 
 export interface PostulantesPaisStats {
   cantidad: number;
