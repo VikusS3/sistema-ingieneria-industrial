@@ -78,7 +78,7 @@ export default function PostulantesPorDia({ semestre }: { semestre: string }) {
       x: {
         type: "time" as const, // ✅ Se indica que el eje X es de tipo tiempo
         time: {
-          unit: "month" as const, // ✅ Agrupar por mes
+          unit: "day" as const, // ✅ Agrupar por día
           tooltipFormat: "dd LLL", // ✅ Formato en el tooltip ("10 Ene")
           displayFormats: {
             month: "MMM yyyy", // ✅ Formato en el eje ("Ene 2025")
@@ -87,7 +87,7 @@ export default function PostulantesPorDia({ semestre }: { semestre: string }) {
         },
         ticks: {
           autoSkip: true,
-          maxTicksLimit: 6, // ✅ Limitar la cantidad de etiquetas en el eje X
+          maxTicksLimit: 31, // ✅ Limitar la cantidad de etiquetas en el eje X
         },
         title: {
           display: true,
