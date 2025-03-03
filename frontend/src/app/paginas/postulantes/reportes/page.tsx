@@ -10,6 +10,7 @@ export default function DownloadButton() {
     PdfViewerComponent,
     handlePreviewPostulantesSemestre,
     handlePreviewPostulantesSemestreVacantes,
+    handlePreviewPostulantesDatosSemestre,
   } = useReportePostulantes();
   const { semestres } = useSemestre(false);
 
@@ -37,6 +38,26 @@ export default function DownloadButton() {
               }))}
               onChange={(option) =>
                 handlePreviewPostulantesSemestre(option?.label || "")
+              }
+              isClearable
+              placeholder="Seleccione un semestre..."
+              className="w-full sm:w-80 z-10"
+              classNamePrefix="select"
+              required
+            />
+          </div>
+
+          <div className="flex flex-col justify-center items-center gap-6 w-full lg:w-1/2">
+            <label htmlFor="" className="text-lg font-semibold text-gray-800">
+              Datos Postulantes
+            </label>
+            <Select
+              options={semestres.map((semestre) => ({
+                value: semestre.id_semestre,
+                label: semestre.nombre,
+              }))}
+              onChange={(option) =>
+                handlePreviewPostulantesDatosSemestre(option?.label || "")
               }
               isClearable
               placeholder="Seleccione un semestre..."

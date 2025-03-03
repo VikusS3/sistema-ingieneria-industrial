@@ -643,6 +643,35 @@ class ReporteController extends Controller
         return $pdf->download('reporte-alumnos.pdf');
     }
 
+    public function obtenerDatosAlumnosInscritosPdf($semestre)
+    {
+
+        $alumnos = AlumnosInscritos::select('programa', 'nombres', 'apellido_paterno', 'apellido_materno', 'bachiller', 'universidad_bachiller', 'año_bachiller')
+            ->where('semestre', $semestre)
+            ->orderBy('semestre')
+            ->get();
+
+        if ($alumnos->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron alumnos inscritos'], 404);
+        }
+
+        $cantidad = $alumnos->count();
+
+        $data = [
+            'title' => 'Reporte de alumnos inscritos',
+            'date'  => now()->format('d-m-Y'),
+            'cantidad' => $cantidad,
+            'alumnos' =>  $alumnos
+        ];
+
+        $pdf = PDF::loadView('reportes.alumnosInscritosDatos', $data);
+
+        $pdf->setPaper('A4', 'landscape');
+
+
+        return $pdf->download('reporte-alumnos.pdf');
+    }
+
     public function obtenerAlumnosInscritosPorProgramaSemestre($semestre)
     {
         $reporte = DB::table('alumnos_inscritos as a')
