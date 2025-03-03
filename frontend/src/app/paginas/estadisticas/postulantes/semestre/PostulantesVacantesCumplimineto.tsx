@@ -119,7 +119,7 @@ export default function PostulantesVacantesCumplimientoChartSemestre({
   };
 
   return (
-    <div className="h-48">
+    <div className="w-full h-[400px]">
       {chartData ? (
         <Chart type="bar" data={chartData} options={options} />
       ) : (

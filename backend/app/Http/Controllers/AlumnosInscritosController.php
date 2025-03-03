@@ -100,8 +100,8 @@ class AlumnosInscritosController extends Controller
 
     public function index()
     {
-        //paginado de 10 en 10
-        $alumnosInscritos = AlumnosInscritos::all();
+        // Paginado de 10 en 10 y ordenado por semestre en orden descendente
+        $alumnosInscritos = AlumnosInscritos::orderByRaw("SUBSTRING_INDEX(semestre, '-', 1) DESC, SUBSTRING_INDEX(semestre, '-', -1) DESC")->get();
 
         if ($alumnosInscritos->isEmpty()) {
             return response()->json(['message' => 'No hay alumnos inscritos.']);
@@ -393,7 +393,7 @@ class AlumnosInscritosController extends Controller
             ->get();
 
         $reporte = $reporte->map(function ($item) {
-            $programaLimpio = trim($item->programa, " -");
+            $programaLimpio = preg_replace('/\s*-\s*$/', '', trim($item->programa));
             $vacantes = Vacante::where('programa', $programaLimpio)->first();
             $vacantesDisponibles = $vacantes ? $vacantes->vacantes_disponibles : 0;
             $porcentaje = $vacantesDisponibles > 0 ? ($item->total_postulantes / $vacantesDisponibles) * 100 : 0;

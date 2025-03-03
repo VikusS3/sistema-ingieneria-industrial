@@ -13,12 +13,21 @@ export default function GraficosSemestre({ semestre }: { semestre: string }) {
   return (
     <>
       <div className="mb-6">
-        <BentoBox title="Postulantes Por Día" className="h-[500px] ">
+        <BentoBox title="Postulantes Por Día" className=" ">
           <div className="flex items-center gap-2 mb-2">
             <BarChart2 className="w-4 h-4 text-purple-500" />
             <span className="text-sm text-gray-600">Por Día</span>
           </div>
           <PostulantesPorDia semestre={semestre} />
+        </BentoBox>
+      </div>
+      <div className="mb-6 mt-6">
+        <BentoBox title="Postulantes Vacantes Cumplimiento" className="">
+          <div className="flex items-center gap-2 mb-2">
+            <BarChart className="w-4 h-4 text-purple-500" />
+            <span className="text-sm text-gray-600">Por Vacantes</span>
+          </div>
+          <PostulantesVacantesCumplimientoChartSemestre semestre={semestre} />
         </BentoBox>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
@@ -69,16 +78,6 @@ export default function GraficosSemestre({ semestre }: { semestre: string }) {
             <span className="text-sm text-gray-600">Por Edad</span>
           </div>
           <PostulantesDistribucionEdadChartSemestre semestre={semestre} />
-        </BentoBox>
-        <BentoBox
-          title="Postulantes Vacantes Cumplimiento"
-          className="h-[300px] "
-        >
-          <div className="flex items-center gap-2 mb-2">
-            <BarChart className="w-4 h-4 text-purple-500" />
-            <span className="text-sm text-gray-600">Por Vacantes</span>
-          </div>
-          <PostulantesVacantesCumplimientoChartSemestre semestre={semestre} />
         </BentoBox>
       </div>
     </>
