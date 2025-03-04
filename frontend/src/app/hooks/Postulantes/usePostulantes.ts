@@ -23,7 +23,8 @@ export const handleSubmit = async (
   e: React.FormEvent<HTMLFormElement>,
   file: File | null,
   semestre: string,
-  loadAlumnosInscritos: () => void
+  loadAlumnosInscritos: () => void,
+  setLoading: React.Dispatch<React.SetStateAction<boolean>>
 ) => {
   e.preventDefault();
 
@@ -36,6 +37,7 @@ export const handleSubmit = async (
   }
 
   if (file) {
+    setLoading(true);
     const formData = new FormData();
     formData.append("archivo", file);
     formData.append("semestre", semestre);
@@ -49,12 +51,19 @@ export const handleSubmit = async (
       loadAlumnosInscritos();
     } else {
       if ("message" in response) {
-        alert(response.message);
+        MySwal.fire({
+          title:
+            "El archivo es muy grande, se subió una parte. Por favor, vuelva a intentarlo con el resto.",
+          icon: "warning",
+          text: response.message,
+        });
+
         console.error(response.message);
       } else {
         alert("Error al subir el archivo");
       }
     }
+    setLoading(false);
   }
 };
 
@@ -78,19 +87,30 @@ export const usePostulantes = () => {
   }, []);
 
   const deleteAlumnos = async (semestre: string) => {
-    try {
-      await deleteAlumnosSemestre(semestre);
-      MySwal.fire({
-        title: "Alumnos eliminados correctamente",
-        icon: "success",
-      });
-      loadAlumnosInscritos();
-    } catch (error) {
-      console.error(error);
-      MySwal.fire({
-        title: "Error al eliminar alumnos",
-        icon: "error",
-      });
+    const result = await MySwal.fire({
+      title: "¿Está seguro?",
+      text: "No podrá revertir esta acción",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Sí, eliminar",
+      cancelButtonText: "Cancelar",
+    });
+
+    if (result.isConfirmed) {
+      try {
+        await deleteAlumnosSemestre(semestre);
+        MySwal.fire({
+          title: "Alumnos eliminados correctamente",
+          icon: "success",
+        });
+        loadAlumnosInscritos();
+      } catch (error) {
+        console.error(error);
+        MySwal.fire({
+          title: "Error al eliminar alumnos",
+          icon: "error",
+        });
+      }
     }
   };
 
@@ -102,7 +122,7 @@ export const usePostulantes = () => {
     handleFileChange: (e: React.ChangeEvent<HTMLInputElement>) =>
       handleFileChange(e, setFile),
     handleSubmit: (e: React.FormEvent<HTMLFormElement>) =>
-      handleSubmit(e, file, semestre, loadAlumnosInscritos),
+      handleSubmit(e, file, semestre, loadAlumnosInscritos, setLoading),
     setSemestre,
     semestre,
     alumnosInscritos,

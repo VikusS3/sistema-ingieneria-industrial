@@ -141,6 +141,7 @@ export const uploadExcel = async (url: string, formData: FormData) => {
           "Content-Type": "multipart/form-data",
           Authorization: `Bearer ${token}`,
         },
+        timeout: 300000, // Tiempo de espera máximo de 300 segundos (300000 ms)
       }
     );
 

@@ -196,11 +196,11 @@ class AlumnosInscritosController extends Controller
             return response()->json(['message' => 'No hay registros de cantidad de postulantes.']);
         }
 
-        AlumnosInscritos::where('semestre', $semestre)->delete();
+        $cantiadaPostulantesSemestre = AlumnosInscritos::where('semestre', $semestre);
+        $cantiadaPostulantesSemestre->delete();
         $cantidadPostulantes->delete();
 
-        return response()->json(['message' => 'Todos los postulantes del semestre han sido
-        eliminados.']);
+        return response()->json(['message' => 'Todos los postulantes del semestre han sido eliminados.']);
     }
 
     /*

@@ -98,6 +98,7 @@ export const searchFieldsMesaDeAyuda = [
 export const searchFieldsAlumnosInscritos = [
   { label: "Programa", value: "programa" },
   { label: "Codigo Postulante", value: "codigo_postulante" },
+  { label: "Semestre", value: "semestre" },
   { label: "Apellido Paterno", value: "apellido_paterno" },
   { label: "Apellido Materno", value: "apellido_materno" },
   { label: "Nombres", value: "nombres" },

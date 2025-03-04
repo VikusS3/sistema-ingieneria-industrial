@@ -61,6 +61,7 @@ return [
                 PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
                 PDO::ATTR_TIMEOUT => 300, // Aumenta el tiempo de espera a 300 segundos
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // Activa el manejo de errores
+                PDO::MYSQL_ATTR_LOCAL_INFILE => true, // Activa la carga de archivos locales
             ]) : [],
         ],
 
