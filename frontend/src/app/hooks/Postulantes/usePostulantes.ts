@@ -87,6 +87,13 @@ export const usePostulantes = () => {
   }, []);
 
   const deleteAlumnos = async (semestre: string) => {
+    if (!semestre.trim()) {
+      MySwal.fire({
+        title: "Debe seleccionar un semestre",
+        icon: "warning",
+      });
+      return;
+    }
     const result = await MySwal.fire({
       title: "¿Está seguro?",
       text: "No podrá revertir esta acción",
