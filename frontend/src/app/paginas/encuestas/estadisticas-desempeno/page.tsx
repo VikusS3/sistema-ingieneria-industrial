@@ -48,20 +48,20 @@ const Page = () => {
       </header>
 
       {/* Botones de acción */}
-      <div className="flex flex-wrap justify-center gap-4 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
         <button
           onClick={async () =>
             await handlePreview(formularioId?.toString() ?? "")
           }
           className="bg-blue-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-all duration-300"
         >
-          Ver Reporte
+          Ver Reporte Despempeño Docente
         </button>
         <button
           onClick={() => handleDownload(formularioId?.toString() ?? "")}
           className="bg-green-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all duration-300"
         >
-          Descargar Reporte
+          Descargar Reporte Desempeño Docente
         </button>
         <button
           onClick={async () =>

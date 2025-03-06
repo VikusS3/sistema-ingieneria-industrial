@@ -15,6 +15,7 @@ import {
 } from "@/src/app/types";
 import { handleError } from "@/src/app/utils/errorHandler";
 
+/*Funciones para obtener alumnos inscritos*/
 export const fetchAlumnosInscritos = async (): Promise<AlumnosInscritos[]> => {
   try {
     const response = await api.get(`/alumnos-inscritos`);
@@ -34,6 +35,7 @@ export const deleteAlumnosSemestre = async (
     handleError(error);
   }
 };
+/*Fin de funciones para obtener alumnos inscritos*/
 
 /*Funciones para estadisticas generales de postulantes*/
 export const fetchCantidadAlumnosInscritosByPrograma = async (): Promise<
@@ -132,11 +134,9 @@ export const fetchCantidadAlumnosInscritosByDistribucionEdad =
       return [];
     }
   };
-
 /*Fin de funciones para estadisticas generales de postulantes*/
 
 /*Funciones para estadisticas de alumnos por semestre, incluyendo la tasa de vacantes*/
-
 export const fetchCantidadAlumnosInscritosByProgramaSemestre = async (
   semestre: string
 ): Promise<PostulanteProgramaStats[]> => {
@@ -276,3 +276,4 @@ export const fetchAlumnosUniversidadSemestre = async (
     return [];
   }
 };
+/*Fin de funciones para estadisticas de alumnos por semestre, incluyendo la tasa de vacantes*/
