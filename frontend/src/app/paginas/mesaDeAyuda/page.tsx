@@ -50,7 +50,7 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Agregar/Editar Mesa de Ayuda"
+            title="Registrar/Editar Mesa de Ayuda"
           >
             <MesaAyudaForm
               mesaDeAyudaId={mesaAyudaId}

@@ -57,7 +57,7 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Agregar/Editar Evento"
+            title="Registrar/Editar Evento"
           >
             <EventoForm
               eventoId={eventoId}

@@ -34,14 +34,14 @@ export default function Page() {
               onClick={openModal}
               className="bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700 transition duration-300"
             >
-              + Agregar Horario
+              + Registrar Horario
             </button>
           </div>
 
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Agregar/Editar Horario"
+            title="Registrar/Editar Horario"
           >
             <HorarioForm
               horarioId={horarioId}

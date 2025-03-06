@@ -57,7 +57,7 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Agregar/Editar Sustentación"
+            title="Registrar/Editar Sustentación"
           >
             <SustentacionesForm
               sustentacionId={sustentacionId}

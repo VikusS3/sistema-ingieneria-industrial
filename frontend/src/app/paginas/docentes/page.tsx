@@ -57,7 +57,7 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Agregar/Editar Docente"
+            title="Registrar/Editar Docente"
           >
             <DocenteForm
               docenteId={docenteId}

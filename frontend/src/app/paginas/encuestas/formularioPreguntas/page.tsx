@@ -52,7 +52,7 @@ const Page = () => {
         <ModalEncuesta
           isOpen={isModalOpen}
           onClose={closeModal}
-          title="Agregar/Editar Pregunta"
+          title="Registrar/Editar Pregunta"
         >
           {formularioId && (
             <PreguntasForm

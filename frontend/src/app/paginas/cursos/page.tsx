@@ -54,7 +54,7 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Agregar/Editar Curso"
+            title="Registrar/Editar Curso"
           >
             <CursosForm
               cursoId={itemId}

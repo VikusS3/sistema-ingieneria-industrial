@@ -39,7 +39,7 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Agregar/Editar Programas"
+            title="Registrar/Editar Programas"
           >
             <ProgramaForm
               programaId={programaId}

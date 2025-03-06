@@ -37,7 +37,7 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Agregar/Editar Encuesta"
+            title="Registrar/Editar Encuesta"
           >
             <FormularioForm
               formularioId={itemId}

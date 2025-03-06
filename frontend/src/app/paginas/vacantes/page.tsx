@@ -40,7 +40,7 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Agregar/Editar Vacantes"
+            title="Registrar/Editar Vacantes"
           >
             <VacantesForm
               vacanteId={vacanteId}

@@ -45,7 +45,7 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Agregar/Editar Aula"
+            title="Registrar/Editar Aula"
           >
             <AulaForm
               aulaId={itemId} // Pasar el ID del aula al formulario

@@ -56,7 +56,7 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Agregar/Editar Delegado"
+            title="Registrar/Editar Delegado"
           >
             <DelegadoForm
               delegadoId={itemId}

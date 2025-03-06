@@ -55,7 +55,7 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Agregar/Editar Sílabo"
+            title="Registrar/Editar Sílabo"
           >
             <SilabusForm
               silabusId={silabusId}

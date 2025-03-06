@@ -41,7 +41,7 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Agregar/Editar Semestre"
+            title="Registrar/Editar Semestre"
           >
             <SemestreForm
               semestreId={semestreId}
