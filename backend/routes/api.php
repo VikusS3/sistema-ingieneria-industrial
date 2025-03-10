@@ -136,6 +136,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'estadistica/postulantes-edad-promedio' => [AlumnosInscritosController::class, 'edadPromedio'],
         'estadistica/postulantes-distribucion-edad' => [AlumnosInscritosController::class, 'distribucionPorEdad'],
         /* estadisticas de alumnos_inscritos por semestre */
+        'estadistica/postulantes-total-semestre/{semestre}' => [AlumnosInscritosController::class, 'totalInscritosSemestre'],
         'estadistica/postulantes-semestre-programa/{semestre}' => [AlumnosInscritosController::class, 'cantidadPorProgramaSemestre'],
         'estadistica/postulantes-sexo-semestre/{semestre}' => [AlumnosInscritosController::class, 'cantidadPorSexoSemestre'],
         'estadistica/postulantes-estado-semestre/{semestre}' => [AlumnosInscritosController::class, 'cantidadPorEstadoCivilSemestre'],

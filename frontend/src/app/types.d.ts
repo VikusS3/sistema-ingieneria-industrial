@@ -379,6 +379,7 @@ export interface PostulantesEstadoStats {
 export interface PostulantesInscritosPorDiaStats {
   cantidad: number;
   fecha: string;
+  total_acumulado: string;
 }
 export interface PostulantesDiscapacidadStats {
   cantidad: number;
@@ -387,6 +388,9 @@ export interface PostulantesDiscapacidadStats {
 export interface PostulantesUniversidadStats {
   cantidad: number;
   universidad_bachiller: string;
+}
+export interface PostulantesCantidadStats {
+  total_inscritos: number;
 }
 
 export interface PostulantesPaisStats {

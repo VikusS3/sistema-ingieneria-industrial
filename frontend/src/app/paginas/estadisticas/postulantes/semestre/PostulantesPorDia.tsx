@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Line } from "react-chartjs-2";
 import { useState, useEffect } from "react";
 import { fetchCantidadAlumnosInscritosByDiaSemestre } from "@/src/app/services/alumnosServices";
@@ -50,11 +51,12 @@ export default function PostulantesPorDia({ semestre }: { semestre: string }) {
         const dataValues = data.map(
           (item: { cantidad: number }) => item.cantidad
         );
+
         setChartData({
           labels: labels,
           datasets: [
             {
-              label: "Cantidad de Postulantes",
+              label: "Cantidad de Postulantes por Día",
               data: dataValues,
               borderColor: "#42A5F5",
               backgroundColor: "rgba(66, 165, 245, 0.2)",
@@ -76,18 +78,18 @@ export default function PostulantesPorDia({ semestre }: { semestre: string }) {
     ...commonOptions,
     scales: {
       x: {
-        type: "time" as const, // ✅ Se indica que el eje X es de tipo tiempo
+        type: "time" as const,
         time: {
-          unit: "day" as const, // ✅ Agrupar por día
-          tooltipFormat: "dd LLL", // ✅ Formato en el tooltip ("10 Ene")
+          unit: "day" as const,
+          tooltipFormat: "dd LLL",
           displayFormats: {
-            month: "MMM yyyy", // ✅ Formato en el eje ("Ene 2025")
-            day: "dd MMM", // ✅ Formato si se muestran días individuales ("10 Ene")
+            month: "MMM yyyy",
+            day: "dd MMM",
           },
         },
         ticks: {
           autoSkip: true,
-          maxTicksLimit: 31, // ✅ Limitar la cantidad de etiquetas en el eje X
+          maxTicksLimit: 31,
         },
         title: {
           display: true,
@@ -103,7 +105,22 @@ export default function PostulantesPorDia({ semestre }: { semestre: string }) {
     },
     plugins: {
       legend: { display: true },
-      tooltip: { enabled: true },
+      tooltip: {
+        enabled: true,
+        callbacks: {
+          label: function (tooltipItem: any) {
+            const index = tooltipItem.dataIndex;
+            const cantidad = tooltipItem.raw;
+            const acumulado = tooltipItem.chart.data.datasets[0].data
+              .slice(0, index + 1)
+              .reduce((acc: number, val: number) => acc + val, 0);
+            return [
+              `Postulantes del día: ${cantidad}`,
+              `Total hasta esta fecha: ${acumulado}`,
+            ];
+          },
+        },
+      },
     },
   };
 

@@ -57,7 +57,7 @@ export default function Page() {
         <div className="mt-8">
           {semestre ? (
             <>
-              <p className="text-gray-700 text-lg font-medium">
+              <p className="text-gray-700 text-lg font-medium mb-4">
                 Mostrando datos para el semestre:
                 <span className="text-indigo-600 font-semibold">
                   {" "}

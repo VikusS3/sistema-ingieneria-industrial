@@ -367,6 +367,13 @@ class AlumnosInscritosController extends Controller
         return response()->json($edadPromedio);
     }
 
+    public function totalInscritosSemestre($semestre)
+    {
+        $totalInscritos = AlumnosInscritos::where('semestre', $semestre)->count();
+
+        return response()->json(['total_inscritos' => $totalInscritos]);
+    }
+
     public function distribucionPorEdadSemestre($semestre)
     {
         $edades = AlumnosInscritos::selectRaw('

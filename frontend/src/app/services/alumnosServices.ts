@@ -137,6 +137,20 @@ export const fetchCantidadAlumnosInscritosByDistribucionEdad =
 /*Fin de funciones para estadisticas generales de postulantes*/
 
 /*Funciones para estadisticas de alumnos por semestre, incluyendo la tasa de vacantes*/
+export const fetchCantidadInscritosSemestre = async (
+  semestre: string
+): Promise<{ total_inscritos: number }> => {
+  try {
+    const response = await api.get(
+      `estadistica/postulantes-total-semestre/${semestre}`
+    );
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return { total_inscritos: 0 }; // Devuelve un objeto con un valor por defecto
+  }
+};
+
 export const fetchCantidadAlumnosInscritosByProgramaSemestre = async (
   semestre: string
 ): Promise<PostulanteProgramaStats[]> => {

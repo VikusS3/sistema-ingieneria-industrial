@@ -15,10 +15,20 @@ import PostulantesEstadoChartSemestre from "./PostulantesEstadoSemestre";
 import PostulantesVacantesCumplimientoChartSemestre from "./PostulantesVacantesCumplimineto";
 import PostulantesPorDia from "./PostulantesPorDia";
 import PostulantesUniversidadChartSemestre from "./PostulantesUniversidadChart";
+import PostulantesCantidadChart from "./PostulantesCantidadChart";
 
 export default function GraficosSemestre({ semestre }: { semestre: string }) {
   return (
     <>
+      <div className="mb-6 w-full">
+        <BentoBox title="Postulantes Cantidad">
+          <div className="flex items-center gap-2 mb-2">
+            <BarChart3 className="w-4 h-4 text-purple-500" />
+            <span className="text-sm text-gray-600">Cantidad</span>
+          </div>
+          <PostulantesCantidadChart semestre={semestre} />
+        </BentoBox>
+      </div>
       <div className="mb-6 w-full">
         <BentoBox title="Postulantes Por Día">
           <div className="flex items-center gap-2 mb-2">
