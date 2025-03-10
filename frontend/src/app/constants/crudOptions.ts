@@ -54,12 +54,12 @@ export const crudOperations = [
     href: "/paginas/mesaDeAyuda",
   },
   { icon: PencilRuler, label: "Postulantes", href: "/paginas/postulantes" },
-  { icon: Users, label: "Usuarios", href: "/paginas/usuarios" },
   {
     icon: TicketsPlane,
     label: "Vacantes",
     href: "/paginas/vacantes",
   },
+  { icon: Users, label: "Usuarios", href: "/paginas/usuarios" },
 ];
 
 export const visualOptions = [
