@@ -46,8 +46,6 @@ class AuthController extends Controller
             // // Crear la cookie para almacenar el token
             // $cookie = cookie('token', $token, 60 * 24, null, null, true, true); // 1 día, secure, httpOnly
 
-
-
             // Devolver el token y los datos del usuario
             return response()->json([
                 'token' => $token,
