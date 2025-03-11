@@ -435,15 +435,10 @@ export interface SustentacionesResponse {
 
 export interface SilabusPdf {
   id_docente: number;
-
   id_semestre: number; // Add this line
-
   id_programa: number;
-
   id_curso: number;
-
   pdf_url?: string;
-
   entregado: boolean;
 }
 
