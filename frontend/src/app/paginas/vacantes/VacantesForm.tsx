@@ -1,6 +1,6 @@
 "use client";
-import { useVacanteForm } from "../../hooks/Vacantes/useVacantesForm";
-import { VacantesFormProps } from "../../types";
+import { useVacanteForm } from "@/src/app/hooks/Vacantes/useVacantesForm";
+import { VacantesFormProps } from "@/src/app/types";
 
 export default function VacantesForm({
   vacanteId,

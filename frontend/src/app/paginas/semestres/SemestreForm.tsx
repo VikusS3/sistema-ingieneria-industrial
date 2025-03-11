@@ -4,9 +4,9 @@ import { useSemestreForm } from "@/src/app/hooks/Semestre/useSemestreForm";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import dayjs from "../../lib/daysConfig";
+import dayjs from "@/src/app/lib/daysConfig";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import { SemestreFormProps } from "../../types";
+import { SemestreFormProps } from "@/src/app/types";
 
 export default function SemestreForm({
   semestreId,

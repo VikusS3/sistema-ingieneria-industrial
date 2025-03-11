@@ -6,7 +6,7 @@ import { searchFieldsSilabus } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useSilabus } from "@/src/app/hooks/Silabus/useSilabus";
 import SkeletonHorario from "@/src/app/components/skeletons/SkeletonHorario";
-import { SilabusListProps } from "../../types";
+import { SilabusListProps } from "@/src/app/types";
 
 export default function SilabusList({
   shouldRefresh,

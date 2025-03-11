@@ -6,7 +6,7 @@ import useModal from "@/src/app/hooks/Modal/useModal";
 import AuthGuard from "@/src/app/components/AuthGuard";
 import SustentacionesList from "./SustentacionesList";
 import SustentacionesForm from "./SustentacionesForm";
-import { useNavigateTo } from "../../utils/navigationUtils";
+import { useNavigateTo } from "@/src/app/utils/navigationUtils";
 import { ChartArea } from "lucide-react";
 
 export default function Page() {

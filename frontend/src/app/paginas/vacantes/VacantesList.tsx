@@ -1,10 +1,10 @@
-import VacantesCard from "../../components/vacantes/VacantesCard";
-import SearchBar from "../../components/SearchBar";
-import SkeletonProgramaList from "../../components/skeletons/SkeletonProgramaList";
-import { searchFieldsVacantes } from "../../constants/searchFields";
-import useFilter from "../../hooks/Filtros/useFilter";
-import { useVacantes } from "../../hooks/Vacantes/useVacantes";
-import { VacantesListProps } from "../../types";
+import VacantesCard from "@/src/app/components/vacantes/VacantesCard";
+import SearchBar from "@/src/app/components/SearchBar";
+import SkeletonProgramaList from "@/src/app/components/skeletons/SkeletonProgramaList";
+import { searchFieldsVacantes } from "@/src/app/constants/searchFields";
+import useFilter from "@/src/app/hooks/Filtros/useFilter";
+import { useVacantes } from "@/src/app/hooks/Vacantes/useVacantes";
+import { VacantesListProps } from "@/src/app/types";
 
 export default function VacantesList({
   shouldRefresh,

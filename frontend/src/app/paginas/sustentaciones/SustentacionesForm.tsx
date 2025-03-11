@@ -5,9 +5,9 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
-import dayjs from "../../lib/daysConfig";
+import dayjs from "@/src/app/lib/daysConfig";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import { MENCIONES } from "../../constants/menciones";
+import { MENCIONES } from "@/src/app/constants/menciones";
 import { SustentacionesFormProps } from "../../types";
 
 export default function SustentacionesForm({

@@ -1,6 +1,6 @@
 "use client";
 import { useUserForm } from "@/src/app/hooks/Usuarios/useUserForm";
-import { ROLES } from "../../constants/roles";
+import { ROLES } from "@/src/app/constants/roles";
 interface UserFormProps {
   userId?: number;
   onUserChange: (id?: number) => void;
