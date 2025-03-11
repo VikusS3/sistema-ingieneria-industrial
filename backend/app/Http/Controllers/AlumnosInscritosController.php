@@ -390,6 +390,65 @@ class AlumnosInscritosController extends Controller
         return response()->json($edades);
     }
 
+    /* Nuevas estadisticas */
+    //Puede ser que se agreguen al sistema o no 👀
+    public function distribucionPorAnioBachiller($semestre)
+    {
+        $promedioBachiller = AlumnosInscritos::where('semestre', $semestre)
+            ->whereNotNull('año_bachiller')
+            ->avg('año_bachiller');
+        $promedioMagister = AlumnosInscritos::where('semestre', $semestre)
+            ->where('año_magister', '!=', 0)
+            ->avg('año_magister');
+
+        return response()->json([
+            'promedio_año_bachiller' => round($promedioBachiller),
+            'promedio_año_magister' => round($promedioMagister)
+        ]);
+    }
+
+    public function edadPromedioPorPrograma($semestre)
+    {
+        $edadPromedioPorPrograma = AlumnosInscritos::select('programa')
+            ->selectRaw('ROUND(AVG(YEAR(CURDATE()) - YEAR(fecha_nacimiento)), 2) as edad_promedio')
+            ->where('semestre', $semestre)
+            ->groupBy('programa')
+            ->get()
+            ->map(function ($item) {
+                $item->programa = preg_replace('/[^A-Z]/', '', $item->programa);
+                return $item;
+            });
+
+        return response()->json($edadPromedioPorPrograma);
+    }
+
+    public function tendenciaUltimosAnios()
+    {
+        $inscripcionesPorAño = AlumnosInscritos::selectRaw('YEAR(fecha_hora_inscripcion) as año, COUNT(*) as cantidad')
+            ->groupBy('año')
+            ->orderBy('año', 'asc')
+            ->get();
+
+        return $inscripcionesPorAño;
+    }
+
+    public function tendenciaDeCrecimientoPrograma()
+    {
+        $crecimientoProgramas = AlumnosInscritos::select('programa', 'semestre')
+            ->groupBy('programa', 'semestre')
+            ->selectRaw('COUNT(*) as cantidad_inscritos')
+            ->orderBy('programa')
+            ->orderBy('semestre')
+            ->get()
+            ->map(function ($item) {
+                $item->programa = preg_replace('/[^A-Z]/', '', $item->programa);
+                return $item;
+            });
+
+        return $crecimientoProgramas;
+    }
+
+    /* Fin de nuevas estadisticas */
 
     public function tasaCumplimientoVacantes($semestre)
     {
