@@ -73,6 +73,7 @@ export const TableEventos: React.FC<EventosTableProps> = ({
             },
           },
         }}
+        //comentario test
         pageSizeOptions={[7, 14, 32]}
         pagination
         localeText={esES.components.MuiDataGrid.defaultProps.localeText}
