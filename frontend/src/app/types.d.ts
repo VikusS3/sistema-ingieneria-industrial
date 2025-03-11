@@ -700,7 +700,6 @@ export interface MesaDeAyudaTableProps {
   mesaDeAyuda: MesaDeAyuda[];
   onMesaDeAyudaChange: (id: number) => void;
   handleDelete: (id: number) => void;
-
   //! se cambio el tipo de parametro de la funcion handleDownloadFichaTecnica
   handleDownloadFichaTecnica: (nombres_apellidos: string) => void;
 }
