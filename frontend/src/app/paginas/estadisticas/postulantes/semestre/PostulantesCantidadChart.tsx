@@ -18,9 +18,11 @@ export default function PostulantesCantidadChart({
   }, [semestre]);
 
   return (
-    <div className="flex flex-col items-center p-5 border border-gray-300 rounded-lg bg-gray-100">
-      <h2 className="text-gray-800 mb-2">Total Inscritos</h2>
-      <span className="text-2xl font-bold text-blue-500">{totalInscritos}</span>
+    <div className="flex flex-col items-center p-8 border-2 border-gray-400 rounded-lg bg-gray-200 shadow-lg">
+      <h2 className="text-gray-900 mb-4 text-3xl uppercase">Total Inscritos</h2>
+      <span className="text-5xl font-extrabold text-blue-600">
+        {totalInscritos}
+      </span>
     </div>
   );
 }
