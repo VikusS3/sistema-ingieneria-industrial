@@ -1,10 +1,10 @@
 import VacantesCard from "@/src/app/components/vacantes/VacantesCard";
 import SearchBar from "@/src/app/components/SearchBar";
-import SkeletonProgramaList from "@/src/app/components/skeletons/SkeletonProgramaList";
 import { searchFieldsVacantes } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useVacantes } from "@/src/app/hooks/Vacantes/useVacantes";
 import { VacantesListProps } from "@/src/app/types";
+import SkeletonVacantesList from "@/src/app/components/skeletons/SkeletonVacantesList";
 
 export default function VacantesList({
   shouldRefresh,
@@ -19,7 +19,7 @@ export default function VacantesList({
   );
 
   if (loading && !isModalOpen) {
-    return <SkeletonProgramaList />;
+    return <SkeletonVacantesList />;
   }
   return (
     <div>

@@ -145,7 +145,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'estadistica/postulantes-discapacidad-semestre/{semestre}' => [AlumnosInscritosController::class, 'cantidadPorDiscapacidadSemestre'],
         'estadistica/postulantes-pais-semestre/{semestre}' => [AlumnosInscritosController::class, 'cantidadPorPaisSemestre'],
         'estadistica/postulantes-edad-promedio-semestre/{semestre}' => [AlumnosInscritosController::class, 'edadPromedioSemestre'],
-        'estadistica/postulantes-distribucion-edad-semestre/{semestre}' => [AlumnosInscritosController::class, 'distribucionPorAnioBachiller'],
+        'estadistica/postulantes-distribucion-edad-semestre/{semestre}' => [AlumnosInscritosController::class, 'distribucionPorEdadSemestre'],
         'estadistica/postulantes-programa-edad-promedio-semestre/{semestre}' => [AlumnosInscritosController::class, 'edadPromedioPorPrograma'],
         'estadistica/postulantes-bachiller-promedio-semestre/{semestre}' => [AlumnosInscritosController::class, 'promedioAñoBachiller'],
         'estadistica/postulantes-tasa-cumplimiento/{semestre}' => [AlumnosInscritosController::class, 'tasaCumplimientoVacantes'],
