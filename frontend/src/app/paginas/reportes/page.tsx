@@ -9,8 +9,8 @@ export default function Page() {
     <AuthGuard>
       <div className="min-h-screen bg-gradient-to-r bg-gray-200 p-8 text-black">
         <div className="max-w-6xl mx-auto">
-          <div className="flex w-full justify-between items-center">
-            <h2 className="text-3xl font-bold mb-8">Dashboard de Reportes</h2>
+          <div className="flex w-full justify-between items-center mb-8">
+            <h2 className="text-3xl font-bold ">Dashboard de Reportes</h2>
             <BackToDashboard />
           </div>
           <div className="max-w-6xl mx-auto">
