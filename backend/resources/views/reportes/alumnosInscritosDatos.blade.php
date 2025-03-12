@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>{{ $title }}</title>
@@ -10,6 +11,7 @@
             background-color: #f9f9f9;
             color: #333;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -19,29 +21,39 @@
             border-radius: 5px;
             overflow: hidden;
         }
-        table, th, td {
+
+        table,
+        th,
+        td {
             border: 1px solid #ddd;
         }
-        th, td {
+
+        th,
+        td {
             padding: 12px;
             text-align: left;
         }
+
         th {
             background-color: #4CAF50;
             color: white;
         }
+
         tr:nth-child(even) {
             background-color: #f2f2f2;
         }
+
         .title {
             text-align: center;
             margin-bottom: 20px;
             text-transform: uppercase;
         }
+
         .date {
             text-align: right;
             margin-bottom: 20px;
         }
+
         .cantidad {
             text-align: left;
             margin-bottom: 20px;
@@ -50,6 +62,7 @@
         }
     </style>
 </head>
+
 <body>
 
     @include('reportes.encabezado')
@@ -71,7 +84,7 @@
                 <th>Apellido Materno</th>
                 <th>Bachiller</th>
                 <th>Universidad Bachiller</th>
-                <th>Año Bachiller</th>
+                <th>Cargo Actual</th>
             </tr>
         </thead>
         <tbody>
@@ -83,10 +96,11 @@
                     <td>{{ $alumno->apellido_materno }}</td>
                     <td>{{ $alumno->bachiller }}</td>
                     <td>{{ $alumno->universidad_bachiller }}</td>
-                    <td>{{ $alumno->año_bachiller }}</td>
+                    <td>{{ $alumno->cargo_actual }}</td>
                 </tr>
             @endforeach
         </tbody>
     </table>
 </body>
+
 </html>

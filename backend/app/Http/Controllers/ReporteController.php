@@ -646,7 +646,7 @@ class ReporteController extends Controller
     public function obtenerDatosAlumnosInscritosPdf($semestre)
     {
 
-        $alumnos = AlumnosInscritos::select('programa', 'nombres', 'apellido_paterno', 'apellido_materno', 'bachiller', 'universidad_bachiller', 'año_bachiller')
+        $alumnos = AlumnosInscritos::select('programa', 'nombres', 'apellido_paterno', 'apellido_materno', 'bachiller', 'universidad_bachiller', 'cargo_actual')
             ->where('semestre', $semestre)
             ->orderBy('semestre')
             ->get();
