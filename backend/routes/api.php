@@ -138,6 +138,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'estadistica/postulantes-tendencia' => [AlumnosInscritosController::class, 'tendenciaUltimosAnios'],
         'estadistica/postulantes-tendencia-crecimiento-programa' => [AlumnosInscritosController::class, 'tendenciaDeCrecimientoPrograma'],
         /* estadisticas de alumnos_inscritos por semestre */
+        //nueva ruta
         'estadistica/postulantes-total-semestre/{semestre}' => [AlumnosInscritosController::class, 'totalInscritosSemestre'],
         'estadistica/postulantes-semestre-programa/{semestre}' => [AlumnosInscritosController::class, 'cantidadPorProgramaSemestre'],
         'estadistica/postulantes-sexo-semestre/{semestre}' => [AlumnosInscritosController::class, 'cantidadPorSexoSemestre'],
