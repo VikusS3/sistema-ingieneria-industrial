@@ -147,3 +147,5 @@
 ## Sobre las estadisticas
 
     [x] Reporte de nombre,ap.materno, ap.paterno, bachiller, universidad de bachiller, año bachiller
+
+## MODULO TI

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActividadesController;
 use App\Http\Controllers\AlumnosInscritosController;
 use App\Http\Controllers\AulaController;
 use App\Http\Controllers\AuthController;
@@ -34,25 +35,26 @@ Route::get('/user', function (Request $request) {
 //rutas protegidas
 Route::middleware('auth:sanctum')->group(function () {
     $resources = [
-        'programas' => ProgramaController::class,
+        'actividades' => ActividadesController::class,
+        'alumnos-inscritos' => AlumnosInscritosController::class,
+        'aulas' => AulaController::class,
+        'cursos' => CursoController::class,
         'delegados' => DelegadoController::class,
         'docentes' => DocenteController::class,
-        'aulas' => AulaController::class,
-        'semestres' => SemestreController::class,
-        'cursos' => CursoController::class,
-        'horarios' => HorarioController::class,
-        'usuarios' => UsuarioController::class,
-        'silabus' => SilabusController::class,
-        'sustentaciones' => SustentacionController::class,
         'eventos' => EventoController::class,
-        'mesa-de-ayuda' => MesaDeAyudaController::class,
-        'alumnos-inscritos' => AlumnosInscritosController::class,
-        'registro-horarios' => RegistroHorarioController::class,
         'formularios' => FormularioController::class,
+        'horarios' => HorarioController::class,
+        'mesa-de-ayuda' => MesaDeAyudaController::class,
         'preguntas' => PreguntaController::class,
+        'registro-horarios' => RegistroHorarioController::class,
         'respuestas' => RespuestaController::class,
         'respuestaDetalles' => RespuestaDetalleController::class,
+        'semestres' => SemestreController::class,
+        'silabus' => SilabusController::class,
+        'sustentaciones' => SustentacionController::class,
+        'usuarios' => UsuarioController::class,
         'vacantes' => VacantesController::class,
+        'programas' => ProgramaController::class,
     ];
 
     foreach ($resources as $uri => $controller) {
