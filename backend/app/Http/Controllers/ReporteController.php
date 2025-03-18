@@ -706,28 +706,42 @@ class ReporteController extends Controller
             ->groupBy('programa')
             ->get();
 
-        $reporte = $reporte->map(function ($item) {
+        $totalVacantes = 0;
+        $totalPostulantes = 0;
+
+        $reporte = $reporte->map(function ($item) use (&$totalVacantes, &$totalPostulantes) {
             $programaLimpio = preg_replace('/\s*-\s*$/', '', trim($item->programa)); // Eliminar guiones y espacios al final
 
             $vacantes = Vacante::where('programa', $programaLimpio)->first();
             $vacantesDisponibles = $vacantes ? $vacantes->vacantes_disponibles : 0;
             $porcentaje = $vacantesDisponibles > 0 ? ($item->total_postulantes / $vacantesDisponibles) * 100 : 0;
 
+            $totalVacantes += $vacantesDisponibles;
+            $totalPostulantes += $item->total_postulantes;
+
             return [
                 'programa' => $programaLimpio,
                 'total_postulantes' => $item->total_postulantes,
                 'vacantes' => $vacantesDisponibles,
-                'porcentaje_cumplimiento' => round($porcentaje, 2)
+                'porcentaje_cumplimiento' => round($porcentaje),
+                'vacantes_faltantes' => max(0, $vacantesDisponibles - $item->total_postulantes)
             ];
         });
+
+        $totalPorcentajeCumplimiento = $totalVacantes > 0 ? ($totalPostulantes / $totalVacantes) * 100 : 0;
 
         $data = [
             'title' => 'Reporte Vacantes Semestre',
             'date'  => now()->format('d-m-Y'),
             'semestre' => $semestre,
-            'reporte' => $reporte
+            'reporte' => $reporte,
+            'total_vacantes' => $totalVacantes,
+            'total_postulantes' => $totalPostulantes,
+            'vacantes_faltantes' => max(0, $totalVacantes - $totalPostulantes),
+            'total_porcentaje_cumplimiento' => round($totalPorcentajeCumplimiento)
         ];
 
+        //return response()->json($data);
         $pdf = PDF::loadView('reportes.alumnosInscritosProgramaSemestreVacantes', $data);
 
         return $pdf->download("reporte-alumnos-{$semestre}.pdf");

@@ -10,59 +10,78 @@
             font-family: Arial, sans-serif;
             margin: 20px;
             padding: 0;
-            font-size: 12px;
+            font-size: 11px;
+            color: #333;
         }
 
         .container {
             width: 100%;
-            padding: 10px;
         }
 
         .header-2 {
             text-align: center;
             margin-bottom: 20px;
             padding-bottom: 10px;
-            border-bottom: 2px solid black;
+            border-bottom: 2px solid #000;
         }
 
         .header-2 h1 {
             margin: 0;
-            font-size: 16px;
+            font-size: 14px;
+            text-transform: uppercase;
         }
 
         .header-2 p {
             margin: 5px 0;
+            font-size: 10px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
+            font-size: 10px;
         }
 
-        table,
-        th,
-        td {
-            border: 1px solid black;
+        table, th, td {
+            border: 1px solid #000;
         }
 
-        th,
-        td {
-            padding: 10px;
+        th, td {
+            padding: 6px;
             text-align: center;
         }
 
         th {
-            background-color: #f2f2f2;
-            font-weight: bold;
+            background-color: #e0e0e0;
+        }
+
+        .resumen {
+            border: 1px solid #000;
+            padding: 10px;
+            background-color: #f9f9f9;
+            width: 50%;
+            margin: 0 auto 30px auto;
+        }
+
+        .resumen h3 {
+            margin: 0 0 10px 0;
+            font-size: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+
+        .resumen p {
+            margin: 5px 0;
+            font-size: 10px;
         }
 
         .footer {
             text-align: center;
-            margin-top: 30px;
+            font-size: 9px;
+            border-top: 1px solid #000;
             padding-top: 10px;
-            font-size: 10px;
-            border-top: 1px solid black;
         }
     </style>
 </head>
@@ -71,9 +90,10 @@
     @include('reportes.encabezado')
     <div class="container">
         <div class="header-2">
-            <h1>{{ $title }} {{ $semestre }}</h1>
-
+            <h1>{{ $title }} - {{ $semestre }}</h1>
+            <p>Fecha de Reporte: {{ $date }}</p>
         </div>
+
         <table>
             <thead>
                 <tr>
@@ -81,6 +101,7 @@
                     <th>Vacantes Disponibles</th>
                     <th>Postulantes Inscritos</th>
                     <th>Porcentaje de Cumplimiento</th>
+                    <th>Vacantes Faltantes</th>
                 </tr>
             </thead>
             <tbody>
@@ -90,10 +111,20 @@
                         <td>{{ $item['vacantes'] }}</td>
                         <td>{{ $item['total_postulantes'] }}</td>
                         <td>{{ $item['porcentaje_cumplimiento'] }}%</td>
+                        <td>{{ $item['vacantes_faltantes'] }}</td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
+
+        <div class="resumen">
+            <h3>Resumen General</h3>
+            <p><strong>Total Vacantes:</strong> {{ $total_vacantes }}</p>
+            <p><strong>Total Postulantes:</strong> {{ $total_postulantes }}</p>
+            <p><strong>Vacantes Faltantes:</strong> {{ $vacantes_faltantes }}</p>
+            <p><strong>Porcentaje Global de Cumplimiento:</strong> {{ $total_porcentaje_cumplimiento }}%</p>
+        </div>
+
         <div class="footer">
             <p><strong>Universidad Nacional Mayor de San Marcos - Facultad de Ingeniería Industrial</strong></p>
             <p>Unidad de Postgrado</p>
