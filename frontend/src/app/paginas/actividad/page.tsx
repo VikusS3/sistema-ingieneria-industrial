@@ -34,7 +34,7 @@ export default function Page() {
                 onClick={openModal}
                 className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 shadow transition duration-300"
               >
-                Agregar Actividad
+                + Agregar Actividad
               </button>
             </div>
           </div>
