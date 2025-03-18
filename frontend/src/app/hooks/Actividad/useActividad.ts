@@ -12,7 +12,6 @@ import { useCallback } from "react";
 export const useActividad = (shouldRefresh: boolean) => {
   const [actividades, setActividades] = useState<Actividad[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
 
   const MySwal = withReactContent(Swal);
 
@@ -22,7 +21,7 @@ export const useActividad = (shouldRefresh: boolean) => {
       setActividades(actividadesData);
     } catch (error) {
       console.error(error);
-      setError(true);
+
       toast.error("No se pudieron cargar las actividades");
     } finally {
       setLoading(false);
@@ -60,7 +59,6 @@ export const useActividad = (shouldRefresh: boolean) => {
   return {
     actividades,
     loading,
-    error,
     handleDelete,
   };
 };

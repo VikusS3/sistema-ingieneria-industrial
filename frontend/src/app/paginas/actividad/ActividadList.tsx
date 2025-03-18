@@ -11,8 +11,7 @@ export default function ActividadList({
   onActividadChange,
   isModalOpen,
 }: ActividadListProps) {
-  const { handleDelete, loading, actividades, error } =
-    useActividad(shouldRefresh);
+  const { handleDelete, loading, actividades } = useActividad(shouldRefresh);
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     actividades,
@@ -25,7 +24,7 @@ export default function ActividadList({
   return (
     <div>
       <h2 className="text-xl font-bold mb-4">Lista de Actividades</h2>
-      {error && <div>Error al cargar las actividades</div>}
+
       <SearchBar
         fields={searchFieldsActividades}
         onSearch={(field, searchQuery) => {
