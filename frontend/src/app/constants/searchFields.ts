@@ -59,6 +59,16 @@ export const searchFieldsSilabus = [
   { label: "Semestre", value: "semestre" },
 ];
 
+export const searchFieldsActividades = [
+  { label: "Nombre Empleado", value: "nombre_empleado" },
+  { label: "Descripcion", value: "descripcion" },
+  { label: "Fecha", value: "fecha" },
+  { label: "Tipo Actividad", value: "tipo_actividad" },
+  { label: "Responsable Supervision", value: "responsable_supervision" },
+  { label: "Observaciones", value: "observaciones" },
+  { label: "Estado", value: "estado" },
+];
+
 export const searchFieldsProgramas = [
   { label: "Codigo", value: "codigo" },
   { label: "Nombre", value: "nombre" },

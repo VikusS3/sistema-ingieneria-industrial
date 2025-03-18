@@ -15,13 +15,42 @@ class ActividadesController extends Controller
     public function index()
     {
         try {
-            $actividades = Actividad::orderBy('nombre_empleado', 'asc')->get();
+            $actividades = Actividad::orderBy('nombre_empleado')->get();
+
             if ($actividades->isEmpty()) {
-                return response()->json(['message' => 'No se encontraron actividades'], 404);
+                return response()->json(['message' => 'No se encontraron actividades.'], 404);
             }
+
+            $actividades->transform(function ($actividad) {
+                $actividad->pdf_url = $actividad->evidencia_pdf ? asset('storage/' . $actividad->evidencia_pdf) : null;
+
+                $actividad->imagen_url = $actividad->evidencia_imagen ? asset('storage/' . $actividad->evidencia_imagen) : null;
+                return $actividad;
+            });
+
             return response()->json($actividades);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Error al obtener las actividades', 'details' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        try {
+            $actividad = Actividad::find($id);
+            if (!$actividad) {
+                return response()->json('Actividad no encontrada', 404);
+            }
+
+            $actividad->pdf_url = $actividad->evidencia_pdf ? asset('storage/' . $actividad->evidencia_pdf) : null;
+            $actividad->imagen_url = $actividad->evidencia_imagen ? asset('storage/' . $actividad->evidencia_imagen) : null;
+
+            return response()->json($actividad);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener la actividad', 'details' => $e->getMessage()], 500);
         }
     }
 
@@ -39,7 +68,7 @@ class ActividadesController extends Controller
                 'estado' => 'required|in:pendiente,completada,observada',
                 'evidencia_pdf' => 'nullable|mimes:pdf|max:5120',
                 'evidencia_imagen' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120',
-                'enlace_evidencia' => 'nullable|url',
+                'evidencia_enlace' => 'nullable|url',
                 'responsable_supervision' => 'nullable|string|max:255',
                 'observaciones' => 'nullable|string',
             ]);
@@ -82,21 +111,7 @@ class ActividadesController extends Controller
         }
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        try {
-            $actividad = Actividad::find($id);
-            if (!$actividad) {
-                return response()->json('Actividad no encontrada', 404);
-            }
-            return response()->json($actividad);
-        } catch (\Exception $e) {
-            return response()->json(['error' => 'Error al obtener la actividad', 'details' => $e->getMessage()], 500);
-        }
-    }
+
 
     /**
      * Update the specified resource in storage.
@@ -113,7 +128,7 @@ class ActividadesController extends Controller
                 'fecha_actividad' => 'sometimes|date',
                 'tipo_actividad' => 'sometimes|in:Entrega de documento,Atención al público,Gestion administrativa,Otro',
                 'estado' => 'sometimes|in:pendiente,completada,observada',
-                'enlace_evidencia' => 'nullable|url',
+                'evidencia_enlace' => 'nullable|url',
                 'responsable_supervision' => 'nullable|string|max:255',
                 'observaciones' => 'nullable|string',
             ]);

@@ -64,6 +64,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);
     Route::get('curso/all-cursos', [CursoController::class, 'showAll']);
     Route::put('silabus/{id}/pdf', [SilabusController::class, 'updatePdf']);
+    Route::put('actividades/{id}/pdf', [ActividadesController::class, 'updatePdf']);
+    Route::put('actividades/{id}/imagen', [ActividadesController::class, 'updateImagen']);
     Route::get('delegado/activos-list', [DelegadoController::class, 'showDelegadosActivos']);
 
     $reportRoutes = [

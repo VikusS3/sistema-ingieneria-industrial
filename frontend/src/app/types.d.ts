@@ -41,6 +41,8 @@ export interface Actividad {
   responsable_supervision: string;
   tipo_actividad: string;
   updated_at: Date;
+  pdf_url: string;
+  imagen_url: string;
 }
 
 export interface DelegadoSemestreStats {
@@ -794,6 +796,12 @@ export interface SilabusTableProps {
   handleDelete: (id: number) => void;
 }
 
+export interface ActividadTableProps {
+  actividades: Actividad[];
+  onActividadChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+}
+
 export interface HorarioTableUserProps {
   horarios: Horario[];
 }
@@ -1091,10 +1099,20 @@ export interface SilabusFormProps {
   onSilabusChange: (id?: number) => void;
   onSubmitSuccess?: () => void;
 }
+export interface ActividadFormProps {
+  actividadId?: number;
+  onActividadChange: (id?: number) => void;
+  onSubmitSuccess?: () => void;
+}
 
 export interface SilabusListProps {
   shouldRefresh: boolean;
   onSilabusChange: (id?: number) => void;
+  isModalOpen?: boolean;
+}
+export interface ActividadListProps {
+  shouldRefresh: boolean;
+  onActividadChange: (id?: number) => void;
   isModalOpen?: boolean;
 }
 

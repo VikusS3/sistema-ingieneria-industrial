@@ -42,7 +42,35 @@ export const updateActividad = async (
   data: FormData
 ): Promise<void> => {
   try {
-    await api.put(`/actividades/${id}`, data, {
+    await api.put(`/actividades/${id}`, data, {});
+  } catch (error) {
+    console.log(error);
+    handleError(error);
+  }
+};
+
+export const updateActividadPdf = async (
+  id: number,
+  data: FormData
+): Promise<void> => {
+  try {
+    await api.put(`/actividades/${id}/pdf`, data, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+  } catch (error) {
+    console.log(error);
+    handleError(error);
+  }
+};
+
+export const updateActividadImagen = async (
+  id: number,
+  data: FormData
+): Promise<void> => {
+  try {
+    await api.put(`/actividades/${id}/imagen`, data, {
       headers: {
         "Content-Type": "multipart/form-data",
       },
