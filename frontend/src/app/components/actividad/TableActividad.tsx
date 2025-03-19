@@ -14,9 +14,9 @@ export const TableActividad: React.FC<ActividadTableProps> = ({
     createColumn("descripcion", "DESCRIPCIÓN", 200),
     createColumn("fecha_actividad", "FECHA", 200),
     createColumn("tipo_actividad", "TIPO", 200),
-    createColumn("responsable_supervision", "RESPONSABLE", 200),
-    createColumn("observaciones", "OBSERVACIONES", 200),
-    createColumn("evidencia_enlace", "ENLACE", 200, (params) => (
+    createColumn("responsable_supervision", "RESPONSABLE", 150),
+    createColumn("observaciones", "OBSERVACIONES", 180),
+    createColumn("evidencia_enlace", "ENLACE", 120, (params) => (
       <a
         target="_blank"
         href={params.value as string}
@@ -25,7 +25,7 @@ export const TableActividad: React.FC<ActividadTableProps> = ({
         Ver Enlace
       </a>
     )),
-    createColumn("evidencia_pdf", "PDF", 200, (params) => {
+    createColumn("evidencia_pdf", "PDF", 120, (params) => {
       return params.value ? (
         <a
           target="_blank"
@@ -38,7 +38,7 @@ export const TableActividad: React.FC<ActividadTableProps> = ({
         <span>-</span>
       );
     }),
-    createColumn("evidencia_imagen", "IMAGEN", 200, (params) =>
+    createColumn("evidencia_imagen", "IMAGEN", 120, (params) =>
       params.value ? (
         <a
           target="_blank"
@@ -51,7 +51,7 @@ export const TableActividad: React.FC<ActividadTableProps> = ({
         <span>-</span>
       )
     ),
-    createColumn("estado", "ESTADO", 200),
+    createColumn("estado", "ESTADO", 120),
     createColumn("actions", "Acciones", 200, (params) => (
       <div className="flex items-center justify-center space-x-2">
         <button

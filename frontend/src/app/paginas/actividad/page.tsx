@@ -43,7 +43,7 @@ export default function Page() {
             isOpen={isModalOpen}
             onClose={closeModal}
             title="Registrar/Editar Sílabo"
-            className="max-w-[70rem]"
+            className="max-w-[75rem]"
           >
             <ActividadForm
               actividadId={silabusId}

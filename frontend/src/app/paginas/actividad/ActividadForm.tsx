@@ -3,6 +3,11 @@ import { useActividadForm } from "../../hooks/Actividad/useActividadForm";
 import { Eye } from "lucide-react";
 import { ActividadFormProps } from "../../types";
 import { ACTIVIDADES, ACTIVIDADES_ESTADOS } from "../../constants/actividades";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import dayjs from "@/src/app/lib/daysConfig";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 
 export default function ActividadForm({
   actividadId,
@@ -44,8 +49,8 @@ export default function ActividadForm({
         </div>
       )}
       <form onSubmit={handleSubmit} encType="multipart/form-data">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Campo de Nombre del Empleado */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+          {/* Nombre del Empleado */}
           <div>
             <label
               htmlFor="nombre_empleado"
@@ -63,25 +68,27 @@ export default function ActividadForm({
               className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
             />
           </div>
-          {/* Campo de Descripción */}
+
+          {/* Responsable de Supervisión */}
           <div>
             <label
-              htmlFor="descripcion"
+              htmlFor="responsable_supervision"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Descripción
+              Responsable de Supervisión
             </label>
-            <textarea
-              id="descripcion"
-              name="descripcion"
-              value={descripcion}
-              onChange={(e) => setDescripcion(e.target.value)}
+            <input
+              type="text"
+              id="responsable_supervision"
+              name="responsable_supervision"
+              value={responsable_supervision}
+              onChange={(e) => setResponsableSupervision(e.target.value)}
               required
               className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
-              rows={4}
             />
           </div>
-          {/* Campo de Fecha */}
+
+          {/* Fecha */}
           <div>
             <label
               htmlFor="fecha"
@@ -89,17 +96,20 @@ export default function ActividadForm({
             >
               Fecha
             </label>
-            <input
-              type="date"
-              id="fecha"
-              name="fecha"
-              value={fecha}
-              onChange={(e) => setFecha(e.target.value)}
-              required
-              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
-            />
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <DemoContainer components={["DatePicker"]}>
+                <DatePicker
+                  value={fecha ? dayjs(fecha, "YYYY-MM-DD") : null}
+                  onChange={(newValue) =>
+                    setFecha(newValue ? newValue.format("YYYY-MM-DD") : "")
+                  }
+                  disabled={loading}
+                />
+              </DemoContainer>
+            </LocalizationProvider>
           </div>
-          {/* Campo de Tipo de Actividad */}
+
+          {/* Tipo de Actividad */}
           <div>
             <label
               htmlFor="tipo_actividad"
@@ -121,25 +131,32 @@ export default function ActividadForm({
               ))}
             </select>
           </div>
-          {/* Campo de Responsable de Supervisión */}
+
+          {/* Estado */}
           <div>
             <label
-              htmlFor="responsable_supervision"
+              htmlFor="estado"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Responsable de Supervisión
+              Estado
             </label>
-            <input
-              type="text"
-              id="responsable_supervision"
-              name="responsable_supervision"
-              value={responsable_supervision}
-              onChange={(e) => setResponsableSupervision(e.target.value)}
+            <select
+              id="estado"
+              value={estado}
+              onChange={(e) => setEstado(e.target.value)}
               required
               className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
-            />
+            >
+              <option value="">Seleccione un estado de la actividad</option>
+              {Object.entries(ACTIVIDADES_ESTADOS).map(([key, value]) => (
+                <option key={key} value={value}>
+                  {value}
+                </option>
+              ))}
+            </select>
           </div>
-          {/* Campo de Observaciones */}
+
+          {/* Observaciones */}
           <div>
             <label
               htmlFor="observaciones"
@@ -157,7 +174,8 @@ export default function ActividadForm({
               className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
             />
           </div>
-          {/* Campo de Evidencia enlace */}
+
+          {/* Evidencia enlace */}
           <div>
             <label
               htmlFor="evidencia_enlace"
@@ -175,7 +193,8 @@ export default function ActividadForm({
               className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
             />
           </div>
-          {/* Campo de Evidencia imagen */}
+
+          {/* Evidencia imagen */}
           <div>
             <label
               htmlFor="evidencia_imagen"
@@ -204,30 +223,8 @@ export default function ActividadForm({
               </a>
             )}
           </div>
-          {/* Campo de Estado */}
-          <div>
-            <label
-              htmlFor="estado"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              Estado
-            </label>
-            <select
-              id="estado"
-              value={estado}
-              onChange={(e) => setEstado(e.target.value)}
-              required
-              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
-            >
-              <option value="">Seleccione un estado de la actividad</option>
-              {Object.entries(ACTIVIDADES_ESTADOS).map(([key, value]) => (
-                <option key={key} value={value}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </div>
-          {/* Campo de PDF */}
+
+          {/* PDF */}
           <div>
             <label
               htmlFor="pdf"
@@ -254,6 +251,25 @@ export default function ActividadForm({
                 <Eye size={20} />
               </a>
             )}
+          </div>
+
+          {/* Descripción */}
+          <div className="md:col-span-2">
+            <label
+              htmlFor="descripcion"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
+              Descripción
+            </label>
+            <textarea
+              id="descripcion"
+              name="descripcion"
+              value={descripcion}
+              onChange={(e) => setDescripcion(e.target.value)}
+              required
+              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+              rows={4}
+            />
           </div>
         </div>
 
