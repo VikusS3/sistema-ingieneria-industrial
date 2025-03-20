@@ -281,7 +281,7 @@ export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
           className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
           disabled={loading}
         >
-          {loading ? "Guardando..." : "Guardar"}
+          {loading ? "Enviar Solicitud..." : "Enviar Solicitud"}
         </button>
         <button
           type="button"
