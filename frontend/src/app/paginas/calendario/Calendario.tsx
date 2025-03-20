@@ -22,63 +22,65 @@ export default function Calendario({
     setIsModalOpen(true);
   };
   return (
-    <div className="container mx-auto p-4">
-      <h1 className="text-3xl font-bold mb-4 text-center">
-        Calendario de Sustentaciones de Tesis -{" "}
-        {new Date().getFullYear().toString()}
-      </h1>
-      <FullCalendar
-        plugins={[dayGridPlugin, timeGridPlugin]}
-        initialView="dayGridMonth"
-        events={sustentaciones.map((sustentacion) => ({
-          title: sustentacion.nombre_sustentador,
-          start: `${sustentacion.dia}T${sustentacion.hora}`,
-          extendedProps: {
-            id: sustentacion.id_sustentacion,
-            tema: sustentacion.nombre_tesis,
-            lugar: sustentacion.lugar,
-            hora: sustentacion.hora,
-          },
-          display: "block",
-          backgroundColor: "#3182ce",
-          borderColor: "#3182ce",
-        }))}
-        headerToolbar={{
-          left: "prev,next today",
-          center: "title",
-          right: "dayGridMonth,timeGridWeek,timeGridDay",
-        }}
-        buttonText={{
-          today: "Hoy",
-          month: "Mes",
-          week: "Semana",
-          day: "Día",
-        }}
-        locale="es"
-        viewClassNames={["bg-white"]}
-        eventClick={(info) => {
-          handleClickedSustentacion(info.event.extendedProps.id);
-        }}
-        eventContent={(arg) => (
-          <div
-            style={{
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
+    <div className="min-h-screen bg-gradient-to-br from-gray-100 to-white py-10 px-4">
+      <div className="max-w-7xl mx-auto bg-white p-8 rounded-2xl shadow-xl">
+        <h1 className="text-4xl font-bold text-center text-gray-800 mb-8">
+          Calendario de Sustentaciones de Tesis - {new Date().getFullYear()}
+        </h1>
+
+        <div className="bg-gray-50 p-4 rounded-xl shadow-md">
+          <FullCalendar
+            plugins={[dayGridPlugin, timeGridPlugin]}
+            initialView="dayGridMonth"
+            events={sustentaciones.map((sustentacion) => ({
+              title: sustentacion.nombre_sustentador,
+              start: `${sustentacion.dia}T${sustentacion.hora}`,
+              extendedProps: {
+                id: sustentacion.id_sustentacion,
+                tema: sustentacion.nombre_tesis,
+                lugar: sustentacion.lugar,
+                hora: sustentacion.hora,
+              },
+              display: "block",
+              backgroundColor: "#3b82f6", // azul-500
+              borderColor: "#3b82f6",
+            }))}
+            headerToolbar={{
+              left: "prev,next today",
+              center: "title",
+              right: "dayGridMonth,timeGridWeek,timeGridDay",
             }}
-          >
-            <strong>{arg.event.title}</strong>
-            <p>{arg.event.extendedProps.hora}</p>
-          </div>
-        )}
-        slotLabelFormat={{
-          hour: "numeric",
-          minute: "2-digit",
-          omitZeroMinute: false,
-          meridiem: "short",
-          hour12: true,
-        }}
-      />
+            buttonText={{
+              today: "Hoy",
+              month: "Mes",
+              week: "Semana",
+              day: "Día",
+            }}
+            locale="es"
+            viewClassNames={["rounded-lg"]}
+            eventClick={(info) => {
+              handleClickedSustentacion(info.event.extendedProps.id);
+            }}
+            eventContent={(arg) => (
+              <div className="p-1">
+                <strong className="block text-sm truncate">
+                  {arg.event.title}
+                </strong>
+                <span className="text-xs text-white">
+                  {arg.event.extendedProps.hora}
+                </span>
+              </div>
+            )}
+            slotLabelFormat={{
+              hour: "numeric",
+              minute: "2-digit",
+              omitZeroMinute: false,
+              meridiem: "short",
+              hour12: true,
+            }}
+          />
+        </div>
+      </div>
 
       <ModalCalendar
         isOpen={isModalOpen}
@@ -86,10 +88,10 @@ export default function Calendario({
         title="Detalles de la sustentación"
       >
         {selectedSustentacion && (
-          <div className="">
-            <h3 className="text-xl font-semibold mb-2">
+          <div className="space-y-2">
+            <h3 className="text-xl font-semibold text-gray-700">
               Tema:{" "}
-              <span className="font-normal">
+              <span className="font-normal text-gray-600">
                 {
                   sustentaciones.find(
                     (s) => s.id_sustentacion === selectedSustentacion
@@ -97,7 +99,7 @@ export default function Calendario({
                 }
               </span>
             </h3>
-            <p className="mb-1">
+            <p>
               <strong>Sustentador:</strong>{" "}
               {
                 sustentaciones.find(
@@ -105,7 +107,7 @@ export default function Calendario({
                 )?.nombre_sustentador
               }
             </p>
-            <p className="mb-1">
+            <p>
               <strong>Grado a Obtener:</strong>{" "}
               {
                 sustentaciones.find(
@@ -113,7 +115,7 @@ export default function Calendario({
                 )?.grado_sustentar
               }
             </p>
-            <p className="mb-1">
+            <p>
               <strong>Mención:</strong>{" "}
               {
                 sustentaciones.find(
@@ -121,7 +123,7 @@ export default function Calendario({
                 )?.mencion
               }
             </p>
-            <p className="mb-1">
+            <p>
               <strong>Lugar:</strong>{" "}
               {
                 sustentaciones.find(
@@ -129,7 +131,7 @@ export default function Calendario({
                 )?.lugar
               }
             </p>
-            <p className="mb-1">
+            <p>
               <strong>Hora:</strong>{" "}
               {
                 sustentaciones.find(
