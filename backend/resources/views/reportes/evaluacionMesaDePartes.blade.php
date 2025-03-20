@@ -6,7 +6,7 @@
     <title>{{ $title }}</title>
     <style>
         body {
-            font-family: Arial, Helvetica, sans-serif,serif;
+            font-family: Arial, Helvetica, sans-serif, serif;
             margin: 0;
             padding: 20px;
             font-size: 12px;
@@ -71,7 +71,6 @@
     <div class="container">
         <div class="header">
             <h1>{{ $title }}</h1>
-            <p>Fecha: {{ $date }}</p>
         </div>
 
         @if (isset($estadisticas['estadisticas_evaluacion']) && count($estadisticas['estadisticas_evaluacion']) > 0)
@@ -128,6 +127,14 @@
 
     <div class="footer">
         <p>Reporte generado automáticamente por el sistema.</p>
+        <div>
+            <p>
+                <span class="inline">Fecha de Reporte: {{ $date }}</span>
+                -
+                <span class="inline">Hora de Generación:
+                    {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
+            </p>
+        </div>
     </div>
 </body>
 

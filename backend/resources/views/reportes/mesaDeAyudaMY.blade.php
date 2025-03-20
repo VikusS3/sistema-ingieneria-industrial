@@ -98,20 +98,20 @@
             </thead>
             <tbody>
                 @foreach ($solicitudes as $solicitud)
-                <tr>
-                    <td>{{ $solicitud->codigo }}</td>
-                    <td>{{ $solicitud->nombres_apellidos }}</td>
-                    <td>{{ $solicitud->correo }}</td>
-                    <td>{{ $solicitud->numero_celular }}</td>
-                    <td>{{ $solicitud->tipo_usuario }}</td>
-                    <td>{{ $solicitud->tema }}</td>
-                    <td>{{ $solicitud->prioridad }}</td>
-                    <td>{{ $solicitud->fecha_hora_registro }}</td>
-                    <td>{{ $solicitud->fecha_hora_atencion }}</td>
-                    <td>{{ $solicitud->atendido_por }}</td>
-                    <td>{{ $solicitud->calificacion }}</td>
+                    <tr>
+                        <td>{{ $solicitud->codigo }}</td>
+                        <td>{{ $solicitud->nombres_apellidos }}</td>
+                        <td>{{ $solicitud->correo }}</td>
+                        <td>{{ $solicitud->numero_celular }}</td>
+                        <td>{{ $solicitud->tipo_usuario }}</td>
+                        <td>{{ $solicitud->tema }}</td>
+                        <td>{{ $solicitud->prioridad }}</td>
+                        <td>{{ $solicitud->fecha_hora_registro }}</td>
+                        <td>{{ $solicitud->fecha_hora_atencion }}</td>
+                        <td>{{ $solicitud->atendido_por }}</td>
+                        <td>{{ $solicitud->calificacion }}</td>
 
-                </tr>
+                    </tr>
                 @endforeach
             </tbody>
         </table>
@@ -120,7 +120,14 @@
     <div class="footer">
         <p>Universidad Nacional Mayor de San Marcos - Facultad de Ingeniería</p>
         <p>Unidad de Postgrado</p>
-        <p>Fecha: {{ \Carbon\Carbon::now()->format('d/m/Y') }}</p>
+        <div>
+            <p>
+                <span class="inline">Fecha de Reporte: {{ $date }}</span>
+                -
+                <span class="inline">Hora de Generación:
+                    {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
+            </p>
+        </div>
         <p>Reporte generado automáticamente por el sistema</p>
     </div>
 </body>

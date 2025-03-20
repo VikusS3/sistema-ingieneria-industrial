@@ -126,7 +126,14 @@
     <div class="footer">
         <p>Universidad Nacional Mayor de San Marcos - Facultad de Ingeniería</p>
         <p>Unidad de Postgrado</p>
-        <p>Fecha: {{ \Carbon\Carbon::now()->format('d/m/Y') }}</p>
+        <div>
+            <p>
+                <span class="inline">Fecha de Reporte: {{ $date }}</span>
+                -
+                <span class="inline">Hora de Generación:
+                    {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
+            </p>
+        </div>
         <p>Reporte generado automáticamente por el sistema</p>
     </div>
 </body>

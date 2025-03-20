@@ -7,116 +7,141 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 15px;
-            background-color: #ffffff;
+            margin: 20px;
+            padding: 0;
+            font-size: 11px;
             color: #333;
         }
 
+        .container {
+            width: 100%;
+        }
+
         .report-title {
-            font-size: 1.4em;
-            color: #555;
+            font-size: 14px;
+            color: #000;
             text-align: center;
-            margin-top: -10px;
-            text-transform: uppercase
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .header-2__info p {
+            margin: 5px 0;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .inline {
+            display: inline-block;
+            margin-right: 20px;
         }
 
         .table-container {
             width: 100%;
-            overflow-x: auto;
-            margin-top: 16px
+            margin-top: 16px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            page-break-inside: auto;
-        }
-
-        thead {
-            background-color: #09032e;
-            color: white;
-        }
-
-        tr {
-            page-break-inside: avoid;
-            page-break-after: auto;
-        }
-
-        td,
-        th {
-            border: 1px solid #000;
-            padding: 5px;
             font-size: 10px;
+            margin-bottom: 20px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #000;
+        }
+
+        th,
+        td {
+            padding: 6px;
             text-align: center;
         }
 
-        tr:nth-child(even) {
-            background-color: #f7f7f7;
+        th {
+            background-color: #e0e0e0;
         }
 
-        tr:hover {
-            background-color: #f1f1f1;
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .record-count {
+            text-align: left;
+            margin-top: 10px;
+            font-size: 11px;
+            font-weight: bold;
         }
 
         .footer {
             text-align: center;
-            margin-top: 20px;
-            font-size: 0.8em;
-            color: #777;
+            font-size: 9px;
+            border-top: 1px solid #000;
+            padding-top: 10px;
+            margin-top: 30px;
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Encabezado del reporte -->
     @include('reportes.encabezado')
 
+    <div class="container">
 
+        <div class="report-title">Reporte de Alumnos Inscritos</div>
 
-    <div class="report-title">Reporte de Alumnos Inscritos Semestre {{ $semestre }}</div>
+        <div class="header-2__info">
+            <p>
+                <span class="inline">Fecha de Reporte: {{ \Carbon\Carbon::now('America/Lima')->format('d/m/Y') }}</span>
+                <span class="inline">Hora de Generación:
+                    {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
+            </p>
+        </div>
 
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr>
-                    <th>A.Paterno</th>
-                    <th>A.Materno</th>
-                    <th>Nombres</th>
-                    <th>Dni</th>
-                    <th>Correo Electrónico</th>
-                    <th>Celular</th>
-
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($alumnos as $alumno)
+        <div class="table-container">
+            <table>
+                <thead>
                     <tr>
-                        <td>{{ $alumno->apellido_paterno }}</td>
-                        <td>{{ $alumno->apellido_materno }}</td>
-                        <td>{{ $alumno->nombres }}</td>
-                        <td>{{ $alumno->nro_documento }}</td>
-                        <td>{{ $alumno->correo_electronico }}</td>
-                        <td>{{ $alumno->telefono_celular }}</td>
+                        <th>A. Paterno</th>
+                        <th>A. Materno</th>
+                        <th>Nombres</th>
+                        <th>DNI</th>
+                        <th>Correo Electrónico</th>
+                        <th>Celular</th>
                     </tr>
-                @endforeach
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach ($alumnos as $alumno)
+                        <tr>
+                            <td>{{ $alumno->apellido_paterno }}</td>
+                            <td>{{ $alumno->apellido_materno }}</td>
+                            <td>{{ $alumno->nombres }}</td>
+                            <td>{{ $alumno->nro_documento }}</td>
+                            <td>{{ $alumno->correo_electronico }}</td>
+                            <td>{{ $alumno->telefono_celular }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+
+        <div class="record-count">
+            <p><strong>Cantidad de Alumnos Inscritos:</strong> {{ $cantidad }}</p>
+        </div>
+
+        <div class="footer">
+            <p><strong>Universidad Nacional Mayor de San Marcos - Facultad de Ingeniería Industrial</strong></p>
+            <p>Unidad de Postgrado</p>
+            <p>Fecha de generación: {{ \Carbon\Carbon::now('America/Lima')->format('d/m/Y') }} -
+                {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</p>
+            <p><em>Reporte generado automáticamente por el sistema</em></p>
+        </div>
 
     </div>
 
-    <div class="record-count" style="text-align: right; margin-top: 10px; font-size: 30px; color: #555;">
-        <p><strong>Cantidad de Alumnos Inscritos:</strong> {{ $cantidad }}</p>
-    </div>
-
-    <div class="footer">
-
-        <p>Universidad Nacional Mayor de San Marcos - Facultad de Ingeniería</p>
-        <p>Unidad de Postgrado</p>
-        <p>Fecha: {{ \Carbon\Carbon::now()->format('d/m/Y') }}</p>
-        <p>Reporte generado automáticamente por el sistema</p>
-    </div>
 </body>
 
 </html>

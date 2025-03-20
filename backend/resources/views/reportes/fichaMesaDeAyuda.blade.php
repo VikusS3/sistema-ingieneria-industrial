@@ -169,6 +169,14 @@
 
     <div class="footer">
         &copy; {{ date('Y') }} Sistema de Ingeniería Industrial Postgrado - UNMSM
+        <div>
+            <p>
+                <span class="inline">Fecha de Reporte: {{ $date }}</span>
+                -
+                <span class="inline">Hora de Generación:
+                    {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
+            </p>
+        </div>
     </div>
 </body>
 

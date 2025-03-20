@@ -91,25 +91,25 @@
             </thead>
             <tbody>
                 @foreach ($docentes as $docente)
-                <tr>
-                    <td>{{ $docente->nombre }}</td>
-                    <td>{{ $docente->apellido }}</td>
-                    <td>{{ $docente->dni }}</td>
-                    <td>
-                        @if($docente->grado_academico == 'doctor')
-                        Doctor
-                        @elseif($docente->grado_academico == 'magister')
-                        Magíster
-                        @else
-                        {{ $docente->grado_academico }}
-                        @endif
-                    </td>
-                    <td>{{ $docente->contrato }}</td>
-                    <td>{{ $docente->telefono }}</td>
-                    <td>{{ $docente->cumpleanios }}</td>
-                    <td>{{ $docente->email }}</td>
+                    <tr>
+                        <td>{{ $docente->nombre }}</td>
+                        <td>{{ $docente->apellido }}</td>
+                        <td>{{ $docente->dni }}</td>
+                        <td>
+                            @if ($docente->grado_academico == 'doctor')
+                                Doctor
+                            @elseif($docente->grado_academico == 'magister')
+                                Magíster
+                            @else
+                                {{ $docente->grado_academico }}
+                            @endif
+                        </td>
+                        <td>{{ $docente->contrato }}</td>
+                        <td>{{ $docente->telefono }}</td>
+                        <td>{{ $docente->cumpleanios }}</td>
+                        <td>{{ $docente->email }}</td>
 
-                </tr>
+                    </tr>
                 @endforeach
             </tbody>
         </table>
@@ -119,7 +119,14 @@
     <div class="footer">
         <p>Universidad Nacional Mayor de San Marcos - Facultad de Ingeniería</p>
         <p>Unidad de Postgrado</p>
-        <p>Fecha: {{ $date }}</p>
+        <div>
+            <p>
+                <span class="inline">Fecha de Reporte: {{ $date }}</span>
+                -
+                <span class="inline">Hora de Generación:
+                    {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
+            </p>
+        </div>
         <p>Reporte generado automáticamente por el sistema</p>
     </div>
 </body>

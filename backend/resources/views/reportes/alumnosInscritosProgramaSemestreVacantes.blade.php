@@ -25,6 +25,11 @@
             border-bottom: 2px solid #000;
         }
 
+        .header-2_info {
+            text-align: center;
+            margin-top: 10px;
+        }
+
         .header-2 h1 {
             margin: 0;
             font-size: 14px;
@@ -43,11 +48,14 @@
             font-size: 10px;
         }
 
-        table, th, td {
+        table,
+        th,
+        td {
             border: 1px solid #000;
         }
 
-        th, td {
+        th,
+        td {
             padding: 6px;
             text-align: center;
         }
@@ -91,7 +99,15 @@
     <div class="container">
         <div class="header-2">
             <h1>{{ $title }} - {{ $semestre }}</h1>
-            <p>Fecha de Reporte: {{ $date }}</p>
+            <div class="header-2__info">
+                <p>
+                    <span class="inline">Fecha de Reporte: {{ $date }}</span>
+                    -
+                    <span class="inline">Hora de Generación:
+                        {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
+                </p>
+            </div>
+
         </div>
 
         <table>

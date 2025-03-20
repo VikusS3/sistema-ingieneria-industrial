@@ -1,14 +1,12 @@
 "use client";
 import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackToDashboardReporte";
-import ReporteButtonView from "@/src/app/components/reportes/ReporteButtonView";
-import ReporteButtonDownload from "@/src/app/components/reportes/ReporteButtonDownload";
 import { reporteButtons } from "@/src/app/constants/reporteOptions";
+import Select from "react-select";
 
 import useReporteCursos from "@/src/app/hooks/Cursos/useReporteCursos";
 
 export default function DownloadButton() {
-  const { PdfViewerComponent, handleDownload, handlePreview, pdfUrl } =
-    useReporteCursos();
+  const { PdfViewerComponent, handlePreview, pdfUrl } = useReporteCursos();
   return (
     <div className="min-h-screen bg-gradient-to-r bg-gray-100/75 p-8 text-black">
       <div className="max-w-6xl mx-auto p-6 bg-gray-50 rounded-lg shadow-lg">
@@ -18,7 +16,24 @@ export default function DownloadButton() {
           Reporte de Cursos
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="flex items-center justify-center gap-4">
+          <Select
+            options={reporteButtons.map((button) => ({
+              value: button.code,
+              label: button.title,
+            }))}
+            onChange={(option) =>
+              handlePreview(`reporte-cursos/${option?.value}`)
+            }
+            isClearable
+            placeholder="Seleccione un curso..."
+            className="w-full sm:w-80 z-10"
+            classNamePrefix="select"
+            required
+          />
+        </div>
+
+        {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {reporteButtons.map((button) => (
             <div
               key={button.code}
@@ -44,7 +59,7 @@ export default function DownloadButton() {
               </div>
             </div>
           ))}
-        </div>
+        </div> */}
 
         {pdfUrl && (
           <div className="bg-white border border-gray-200 rounded-lg shadow p-4 mt-6">

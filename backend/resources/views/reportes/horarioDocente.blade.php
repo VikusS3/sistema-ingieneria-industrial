@@ -155,7 +155,8 @@
     </div>
 
     <footer>
-        <p>Generado el {{ date('d/m/Y') }} | Sistema de Gestión de Horarios</p>
+        <p>Generado el {{ date('d/m/Y') }} a las {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }} | Sistema
+            de Gestión de Horarios</p>
     </footer>
 
 </body>
