@@ -79,7 +79,7 @@ class HorarioController extends Controller
 
         $query = Horario::where('dia', $diaEnEspanol);
         $query->with(['aula', 'docente', 'semestre', 'curso']);
-        //añaadir la relacion de las tablas
+        $query->orderBy('hora_inicio', 'asc'); // Ordenar por hora_inicio en ascendente
 
         if ($lastUpdated) {
             $query->where('updated_at', '>', $lastUpdated);
