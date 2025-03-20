@@ -62,7 +62,7 @@ export default function HorarioVisual() {
               <th className="py-4 px-4 text-left">Docente</th>
               <th className="py-4 px-4 text-left">Aula</th>
               <th className="py-4 px-4 text-left">Modalidad</th>
-              <th className="py-4 px-4 text-left">Estado</th>
+              {/* <th className="py-4 px-4 text-left">Estado</th> */}
             </tr>
           </thead>
           <tbody className="text-gray-700">
@@ -96,7 +96,7 @@ export default function HorarioVisual() {
                     {horario.modalidad}
                   </span>
                 </td>
-                <td className="py-4 px-4">
+                {/* <td className="py-4 px-4">
                   <span
                     className={`inline-block px-3 py-1 rounded-full text-xs font-bold uppercase ${
                       horario.estado === HorarioEstados.EN_CURSO
@@ -112,7 +112,7 @@ export default function HorarioVisual() {
                       ? "Finalizado"
                       : "Pendiente"}
                   </span>
-                </td>
+                </td> */}
               </tr>
             ))}
           </tbody>
