@@ -85,7 +85,7 @@ class HorarioController extends Controller
             $query->where('updated_at', '>', $lastUpdated);
         }
 
-        $horarios = $query->paginate(8);
+        $horarios = $query->paginate(6);
 
         // Retorna los horarios y la última marca de tiempo
         return response()->json([
