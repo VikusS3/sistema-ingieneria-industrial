@@ -15,22 +15,23 @@ export default function DownloadButton() {
   const { semestres } = useSemestre(false);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-300 p-8 text-black">
-      <div className="max-w-6xl mx-auto p-8 bg-white rounded-xl shadow-xl">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-200 p-6 text-black">
+      <div className="max-w-6xl mx-auto p-8 bg-white rounded-2xl shadow-2xl space-y-8">
         <BackToDashboardReportes />
 
-        <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center border-b pb-4">
+        <h2 className="text-4xl font-bold text-indigo-700 text-center">
           Reporte de Alumnos Inscritos
         </h2>
 
-        <div className="flex flex-col lg:flex-row gap-8">
-          <div className="flex flex-col justify-center items-center gap-6 w-full lg:w-1/2">
-            <label
-              htmlFor="semestre"
-              className="text-lg font-semibold text-gray-800"
-            >
-              Ver Reporte por Semestre:
-            </label>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <span className="text-indigo-600 text-2xl mb-4">📊</span>
+            <h3 className="text-xl font-semibold text-gray-800 mb-2 text-center">
+              Reporte por Semestre
+            </h3>
+            <p className="text-gray-600 text-sm text-center mb-4">
+              Consulta los postulantes según el semestre seleccionado.
+            </p>
             <Select
               options={semestres.map((semestre) => ({
                 value: semestre.id_semestre,
@@ -41,16 +42,19 @@ export default function DownloadButton() {
               }
               isClearable
               placeholder="Seleccione un semestre..."
-              className="w-full sm:w-80 z-10"
+              className="w-full z-10"
               classNamePrefix="select"
-              required
             />
           </div>
 
-          <div className="flex flex-col justify-center items-center gap-6 w-full lg:w-1/2">
-            <label htmlFor="" className="text-lg font-semibold text-gray-800">
+          <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <span className="text-indigo-600 text-2xl mb-4">📑</span>
+            <h3 className="text-xl font-semibold text-gray-800 mb-2 text-center">
               Datos Postulantes
-            </label>
+            </h3>
+            <p className="text-gray-600 text-sm text-center mb-4">
+              Visualiza la información general de los postulantes.
+            </p>
             <Select
               options={semestres.map((semestre) => ({
                 value: semestre.id_semestre,
@@ -61,19 +65,19 @@ export default function DownloadButton() {
               }
               isClearable
               placeholder="Seleccione un semestre..."
-              className="w-full sm:w-80 z-10"
+              className="w-full z-10"
               classNamePrefix="select"
-              required
             />
           </div>
 
-          <div className="flex flex-col justify-center items-center gap-6 w-full lg:w-1/2">
-            <label
-              htmlFor="semestre"
-              className="text-lg font-semibold text-gray-800"
-            >
-              Ver Reporte por Semestre y Vacantes:
-            </label>
+          <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <span className="text-indigo-600 text-2xl mb-4">🎯</span>
+            <h3 className="text-xl font-semibold text-gray-800 mb-2 text-center">
+              Reporte por Semestre y Vacantes
+            </h3>
+            <p className="text-gray-600 text-sm text-center mb-4">
+              Consulta los postulantes con vacantes disponibles.
+            </p>
             <Select
               options={semestres.map((semestre) => ({
                 value: semestre.id_semestre,
@@ -84,19 +88,18 @@ export default function DownloadButton() {
               }
               isClearable
               placeholder="Seleccione un semestre..."
-              className="w-full sm:w-80 z-10"
+              className="w-full z-10"
               classNamePrefix="select"
-              required
             />
           </div>
         </div>
 
         {pdfUrl && (
-          <div className="bg-gray-50 border border-gray-300 rounded-lg shadow-lg p-6 mt-8">
-            <h3 className="text-xl font-semibold text-gray-700 mb-6 text-center">
-              Vista Previa del Reporte de Postulantes
+          <div className="bg-white border border-gray-200 rounded-xl shadow-xl p-6">
+            <h3 className="text-2xl font-semibold text-gray-700 mb-4 text-center">
+              Vista Previa del Reporte
             </h3>
-            <div className="w-full h-full rounded-lg overflow-hidden">
+            <div className="w-full h-[600px] rounded-lg overflow-hidden">
               <PdfViewerComponent pdfUrl={pdfUrl} />
             </div>
           </div>

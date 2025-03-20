@@ -15,59 +15,68 @@ export default function DownloadButton() {
   } = useReporteSilabus();
 
   return (
-    <div className="min-h-screen bg-gradient-to-r from-gray-100 via-gray-200 to-gray-300 p-8">
-      <div className="max-w-6xl mx-auto p-8 bg-white rounded-lg shadow-2xl">
+    <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-300 p-8">
+      <div className="max-w-6xl mx-auto p-10 bg-white rounded-2xl shadow-2xl">
         <BackToDashboardReportes />
 
-        <h2 className="text-3xl font-extrabold text-gray-800 mb-8 text-center">
+        <h2 className="text-4xl font-bold text-gray-800 mb-10 text-center border-b pb-4">
           Reporte de Sílabus
         </h2>
 
-        <div className="grid gap-8 md:grid-cols-2">
-          {/* Sección de botones */}
-          <div className="p-6 border border-gray-200 rounded-lg shadow-lg bg-gradient-to-br from-white to-gray-50 flex flex-col items-center">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Sección de botones entregados */}
+          <div className="p-6 border border-gray-200 rounded-2xl shadow-xl bg-gradient-to-br from-white to-gray-50 flex flex-col justify-between">
+            <h3 className="text-lg font-semibold text-center text-gray-700 mb-4">
+              Sílabus Entregados
+            </h3>
             <div className="flex flex-col gap-4 w-full">
               <button
-                className="flex items-center justify-center gap-2 px-5 py-3 bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-600 transition-all"
+                className="flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-all"
                 onClick={handlePreview}
               >
                 <Eye className="w-5 h-5" />
-                Ver Reporte de Sílabus Entregados
+                Ver Reporte
               </button>
               <button
-                className="flex items-center justify-center gap-2 px-5 py-3 bg-green-500 text-white font-medium rounded-lg hover:bg-green-600 transition-all"
+                className="flex items-center justify-center gap-2 px-4 py-3 bg-green-600 text-white font-semibold rounded-xl hover:bg-green-700 transition-all"
                 onClick={handleDownload}
               >
                 <DownloadIcon className="w-5 h-5" />
-                Descargar Reporte de Sílabus Entregados
+                Descargar Reporte
               </button>
             </div>
+          </div>
 
-            <div className="flex flex-col gap-4 w-full mt-6">
+          {/* Sección de botones no entregados */}
+          <div className="p-6 border border-gray-200 rounded-2xl shadow-xl bg-gradient-to-br from-white to-gray-50 flex flex-col justify-between">
+            <h3 className="text-lg font-semibold text-center text-gray-700 mb-4">
+              Sílabus No Entregados
+            </h3>
+            <div className="flex flex-col gap-4 w-full">
               <button
-                className="flex items-center justify-center gap-2 px-5 py-3 bg-red-500 text-white font-medium rounded-lg hover:bg-red-600 transition-all"
+                className="flex items-center justify-center gap-2 px-4 py-3 bg-red-600 text-white font-semibold rounded-xl hover:bg-red-700 transition-all"
                 onClick={handlePreviewSilabusNoEntregados}
               >
                 <Eye className="w-5 h-5" />
-                Ver Reporte de Sílabus No Entregados
+                Ver Reporte
               </button>
               <button
-                className="flex items-center justify-center gap-2 px-5 py-3 bg-yellow-500 text-white font-medium rounded-lg hover:bg-yellow-600 transition-all"
+                className="flex items-center justify-center gap-2 px-4 py-3 bg-yellow-500 text-white font-semibold rounded-xl hover:bg-yellow-600 transition-all"
                 onClick={handleDownloadSilabusNoEntregados}
               >
                 <DownloadIcon className="w-5 h-5" />
-                Descargar Reporte de Sílabus No Entregados
+                Descargar Reporte
               </button>
             </div>
           </div>
 
           {/* Filtrar por programa */}
-          <div className="p-6 border border-gray-200 rounded-lg shadow-lg bg-gradient-to-br from-gray-50 to-white flex flex-col items-center">
-            <h3 className="text-xl font-semibold text-gray-700 mb-4 text-center">
-              Filtrar por Programa Académico
+          <div className="p-6 border border-gray-200 rounded-2xl shadow-xl bg-gradient-to-br from-white to-gray-50 flex flex-col justify-center">
+            <h3 className="text-lg font-semibold text-center text-gray-700 mb-4">
+              Filtrar por Programa
             </h3>
             <select
-              className="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:ring-blue-500 focus:border-blue-500 text-gray-700"
               onChange={(e) => handlePreviewSilabusPorgrama(e.target.value)}
             >
               <option value="">Selecciona un programa</option>
@@ -82,11 +91,11 @@ export default function DownloadButton() {
 
         {/* Vista previa del PDF */}
         {pdfUrl && (
-          <div className="bg-gray-50 border border-gray-300 rounded-lg shadow-lg p-6 mt-8">
-            <h3 className="text-xl font-semibold text-gray-800 mb-4 text-center">
+          <div className="bg-white border border-gray-300 rounded-2xl shadow-xl p-8 mt-12">
+            <h3 className="text-2xl font-semibold text-gray-800 mb-6 text-center">
               Vista Previa del Reporte
             </h3>
-            <div>
+            <div className="rounded-lg overflow-hidden">
               <PdfViewerComponent pdfUrl={pdfUrl} />
             </div>
           </div>
