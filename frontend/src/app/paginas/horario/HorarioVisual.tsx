@@ -58,7 +58,7 @@ export default function HorarioVisual() {
               <th className="py-4 px-4 text-left">Hora Inicio</th>
               <th className="py-4 px-4 text-left">Hora Fin</th>
               <th className="py-4 px-4 text-left">Curso</th>
-              <th className="py-4 px-4 text-left">Sección</th>
+              <th className="py-4 px-4 text-left">Grupo</th>
               <th className="py-4 px-4 text-left">Docente</th>
               <th className="py-4 px-4 text-left">Aula</th>
               <th className="py-4 px-4 text-left">Modalidad</th>
