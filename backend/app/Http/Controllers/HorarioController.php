@@ -57,6 +57,8 @@ class HorarioController extends Controller
     public function obtenerHorariosActualizados(Request $request)
     {
 
+        $carbon = Carbon::now('America/Lima');
+
         // Mapeo de días en inglés a español
         $diasMapeados = [
             'Sunday' => 'domingo',
@@ -69,7 +71,7 @@ class HorarioController extends Controller
         ];
 
         // Obtener el día actual en inglés y mapearlo al español
-        $diaEnIngles = Carbon::now()->format('l'); // Devuelve el día en inglés
+        $diaEnIngles = $carbon->format('l'); // Obtén el día actual en inglés   
         $diaEnEspanol = $diasMapeados[$diaEnIngles]; // Traduce al español
 
         // Obtén la marca de tiempo opcional
