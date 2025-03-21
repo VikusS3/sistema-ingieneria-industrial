@@ -3,6 +3,7 @@ import { Eye } from "lucide-react";
 interface ReporteButtonProps {
   title: string;
   onClick: () => void;
+  icon?: React.ReactNode;
 }
 
 export default function ReporteButtonView({

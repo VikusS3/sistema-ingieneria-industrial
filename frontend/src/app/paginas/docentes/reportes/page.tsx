@@ -14,88 +14,86 @@ export default function DownloadButton() {
   } = useReporteDocente();
 
   return (
-    <div className="min-h-screen bg-gradient-to-r bg-gray-100/75 p-8 text-black">
-      <div className="max-w-6xl mx-auto p-6 bg-gray-50 rounded-lg shadow-lg">
+    <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 p-8 text-black">
+      <div className="max-w-6xl mx-auto p-8 bg-white rounded-2xl shadow-2xl space-y-8">
         {/* Botón de regreso al dashboard */}
         <BackToDashboardReportes />
 
         {/* Título principal */}
-        <h2 className="text-2xl font-bold text-gray-700 mb-6 text-center">
+        <h2 className="text-3xl font-extrabold text-gray-800 text-center">
           Reporte de Docentes
         </h2>
 
-        <div className="flex flex-col items-center gap-6 mb-8">
-          {/* Botones de acciones */}
-          <div className="flex justify-center gap-6">
-            <button
-              className="flex items-center gap-2 px-6 py-3 bg-blue-500 text-white font-bold rounded-full shadow-md hover:bg-blue-600 transition"
-              onClick={handlePreview}
-            >
-              <Eye className="w-5 h-5" />
-              Ver Reporte de Docentes
-            </button>
+        {/* Botones principales */}
+        <div className="flex flex-col md:flex-row justify-center items-center gap-6">
+          <button
+            className="flex items-center gap-2 px-8 py-4 bg-blue-600 text-white text-lg font-semibold rounded-full shadow-lg hover:bg-blue-700 transition-all"
+            onClick={handlePreview}
+          >
+            <Eye className="w-5 h-5" />
+            Ver Reporte Completo
+          </button>
 
-            <button
-              className="flex items-center gap-2 px-6 py-3 bg-green-500 text-white font-bold rounded-full shadow-md hover:bg-green-600 transition"
-              onClick={handleDownload}
+          <button
+            className="flex items-center gap-2 px-8 py-4 bg-green-600 text-white text-lg font-semibold rounded-full shadow-lg hover:bg-green-700 transition-all"
+            onClick={handleDownload}
+          >
+            <DownloadIcon className="w-5 h-5" />
+            Descargar Reporte
+          </button>
+        </div>
+
+        {/* Filtros */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+          {/* Filtro por Grado Académico */}
+          <div className="p-6 border border-gray-200 rounded-xl shadow-md bg-gray-50 space-y-4 hover:shadow-lg transition">
+            <h3 className="text-xl font-semibold text-gray-700 text-center flex items-center justify-center gap-2">
+              🎓 Grado Académico
+            </h3>
+            <select
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-400 focus:outline-none text-gray-700"
+              onChange={(e) => handlePreviewDocentePorGrado(e.target.value)}
             >
-              <DownloadIcon className="w-5 h-5" />
-              Descargar Reporte de Docentes
-            </button>
+              <option value="" disabled selected>
+                Selecciona un grado
+              </option>
+              <option value="magister">Magíster</option>
+              <option value="doctor">Doctor</option>
+              <option value="PhD">PhD</option>
+            </select>
+            <p className="text-sm text-gray-500 text-center">
+              Filtra por grado académico específico.
+            </p>
           </div>
 
-          {/* Sección de filtro por grado académico */}
-          <div className="flex flex-wrap w-full justify-center gap-6">
-            <div className="w-full max-w-md p-6 border border-gray-300 rounded-lg shadow-lg bg-white">
-              <h3 className="text-lg font-semibold text-gray-700 mb-4 text-center">
-                Filtrar por Grado Académico
-              </h3>
-              <select
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:ring focus:ring-blue-300 focus:outline-none"
-                onChange={(e) => handlePreviewDocentePorGrado(e.target.value)}
-              >
-                <option value="" disabled selected>
-                  Selecciona un grado
-                </option>
-                <option value="magister">Magíster</option>
-                <option value="doctor">Doctor</option>
-                <option value="PhD">PhD</option>
-              </select>
-              <p className="text-sm text-gray-500 mt-3 text-center">
-                Selecciona el grado académico para generar el reporte.
-              </p>
-            </div>
-
-            {/* Sección de filtro por tipo de contrato */}
-            <div className="w-full max-w-md p-6 border border-gray-300 rounded-lg shadow-lg bg-white">
-              <h3 className="text-lg font-semibold text-gray-700 mb-4 text-center">
-                Filtrar por Tipo de Contrato
-              </h3>
-              <select
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:ring focus:ring-blue-300 focus:outline-none"
-                onChange={(e) =>
-                  handlePreviewDocentePorContrato(e.target.value)
-                }
-              >
-                <option value="" disabled selected>
-                  Selecciona un contrato
-                </option>
-                <option value="Contratado">Contratado</option>
-                <option value="Planta">Planta</option>
-              </select>
-              <p className="text-sm text-gray-500 mt-3 text-center">
-                Selecciona el tipo de contrato para generar el reporte.
-              </p>
-            </div>
+          {/* Filtro por Tipo de Contrato */}
+          <div className="p-6 border border-gray-200 rounded-xl shadow-md bg-gray-50 space-y-4 hover:shadow-lg transition">
+            <h3 className="text-xl font-semibold text-gray-700 text-center flex items-center justify-center gap-2">
+              🗂️ Tipo de Contrato
+            </h3>
+            <select
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-400 focus:outline-none text-gray-700"
+              onChange={(e) => handlePreviewDocentePorContrato(e.target.value)}
+            >
+              <option value="" disabled selected>
+                Selecciona un contrato
+              </option>
+              <option value="Contratado">Contratado</option>
+              <option value="Planta">Planta</option>
+            </select>
+            <p className="text-sm text-gray-500 text-center">
+              Filtra por modalidad de contratación.
+            </p>
           </div>
         </div>
 
+        {/* Vista previa PDF */}
         {pdfUrl && (
-          <div className="bg-white border w-full border-gray-200 rounded-lg shadow p-4 mt-6">
-            <h3 className="text-lg font-medium text-gray-600 mb-4 text-center">
-              Vista Previa del Reporte de Docentes
+          <div className="bg-white border border-gray-200 rounded-2xl shadow-lg p-6 mt-8">
+            <h3 className="text-xl font-semibold text-gray-700 mb-4 text-center">
+              Vista Previa del Reporte
             </h3>
-            <div className="h-[750px]">
+            <div className="h-[750px] rounded-lg overflow-hidden border border-gray-300">
               <PdfViewerComponent pdfUrl={pdfUrl} />
             </div>
           </div>

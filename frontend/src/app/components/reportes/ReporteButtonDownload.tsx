@@ -2,6 +2,7 @@ import { DownloadIcon } from "lucide-react";
 
 interface ReporteButtonProps {
   title: string;
+  icon?: React.ReactNode;
   onClick: () => void;
 }
 
