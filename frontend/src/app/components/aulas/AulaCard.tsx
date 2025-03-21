@@ -11,26 +11,29 @@ const AulaCard: React.FC<AulaCardProps> = ({
   return (
     <li
       key={aula.id_aula}
-      className="bg-white shadow-xl rounded-lg p-6 mb-4 transition-all duration-300 hover:shadow-2xl"
+      className="bg-white border border-blue-100 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-300"
     >
-      <article className="flex flex-col justify-center items-center">
-        <h3 className="text-lg font-bold text-gray-800 mb-2">{aula.nombre}</h3>
-        <p className="text-gray-600">
-          <strong>Capacidad:</strong> {aula.capacidad}
-        </p>
-        <div className="mt-4 flex space-x-2">
+      <article className="flex flex-col justify-between h-full">
+        <div className="space-y-3 text-center">
+          <h3 className="text-2xl font-bold text-gray-800">{aula.nombre}</h3>
+          <p className="text-sm text-gray-600">
+            <span className="font-semibold text-gray-700">Capacidad:</span>{" "}
+            {aula.capacidad} personas
+          </p>
+        </div>
+        <div className="mt-6 flex justify-center gap-3">
           <button
-            className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-200 flex items-center gap-1"
-            onClick={() => onAulaChange(aula.id_aula)} // Llama a la función para editar
+            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 shadow transition"
+            onClick={() => onAulaChange(aula.id_aula)}
           >
-            <Pencil className="w-5 h-5" /> {/* Icono de lápiz */}
+            <Pencil className="w-4 h-4" />
             Editar
           </button>
           <button
-            className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition duration-200 flex items-center gap-1"
-            onClick={() => handleDelete(aula.id_aula)} // Llama a la función para eliminar
+            className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-full hover:bg-red-700 shadow transition"
+            onClick={() => handleDelete(aula.id_aula)}
           >
-            <Trash2 className="w-5 h-5" /> {/* Icono de papelera */}
+            <Trash2 className="w-4 h-4" />
             Eliminar
           </button>
         </div>

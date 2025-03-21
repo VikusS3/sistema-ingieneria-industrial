@@ -11,36 +11,51 @@ const SemestreCard: React.FC<SemestreCardProps> = ({
     <li
       key={semestre.id_semestre}
       className={`${
-        semestre.estado === "inactivo" ? "bg-gray-200" : "bg-white"
-      } 
-      rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300`}
+        semestre.estado === "inactivo"
+          ? "bg-gray-100 border border-gray-300"
+          : "bg-white border border-blue-100"
+      } rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300`}
     >
       <article className="flex flex-col justify-between h-full p-6">
-        <div>
-          <h3 className="text-xl font-semibold text-gray-900 mb-1">
+        <div className="space-y-3">
+          <h3 className="text-2xl font-bold text-gray-800">
             {semestre.nombre}
           </h3>
-          <p className="text-gray-700">
-            <strong>Fecha de Inicio:</strong> {semestre.fecha_inicio}
-          </p>
-          <p className="text-gray-700">
-            <strong>Fecha de Fin:</strong>{" "}
-            {semestre.fecha_fin ? semestre.fecha_fin : "No definida"}
-          </p>
+          <div className="text-sm text-gray-600 space-y-1">
+            <p>
+              <span className="font-semibold text-gray-700">
+                Fecha de Inicio:
+              </span>{" "}
+              {semestre.fecha_inicio}
+            </p>
+            <p>
+              <span className="font-semibold text-gray-700">Fecha de Fin:</span>{" "}
+              {semestre.fecha_fin ? semestre.fecha_fin : "No definida"}
+            </p>
+            <p>
+              <span className="font-semibold text-gray-700">Estado:</span>{" "}
+              {semestre.estado === "activo" ? (
+                <span className="text-green-600 font-semibold">Activo</span>
+              ) : (
+                <span className="text-gray-500 font-semibold">Inactivo</span>
+              )}
+            </p>
+          </div>
         </div>
-        <div className="mt-4 flex justify-between gap-2">
+
+        <div className="mt-6 flex justify-end gap-3">
           <button
-            className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition duration-200 flex items-center gap-1"
-            onClick={() => onSemestreChange(semestre.id_semestre)} // Llama a la función para editar
+            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 shadow transition"
+            onClick={() => onSemestreChange(semestre.id_semestre)}
           >
-            <Pencil className="w-5 h-5" /> {/* Icono de lápiz */}
+            <Pencil className="w-4 h-4" />
             Editar
           </button>
           <button
-            className="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition duration-200 flex items-center gap-1"
-            onClick={() => handleDelete(semestre.id_semestre)} // Llama a la función para eliminar
+            className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-full hover:bg-red-700 shadow transition"
+            onClick={() => handleDelete(semestre.id_semestre)}
           >
-            <Trash2 className="w-5 h-5" /> {/* Icono de papelera */}
+            <Trash2 className="w-4 h-4" />
             Eliminar
           </button>
         </div>
