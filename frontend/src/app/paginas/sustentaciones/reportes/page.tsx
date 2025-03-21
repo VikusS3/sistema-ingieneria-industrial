@@ -9,26 +9,30 @@ export default function DownloadButton() {
     useReporteSustentaciones();
 
   return (
-    <div className="min-h-screen bg-gradient-to-r bg-gray-100/75 p-8 text-black">
-      <div className="max-w-6xl mx-auto p-6 bg-gray-50 rounded-lg shadow-lg">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-200 p-8 text-black">
+      <div className="max-w-6xl mx-auto p-8 bg-white rounded-2xl shadow-2xl space-y-8">
         <BackToDashboardReportes />
 
-        <h2 className="text-2xl font-bold text-gray-700 mb-6 text-center">
+        <h2 className="text-4xl font-bold text-indigo-700 text-center">
           Reporte de Sustentaciones
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {reporteSustentacionesButtons.map((button) => (
             <div
               key={button.code}
-              className="p-4 border rounded-lg shadow-md flex flex-col items-center bg-gray-100"
+              className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition"
             >
-              <h3 className="text-lg font-semibold text-gray-700 mb-4">
+              <span className="text-indigo-600 text-3xl mb-4">📝</span>
+              <h3 className="text-xl font-semibold text-gray-800 mb-2 text-center">
                 {button.title}
               </h3>
-              <div className="flex gap-2">
+              <p className="text-gray-600 text-sm text-center mb-4">
+                Consulta y descarga el reporte detallado.
+              </p>
+              <div className="flex gap-3 w-full justify-center">
                 <ReporteButtonView
-                  title="Ver Reporte"
+                  title="Ver"
                   onClick={() => handlePreview(`reporte/${button.code}`)}
                 />
                 <ReporteButtonDownload
@@ -46,11 +50,11 @@ export default function DownloadButton() {
         </div>
 
         {pdfUrl && (
-          <div className="bg-white border border-gray-200 rounded-lg shadow p-4 mt-6">
-            <h3 className="text-lg font-medium text-gray-600 mb-4 text-center">
+          <div className="bg-white border border-gray-200 rounded-xl shadow-xl p-6">
+            <h3 className="text-2xl font-semibold text-gray-700 mb-4 text-center">
               Vista Previa del Reporte de Sustentaciones
             </h3>
-            <div>
+            <div className="w-full h-[600px] rounded-lg overflow-hidden">
               <PdfViewerComponent pdfUrl={pdfUrl} />
             </div>
           </div>
