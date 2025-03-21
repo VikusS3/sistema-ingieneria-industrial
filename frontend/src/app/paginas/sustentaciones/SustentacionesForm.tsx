@@ -73,7 +73,7 @@ export default function SustentacionesForm({
   return (
     <div className="w-full">
       <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
             <label className="text-sm block mb-1">Post Graduando</label>
             <input
@@ -251,7 +251,7 @@ export default function SustentacionesForm({
             </select>
           </div>
         </div>
-        <div className="flex gap-4 mt-4">
+        <div className="flex gap-4 mt-6">
           <button
             type="submit"
             className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"

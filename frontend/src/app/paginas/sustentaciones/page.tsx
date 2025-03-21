@@ -58,6 +58,7 @@ export default function Page() {
             isOpen={isModalOpen}
             onClose={closeModal}
             title="Registrar/Editar Sustentación"
+            className="max-w-4xl"
           >
             <SustentacionesForm
               sustentacionId={sustentacionId}

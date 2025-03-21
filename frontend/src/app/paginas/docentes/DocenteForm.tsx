@@ -41,7 +41,7 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="flex flex-col gap-2">
           <label htmlFor="nombre">Nombre</label>
           <input
@@ -191,17 +191,17 @@ export const DocenteForm: React.FC<DocenteFormProps> = ({
             <option value="1">Inactivo</option>
           </select>
         </div>
-        <div className="flex flex-col gap-2 md:col-span-2">
-          <label htmlFor="biografia">Biografía</label>
-          <textarea
-            id="biografia"
-            value={biografia}
-            disabled={loading}
-            onChange={(e) => setBiografia(e.target.value)}
-            required
-            className="w-full p-2 border border-gray-400 rounded"
-          />
-        </div>
+      </div>
+      <div className="flex flex-col gap-2 md:col-span-2">
+        <label htmlFor="biografia">Biografía</label>
+        <textarea
+          id="biografia"
+          value={biografia}
+          disabled={loading}
+          onChange={(e) => setBiografia(e.target.value)}
+          required
+          className="w-full p-2 border border-gray-400 rounded"
+        />
       </div>
       <div className="flex gap-4">
         <button

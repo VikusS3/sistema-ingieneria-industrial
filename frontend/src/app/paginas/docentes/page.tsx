@@ -58,6 +58,7 @@ export default function Page() {
             isOpen={isModalOpen}
             onClose={closeModal}
             title="Registrar/Editar Docente"
+            className="max-w-3xl"
           >
             <DocenteForm
               docenteId={docenteId}
