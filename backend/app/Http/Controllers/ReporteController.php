@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Actividad;
 use App\Models\AlumnosInscritos;
 use App\Models\Curso;
 use App\Models\Delegado;
@@ -963,5 +964,17 @@ class ReporteController extends Controller
         // Generar el PDF
         $pdf = PDF::loadView('reportes.evaluacionMesaDePartes', $data);
         return $pdf->download('reporte-evaluacion-mesa-de-partes.pdf');
+    }
+
+    public function mostrarEvidenciaPdf($actividadId) {
+        $actividad = Actividad::findOrFail($actividadId);
+
+        $data = [
+            'title' => 'Reporte de Evidencia',
+            'date'  => now()->format('d-m-Y'),
+            'actividad' => $actividad
+        ];
+        $pdf = PDF::loadView('reportes.evidenciaPdf', $data);
+        return $pdf->download('reporte-evidencia.pdf');
     }
 }
