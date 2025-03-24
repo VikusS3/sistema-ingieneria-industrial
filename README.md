@@ -149,3 +149,12 @@
     [x] Reporte de nombre,ap.materno, ap.paterno, bachiller, universidad de bachiller, año bachiller
 
 ## MODULO TI
+
+    [] Completar la implementacion del crud y su reporte
+
+## MODULO SEGUIMIENTO AL DOCENTE
+
+    [] Crear las tablas para manejar la data del seguimiento
+    [] Que tenga 3 campos necesarios, asistencia, material y grabacion de clase
+    [] que se marque con un check el cumpmliento de cada uno
+    [] Esto se repetira por cada semana en total son 16
