@@ -966,7 +966,8 @@ class ReporteController extends Controller
         return $pdf->download('reporte-evaluacion-mesa-de-partes.pdf');
     }
 
-    public function mostrarEvidenciaPdf($actividadId) {
+    public function mostrarEvidenciaPdf($actividadId)
+    {
         $actividad = Actividad::findOrFail($actividadId);
 
         $data = [

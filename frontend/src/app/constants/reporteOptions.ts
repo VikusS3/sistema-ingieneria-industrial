@@ -40,6 +40,7 @@ export const reporteOptions = [
     label: "Horarios",
     href: "/paginas/horario/reportes",
   },
+ 
 ];
 
 export const reporteButtons = [

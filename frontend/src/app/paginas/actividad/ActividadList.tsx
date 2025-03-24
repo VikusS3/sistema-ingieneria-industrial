@@ -5,6 +5,7 @@ import { searchFieldsActividades } from "../../constants/searchFields";
 import useFilter from "../../hooks/Filtros/useFilter";
 import { useActividad } from "../../hooks/Actividad/useActividad";
 import { ActividadListProps } from "../../types";
+import useReporteActividad from "../../hooks/Actividad/useReporteActividad";
 
 export default function ActividadList({
   shouldRefresh,
@@ -12,7 +13,7 @@ export default function ActividadList({
   isModalOpen,
 }: ActividadListProps) {
   const { handleDelete, loading, actividades } = useActividad(shouldRefresh);
-
+  const { handleDownloadFichaEvidencia } = useReporteActividad();
   const { filteredData, setQuery, setSearchField } = useFilter(
     actividades,
     "nombre_empleado"
@@ -36,6 +37,7 @@ export default function ActividadList({
         actividades={filteredData}
         onActividadChange={onActividadChange}
         handleDelete={handleDelete}
+        handleDownloadFichaEvidencia={handleDownloadFichaEvidencia}
       />
     </div>
   );

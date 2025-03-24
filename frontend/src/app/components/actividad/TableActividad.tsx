@@ -1,5 +1,5 @@
 import { ActividadTableProps } from "../../types";
-import { Pencil, Trash2 } from "lucide-react";
+import { FileText, Pencil, Trash2 } from "lucide-react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 import { createColumn } from "../../utils/createColumns";
@@ -7,6 +7,7 @@ import { createColumn } from "../../utils/createColumns";
 export const TableActividad: React.FC<ActividadTableProps> = ({
   actividades,
   handleDelete,
+  handleDownloadFichaEvidencia,
   onActividadChange,
 }) => {
   const columns: GridColDef[] = [
@@ -55,16 +56,25 @@ export const TableActividad: React.FC<ActividadTableProps> = ({
     createColumn("actions", "Acciones", 200, (params) => (
       <div className="flex items-center justify-center space-x-2">
         <button
+          title="Editar Actividad"
           onClick={() => onActividadChange(params.row.id)}
           className="p-2 bg-blue-500 text-white rounded hover:bg-blue-600"
         >
           <Pencil size={20} />
         </button>
         <button
+          title="Eliminar Actividad"
           onClick={() => handleDelete(params.row.id)}
           className="p-2 bg-red-500 text-white rounded hover:bg-red-600"
         >
           <Trash2 size={20} />
+        </button>
+        <button
+          title="Descargar Ficha de Evidencia"
+          onClick={() => handleDownloadFichaEvidencia(params.row.id)}
+          className="p-2 bg-green-500 text-white rounded hover:bg-green-600"
+        >
+          <FileText size={20} />
         </button>
       </div>
     )),

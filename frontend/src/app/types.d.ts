@@ -800,6 +800,7 @@ export interface ActividadTableProps {
   actividades: Actividad[];
   onActividadChange: (id: number) => void;
   handleDelete: (id: number) => void;
+  handleDownloadFichaEvidencia: (id:number) => void
 }
 
 export interface HorarioTableUserProps {

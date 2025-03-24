@@ -1,114 +1,190 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <title>{{ $title }}</title>
+    <title>Ficha Técnica de Actividad</title>
     <style>
         body {
-            font-family: DejaVu Sans, sans-serif;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .header h2 {
+            font-family: Arial, sans-serif;
             margin: 0;
-            font-size: 22px;
-            text-transform: uppercase;
-            border-bottom: 2px solid #000;
-            padding-bottom: 5px;
+            padding: 0;
+            background-color: #f9f9f9;
         }
+
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        .header {
+            background-color: #ffffff;
+            color: black;
+            padding: 10px 20px;
+            text-align: center;
+        }
+
+        .header-1 {
+            background-color: #003366;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+        }
+
+        .header-1 h1 {
+            margin: 0;
+        }
+
         .section {
-            margin-bottom: 10px;
-            border: 1px solid #000;
-            padding: 8px;
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
         }
-        .section h3 {
-            background: #f0f0f0;
-            padding: 4px;
-            font-size: 14px;
-            margin: 0 0 5px 0;
-            border-bottom: 1px solid #000;
+
+        .section h2 {
+            background-color: #003366;
+            color: white;
+            padding: 10px;
+            margin: -20px -20px 20px -20px;
+            font-size: 18px;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
         }
-        .row {
-            display: block;
-            margin-bottom: 4px;
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
         }
-        .label {
-            display: inline-block;
-            width: 180px;
-            font-weight: bold;
+
+        .table th,
+        .table td {
+            padding: 8px 12px;
+            text-align: left;
+            border: 1px solid #ddd;
         }
+
+        .table th {
+            background-color: #f2f2f2;
+        }
+
         .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
             margin-top: 20px;
-            text-align: right;
-            font-size: 10px;
-            color: #555;
+            padding: 10px 0;
         }
     </style>
 </head>
+
 <body>
+    @include('reportes.encabezado')
 
-    <div class="header">
-        <h2>Ficha Técnica de Actividad</h2>
-        <p>Fecha de emisión: {{ $date }}</p>
+    <div class="header-1">
+        <h1>Ficha Técnica de Actividad</h1>
+        <span>
+            <strong>
+                Actividad ID: {{ $actividad->id }}
+            </strong>
+        </span>
     </div>
 
-    <div class="section">
-        <h3>Datos Generales</h3>
-        <div class="row"><span class="label">Empleado:</span> {{ $actividad->nombre_empleado }}</div>
-        <div class="row"><span class="label">Fecha de Actividad:</span> {{ \Carbon\Carbon::parse($actividad->fecha_actividad)->format('d/m/Y') }}</div>
-        <div class="row"><span class="label">Tipo de Actividad:</span> {{ $actividad->tipo_actividad }}</div>
-        <div class="row"><span class="label">Estado:</span> {{ ucfirst($actividad->estado) }}</div>
-        <div class="row"><span class="label">Responsable de Supervisión:</span> {{ $actividad->responsable_supervision }}</div>
-    </div>
-
-    <div class="section">
-        <h3>Descripción</h3>
-        <div class="row">{{ $actividad->descripcion }}</div>
-    </div>
-
-    <div class="section">
-        <h3>Evidencias</h3>
-        <div class="row">
-            <span class="label">PDF:</span>
-            @if($actividad->evidencia_pdf)
-                Hay evidencia en PDF
-            @else
-                No se adjuntó evidencia en PDF
-            @endif
+    <div class="container">
+        <!-- Información General -->
+        <div class="section">
+            <h2>Datos Generales</h2>
+            <table class="table">
+                <tr>
+                    <th>Empleado Responsable</th>
+                    <td>{{ $actividad->nombre_empleado }}</td>
+                </tr>
+                <tr>
+                    <th>Fecha de la Actividad</th>
+                    <td>{{ \Carbon\Carbon::parse($actividad->fecha_actividad)->format('d/m/Y') }}</td>
+                </tr>
+                <tr>
+                    <th>Tipo de Actividad</th>
+                    <td>{{ $actividad->tipo_actividad }}</td>
+                </tr>
+                <tr>
+                    <th>Estado</th>
+                    <td>{{ ucfirst($actividad->estado) }}</td>
+                </tr>
+                <tr>
+                    <th>Responsable de Supervisión</th>
+                    <td>{{ $actividad->responsable_supervision }}</td>
+                </tr>
+            </table>
         </div>
-        <div class="row">
-            <span class="label">Imagen:</span>
-            @if($actividad->evidencia_imagen)
-                Hay evidencia en Imagen
-            @else
-                No se adjuntó evidencia en Imagen
-            @endif
-        </div>
-        <div class="row">
-            <span class="label">Enlace:</span>
-            @if($actividad->evidencia_enlace)
-                {{ $actividad->evidencia_enlace }}
-            @else
-                No se proporcionó enlace
-            @endif
-        </div>
-    </div>
 
-    @if($actividad->observaciones)
-    <div class="section">
-        <h3>Observaciones</h3>
-        <div class="row">{{ $actividad->observaciones }}</div>
+        <!-- Descripción -->
+        <div class="section">
+            <h2>Descripción de la Actividad</h2>
+            <table class="table">
+                <tr>
+                    <th>Descripción</th>
+                    <td>{{ $actividad->descripcion }}</td>
+                </tr>
+                @if ($actividad->observaciones)
+                    <tr>
+                        <th>Observaciones</th>
+                        <td>{{ $actividad->observaciones }}</td>
+                    </tr>
+                @endif
+            </table>
+        </div>
+
+        <!-- Evidencias -->
+        <div class="section">
+            <h2>Evidencias</h2>
+            <table class="table">
+                <tr>
+                    <th>PDF</th>
+                    <td>
+                        @if ($actividad->evidencia_pdf)
+                            Hay evidencia en PDF
+                        @else
+                            No se adjuntó evidencia en PDF
+                        @endif
+                    </td>
+                </tr>
+                <tr>
+                    <th>Imagen</th>
+                    <td>
+                        @if ($actividad->evidencia_imagen)
+                            Hay evidencia en Imagen
+                        @else
+                            No se adjuntó evidencia en Imagen
+                        @endif
+                    </td>
+                </tr>
+                <tr>
+                    <th>Enlace</th>
+                    <td>
+                        @if ($actividad->evidencia_enlace)
+                            {{ $actividad->evidencia_enlace }}
+                        @else
+                            No se proporcionó enlace
+                        @endif
+                    </td>
+                </tr>
+            </table>
+        </div>
     </div>
-    @endif
 
     <div class="footer">
-        <p>Generado automáticamente - {{ now()->format('d/m/Y H:i') }} - Hora de Generación:
-            {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</p>
+        &copy; {{ date('Y') }} Sistema de Control de Actividades - Auditoría Interna
+        <div>
+            <p>
+                <span>Fecha de Reporte: {{ $date }}</span>
+                -
+                <span>Hora de Generación: {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
+            </p>
+        </div>
     </div>
-
 </body>
+
 </html>
