@@ -111,6 +111,46 @@ class ActividadesController extends Controller
         }
     }
 
+    /*
+     Funcion para registrar sin pdf ni imagen
+    */
+
+    public function storeWithoutPdfOrImage(Request $request) {
+        try {
+            $request->validate([
+                'nombre_empleado' => 'required|string|max:255',
+                'descripcion' => 'required|string',
+                'fecha_actividad' => 'required|date',
+                'tipo_actividad' => 'required|in:Entrega de documento,Atención al público,Gestión administrativa,Otro',
+                'estado' => 'required|in:pendiente,completada,observada',
+                'evidencia_enlace' => 'nullable|url',
+                'responsable_supervision' => 'nullable|string|max:255',
+                'observaciones' => 'nullable|string',
+            ]);
+
+            // Creamos manualmente la actividad
+            $actividad = Actividad::create([
+                'nombre_empleado' => $request->nombre_empleado,
+                'descripcion' => $request->descripcion,
+                'fecha_actividad' => $request->fecha_actividad,
+                'tipo_actividad' => $request->tipo_actividad,
+                'estado' => $request->estado,
+                'evidencia_enlace' => $request->evidencia_enlace,
+                'responsable_supervision' => $request->responsable_supervision,
+                'observaciones' => $request->observaciones,
+            ]);
+
+            return response()->json([
+                'message' => 'Actividad creada correctamente',
+                'data' => $actividad,
+            ], 201);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error al crear la actividad',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
 
 
     /**

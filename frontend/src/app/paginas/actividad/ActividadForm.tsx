@@ -170,7 +170,6 @@ export default function ActividadForm({
               name="observaciones"
               value={observaciones}
               onChange={(e) => setObservaciones(e.target.value)}
-              required
               className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
             />
           </div>
@@ -189,7 +188,6 @@ export default function ActividadForm({
               name="evidencia_enlace"
               value={evidencia_enlace}
               onChange={(e) => setEvidenciaEnlace(e.target.value)}
-              required
               className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
             />
           </div>

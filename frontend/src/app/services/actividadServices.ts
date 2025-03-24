@@ -37,6 +37,15 @@ export const createActividad = async (data: FormData): Promise<void> => {
   }
 };
 
+export const createActividadWithoutPdfOrImage = async (data: FormData): Promise<void> => {
+  try {
+    await api.post("/actividades-without-pdf-or-image", data, {});
+  } catch (error) {
+    console.log(error);
+    handleError(error);
+  }
+};
+
 export const updateActividad = async (
   id: number,
   data: FormData

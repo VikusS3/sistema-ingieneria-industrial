@@ -190,6 +190,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('respuestas/formulario-desempeno-mesa/{formularioId}', [EstadisticasEncuestaController::class, 'estadisticasMesaDePartes']);
     Route::get('reporte/alumnos-programa-inscritos-semestre/{semestre}', [ReporteController::class, 'obtenerAlumnosInscritosPorProgramaSemestre']);
     Route::delete('postulantes-semestre-delete/{semestre}', [AlumnosInscritosController::class, 'deletePostulantesPorSemestre']);
+    Route::post('actividades-without-pdf-or-image', [ActividadesController::class, 'storeWithoutPdfOrImage']);
 });
 
 //Rutas de la API para el login

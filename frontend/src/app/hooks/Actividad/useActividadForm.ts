@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   createActividad,
+  createActividadWithoutPdfOrImage,
   fetchActividad,
   updateActividad,
 } from "../../services/actividadServices";
@@ -95,7 +96,11 @@ export const useActividadForm = (
         await updateActividad(actividadId, formData);
         toast.success("Actividad actualizada correctamente");
       } else {
-        await createActividad(formData);
+        if (evidencia_imagen || pdf) {
+          await createActividad(formData);
+        } else {
+          await createActividadWithoutPdfOrImage(formData);
+        }
         toast.success("Actividad creada correctamente");
         resetForm();
       }
