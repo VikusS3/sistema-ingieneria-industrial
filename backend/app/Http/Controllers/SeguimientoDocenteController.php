@@ -14,7 +14,7 @@ class SeguimientoDocenteController extends Controller
     public function index()
     {
         try {
-            $seguimiento_docentes = SeguimientoDocente::with(['docente', 'curso'])->get();
+            $seguimiento_docentes = SeguimientoDocente::with('docente', 'curso.programa')->get();
             return response()->json($seguimiento_docentes);
         } catch (\Throwable $th) {
             return response()->json(['error' => $th->getMessage()], 500);

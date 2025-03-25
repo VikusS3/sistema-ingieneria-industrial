@@ -19,6 +19,7 @@ import {
   BookCopy,
   TicketsPlane,
   Workflow,
+  BookOpenCheck,
 } from "lucide-react";
 
 export const crudOperations = [
@@ -36,6 +37,11 @@ export const crudOperations = [
     icon: CalendarCheck2,
     label: "Asistencia Docente",
     href: "/paginas/asistenciaDocente",
+  },
+  {
+    icon: BookOpenCheck,
+    label: "Seguimiento Docente",
+    href: "/paginas/seguimientoDocente",
   },
   {
     icon: CalendarDays,
