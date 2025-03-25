@@ -18,6 +18,7 @@ use App\Http\Controllers\RegistroHorarioController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\RespuestaController;
 use App\Http\Controllers\RespuestaDetalleController;
+use App\Http\Controllers\SeguimientoDocenteController;
 use App\Http\Controllers\SemestreController;
 use App\Http\Controllers\SilabusController;
 use App\Http\Controllers\SustentacionController;
@@ -55,6 +56,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'usuarios' => UsuarioController::class,
         'vacantes' => VacantesController::class,
         'programas' => ProgramaController::class,
+        'seguimiento-docente' => SeguimientoDocenteController::class,
     ];
 
     foreach ($resources as $uri => $controller) {
@@ -192,6 +194,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('reporte/alumnos-programa-inscritos-semestre/{semestre}', [ReporteController::class, 'obtenerAlumnosInscritosPorProgramaSemestre']);
     Route::delete('postulantes-semestre-delete/{semestre}', [AlumnosInscritosController::class, 'deletePostulantesPorSemestre']);
     Route::post('actividades-without-pdf-or-image', [ActividadesController::class, 'storeWithoutPdfOrImage']);
+    Route::put('seguimiento-docente/{id}/clase/{numero_clase}', [SeguimientoDocenteController::class, 'updateClase']);
 });
 
 //Rutas de la API para el login

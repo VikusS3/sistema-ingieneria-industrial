@@ -168,6 +168,8 @@
 
     <footer>
         <p>Reporte generado automáticamente por el sistema.</p>
+        <p>Fecha de generación: {{ \Carbon\Carbon::now('America/Lima')->format('d/m/Y') }} -
+            {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</p>
     </footer>
 </body>
 

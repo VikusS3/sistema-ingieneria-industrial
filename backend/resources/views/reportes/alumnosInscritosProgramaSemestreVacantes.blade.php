@@ -144,7 +144,7 @@
         <div class="footer">
             <p><strong>Universidad Nacional Mayor de San Marcos - Facultad de Ingeniería Industrial</strong></p>
             <p>Unidad de Postgrado</p>
-            <p>Fecha de generación: {{ \Carbon\Carbon::now()->format('d/m/Y') }}</p>
+            <p>Fecha de generación: {{ \Carbon\Carbon::now('America/Lima')->format('d/m/Y') }}</p>
             <p><em>Reporte generado automáticamente por el sistema</em></p>
         </div>
     </div>
