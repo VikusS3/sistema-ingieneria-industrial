@@ -1,6 +1,7 @@
 import { useState } from "react";
 import SeguimientoDocenteClase from "./SeguimientoDocenteClase";
 import { SeguimientoDocente } from "../../types/SeguimientoDocenteType";
+import { Eye, EyeClosed, Trash2 } from "lucide-react";
 
 interface SeguimientoDocenteListProps {
   loading: boolean;
@@ -29,20 +30,30 @@ const SeguimientoDocenteList = ({
   const [expanded, setExpanded] = useState<number | null>(null);
 
   return (
-    <div className="space-y-4">
-      <h2 className="text-lg font-semibold">Lista de Seguimientos</h2>
-      {loading && <p>Cargando...</p>}
-      {error && <p className="text-red-500">{error}</p>}
+    <div className="space-y-6">
+      <h2 className="text-xl font-semibold text-gray-800">
+        📋 Lista de Seguimientos
+      </h2>
 
+      {/* Mensajes de carga y error */}
+      {loading && <p className="text-blue-500 text-center">Cargando...</p>}
+      {error && (
+        <p className="text-red-500 text-center font-semibold">{error}</p>
+      )}
+
+      {/* Sin registros */}
       {seguimientos.length === 0 ? (
-        <p className="text-center">No hay registros de seguimiento.</p>
+        <p className="text-center text-gray-500">
+          No hay registros de seguimiento.
+        </p>
       ) : (
-        <ul className="space-y-4">
+        <ul className="space-y-6">
           {seguimientos.map((seg) => (
             <li
               key={seg.id_seguimiento}
-              className="border p-4 rounded-lg shadow-md"
+              className="bg-white border border-gray-200 shadow-lg rounded-lg p-6 transition-all duration-300 hover:shadow-xl"
             >
+              {/* Cabecera */}
               <div
                 className="flex justify-between items-center cursor-pointer"
                 onClick={() =>
@@ -51,28 +62,43 @@ const SeguimientoDocenteList = ({
                   )
                 }
               >
-                <h3 className="font-semibold">
+                <h3 className="text-lg font-semibold text-gray-900">
                   {seg.docente.nombre} - {seg.curso.nombre}
                 </h3>
-                <button className="text-sm text-blue-500">
-                  {expanded === seg.id_seguimiento ? "Ocultar" : "Ver Clases"}
+                <button className="text-sm text-blue-600 flex items-center gap-2 font-medium hover:text-blue-800">
+                  {expanded === seg.id_seguimiento ? (
+                    <>
+                      <EyeClosed className="w-5 h-5" />{" "}
+                      <span>Ocultar Clases</span>
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="w-5 h-5" /> <span>Mostrar Clases</span>
+                    </>
+                  )}
                 </button>
               </div>
-              <p>
-                Ciclo: {seg.curso.ciclo} | Sección: {seg.curso.seccion}
-              </p>
-              <p>Maestría: {seg.curso.programa.nombre}</p>
 
+              {/* Datos principales */}
+              <p className="text-gray-700 mt-2">
+                <strong>Ciclo:</strong> {seg.curso.ciclo} |{" "}
+                <strong>Sección:</strong> {seg.curso.seccion}
+              </p>
+              <p className="text-gray-700">
+                <strong>Maestría:</strong> {seg.curso.programa.nombre}
+              </p>
+
+              {/* Tabla de clases con animación */}
               {expanded === seg.id_seguimiento && (
-                <div className="mt-2">
-                  <table className="w-full border mt-2">
+                <div className="mt-4 overflow-hidden animate-fade-in">
+                  <table className="w-full border border-gray-300 rounded-lg">
                     <thead>
-                      <tr className="bg-gray-100">
-                        <th className="p-2">Clase</th>
-                        <th className="p-2">Asistencia</th>
-                        <th className="p-2">Material</th>
-                        <th className="p-2">Grabación</th>
-                        <th className="p-2">Observaciones</th>
+                      <tr className="bg-gray-200 text-gray-700">
+                        <th className="p-3 text-left">Clase</th>
+                        <th className="p-3 text-left">Asistencia</th>
+                        <th className="p-3 text-left">Material</th>
+                        <th className="p-3 text-left">Grabación</th>
+                        <th className="p-3 text-left">Observaciones</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -89,12 +115,13 @@ const SeguimientoDocenteList = ({
                 </div>
               )}
 
-              <div className="flex justify-end mt-2">
+              {/* Botón de eliminar */}
+              <div className="flex justify-end mt-4">
                 <button
                   onClick={() => deleteSeguimientoRegistro(seg.id_seguimiento)}
-                  className="bg-red-500 text-white px-4 py-2 rounded-md"
+                  className="bg-red-500 text-white px-4 py-2 rounded-lg shadow-md hover:bg-red-600 transition-all duration-200"
                 >
-                  Eliminar
+                  <Trash2 className="w-5 h-5 inline-block mr-1" /> Eliminar
                 </button>
               </div>
             </li>

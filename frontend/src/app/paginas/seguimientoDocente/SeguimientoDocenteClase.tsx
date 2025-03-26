@@ -28,12 +28,11 @@ const SeguimientoDocenteClase = ({
   useEffect(() => {
     const timeout = setTimeout(() => {
       setDebouncedValue(observaciones);
-    }, 800); // Solo actualiza después de 800ms sin escribir
+    }, 800); // Actualiza después de 800ms sin escribir
 
-    return () => clearTimeout(timeout); // Limpia el timeout anterior
+    return () => clearTimeout(timeout);
   }, [observaciones]);
 
-  // Solo ejecuta editClase cuando el valor final ha cambiado
   useEffect(() => {
     if (debouncedValue !== clase.observaciones) {
       editClase(seguimiento.id_seguimiento, numeroClase, {
@@ -49,45 +48,32 @@ const SeguimientoDocenteClase = ({
   ]);
 
   return (
-    <tr className="border-b text-center">
-      <td className="p-2">{numeroClase}</td>
-      <td>
-        <input
-          type="checkbox"
-          checked={clase.asistencia}
-          onChange={(e) =>
-            editClase(seguimiento.id_seguimiento, numeroClase, {
-              asistencia: e.target.checked,
-            })
-          }
-        />
-      </td>
-      <td>
-        <input
-          type="checkbox"
-          checked={clase.material_subido}
-          onChange={(e) =>
-            editClase(seguimiento.id_seguimiento, numeroClase, {
-              material_subido: e.target.checked,
-            })
-          }
-        />
-      </td>
-      <td>
-        <input
-          type="checkbox"
-          checked={clase.clase_grabada}
-          onChange={(e) =>
-            editClase(seguimiento.id_seguimiento, numeroClase, {
-              clase_grabada: e.target.checked,
-            })
-          }
-        />
-      </td>
-      <td>
+    <tr className="border-b text-center hover:bg-gray-50 transition">
+      <td className="p-3 font-medium text-gray-800">{numeroClase}</td>
+
+      {/* Checkboxes estilizados */}
+      {["asistencia", "material_subido", "clase_grabada"].map((campo) => (
+        <td key={campo} className="p-3">
+          <input
+            type="checkbox"
+            checked={
+              clase[campo as "asistencia" | "material_subido" | "clase_grabada"]
+            }
+            onChange={(e) =>
+              editClase(seguimiento.id_seguimiento, numeroClase, {
+                [campo]: e.target.checked,
+              })
+            }
+            className="w-5 h-5 accent-blue-500 cursor-pointer transition-all duration-200"
+          />
+        </td>
+      ))}
+
+      {/* Campo de observaciones */}
+      <td className="p-3">
         <input
           type="text"
-          className="border p-1 rounded-md w-full"
+          className="border border-gray-300 p-2 rounded-md w-full focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all"
           value={observaciones}
           onChange={(e) => setObservaciones(e.target.value)}
         />

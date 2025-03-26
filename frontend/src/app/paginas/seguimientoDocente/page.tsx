@@ -23,32 +23,53 @@ export default function SeguimientoDocente() {
     "nombre",
     relatedFieldsSeguimientoDocente
   );
-  return (
-    <div className="min-h-screen bg-gray-50 p-8">
-      <div className="max-w-6xl mx-auto bg-white shadow-lg rounded-lg p-6">
-        <div className="mb-8">
-          <BackToDashboard />
-        </div>
-        <h1 className="text-2xl font-bold">Seguimiento de Docentes</h1>
-        <SeguimientoDocenteForm
-          addSeguimiento={addSeguimiento}
-          loading={loading}
-        />
 
-        <SearchBar
-          fields={searchFieldSeguimientoDocente}
-          onSearch={(field, searchQuery) => {
-            setSearchField(field);
-            setQuery(searchQuery);
-          }}
-        />
-        <SeguimientoDocenteList
-          loading={loading}
-          error={error}
-          seguimientos={filteredData}
-          editClase={editClase}
-          deleteSeguimientoRegistro={deleteSeguimientoRegistro}
-        />
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-300 p-10">
+      <div className="max-w-6xl mx-auto bg-white shadow-xl rounded-2xl p-8">
+        {/* Encabezado */}
+        <div className="mb-6 flex items-center justify-between">
+          <BackToDashboard />
+          <h1 className="text-3xl font-bold text-gray-800">
+            📊 Seguimiento de Docentes
+          </h1>
+        </div>
+
+        {/* Formulario */}
+        <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 shadow-md mb-8">
+          <h2 className="text-lg font-semibold text-gray-700 mb-4">
+            ➕ Agregar Seguimiento
+          </h2>
+          <SeguimientoDocenteForm
+            addSeguimiento={addSeguimiento}
+            loading={loading}
+          />
+        </div>
+
+        {/* Barra de Búsqueda */}
+        <div className="mb-6">
+          <SearchBar
+            fields={searchFieldSeguimientoDocente}
+            onSearch={(field, searchQuery) => {
+              setSearchField(field);
+              setQuery(searchQuery);
+            }}
+          />
+        </div>
+
+        {/* Lista de Seguimientos */}
+        <div className="bg-white border border-gray-300 rounded-lg p-6 shadow-md">
+          <h2 className="text-lg font-semibold text-gray-700 mb-4">
+            📌 Lista de Seguimientos
+          </h2>
+          <SeguimientoDocenteList
+            loading={loading}
+            error={error}
+            seguimientos={filteredData}
+            editClase={editClase}
+            deleteSeguimientoRegistro={deleteSeguimientoRegistro}
+          />
+        </div>
       </div>
     </div>
   );
