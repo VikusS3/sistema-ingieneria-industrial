@@ -1,3 +1,4 @@
+import { useState } from "react";
 import SeguimientoDocenteClase from "./SeguimientoDocenteClase";
 import { SeguimientoDocente } from "../../types/SeguimientoDocenteType";
 
@@ -25,6 +26,8 @@ const SeguimientoDocenteList = ({
   editClase,
   deleteSeguimientoRegistro,
 }: SeguimientoDocenteListProps) => {
+  const [expanded, setExpanded] = useState<number | null>(null);
+
   return (
     <div className="space-y-4">
       <h2 className="text-lg font-semibold">Lista de Seguimientos</h2>
@@ -40,30 +43,53 @@ const SeguimientoDocenteList = ({
               key={seg.id_seguimiento}
               className="border p-4 rounded-lg shadow-md"
             >
-              <h3 className="font-semibold">
-                {seg.docente.nombre} - {seg.curso.nombre}
-              </h3>
+              <div
+                className="flex justify-between items-center cursor-pointer"
+                onClick={() =>
+                  setExpanded(
+                    expanded === seg.id_seguimiento ? null : seg.id_seguimiento
+                  )
+                }
+              >
+                <h3 className="font-semibold">
+                  {seg.docente.nombre} - {seg.curso.nombre}
+                </h3>
+                <button className="text-sm text-blue-500">
+                  {expanded === seg.id_seguimiento ? "Ocultar" : "Ver Clases"}
+                </button>
+              </div>
               <p>
                 Ciclo: {seg.curso.ciclo} | Sección: {seg.curso.seccion}
               </p>
               <p>Maestría: {seg.curso.programa.nombre}</p>
 
-              {/* Renderizar clases */}
-              <div className="mt-2">
-                <h4 className="font-semibold">Clases:</h4>
-                <div className="grid grid-cols-4 gap-2">
-                  {Object.keys(seg.clases).map((numClase) => (
-                    <SeguimientoDocenteClase
-                      key={numClase}
-                      seguimiento={seg}
-                      numeroClase={parseInt(numClase)}
-                      editClase={editClase}
-                    />
-                  ))}
+              {expanded === seg.id_seguimiento && (
+                <div className="mt-2">
+                  <table className="w-full border mt-2">
+                    <thead>
+                      <tr className="bg-gray-100">
+                        <th className="p-2">Clase</th>
+                        <th className="p-2">Asistencia</th>
+                        <th className="p-2">Material</th>
+                        <th className="p-2">Grabación</th>
+                        <th className="p-2">Observaciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {Object.keys(seg.clases).map((numClase) => (
+                        <SeguimientoDocenteClase
+                          key={numClase}
+                          seguimiento={seg}
+                          numeroClase={parseInt(numClase)}
+                          editClase={editClase}
+                        />
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-              </div>
+              )}
 
-              <div className="flex justify-end">
+              <div className="flex justify-end mt-2">
                 <button
                   onClick={() => deleteSeguimientoRegistro(seg.id_seguimiento)}
                   className="bg-red-500 text-white px-4 py-2 rounded-md"

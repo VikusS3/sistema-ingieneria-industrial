@@ -1,5 +1,5 @@
 import { SeguimientoDocente } from "@/src/app/types/SeguimientoDocenteType";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface Props {
   seguimiento: SeguimientoDocente;
@@ -11,7 +11,7 @@ interface Props {
       asistencia: boolean;
       material_subido: boolean;
       clase_grabada: boolean;
-      observaciones: string | undefined;
+      observaciones: string;
     }>
   ) => Promise<void>;
 }
@@ -22,73 +22,77 @@ const SeguimientoDocenteClase = ({
   editClase,
 }: Props) => {
   const clase = seguimiento.clases[numeroClase];
-
   const [observaciones, setObservaciones] = useState(clase.observaciones);
-  const [debounceTimeout, setDebounceTimeout] = useState<NodeJS.Timeout | null>(
-    null
-  );
-  const handleUpdate = async (
-    campo: keyof typeof clase,
-    valor: boolean | string
-  ) => {
-    if (campo === "observaciones") {
-      setObservaciones(valor as string);
+  const [debouncedValue, setDebouncedValue] = useState(clase.observaciones);
 
-      // Limpiar el timeout anterior
-      if (debounceTimeout) clearTimeout(debounceTimeout);
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setDebouncedValue(observaciones);
+    }, 800); // Solo actualiza después de 800ms sin escribir
 
-      // Crear un nuevo timeout
-      const timeout = setTimeout(() => {
-        editClase(seguimiento.id_seguimiento, numeroClase, {
-          observaciones: valor as string,
-        });
-      }, 800); // Espera 800ms antes de hacer la petición
+    return () => clearTimeout(timeout); // Limpia el timeout anterior
+  }, [observaciones]);
 
-      setDebounceTimeout(timeout);
-    } else {
-      await editClase(seguimiento.id_seguimiento, numeroClase, {
-        [campo]: valor,
+  // Solo ejecuta editClase cuando el valor final ha cambiado
+  useEffect(() => {
+    if (debouncedValue !== clase.observaciones) {
+      editClase(seguimiento.id_seguimiento, numeroClase, {
+        observaciones: debouncedValue,
       });
     }
-  };
+  }, [
+    debouncedValue,
+    editClase,
+    seguimiento.id_seguimiento,
+    numeroClase,
+    clase.observaciones,
+  ]);
 
   return (
-    <div className="border p-2 rounded-md shadow-md">
-      <h4 className="font-semibold">Clase {numeroClase}</h4>
-      <div className="flex flex-col gap-2">
-        <label>
-          <input
-            type="checkbox"
-            checked={clase.asistencia}
-            onChange={(e) => handleUpdate("asistencia", e.target.checked)}
-          />
-          Asistencia
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={clase.material_subido}
-            onChange={(e) => handleUpdate("material_subido", e.target.checked)}
-          />
-          Material Subido
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={clase.clase_grabada}
-            onChange={(e) => handleUpdate("clase_grabada", e.target.checked)}
-          />
-          Clase Grabada
-        </label>
+    <tr className="border-b text-center">
+      <td className="p-2">{numeroClase}</td>
+      <td>
+        <input
+          type="checkbox"
+          checked={clase.asistencia}
+          onChange={(e) =>
+            editClase(seguimiento.id_seguimiento, numeroClase, {
+              asistencia: e.target.checked,
+            })
+          }
+        />
+      </td>
+      <td>
+        <input
+          type="checkbox"
+          checked={clase.material_subido}
+          onChange={(e) =>
+            editClase(seguimiento.id_seguimiento, numeroClase, {
+              material_subido: e.target.checked,
+            })
+          }
+        />
+      </td>
+      <td>
+        <input
+          type="checkbox"
+          checked={clase.clase_grabada}
+          onChange={(e) =>
+            editClase(seguimiento.id_seguimiento, numeroClase, {
+              clase_grabada: e.target.checked,
+            })
+          }
+        />
+      </td>
+      <td>
         <input
           type="text"
-          placeholder="Observaciones"
-          value={observaciones}
-          onChange={(e) => handleUpdate("observaciones", e.target.value)}
           className="border p-1 rounded-md w-full"
+          value={observaciones}
+          onChange={(e) => setObservaciones(e.target.value)}
         />
-      </div>
-    </div>
+      </td>
+    </tr>
   );
 };
 

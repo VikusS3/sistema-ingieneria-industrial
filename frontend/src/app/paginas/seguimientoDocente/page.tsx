@@ -1,4 +1,5 @@
 "use client";
+import { BackToDashboard } from "../../components/backButtons/BackToDashboard";
 import SearchBar from "../../components/SearchBar";
 import { relatedFieldsSeguimientoDocente } from "../../constants/relatedFields";
 import { searchFieldSeguimientoDocente } from "../../constants/searchFields";
@@ -23,27 +24,32 @@ export default function SeguimientoDocente() {
     relatedFieldsSeguimientoDocente
   );
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <h1 className="text-2xl font-bold">Seguimiento de Docentes</h1>
-      <SeguimientoDocenteForm
-        addSeguimiento={addSeguimiento}
-        loading={loading}
-      />
+    <div className="min-h-screen bg-gray-50 p-8">
+      <div className="max-w-6xl mx-auto bg-white shadow-lg rounded-lg p-6">
+        <div className="mb-8">
+          <BackToDashboard />
+        </div>
+        <h1 className="text-2xl font-bold">Seguimiento de Docentes</h1>
+        <SeguimientoDocenteForm
+          addSeguimiento={addSeguimiento}
+          loading={loading}
+        />
 
-      <SearchBar
-        fields={searchFieldSeguimientoDocente}
-        onSearch={(field, searchQuery) => {
-          setSearchField(field);
-          setQuery(searchQuery);
-        }}
-      />
-      <SeguimientoDocenteList
-        loading={loading}
-        error={error}
-        seguimientos={filteredData}
-        editClase={editClase}
-        deleteSeguimientoRegistro={deleteSeguimientoRegistro}
-      />
+        <SearchBar
+          fields={searchFieldSeguimientoDocente}
+          onSearch={(field, searchQuery) => {
+            setSearchField(field);
+            setQuery(searchQuery);
+          }}
+        />
+        <SeguimientoDocenteList
+          loading={loading}
+          error={error}
+          seguimientos={filteredData}
+          editClase={editClase}
+          deleteSeguimientoRegistro={deleteSeguimientoRegistro}
+        />
+      </div>
     </div>
   );
 }
