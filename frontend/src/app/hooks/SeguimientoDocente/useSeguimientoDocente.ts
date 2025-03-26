@@ -4,6 +4,7 @@ import {
   getAllSeguimientos,
   createSeguimiento,
   updateClase,
+  updateRegistroSeguimiento,
   deleteSeguimiento,
 } from "@/src/app/services/seguimientoDocente";
 import Swal from "sweetalert2";
@@ -23,7 +24,7 @@ export const useSeguimientoDocente = () => {
       const data = await getAllSeguimientos();
       setSeguimientos(data);
     } catch (error) {
-      setError(error as string);
+      setError("Error al obtener los seguimientos.");
       console.error(error);
     } finally {
       setLoading(false);
@@ -35,8 +36,8 @@ export const useSeguimientoDocente = () => {
     setLoading(true);
     setError(null);
     try {
-      const newSeguimiento = await createSeguimiento(id_docente, id_curso);
-      setSeguimientos((prev) => [...prev, { ...newSeguimiento }]); // 🔄 Clonamos el nuevo objeto
+      await createSeguimiento(id_docente, id_curso);
+      await fetchSeguimientos(); // 🔥 Recargar la lista completa para evitar datos incompletos
       MySwal.fire({
         title: "¡Creado!",
         text: "El seguimiento ha sido creado correctamente.",
@@ -44,7 +45,7 @@ export const useSeguimientoDocente = () => {
         confirmButtonText: "Aceptar",
       });
     } catch (error) {
-      setError(error as string);
+      setError("Error al crear el seguimiento.");
       console.error(error);
     } finally {
       setLoading(false);
@@ -59,10 +60,10 @@ export const useSeguimientoDocente = () => {
       asistencia: boolean;
       material_subido: boolean;
       clase_grabada: boolean;
-      observaciones: string;
+      observaciones: string | undefined;
     }>
   ) => {
-    setLoading(true);
+    // setLoading(true);
     setError(null);
 
     // Clonar el estado actual para edición instantánea
@@ -78,18 +79,38 @@ export const useSeguimientoDocente = () => {
           }
         : seg
     );
-
     setSeguimientos(updatedSeguimientos); // 🚀 Reflejar cambios en UI inmediatamente
-
     try {
       await updateClase(id, numero_clase, data); // 🔥 Enviar cambios al backend
     } catch (error) {
-      setError(error as string);
+      setError("Error al actualizar la clase.");
       console.error(error);
       setSeguimientos(prevSeguimientos); // ❌ Revertir cambios si hay error
     } finally {
-      setLoading(false);
+      // setLoading(false);
     }
+  };
+
+  const editRegistro = async (
+    id: number,
+    data: Partial<SeguimientoDocente>
+  ) => {
+    setLoading(true);
+    setError(null);
+    try {
+      await updateRegistroSeguimiento(id, data);
+      await fetchSeguimientos(); // 🔥 Recargar la lista completa para evitar datos incompletos
+      MySwal.fire({
+        title: "¡Actualizado!",
+        text: "El seguimiento ha sido actualizado correctamente.",
+        icon: "success",
+        confirmButtonText: "Aceptar",
+      });
+    } catch (error) {
+      setError("Error al actualizar el seguimiento.");
+      console.error(error);
+    }
+    setLoading(false);
   };
 
   // Eliminar un seguimiento y actualizar UI inmediatamente
@@ -118,7 +139,7 @@ export const useSeguimientoDocente = () => {
           confirmButtonText: "Aceptar",
         });
       } catch (error) {
-        setError(error as string);
+        setError("Error al eliminar el seguimiento.");
         console.error(error);
       } finally {
         setLoading(false);
@@ -138,6 +159,7 @@ export const useSeguimientoDocente = () => {
     seguimientos,
     fetchSeguimientos,
     addSeguimiento,
+    editRegistro,
     editClase,
     deleteSeguimientoRegistro,
   };

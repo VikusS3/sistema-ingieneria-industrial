@@ -154,7 +154,8 @@
 
 ## MODULO SEGUIMIENTO AL DOCENTE
 
-    [] Crear las tablas para manejar la data del seguimiento
-    [] Que tenga 3 campos necesarios, asistencia, material y grabacion de clase
-    [] que se marque con un check el cumpmliento de cada uno
-    [] Esto se repetira por cada semana en total son 16
+    [x] Crear las tablas para manejar la data del seguimiento
+    [x] Que tenga 3 campos necesarios, asistencia, material y grabacion de clase
+    [x] que se marque con un check el cumpmliento de cada uno
+    [x] Esto se repetira por cada semana en total son 16
+    [] Poder editar el registro por si se confundio en algun dato

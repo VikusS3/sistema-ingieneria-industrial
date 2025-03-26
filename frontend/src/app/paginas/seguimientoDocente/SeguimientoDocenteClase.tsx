@@ -1,4 +1,5 @@
 import { SeguimientoDocente } from "@/src/app/types/SeguimientoDocenteType";
+import { useState } from "react";
 
 interface Props {
   seguimiento: SeguimientoDocente;
@@ -10,7 +11,7 @@ interface Props {
       asistencia: boolean;
       material_subido: boolean;
       clase_grabada: boolean;
-      observaciones: string;
+      observaciones: string | undefined;
     }>
   ) => Promise<void>;
 }
@@ -22,13 +23,33 @@ const SeguimientoDocenteClase = ({
 }: Props) => {
   const clase = seguimiento.clases[numeroClase];
 
+  const [observaciones, setObservaciones] = useState(clase.observaciones);
+  const [debounceTimeout, setDebounceTimeout] = useState<NodeJS.Timeout | null>(
+    null
+  );
   const handleUpdate = async (
     campo: keyof typeof clase,
     valor: boolean | string
   ) => {
-    await editClase(seguimiento.id_seguimiento, numeroClase, {
-      [campo]: valor,
-    });
+    if (campo === "observaciones") {
+      setObservaciones(valor as string);
+
+      // Limpiar el timeout anterior
+      if (debounceTimeout) clearTimeout(debounceTimeout);
+
+      // Crear un nuevo timeout
+      const timeout = setTimeout(() => {
+        editClase(seguimiento.id_seguimiento, numeroClase, {
+          observaciones: valor as string,
+        });
+      }, 800); // Espera 800ms antes de hacer la petición
+
+      setDebounceTimeout(timeout);
+    } else {
+      await editClase(seguimiento.id_seguimiento, numeroClase, {
+        [campo]: valor,
+      });
+    }
   };
 
   return (
@@ -62,7 +83,7 @@ const SeguimientoDocenteClase = ({
         <input
           type="text"
           placeholder="Observaciones"
-          value={clase.observaciones}
+          value={observaciones}
           onChange={(e) => handleUpdate("observaciones", e.target.value)}
           className="border p-1 rounded-md w-full"
         />

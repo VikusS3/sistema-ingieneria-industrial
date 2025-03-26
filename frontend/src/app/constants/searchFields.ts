@@ -147,3 +147,11 @@ export const searchFieldPreguntas = [
   { label: "Opciones", value: "opciones" },
   { label: "Orden", value: "orden" },
 ];
+
+export const searchFieldSeguimientoDocente = [
+  { label: "Docente", value: "docente" },
+  { label: "Curso", value: "curso" },
+  { label: "Ciclo", value: "ciclo" },
+  { label: "Sección", value: "seccion" },
+  { label: "Maestría", value: "maestria" },
+];

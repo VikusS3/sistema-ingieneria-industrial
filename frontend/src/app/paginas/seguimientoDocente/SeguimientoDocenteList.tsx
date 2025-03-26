@@ -12,7 +12,7 @@ interface SeguimientoDocenteListProps {
       asistencia: boolean;
       material_subido: boolean;
       clase_grabada: boolean;
-      observaciones: string;
+      observaciones: string | undefined;
     }>
   ) => Promise<void>;
   deleteSeguimientoRegistro: (id: number) => Promise<void>;
