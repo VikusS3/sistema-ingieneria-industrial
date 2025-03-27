@@ -54,3 +54,37 @@ export interface Docente {
   created_at: Date;
   updated_at: Date;
 }
+
+export interface SeguimientoDocenteListProps {
+  loading: boolean;
+  error: string | null;
+  seguimientos: SeguimientoDocente[];
+  editClase: (
+    id: number,
+    numero_clase: number,
+    data: Partial<{
+      asistencia: boolean;
+      material_subido: boolean;
+      clase_grabada: boolean;
+      observaciones: string | undefined;
+    }>
+  ) => Promise<void>;
+  editarRegistro: (
+    id: number,
+    data: Partial<SeguimientoDocente>
+  ) => Promise<void>;
+  deleteSeguimientoRegistro: (id: number) => Promise<void>;
+}
+
+export interface EditSeguimientoModalProps {
+  seguimiento: {
+    id_seguimiento: number;
+    docente: { nombre: string };
+    curso: { nombre: string };
+  };
+  onClose: () => void;
+  onSave: (
+    id_seguimiento: number,
+    data: Partial<{ docente: Partial<Docente>; curso: Partial<Curso> }>
+  ) => void;
+}
