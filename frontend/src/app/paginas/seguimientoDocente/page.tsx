@@ -17,6 +17,7 @@ export default function SeguimientoDocente() {
     editClase,
     deleteSeguimientoRegistro,
     editRegistro,
+    handleDownLoadSeguimientoDocentePdf,
   } = useSeguimientoDocente();
 
   const { filteredData, setQuery, setSearchField } = useFilter(
@@ -70,6 +71,9 @@ export default function SeguimientoDocente() {
             editClase={editClase}
             editarRegistro={editRegistro}
             deleteSeguimientoRegistro={deleteSeguimientoRegistro}
+            handleDownLoadSeguimientoDocentePdf={
+              handleDownLoadSeguimientoDocentePdf
+            }
           />
         </div>
       </div>

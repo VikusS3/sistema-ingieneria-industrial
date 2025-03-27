@@ -14,6 +14,7 @@ use App\Models\Sustentaciones;
 use App\Models\MesaDeAyuda;
 use App\Models\Pregunta;
 use App\Models\Vacante;
+use App\Models\SeguimientoDocente;
 use Barryvdh\DomPDF\Facade\Pdf as PDF;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -966,6 +967,11 @@ class ReporteController extends Controller
         return $pdf->download('reporte-evaluacion-mesa-de-partes.pdf');
     }
 
+    /*Fin de reportes de evaluacon docente y mesa de partes */
+
+    /* ==================================================================================================== */
+
+    /*Inicio de reportes  de la tabla evidencias */
     public function mostrarEvidenciaPdf($actividadId)
     {
         $actividad = Actividad::findOrFail($actividadId);
@@ -977,5 +983,50 @@ class ReporteController extends Controller
         ];
         $pdf = PDF::loadView('reportes.evidenciaPdf', $data);
         return $pdf->download('reporte-evidencia.pdf');
+    }
+
+    /*Fin del reporte de la tabla evidencias */
+
+
+    /*Inicio de los reportes de seguimeinto docente */
+    public function reporteCumplimientoPorSeguimiento($id_seguimiento)
+    {
+        $seguimiento = SeguimientoDocente::with(['docente', 'curso'])
+            ->where('id_seguimiento', $id_seguimiento)
+            ->first();
+
+        if (!$seguimiento) {
+            return response()->json(['error' => 'Seguimiento no encontrado'], 404);
+        }
+
+        $totalClases = 16;
+        $totalCriterios = $totalClases * 3; // 3 criterios por clase
+        $cumplidos = 0;
+
+        foreach ($seguimiento->clases as $clase) {
+            if ($clase['asistencia']) $cumplidos++;
+            if ($clase['material_subido']) $cumplidos++;
+            if ($clase['clase_grabada']) $cumplidos++;
+        }
+
+        $porcentajeCumplimiento = ($cumplidos / $totalCriterios) * 100;
+
+        $reporte = [
+            'docente' => $seguimiento->docente->nombre . ' ' . $seguimiento->docente->apellido,
+            'curso' => $seguimiento->curso->nombre,
+            'ciclo' => $seguimiento->curso->ciclo,
+            'programa' => $seguimiento->curso->programa->nombre ?? 'N/A',
+            'porcentaje_cumplimiento' => round($porcentajeCumplimiento, 2) . '%'
+        ];
+
+        //return response()->json($reporte);
+        $data = [
+            'title' => 'Reporte de cumplimiento de seguimiento docente',
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
+            'reporte' => $reporte
+        ];
+
+        $pdf = PDF::loadView('reportes.cumplimientoSeguimiento', $data);
+        return $pdf->download('reporte-cumplimiento-seguimiento.pdf');
     }
 }

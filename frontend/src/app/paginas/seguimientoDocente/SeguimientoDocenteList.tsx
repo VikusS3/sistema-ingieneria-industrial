@@ -1,7 +1,7 @@
 import { useState } from "react";
 import SeguimientoDocenteClase from "./SeguimientoDocenteClase";
 import { SeguimientoDocenteListProps } from "../../types/SeguimientoDocenteType";
-import { Eye, EyeClosed, Trash2 } from "lucide-react";
+import { Eye, EyeClosed, File, Trash2 } from "lucide-react";
 import {
   ITEMS_PER_PAGE,
   ITEMS_PER_PAGE_OPTIONS,
@@ -13,6 +13,7 @@ const SeguimientoDocenteList = ({
   seguimientos,
   editClase,
   deleteSeguimientoRegistro,
+  handleDownLoadSeguimientoDocentePdf,
 }: SeguimientoDocenteListProps) => {
   const [expanded, setExpanded] = useState<number | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -133,7 +134,7 @@ const SeguimientoDocenteList = ({
                   </div>
                 )}
 
-                <div className="flex justify-end mt-4">
+                <div className="flex justify-end mt-4 gap-5">
                   {/* Botón Editar */}
                   {/* <button
                     onClick={() => setEditando(seg)}
@@ -141,6 +142,17 @@ const SeguimientoDocenteList = ({
                   >
                     <Edit className="w-5 h-5 inline-block mr-1" /> Editar
                   </button> */}
+                  <button
+                    className="bg-blue-500 text-white px-4 py-2 rounded-lg shadow-md hover:bg-blue-600 transition-all duration-200 flex items-center justify-center"
+                    onClick={() =>
+                      handleDownLoadSeguimientoDocentePdf(
+                        seg.id_seguimiento,
+                        seg.docente.nombre
+                      )
+                    }
+                  >
+                    <File className="w-5 h-5 inline-block mr-1" /> Descargar PDF
+                  </button>
                   <button
                     onClick={() =>
                       deleteSeguimientoRegistro(seg.id_seguimiento)

@@ -9,6 +9,8 @@ import {
 } from "@/src/app/services/seguimientoDocente";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
+import { downloadPDF } from "../../lib/axiosConfig";
+import { toast } from "sonner";
 
 export const useSeguimientoDocente = () => {
   const [seguimientos, setSeguimientos] = useState<SeguimientoDocente[]>([]);
@@ -149,6 +151,21 @@ export const useSeguimientoDocente = () => {
     }
   };
 
+  const handleDownLoadSeguimientoDocentePdf = async (
+    id: number,
+    nombre: string
+  ) => {
+    try {
+      downloadPDF(
+        `reporte/seguimiento-docente/${id}`,
+        `seguimiento-docente-${nombre}.pdf`
+      );
+    } catch (error) {
+      console.error(error);
+      toast.error("No se pudo descargar la ficha técnica");
+    }
+  };
+
   useEffect(() => {
     fetchSeguimientos();
   }, []);
@@ -162,5 +179,6 @@ export const useSeguimientoDocente = () => {
     editRegistro,
     editClase,
     deleteSeguimientoRegistro,
+    handleDownLoadSeguimientoDocentePdf,
   };
 };

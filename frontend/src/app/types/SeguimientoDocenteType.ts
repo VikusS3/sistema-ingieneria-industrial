@@ -74,6 +74,10 @@ export interface SeguimientoDocenteListProps {
     data: Partial<SeguimientoDocente>
   ) => Promise<void>;
   deleteSeguimientoRegistro: (id: number) => Promise<void>;
+  handleDownLoadSeguimientoDocentePdf: (
+    id: number,
+    nombre: string
+  ) => Promise<void>;
 }
 
 export interface EditSeguimientoModalProps {
