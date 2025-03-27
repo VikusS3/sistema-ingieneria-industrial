@@ -36,7 +36,7 @@ class ReporteController extends Controller
     {
         $data = [
             'title' => 'Reporte de docentes',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'docentes' => Docente::all()
         ];
 
@@ -75,7 +75,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de docentes por grado',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'grado' => $grado,
             'docentes' => $reporte
         ];
@@ -94,7 +94,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de docentes por contrato',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'contrato' => $contrato,
             'docentes' => $reporte
         ];
@@ -188,7 +188,7 @@ class ReporteController extends Controller
                 ],
                 'asistencias' => $asistencias,
                 'title'       => 'Reporte de Asistencias por Docente',
-                'date'        => now()->format('d-m-Y'),
+                'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             ];
 
             // Retornar datos como JSON
@@ -229,7 +229,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de sustentaciones',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'sustentaciones' => $sustentaciones
         ];
 
@@ -257,7 +257,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de sustentaciones pendientes',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'sustentaciones' => $reporte
         ];
 
@@ -282,7 +282,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de sustentaciones finalizadas',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'sustentaciones' => $reporte
         ];
 
@@ -318,7 +318,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de silabus no entregados',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'silabus' => $silabus
         ];
 
@@ -343,7 +343,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de silabus entregados',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'silabus' => $silabus
         ];
 
@@ -381,7 +381,7 @@ class ReporteController extends Controller
         // Preparar los datos para el reporte
         $data = [
             'title' => "Reporte de silabus entregados para el programa {$programa->nombre}",
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'silabus' => $silabus,
             'nombrePrograma' => $programa->nombre,
         ];
@@ -416,7 +416,7 @@ class ReporteController extends Controller
         $delegados = Delegado::where('estado', 'activo')->get();
         $data = [
             'title' => 'Reporte de delegados activos',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'delegados' => $delegados
         ];
 
@@ -436,7 +436,7 @@ class ReporteController extends Controller
         }
 
         $data = [
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'semestre' => $semestre,
             'title' => 'Reporte de delegados por semestre',
             'delegados' => $delegados
@@ -481,7 +481,7 @@ class ReporteController extends Controller
         // Datos para la plantilla
         $data = [
             'title' => "Reporte de cursos {$programa->nombre}",
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'cursos' => $reporte,
             'nombrePrograma' => $programa->nombre,
         ];
@@ -502,7 +502,7 @@ class ReporteController extends Controller
     {
         $data = [
             'title' => 'Reporte de eventos',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'eventos' => Eventos::all()
         ];
 
@@ -523,7 +523,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de eventos',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'mes' => $mes,
             'año' => $año,
             'eventos' => $eventos
@@ -544,7 +544,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de solicitudes de mesa de ayuda abiertas',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'solicitudes' => $solicitudes
         ];
 
@@ -560,7 +560,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de solicitudes de mesa de ayuda cerradas',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'solicitudes' => $solicitudes
         ];
 
@@ -580,7 +580,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de solicitudes de mesa de ayuda',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'mes' => $mes,
             'año' => $año,
             'solicitudes' => $solicitudes
@@ -604,7 +604,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Solicitud de mesa de ayuda',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'solicitud' => $solicitud
         ];
 
@@ -634,7 +634,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de alumnos inscritos',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'cantidad' => $cantidad,
             'alumnos' =>  $alumnos
         ];
@@ -660,7 +660,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de alumnos inscritos',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'cantidad' => $cantidad,
             'alumnos' =>  $alumnos
         ];
@@ -733,7 +733,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte Vacantes Semestre',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'semestre' => $semestre,
             'reporte' => $reporte,
             'total_vacantes' => $totalVacantes,
@@ -760,7 +760,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de alumnos inscritos por semestre',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'semestre' => $semestre,
             'cantidad' => $cantidad,
             'alumnos' =>  $alumnos
@@ -886,7 +886,7 @@ class ReporteController extends Controller
         // Datos para el reporte
         $data = [
             'title' => 'Reporte de Evaluación Docente',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'estadisticas' => $estadisticas,
         ];
 
@@ -949,7 +949,7 @@ class ReporteController extends Controller
         // Datos para el reporte
         $data = [
             'title' => 'Reporte de Evaluación Mesa de Partes',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'estadisticas' => [
                 'estadisticas_evaluacion' => $preguntasEstadisticasEvaluacion,
                 'resultado_final_evaluacion' => [
@@ -972,7 +972,7 @@ class ReporteController extends Controller
 
         $data = [
             'title' => 'Reporte de Evidencia',
-            'date'  => now()->format('d-m-Y'),
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'actividad' => $actividad
         ];
         $pdf = PDF::loadView('reportes.evidenciaPdf', $data);
