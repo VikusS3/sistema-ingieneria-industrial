@@ -1,25 +1,11 @@
 import { useState } from "react";
 import SeguimientoDocenteClase from "./SeguimientoDocenteClase";
-import { SeguimientoDocente } from "../../types/SeguimientoDocenteType";
+import { SeguimientoDocenteListProps } from "../../types/SeguimientoDocenteType";
 import { Eye, EyeClosed, Trash2 } from "lucide-react";
-import { ITEMS_PER_PAGE } from "../../constants/seguimientoDocente";
-
-interface SeguimientoDocenteListProps {
-  loading: boolean;
-  error: string | null;
-  seguimientos: SeguimientoDocente[];
-  editClase: (
-    id: number,
-    numero_clase: number,
-    data: Partial<{
-      asistencia: boolean;
-      material_subido: boolean;
-      clase_grabada: boolean;
-      observaciones: string | undefined;
-    }>
-  ) => Promise<void>;
-  deleteSeguimientoRegistro: (id: number) => Promise<void>;
-}
+import {
+  ITEMS_PER_PAGE,
+  ITEMS_PER_PAGE_OPTIONS,
+} from "../../constants/seguimientoDocente";
 
 const SeguimientoDocenteList = ({
   loading,
@@ -30,12 +16,17 @@ const SeguimientoDocenteList = ({
 }: SeguimientoDocenteListProps) => {
   const [expanded, setExpanded] = useState<number | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(ITEMS_PER_PAGE);
 
-  const totalPages = Math.ceil(seguimientos.length / ITEMS_PER_PAGE);
+  //const [editando, setEditando] = useState<SeguimientoDocente | null>(null);
 
+  // Calcular la cantidad total de páginas
+  const totalPages = Math.ceil(seguimientos.length / itemsPerPage);
+
+  // Obtener los elementos de la página actual
   const paginatedData = seguimientos.slice(
-    (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
   );
 
   return (
@@ -48,6 +39,25 @@ const SeguimientoDocenteList = ({
       {error && (
         <p className="text-red-500 text-center font-semibold">{error}</p>
       )}
+
+      {/* Selector de registros por página */}
+      <div className="flex justify-end items-center gap-4">
+        <span className="text-gray-700 font-medium">Registros por página:</span>
+        <select
+          value={itemsPerPage}
+          onChange={(e) => {
+            setItemsPerPage(Number(e.target.value));
+            setCurrentPage(1); // Reiniciar a la primera página cuando se cambia la cantidad
+          }}
+          className="border border-gray-300 rounded-lg px-3 py-2 bg-white text-gray-700 shadow-sm"
+        >
+          {ITEMS_PER_PAGE_OPTIONS.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+      </div>
 
       {seguimientos.length === 0 ? (
         <p className="text-center text-gray-500">
@@ -124,6 +134,13 @@ const SeguimientoDocenteList = ({
                 )}
 
                 <div className="flex justify-end mt-4">
+                  {/* Botón Editar */}
+                  {/* <button
+                    onClick={() => setEditando(seg)}
+                    className="bg-blue-500 text-white px-4 py-2 rounded-lg shadow-md hover:bg-blue-600 transition-all"
+                  >
+                    <Edit className="w-5 h-5 inline-block mr-1" /> Editar
+                  </button> */}
                   <button
                     onClick={() =>
                       deleteSeguimientoRegistro(seg.id_seguimiento)
@@ -169,6 +186,14 @@ const SeguimientoDocenteList = ({
           </div>
         </>
       )}
+      {/* Modal de edición
+      {editando && (
+        <EditSeguimientoModal
+          seguimiento={editando}
+          onClose={() => setEditando(null)}
+          onSave={editarRegistro}
+        />
+      )} */}
     </div>
   );
 };
