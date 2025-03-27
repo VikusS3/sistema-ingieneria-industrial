@@ -7,25 +7,33 @@
     <title>{{ $title }}</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: "Arial", sans-serif;
             font-size: 12px;
+            margin: 20px;
+            padding: 0;
+            color: #333;
         }
 
         .container {
             width: 100%;
-            padding: 10px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
         }
 
         .title {
             text-align: center;
-            font-size: 16px;
+            font-size: 18px;
             font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
         }
 
         .date {
             text-align: right;
             font-size: 12px;
-            margin-bottom: 10px;
+            font-style: italic;
+            margin-bottom: 20px;
         }
 
         table {
@@ -37,17 +45,36 @@
         table,
         th,
         td {
-            border: 1px solid black;
+            border: 1px solid #000;
         }
 
         th,
         td {
-            padding: 8px;
+            padding: 10px;
             text-align: left;
         }
 
         th {
-            background-color: #f2f2f2;
+            background-color: #004080;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        td {
+            background-color: #f9f9f9;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            font-style: italic;
+            color: #555;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+
+        .inline {
             font-weight: bold;
         }
     </style>
@@ -64,7 +91,7 @@
 
         <table>
             <tr>
-                <th>Docente</th>
+                <th width="30%">Docente</th>
                 <td>{{ $reporte['docente'] }}</td>
             </tr>
             <tr>
@@ -81,9 +108,18 @@
             </tr>
             <tr>
                 <th>Porcentaje de Cumplimiento</th>
-                <td>{{ $reporte['porcentaje_cumplimiento'] }}</td>
+                <td><strong>{{ $reporte['porcentaje_cumplimiento'] }}</strong></td>
             </tr>
         </table>
+    </div>
+
+    <div class="footer">
+        <p>Universidad Nacional Mayor de San Marcos - Facultad de Ingeniería</p>
+        <p>Unidad de Postgrado</p>
+        <p>
+            <span class="inline">Fecha de Reporte: {{ $date }}</span> -
+            <span class="inline">Hora de Generación: {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
+        </p>
     </div>
 
 </body>
