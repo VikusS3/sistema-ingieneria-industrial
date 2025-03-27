@@ -159,5 +159,5 @@
     [x] que se marque con un check el cumpmliento de cada uno
     [x] Esto se repetira por cada semana en total son 16
     [x] Optimizar el diseño
-    [] Ver que reportes se puede obtener de los registros
+    [x] Ver que reportes se puede obtener de los registros
     [] Poder editar el registro por si se confundio en algun dato
