@@ -71,7 +71,13 @@ export const TableActividad: React.FC<ActividadTableProps> = ({
         </button>
         <button
           title="Descargar Ficha de Evidencia"
-          onClick={() => handleDownloadFichaEvidencia(params.row.id)}
+          onClick={() =>
+            handleDownloadFichaEvidencia(
+              params.row.id,
+              params.row.nombre_empleado,
+              params.row.fecha_actividad
+            )
+          }
           className="p-2 bg-green-500 text-white rounded hover:bg-green-600"
         >
           <FileText size={20} />
