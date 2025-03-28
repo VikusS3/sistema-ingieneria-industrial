@@ -1,5 +1,5 @@
 import api from "@/src/app/lib/axiosConfig";
-import { Actividad } from "@/src/app/types";
+import { Actividad } from "../types/Actividad";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchActividades = async (): Promise<Actividad[]> => {
@@ -37,7 +37,9 @@ export const createActividad = async (data: FormData): Promise<void> => {
   }
 };
 
-export const createActividadWithoutPdfOrImage = async (data: FormData): Promise<void> => {
+export const createActividadWithoutPdfOrImage = async (
+  data: FormData
+): Promise<void> => {
   try {
     await api.post("/actividades-without-pdf-or-image", data, {});
   } catch (error) {
