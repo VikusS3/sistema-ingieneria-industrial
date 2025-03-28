@@ -3,7 +3,7 @@ import {
   fetchMesaDeAyuda,
   deleteMesaDeAyuda,
 } from "@/src/app/services/mesaAyudaServices";
-import { MesaDeAyuda } from "@/src/app/types";
+import { MesaDeAyuda } from "../../types/MesaDeAyuda";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";

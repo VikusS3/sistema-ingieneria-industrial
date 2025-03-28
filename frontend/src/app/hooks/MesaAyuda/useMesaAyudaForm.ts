@@ -8,7 +8,7 @@ import {
   createMesaDeAyuda,
   updateMesaDeAyuda,
 } from "@/src/app/services/mesaAyudaServices";
-import { MesaDeAyuda } from "@/src/app/types";
+import { MesaDeAyuda } from "../../types/MesaDeAyuda";
 import {
   EMAIL_STORAGE_KEY,
   TIME_STORAGE_KEY,
