@@ -3,7 +3,7 @@ import {
   deleteActividad,
   fetchActividades,
 } from "@/src/app/services/actividadServices";
-import { Actividad } from "@/src/app/types";
+import { Actividad } from "../../types/Actividad";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";

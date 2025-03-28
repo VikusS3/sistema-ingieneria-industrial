@@ -1,7 +1,7 @@
 "use client";
 import { useActividadForm } from "../../hooks/Actividad/useActividadForm";
 import { Eye } from "lucide-react";
-import { ActividadFormProps } from "../../types";
+import { ActividadFormProps } from "../../types/Actividad";
 import { ACTIVIDADES, ACTIVIDADES_ESTADOS } from "../../constants/actividades";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";

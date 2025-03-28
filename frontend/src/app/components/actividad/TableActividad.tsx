@@ -1,4 +1,4 @@
-import { ActividadTableProps } from "../../types";
+import { ActividadTableProps } from "../../types/Actividad";
 import { FileText, Pencil, Trash2 } from "lucide-react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";

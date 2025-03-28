@@ -4,7 +4,7 @@ import SearchBar from "../../components/SearchBar";
 import { searchFieldsActividades } from "../../constants/searchFields";
 import useFilter from "../../hooks/Filtros/useFilter";
 import { useActividad } from "../../hooks/Actividad/useActividad";
-import { ActividadListProps } from "../../types";
+import { ActividadListProps } from "../../types/Actividad";
 import useReporteActividad from "../../hooks/Actividad/useReporteActividad";
 
 export default function ActividadList({
