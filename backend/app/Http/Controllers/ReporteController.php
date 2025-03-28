@@ -710,9 +710,10 @@ class ReporteController extends Controller
 
         $totalVacantes = 0;
         $totalPostulantes = 0;
+        $totalVacantesFaltantes = 0; // Nueva variable para acumular correctamente
 
-        $reporte = $reporte->map(function ($item) use (&$totalVacantes, &$totalPostulantes) {
-            $programaLimpio = preg_replace('/\s*-\s*$/', '', trim($item->programa)); // Eliminar guiones y espacios al final
+        $reporte = $reporte->map(function ($item) use (&$totalVacantes, &$totalPostulantes, &$totalVacantesFaltantes) {
+            $programaLimpio = preg_replace('/\s*-\s*$/', '', trim($item->programa));
 
             $vacantes = Vacante::where('programa', $programaLimpio)->first();
             $vacantesDisponibles = $vacantes ? $vacantes->vacantes_disponibles : 0;
@@ -721,12 +722,16 @@ class ReporteController extends Controller
             $totalVacantes += $vacantesDisponibles;
             $totalPostulantes += $item->total_postulantes;
 
+            // Se acumulan correctamente solo los valores positivos de vacantes faltantes
+            $vacantesFaltantes = max(0, $vacantesDisponibles - $item->total_postulantes);
+            $totalVacantesFaltantes += $vacantesFaltantes;
+
             return [
                 'programa' => $programaLimpio,
                 'total_postulantes' => $item->total_postulantes,
                 'vacantes' => $vacantesDisponibles,
                 'porcentaje_cumplimiento' => round($porcentaje),
-                'vacantes_faltantes' => max(0, $vacantesDisponibles - $item->total_postulantes)
+                'vacantes_faltantes' => $vacantesFaltantes // Correcto a nivel individual
             ];
         });
 
@@ -739,15 +744,15 @@ class ReporteController extends Controller
             'reporte' => $reporte,
             'total_vacantes' => $totalVacantes,
             'total_postulantes' => $totalPostulantes,
-            'vacantes_faltantes' => max(0, $totalVacantes - $totalPostulantes),
+            'vacantes_faltantes' => $totalVacantesFaltantes, // Ahora coincide con la suma correcta
             'total_porcentaje_cumplimiento' => round($totalPorcentajeCumplimiento)
         ];
 
-        //return response()->json($data);
         $pdf = PDF::loadView('reportes.alumnosInscritosProgramaSemestreVacantes', $data);
 
         return $pdf->download("reporte-alumnos-{$semestre}.pdf");
     }
+
 
     /* ==================================================================================================== 
     */
