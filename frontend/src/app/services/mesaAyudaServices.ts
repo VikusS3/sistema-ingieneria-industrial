@@ -5,7 +5,7 @@ import {
   MesaDeAyudaMesStats,
   MesaDeAyudaPrioridadStats,
   MesaDeAyudaTecnicoStats,
-} from "@/src/app/types";
+} from "@/src/app/types/MesaDeAyuda";
 import { handleError } from "@/src/app/utils/errorHandler";
 
 export const fetchMesaDeAyuda = async (): Promise<MesaDeAyuda[]> => {

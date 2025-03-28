@@ -1,7 +1,7 @@
 "use client";
 import { useMesaAyudaForm } from "@/src/app/hooks/MesaAyuda/useMesaAyudaForm";
 import { useEffect } from "react";
-import { MesaAyudaFormProps } from "../../types";
+import { MesaAyudaFormProps } from "../../types/MesaDeAyuda";
 
 export const MesaAyudaForm: React.FC<MesaAyudaFormProps> = ({
   mesaDeAyudaId,

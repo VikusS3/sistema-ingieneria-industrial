@@ -6,7 +6,7 @@ import { useMesaAyuda } from "@/src/app/hooks/MesaAyuda/useMesaAyuda";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { RefreshCcw } from "lucide-react";
 import SkeletonMesaDeAyuda from "@/src/app/components/skeletons/SkeletonMesaDeAyuda";
-import { MesaAyudaListProps } from "../../types";
+import { MesaAyudaListProps } from "../../types/MesaDeAyuda";
 
 export default function MesaAyudaList({
   shouldRefresh,

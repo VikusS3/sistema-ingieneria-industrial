@@ -1,5 +1,5 @@
 import { Download, Pencil, Trash2 } from "lucide-react";
-import { MesaDeAyudaTableProps } from "@/src/app/types";
+import { MesaDeAyudaTableProps } from "../../types/MesaDeAyuda";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 import { createColumn } from "../../utils/createColumns";
