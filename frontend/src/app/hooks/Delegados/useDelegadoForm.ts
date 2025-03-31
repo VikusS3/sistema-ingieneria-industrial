@@ -7,7 +7,7 @@ import {
 } from "@/src/app/services/delegadoServices";
 import { toast } from "sonner";
 import { fetchSemestres } from "@/src/app/services/semestreServices";
-import { Semestre } from "@/src/app/types";
+import { Semestre } from "@/src/app/types/Semestre";
 import { handleFetchError } from "@/src/app/utils/errorHandler";
 
 export const useDelegadoForm = (
