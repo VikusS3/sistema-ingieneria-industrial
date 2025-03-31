@@ -6,7 +6,7 @@ import { relatedFieldsHorarios } from "@/src/app/constants/relatedFields";
 import { searchFieldsHorarios } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useHorarios } from "@/src/app/hooks/Horario/useHorario";
-import { HorarioListProps } from "../../types";
+import { HorarioListProps } from "../../types/Horario";
 
 export default function HorarioList({
   shouldRefresh,

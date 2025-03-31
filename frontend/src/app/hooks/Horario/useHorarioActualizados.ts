@@ -1,6 +1,6 @@
 import { INTERVALS } from "@/src/app/lib/intervalConfig";
 import { fetchHorariosActualizados } from "@/src/app/services/horarioServices";
-import { Horario } from "@/src/app/types";
+import { Horario } from "@/src/app/types/Horario";
 import { useCallback, useEffect, useState } from "react";
 
 export const useHorarioActualizados = () => {

@@ -1,4 +1,4 @@
-import { HorarioTableProps } from "@/src/app/types";
+import { HorarioTableProps } from "@/src/app/types/Horario";
 import { Pencil, Trash2 } from "lucide-react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";

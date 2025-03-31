@@ -1,43 +1,3 @@
-import { Aula } from "@/src/app/types/Aula";
-import { Programa } from "@/src/app/types/Programa";
-import { Delegado } from "@/src/app/types/Delegado";
-import { Semestre } from "@/src/app/types/Semestre";
-
-export interface AlumnosInscritos {
-  id: number;
-  nro: number;
-  facultad: string | null;
-  programa: string;
-  semestre: string;
-  codigo_postulante: number;
-  apellido_paterno: string;
-  apellido_materno: string;
-  nombres: string;
-  nro_documento: string;
-  nro_secuencia: string;
-  telefono_fijo: string;
-  telefono_celular: string;
-  correo_electronico: string;
-  fecha_nacimiento: string;
-  pais: string;
-  sexo: string;
-  estado_civil: string;
-  domicilio: string;
-  bachiller: string;
-  universidad_bachiller: string;
-  año_bachiller: string;
-  magister: string | null;
-  universidad_magister: string | null;
-  año_magister: string;
-  centro_laboral: string;
-  cargo_actual: string;
-  año_cargo: string;
-  fecha_hora_inscripcion: string;
-  ap_casada: string;
-  discapacidad: string;
-  tipo_discapacidad: string | null;
-}
-
 export interface Formulario {
   id: number;
   nombre: string;
@@ -93,39 +53,6 @@ export interface PreguntaListProps {
   handleDeletePregunta: (id: number) => void;
 }
 
-export interface AlumnosInscritosResponse {
-  current_page: number;
-  data: AlumnosInscritos[];
-  first_page_url: string;
-  from: number;
-  last_page: number;
-  last_page_url: string;
-  links: Array<{
-    url: string | null;
-    label: string;
-    active: boolean;
-  }>;
-  next_page_url: string | null;
-  path: string;
-  per_page: number;
-  prev_page_url: string | null;
-  to: number;
-  total: number;
-}
-
-export interface Horario {
-  id_horario: number;
-  dia: string;
-  hora_inicio: string;
-  hora_fin: string;
-  aula: Aula;
-  curso: Curso;
-  docente: Docente;
-  semestre: Semestre;
-  estado: string;
-  modalidad: string;
-}
-
 export interface RegistroHorario {
   id_registro: number;
   id_horario: number;
@@ -139,21 +66,6 @@ export interface RegistroHorario {
   curso: string;
   semestre: string;
   fecha_exacta_inicio: string;
-}
-
-export interface HorarioCargaDocenteStats {
-  docente: string;
-  total_horas: number;
-}
-export interface Silabus {
-  id_silabus: number;
-  docente: Docente;
-  semestre: Semestre;
-  programa: Programa;
-  curso: Curso;
-  pdf: File | null;
-  entregado: boolean;
-  pdf_url?: string;
 }
 
 export interface Eventos {
@@ -193,22 +105,6 @@ export interface SIlabusProgramaStats {
   cantidad: number;
 }
 
-export interface Sustentaciones {
-  id_sustentacion: number;
-  nombre_sustentador: string;
-  grado_sustentar: string;
-  mencion: string;
-  nombre_tesis: string;
-  jurado_presidente: Docente;
-  jurado_examinador_1: Docente;
-  jurado_examinador_2: Docente;
-  asesor: Docente;
-  dia: string;
-  hora: string;
-  lugar: string;
-  estado: string;
-}
-
 export interface GradoSustentacionesStats {
   grado_sustentar: string;
   total: number;
@@ -230,63 +126,6 @@ export interface SustentacionesDocentesStats {
   examinador_1: number;
   examinador_2: number;
   asesor: number;
-}
-
-export interface PostulanteProgramaStats {
-  cantidad: number;
-  programa: string;
-}
-
-export interface PostulanteSemestreStats {
-  nombre: string;
-  cantidad_registros: number;
-}
-
-export interface PostulanteSexoStats {
-  cantidad: number;
-  sexo: string;
-}
-
-export interface PostulantesEstadoStats {
-  estado_civil: string;
-  cantidad: number;
-}
-
-export interface PostulantesInscritosPorDiaStats {
-  cantidad: number;
-  fecha: string;
-  total_acumulado: string;
-}
-export interface PostulantesDiscapacidadStats {
-  cantidad: number;
-  discapacidad: string;
-}
-export interface PostulantesUniversidadStats {
-  cantidad: number;
-  universidad_bachiller: string;
-}
-export interface PostulantesCantidadStats {
-  total_inscritos: number;
-}
-
-export interface PostulantesPaisStats {
-  cantidad: number;
-  pais: string;
-}
-export interface PostulantesEdadPromedioStats {
-  edad_promedio: string;
-}
-
-export interface PostulantesDistribucionEdadStats {
-  rango_edad: string;
-  total: number;
-}
-
-export interface PostulantesTasaVacantesStats {
-  porcentaje_cumplimiento: string;
-  programa: string;
-  total_postulantes: number;
-  vacantes: number;
 }
 
 export interface SustentacionesResponse {
@@ -347,25 +186,6 @@ export interface SilabusResponse {
   total: number;
 }
 
-export interface Horario {
-  id_horario: number;
-  hora_inicio: string;
-  hora_fin: string;
-  dia: string;
-  id_aula: number;
-  id_curso: number;
-  id_docente: number;
-  id_semestre: number;
-  estado: string;
-  modalidad: string;
-  created_at: string;
-  updated_at: string;
-  aula: Aula;
-  docente: Docente;
-  semestre: Semestre;
-  curso: Curso;
-}
-
 export interface Paginacion {
   current_page: number;
   data: Horario[];
@@ -380,11 +200,6 @@ export interface Paginacion {
   prev_page_url: string | null;
   to: number;
   total: number;
-}
-
-export interface HorariosResponse {
-  data: Paginacion;
-  lastUpdated: string;
 }
 
 export interface DelegadoResponse {
@@ -497,24 +312,10 @@ export interface RegistroHorarioTableProps {
   handleDelete: (id: number) => void;
 }
 
-export interface AlumnosInscritosTableProps {
-  alumnosInscritos: AlumnosInscritos[];
-}
-
-export interface HorarioTableProps {
-  horarios: Horario[];
-  onHorarioChange: (id: number) => void;
-  handleDelete: (id: number) => void;
-}
-
 export interface SilabusTableProps {
   silabus: Silabus[];
   onSilabusChange: (id: number) => void;
   handleDelete: (id: number) => void;
-}
-
-export interface HorarioTableUserProps {
-  horarios: Horario[];
 }
 
 export interface SilabusTableUserProps {
@@ -679,18 +480,6 @@ export interface EventoListProps {
   shouldRefresh: boolean;
   onEventoChange: (id?: number) => void;
   isModalOpen?: boolean;
-}
-
-export interface HorarioListProps {
-  shouldRefresh: boolean;
-  onHorarioChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
-
-export interface HorarioFormProps {
-  horarioId?: number;
-  onHorarioChange: (id?: number) => void;
-  onSubmitSuccess?: () => void;
 }
 
 export interface MesaDeAyudaListUserProps {

@@ -4,7 +4,7 @@ import {
   Horario,
   HorarioCargaDocenteStats,
   HorariosResponse,
-} from "@/src/app/types";
+} from "@/src/app/types/Horario";
 import { handleError } from "@/src/app/utils/errorHandler";
 
 export const fetchHorarios = async (

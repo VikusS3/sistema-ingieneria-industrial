@@ -8,7 +8,7 @@ import { searchFieldsHorarios } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useHorarios } from "@/src/app/hooks/Horario/useHorario";
 
-import { HorarioListProps } from "@/src/app/types";
+import { HorarioListProps } from "@/src/app/types/Horario";
 import { RefreshCcw } from "lucide-react";
 import { useState } from "react";
 

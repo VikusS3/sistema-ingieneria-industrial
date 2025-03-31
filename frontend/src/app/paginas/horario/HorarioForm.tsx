@@ -7,7 +7,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import dayjs from "dayjs";
-import { HorarioFormProps } from "../../types";
+import { HorarioFormProps } from "../../types/Horario";
 
 export default function HorarioForm({
   horarioId,

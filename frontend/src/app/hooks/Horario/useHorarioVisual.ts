@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { toast } from "sonner";
 import { fetchHorarioByDay } from "@/src/app/services/horarioServices";
 import { days } from "@/src/app/constants/days";
-import { Horario, HorariosResponse } from "@/src/app/types";
+import { Horario, HorariosResponse } from "@/src/app/types/Horario";
 
 export const useHorarioVisual = (autoPaginate: boolean) => {
   const [horarios, setHorarios] = useState<Horario[]>([]);

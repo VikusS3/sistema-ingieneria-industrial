@@ -1,4 +1,4 @@
-import { HorarioTableUserProps } from "@/src/app/types";
+import { HorarioTableUserProps } from "@/src/app/types/Horario";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 import { createColumn } from "../../utils/createColumns";
