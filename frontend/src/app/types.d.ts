@@ -29,26 +29,10 @@ export interface Paginacion {
   total: number;
 }
 
-export interface Usuario {
-  id_usuario: number;
-  nombre: string;
-  apellido: string;
-  correo: string;
-  dni: string;
-  rol: string;
-  estado: string;
-}
-
 export interface RegistroJustificacionesStats {
   total_horarios: number;
   horarios_con_justificacion: number;
   horarios_sin_justificacion: number;
-}
-
-export interface UserCardProps {
-  usuario: Usuario[];
-  onUserChange: (id: number) => void;
-  handleDelete: (id: number) => void;
 }
 
 export interface RegistroHorarioTableProps {

@@ -4,7 +4,7 @@ import {
   deleteUsuario,
 } from "@/src/app/services/usuarioServices";
 
-import { Usuario } from "@/src/app/types";
+import { Usuario } from "@/src/app/types/Usuario";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";

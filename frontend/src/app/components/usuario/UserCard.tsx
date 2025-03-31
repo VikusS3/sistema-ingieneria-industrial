@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // @/app/components/UserCard.tsx
 "use client";
-import { UserCardProps } from "@/src/app/types";
+import { UserCardProps } from "@/src/app/types/Usuario";
 import { Pencil, Trash2 } from "lucide-react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
