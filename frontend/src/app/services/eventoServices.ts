@@ -6,7 +6,7 @@ import {
   EventosTipoStats,
   EventosAnioStats,
   EventosMesStats,
-} from "@/src/app/types";
+} from "@/src/app/types/Eventos";
 import { handleError } from "@/src/app/utils/errorHandler";
 
 export const fetchEventos = async (page: number): Promise<EventosResponse> => {

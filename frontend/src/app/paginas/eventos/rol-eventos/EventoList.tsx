@@ -6,7 +6,7 @@ import SkeletonTableEventos from "@/src/app/components/skeletons/SkeletonEventos
 import { searchFieldEventos } from "@/src/app/constants/searchFields";
 import { useEventos } from "@/src/app/hooks/Eventos/useEventos";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
-import { EventoListProps } from "@/src/app/types";
+import { EventoListProps } from "@/src/app/types/Eventos";
 
 export default function EventoList({
   shouldRefresh,

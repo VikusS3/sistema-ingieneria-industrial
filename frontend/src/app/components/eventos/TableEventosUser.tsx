@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { EventosTableUserProps } from "@/src/app/types";
+import { EventosTableUserProps } from "@/src/app/types/Eventos";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 import { createColumn } from "../../utils/createColumns";

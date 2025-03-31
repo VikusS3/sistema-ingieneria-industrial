@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { Eye, DownloadIcon, FileTextIcon, CalendarIcon } from "lucide-react";
 import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackToDashboardReporte";

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Pencil, ShieldBan } from "lucide-react";
-import { EventosTableProps } from "@/src/app/types";
+import { EventosTableProps } from "@/src/app/types/Eventos";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 import { createColumn } from "../../utils/createColumns";

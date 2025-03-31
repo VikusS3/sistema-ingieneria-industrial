@@ -7,7 +7,7 @@ import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import { EVENTOS } from "../../constants/eventos";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "../../lib/daysConfig";
-import { EventoFormProps } from "../../types";
+import { EventoFormProps } from "../../types/Eventos";
 
 export const EventoForm = ({
   eventoId,

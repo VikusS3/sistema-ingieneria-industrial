@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { Eye, DownloadIcon } from "lucide-react";
 import { months } from "@/src/app/constants/days";

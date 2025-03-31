@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { fetchEventosAll } from "@/src/app/services/eventoServices";
-import { Eventos } from "@/src/app/types";
+import { Eventos } from "@/src/app/types/Eventos";
 import { toast } from "sonner";
 
 export const useEventosPublic = (shouldRefresh: boolean) => {

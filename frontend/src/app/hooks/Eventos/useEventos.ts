@@ -3,7 +3,7 @@ import {
   deleteEvento,
   fetchEventosForUser,
 } from "@/src/app/services/eventoServices";
-import { Eventos } from "@/src/app/types";
+import { Eventos } from "@/src/app/types/Eventos";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
