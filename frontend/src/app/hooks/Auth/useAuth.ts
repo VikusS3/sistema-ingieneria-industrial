@@ -5,7 +5,7 @@ import { useRouter, usePathname } from "next/navigation";
 import api from "@/src/app/lib/axiosConfig";
 import { handleError } from "@/src/app/utils/errorHandler"; // Si tienes un manejador de errores
 import { toast } from "sonner";
-import { Usuario } from "@/src/app/types";
+import { Usuario } from "@/src/app/types/Usuario";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 import { useNavigateTo } from "@/src/app/utils/navigationUtils";
