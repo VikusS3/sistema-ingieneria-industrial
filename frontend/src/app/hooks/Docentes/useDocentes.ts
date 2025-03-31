@@ -3,7 +3,7 @@ import {
   deleteDocente,
   fetchDocentesForUsers,
 } from "@/src/app/services/docenteService";
-import { Docente } from "@/src/app/types";
+import { Docente } from "@/src/app/types/Docente";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
