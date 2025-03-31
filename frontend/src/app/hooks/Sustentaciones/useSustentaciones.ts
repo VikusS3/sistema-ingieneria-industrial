@@ -3,7 +3,7 @@ import {
   deleteSustentacion,
   fetchSustentacionAll,
 } from "@/src/app/services/sustentacionesServices";
-import { Sustentaciones } from "@/src/app/types";
+import { Sustentaciones } from "@/src/app/types/Sustentaciones";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 import { toast } from "sonner";

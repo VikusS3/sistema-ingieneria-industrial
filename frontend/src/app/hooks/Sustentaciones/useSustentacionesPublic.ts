@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { fetchSustentacionAll } from "@/src/app/services/sustentacionesServices";
-import { Sustentaciones } from "@/src/app/types";
+import { Sustentaciones } from "@/src/app/types/Sustentaciones";
 
 import { toast } from "sonner";
 

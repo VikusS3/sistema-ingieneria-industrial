@@ -1,6 +1,6 @@
 "use client";
 import { fectchCursosDocente } from "@/src/app/services/docenteService";
-import { CursoHorario } from "@/src/app/types";
+import { CursoHorario } from "@/src/app/types/Curso";
 import { useEffect, useState } from "react";
 
 export const useDocenteCursos = () => {
