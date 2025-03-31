@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { fetchProgramas } from "@/src/app/services/programasServices";
 import { Programa } from "@/src/app/types/Programa";
 import { fetchDelegadosActivos } from "@/src/app/services/delegadoServices";
-import { Delegado } from "@/src/app/types";
+import { Delegado } from "@/src/app/types/Delegado";
 import { handleFetchError } from "@/src/app/utils/errorHandler";
 
 export const useCursosForm = (

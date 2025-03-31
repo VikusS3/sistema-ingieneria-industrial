@@ -1,21 +1,6 @@
 import { Aula } from "@/src/app/types/Aula";
 import { Programa } from "@/src/app/types/Programa";
 
-export interface Delegado {
-  id_delegado: number;
-  nombre: string;
-  dni: string;
-  telefono: string;
-  semestre: string;
-  email: string;
-  estado: string;
-}
-
-export interface DelegadoSemestreStats {
-  semestre: string;
-  cantidad: number;
-}
-
 export interface Semestre {
   id_semestre: number;
   nombre: string;
@@ -606,12 +591,6 @@ export interface SemestreCardUserProps {
   semestre: Semestre;
 }
 
-export interface VacantesCardProps {
-  vacante: Vacantes;
-  onVacanteChange: (id: number) => void;
-  handleDelete: (id: number) => void;
-}
-
 export interface CursosTableProps {
   cursos: Curso[];
   onCursoChange: (id: number) => void;
@@ -620,12 +599,6 @@ export interface CursosTableProps {
 
 export interface CursosTableUserProps {
   cursos: Curso[];
-}
-
-export interface DelegadoTableProps {
-  delegados: Delegado[];
-  onDelegadoChange: (id: number) => void;
-  handleDelete: (id: number) => void;
 }
 
 export interface FormularioTableProps {
@@ -644,10 +617,6 @@ export interface SustentacionesTableProps {
   sustentaciones: Sustentaciones[];
   onSustentacionChange: (id: number) => void;
   handleDelete: (id: number) => void;
-}
-
-export interface DelegadoTableUserProps {
-  delegados: Delegado[];
 }
 
 export interface EventosTableProps {
@@ -826,23 +795,6 @@ export interface RegistroAsistenciaDocenteListProps {
   shouldRefresh: boolean;
   onAsistenciaDocenteChange: (id?: number) => void;
   isModalOpen?: boolean;
-}
-
-export interface DelegadoFormProps {
-  delegadoId?: number; // Para distinguir entre crear y editar
-  onDelegadoChange: (id?: number) => void; // Prop para notificar al padre que se cambió el delegado
-  onSubmitSuccess?: () => void; // Prop para notificar al padre que se creó o editó el delegado
-}
-
-export interface DelegadoListProps {
-  shouldRefresh: boolean;
-  onDelegadoChange: (id?: number) => void;
-  isModalOpen: boolean;
-}
-
-export interface DelegadoListUserProps {
-  shouldRefresh: boolean;
-  onDelegadoChange: (id?: number) => void;
 }
 
 export interface DocenteListProps {

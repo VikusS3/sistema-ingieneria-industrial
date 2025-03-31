@@ -1,5 +1,5 @@
 import api from "@/src/app/lib/axiosConfig";
-import { Delegado, DelegadoSemestreStats } from "@/src/app/types";
+import { Delegado, DelegadoSemestreStats } from "@/src/app/types/Delegado";
 
 import { handleError } from "@/src/app/utils/errorHandler";
 

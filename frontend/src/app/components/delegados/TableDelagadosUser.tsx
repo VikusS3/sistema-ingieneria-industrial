@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
-import { DelegadoTableUserProps } from "@/src/app/types";
+import { DelegadoTableUserProps } from "@/src/app/types/Delegado";
 import { esES } from "@mui/x-data-grid/locales";
 import { createColumn } from "../../utils/createColumns";
 const columns: GridColDef[] = [

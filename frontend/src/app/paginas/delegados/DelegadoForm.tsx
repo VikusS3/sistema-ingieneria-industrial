@@ -1,7 +1,7 @@
 "use client";
 
 import { useDelegadoForm } from "@/src/app/hooks/Delegados/useDelegadoForm";
-import { DelegadoFormProps } from "../../types";
+import { DelegadoFormProps } from "@/src/app/types/Delegado";
 
 const DelegadoForm: React.FC<DelegadoFormProps> = ({
   delegadoId,

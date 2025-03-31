@@ -1,4 +1,4 @@
-import { VacantesCardProps } from "../../types";
+import { VacantesCardProps } from "../../types/Vacantes";
 import { Pencil, Trash2 } from "lucide-react";
 
 const VacantesCard: React.FC<VacantesCardProps> = ({

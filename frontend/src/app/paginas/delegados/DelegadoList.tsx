@@ -5,7 +5,7 @@ import SkeletonDelegadoList from "@/src/app/components/skeletons/SkeletonDelegad
 import { searchFieldDelegados } from "@/src/app/constants/searchFields";
 import { useDelegados } from "@/src/app/hooks/Delegados/useDelegado";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
-import { DelegadoListProps } from "../../types";
+import { DelegadoListProps } from "../../types/Delegado";
 
 export default function DelegadoList({
   shouldRefresh,

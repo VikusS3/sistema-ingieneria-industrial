@@ -4,7 +4,7 @@ import {
   deleteDelegado,
   fetchDelegadosForUser,
 } from "@/src/app/services/delegadoServices";
-import { Delegado } from "@/src/app/types";
+import { Delegado } from "@/src/app/types/Delegado";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";

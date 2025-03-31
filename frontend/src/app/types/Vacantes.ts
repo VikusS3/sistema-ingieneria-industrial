@@ -15,3 +15,9 @@ export interface VacantesListProps {
   onVacanteChange: (id?: number) => void;
   isModalOpen?: boolean;
 }
+
+export interface VacantesCardProps {
+  vacante: Vacantes;
+  onVacanteChange: (id: number) => void;
+  handleDelete: (id: number) => void;
+}
