@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Vacantes } from "../../types";
+import { Vacantes } from "../../types/Vacantes";
 import { deleteVacante, fetchVacantes } from "../../services/vacantesServices";
 import { toast } from "sonner";
 import Swal from "sweetalert2";

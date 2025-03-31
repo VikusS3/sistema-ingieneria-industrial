@@ -1,5 +1,5 @@
 import api from "../lib/axiosConfig";
-import { Vacantes } from "../types";
+import { Vacantes } from "../types/Vacantes";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchVacantes = async (): Promise<Vacantes[]> => {

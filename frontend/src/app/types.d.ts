@@ -1,12 +1,6 @@
 import { Aula } from "@/src/app/types/Aula";
 import { Programa } from "@/src/app/types/Programa";
 
-export interface Vacantes {
-  id: number;
-  programa: string;
-  vacantes_disponibles: number;
-}
-
 export interface Delegado {
   id_delegado: number;
   nombre: string;
@@ -936,16 +930,6 @@ export interface SemestreListProps {
   isModalOpen: boolean;
 }
 
-export interface VacantesFormProps {
-  vacanteId?: number;
-  onVacanteChange: (id?: number) => void;
-  onSubmitSuccess?: () => void;
-}
-export interface VacantesListProps {
-  shouldRefresh: boolean;
-  onVacanteChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
 export interface SilabusListUserProps {
   shouldRefresh: boolean;
   onSilabusChange: (id?: number) => void;

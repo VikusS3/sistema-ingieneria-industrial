@@ -3,7 +3,7 @@ import SearchBar from "@/src/app/components/SearchBar";
 import { searchFieldsVacantes } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useVacantes } from "@/src/app/hooks/Vacantes/useVacantes";
-import { VacantesListProps } from "@/src/app/types";
+import { VacantesListProps } from "@/src/app/types/Vacantes";
 import SkeletonVacantesList from "@/src/app/components/skeletons/SkeletonVacantesList";
 
 export default function VacantesList({
