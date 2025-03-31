@@ -4,7 +4,7 @@ import {
   CursoDelegadoStats,
   CursoProgramaStats,
   CursoResponse,
-} from "@/src/app/types";
+} from "@/src/app/types/Curso";
 
 import { handleError } from "@/src/app/utils/errorHandler";
 

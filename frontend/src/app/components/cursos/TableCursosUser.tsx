@@ -1,7 +1,7 @@
 // CursosTable.tsx
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
-import { CursosTableUserProps } from "@/src/app/types";
+import { CursosTableUserProps } from "@/src/app/types/Curso";
 import { createColumn } from "../../utils/createColumns";
 
 const columns: GridColDef[] = [

@@ -3,18 +3,6 @@ import { Programa } from "@/src/app/types/Programa";
 import { Delegado } from "@/src/app/types/Delegado";
 import { Semestre } from "@/src/app/types/Semestre";
 
-export interface CursoHorario {
-  id_horario: number;
-  curso: string;
-  aula: string;
-  semestre: string;
-  dia: string;
-  hora_inicio: string;
-  hora_fin: string;
-  modalidad: string;
-  estado: string;
-}
-
 export interface AlumnosInscritos {
   id: number;
   nro: number;
@@ -123,22 +111,6 @@ export interface AlumnosInscritosResponse {
   prev_page_url: string | null;
   to: number;
   total: number;
-}
-
-export interface Curso {
-  id_curso: number;
-
-  nombre: string;
-
-  ciclo: string;
-
-  seccion: string;
-
-  creditaje: number;
-
-  programa: Programa;
-
-  delegado: Delegado;
 }
 
 export interface Horario {
@@ -258,36 +230,6 @@ export interface SustentacionesDocentesStats {
   examinador_1: number;
   examinador_2: number;
   asesor: number;
-}
-
-export interface CursoResponse {
-  current_page: number;
-  data: Curso[];
-  first_page_url: string;
-  from: number;
-  last_page: number;
-  last_page_url: string;
-  links: Array<{
-    url: string | null;
-    label: string;
-    active: boolean;
-  }>;
-  next_page_url: string | null;
-  path: string;
-  per_page: number;
-  prev_page_url: string | null;
-  to: number;
-  total: number;
-}
-
-export interface CursoProgramaStats {
-  programa: string;
-  total: number;
-}
-
-export interface CursoDelegadoStats {
-  delegado: string;
-  total: number;
 }
 
 export interface PostulanteProgramaStats {
@@ -527,25 +469,9 @@ export interface UserCardProps {
   handleDelete: (id: number) => void;
 }
 
-export interface CursosTableProps {
-  cursos: Curso[];
-  onCursoChange: (id: number) => void;
-  handleDelete: (id: number) => void;
-}
-
-export interface CursosTableUserProps {
-  cursos: Curso[];
-}
-
 export interface FormularioTableProps {
   formularios: Formulario[];
   onFormularioChange: (id: number) => void;
-  handleDelete: (id: number) => void;
-}
-
-export interface CursosTableProps {
-  cursos: Curso[];
-  onCursoChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 

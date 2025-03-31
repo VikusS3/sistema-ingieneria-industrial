@@ -1,4 +1,4 @@
-import { CursoHorario } from "../types";
+import { CursoHorario } from "../types/Curso";
 
 export interface Docente {
   id_docente: number;

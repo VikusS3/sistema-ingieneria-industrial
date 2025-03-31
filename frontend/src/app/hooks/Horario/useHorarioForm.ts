@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { fetchAulas } from "@/src/app/services/aulaServices";
 import { Aula } from "@/src/app/types/Aula";
 import { fetchCursosAll } from "@/src/app/services/cursosServices";
-import { Curso } from "@/src/app/types";
+import { Curso } from "@/src/app/types/Curso";
 import { fetchDocentesActivos } from "@/src/app/services/docenteService";
 import { Docente } from "@/src/app/types/Docente";
 import { fetchSemestres } from "@/src/app/services/semestreServices";

@@ -1,5 +1,5 @@
 // CursosTable.tsx
-import { CursosTableProps } from "@/src/app/types";
+import { CursosTableProps } from "@/src/app/types/Curso";
 import { Pencil, Trash2 } from "lucide-react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
