@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { HorarioEstados } from "@/src/app/constants/horarioEstados";
-import { CursoHorario } from "@/src/app/types";
+import { CursoHorario } from "@/src/app/types/Curso";
 import { useCurrentTime } from "@/src/app/lib/currentTime";
 import { useMarcacion } from "@/src/app/hooks/Marcacion/useMarcacion";
 
