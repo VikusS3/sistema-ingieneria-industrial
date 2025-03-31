@@ -1,4 +1,4 @@
-import { ProgramaCardProps } from "@/src/app/types";
+import { ProgramaCardProps } from "@/src/app/types/Programa";
 import { Pencil, Trash2 } from "lucide-react";
 
 const ProgramaCard: React.FC<ProgramaCardProps> = ({

@@ -1,5 +1,5 @@
 import api from "@/src/app/lib/axiosConfig";
-import { Programa } from "@/src/app/types";
+import { Programa } from "@/src/app/types/Programa";
 import { handleError } from "@/src/app/utils/errorHandler";
 
 export const fetchProgramas = async (): Promise<Programa[]> => {

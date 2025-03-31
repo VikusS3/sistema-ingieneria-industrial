@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Programa } from "@/src/app/types";
+import { Programa } from "@/src/app/types/Programa";
 import {
   deletePrograma,
   fetchProgramas,

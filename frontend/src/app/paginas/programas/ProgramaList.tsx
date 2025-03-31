@@ -4,7 +4,7 @@ import SkeletonProgramaList from "@/src/app/components/skeletons/SkeletonProgram
 import { searchFieldsProgramas } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useProgramas } from "@/src/app/hooks/Programas/useProgramas";
-import { ProgramaListProps } from "../../types";
+import { ProgramaListProps } from "@/src/app/types/Programa";
 
 export default function ProgramaList({
   shouldRefresh,

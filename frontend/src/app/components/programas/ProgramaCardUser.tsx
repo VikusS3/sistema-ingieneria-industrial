@@ -1,4 +1,4 @@
-import { ProgramaCardUserProps } from "@/src/app/types";
+import { ProgramaCardUserProps } from "@/src/app/types/Programa";
 
 const ProgramaCardUser: React.FC<ProgramaCardUserProps> = ({ programa }) => {
   return (

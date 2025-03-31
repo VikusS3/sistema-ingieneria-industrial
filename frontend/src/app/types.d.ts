@@ -1,15 +1,5 @@
-export interface Aula {
-  id_aula: number;
-  capacidad: number;
-  nombre: string;
-}
-
-export interface Programa {
-  id_programa: number;
-  codigo: string;
-  nombre: string;
-  descripcion: string;
-}
+import { Aula } from "@/src/app/types/Aula";
+import { Programa } from "@/src/app/types/Programa";
 
 export interface Vacantes {
   id: number;
@@ -622,20 +612,10 @@ export interface SemestreCardUserProps {
   semestre: Semestre;
 }
 
-export interface ProgramaCardProps {
-  programa: Programa;
-  onProgramaChange: (id: number) => void;
-  handleDelete: (id: number) => void;
-}
-
 export interface VacantesCardProps {
   vacante: Vacantes;
   onVacanteChange: (id: number) => void;
   handleDelete: (id: number) => void;
-}
-
-export interface ProgramaCardUserProps {
-  programa: Programa;
 }
 
 export interface CursosTableProps {
@@ -937,18 +917,6 @@ export interface MesaDeAyudaListUserProps {
   shouldRefresh: boolean;
   onMesaDeAyudaChange: (id?: number) => void;
   isModalOpen?: boolean;
-}
-
-export interface ProgramaFormProps {
-  programaId?: number;
-  onProgramaChange: (id?: number) => void;
-  onSubmitSuccess?: () => void;
-}
-
-export interface ProgramaListProps {
-  shouldRefresh: boolean;
-  onProgramaChange: (id?: number) => void;
-  isModalOpen: boolean;
 }
 
 export interface SemestreListProps {

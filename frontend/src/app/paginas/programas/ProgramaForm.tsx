@@ -1,6 +1,6 @@
 "use client";
 import { useProgramaForm } from "@/src/app/hooks/Programas/useProgramaForm";
-import { ProgramaFormProps } from "../../types";
+import { ProgramaFormProps } from "@/src/app/types/Programa";
 
 export default function ProgramaForm({
   programaId,
