@@ -3,7 +3,7 @@ import { handleMarcacion } from "@/src/app/services/horarioServices";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
-import { CursoHorario } from "@/src/app/types";
+import { CursoHorario } from "@/src/app/types/Curso";
 
 export const useMarcacion = (initialCursos: CursoHorario[]) => {
   const [loading, setLoading] = useState(false);
