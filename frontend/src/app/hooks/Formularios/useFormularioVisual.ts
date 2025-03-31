@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { fetchFormulariosActivos } from "@/src/app/services/formularioServices";
-import { Formulario } from "@/src/app/types";
+import { Formulario } from "@/src/app/types/Formulario";
 import { toast } from "sonner";
 
 export const useFormulariosVisual = () => {

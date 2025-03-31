@@ -1,5 +1,5 @@
 import api from "@/src/app/lib/axiosConfig";
-import { Formulario } from "@/src/app/types";
+import { Formulario } from "@/src/app/types/Formulario";
 import { handleError } from "@/src/app/utils/errorHandler";
 
 export const fetchFormularios = async (): Promise<Formulario[]> => {

@@ -1,6 +1,6 @@
 "use client";
 import { useFormularios } from "@/src/app/hooks/Formularios/useFormulario";
-import { FormularioListProps } from "@/src/app/types";
+import { FormularioListProps } from "@/src/app/types/Formulario";
 
 export const FormularioForm: React.FC<FormularioListProps> = ({
   formularioId,

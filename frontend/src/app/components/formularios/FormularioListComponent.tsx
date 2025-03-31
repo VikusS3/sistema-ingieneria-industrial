@@ -1,4 +1,4 @@
-import { Formulario } from "../../types";
+import { Formulario } from "../../types/Formulario";
 import { useRouter } from "next/navigation";
 
 export default function FormularioListComponent({

@@ -1,58 +1,3 @@
-export interface Formulario {
-  id: number;
-  nombre: string;
-  descripcion: string;
-  creado_por: string;
-  estado: number;
-}
-
-export interface FormularioPregunta {
-  creado_por: string;
-  nombre: string;
-  descripcion: string;
-  estado: number;
-  id: number;
-  preguntas: Pregunta[];
-}
-
-export interface FormularioEncuestaProps {
-  formulario: {
-    nombre: string;
-    preguntas: {
-      tipo_pregunta: string;
-      id: number;
-      pregunta: string;
-      opciones: string[];
-      orden: number;
-    }[];
-  };
-  onSubmit: (nombre: string, correo: string) => void;
-  handleChange: (preguntaId: number, value: string) => void;
-}
-
-export interface Pregunta {
-  formulario_id: number;
-  id: number;
-  opciones: Array<null | string>;
-  orden: number;
-  pregunta: string;
-  tipo_pregunta: string;
-  pregunta_padre_id?: number | null; // ID de la pregunta padre (opcional)
-  condiciones_visibilidad?: string[]; // Condiciones de visibilidad (opcional)
-}
-
-export interface PreguntaListProps {
-  formularioId: number;
-
-  preguntas: Pregunta[];
-
-  error?: string;
-
-  onPreguntaChange: (id: number) => void;
-
-  handleDeletePregunta: (id: number) => void;
-}
-
 export interface RegistroHorario {
   id_registro: number;
   id_horario: number;
@@ -112,26 +57,6 @@ export interface Paginacion {
   total: number;
 }
 
-export interface DelegadoResponse {
-  current_page: number;
-  data: Delegado[];
-  first_page_url: string;
-  from: number;
-  last_page: number;
-  last_page_url: string;
-  links: Array<{
-    url: string | null;
-    label: string;
-    active: boolean;
-  }>;
-  next_page_url: string | null;
-  path: string;
-  per_page: number;
-  prev_page_url: string | null;
-  to: number;
-  total: number;
-}
-
 export interface EventosResponse {
   current_page: number;
   data: Eventos[];
@@ -162,26 +87,6 @@ export interface Usuario {
   estado: string;
 }
 
-export interface MesaDeAyudaResponse {
-  current_page: number;
-  data: MesaDeAyuda[];
-  first_page_url: string;
-  from: number;
-  last_page: number;
-  last_page_url: string;
-  links: Array<{
-    url: string | null;
-    label: string;
-    active: boolean;
-  }>;
-  next_page_url: string | null;
-  path: string;
-  per_page: number;
-  prev_page_url: string | null;
-  to: number;
-  total: number;
-}
-
 export interface RegistroJustificacionesStats {
   total_horarios: number;
   horarios_con_justificacion: number;
@@ -191,12 +96,6 @@ export interface RegistroJustificacionesStats {
 export interface UserCardProps {
   usuario: Usuario[];
   onUserChange: (id: number) => void;
-  handleDelete: (id: number) => void;
-}
-
-export interface FormularioTableProps {
-  formularios: Formulario[];
-  onFormularioChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
 
@@ -338,26 +237,6 @@ export interface RegistroAsistenciaDocenteListProps {
   shouldRefresh: boolean;
   onAsistenciaDocenteChange: (id?: number) => void;
   isModalOpen?: boolean;
-}
-
-export interface FormularioListProps {
-  formularioId?: number;
-  onFormularioChange: (id?: number) => void;
-  onSubmitSuccess: () => void;
-}
-
-export interface PreguntasFormProps {
-  formularioId: number;
-  preguntaId?: number;
-  onPreguntaChange: (id?: number) => void;
-  onSubmitSuccess?: () => void;
-}
-
-export interface PreguntaListProps {
-  shouldRefresh: boolean;
-  formularioId: number;
-  onPreguntaChange: (id?: number) => void;
-  isModalOpen: boolean;
 }
 
 export interface EventoFormProps {

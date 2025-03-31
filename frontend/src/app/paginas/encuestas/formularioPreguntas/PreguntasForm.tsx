@@ -4,7 +4,7 @@ import OpcionesInput from "@/src/app/components/formularios/OpcionesInput";
 import { usePreguntas } from "@/src/app/hooks/Preguntas/usePreguntas";
 import Select from "react-select";
 import { useEffect, useState } from "react";
-import { PreguntasFormProps } from "@/src/app/types";
+import { PreguntasFormProps } from "@/src/app/types/Pregunta";
 
 export const PreguntasForm: React.FC<PreguntasFormProps> = ({
   formularioId,

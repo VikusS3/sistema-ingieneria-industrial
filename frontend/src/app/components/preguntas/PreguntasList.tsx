@@ -1,4 +1,4 @@
-import { PreguntaListProps } from "../../types";
+import { PreguntaListProps } from "../../types/Pregunta";
 
 export default function PreguntaListComponent({
   formularioId,

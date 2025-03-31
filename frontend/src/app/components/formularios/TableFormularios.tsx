@@ -1,5 +1,5 @@
 "use client";
-import { FormularioTableProps } from "@/src/app/types";
+import { FormularioTableProps } from "@/src/app/types/Formulario";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 import {

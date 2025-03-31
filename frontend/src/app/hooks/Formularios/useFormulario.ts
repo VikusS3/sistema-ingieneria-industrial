@@ -7,7 +7,7 @@ import {
   fetchDetailsFormulario,
   updateFormulario,
 } from "@/src/app/services/formularioServices";
-import { Formulario } from "@/src/app/types";
+import { Formulario } from "@/src/app/types/Formulario";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";

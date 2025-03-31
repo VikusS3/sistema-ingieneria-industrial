@@ -4,7 +4,7 @@ import {
   fetchPreguntasByFormulario,
   deletePregunta,
 } from "@/src/app/services/preguntasServices";
-import { Pregunta } from "@/src/app/types";
+import { Pregunta } from "@/src/app/types/Pregunta";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
