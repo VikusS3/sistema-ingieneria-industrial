@@ -5,7 +5,7 @@ import SkeletonDocentes from "@/src/app/components/skeletons/SkeletonDocentes";
 import { searchFieldsDocentes } from "@/src/app/constants/searchFields";
 import { useDocentesForUser } from "@/src/app/hooks/Docentes/useDocentes";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
-import { DocenteListProps } from "@/src/app/types";
+import { DocenteListProps } from "@/src/app/types/Docente";
 import { RefreshCcw } from "lucide-react";
 import { useState } from "react";
 

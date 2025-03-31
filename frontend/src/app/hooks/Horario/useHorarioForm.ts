@@ -11,7 +11,7 @@ import { Aula } from "@/src/app/types/Aula";
 import { fetchCursosAll } from "@/src/app/services/cursosServices";
 import { Curso } from "@/src/app/types";
 import { fetchDocentesActivos } from "@/src/app/services/docenteService";
-import { Docente } from "@/src/app/types";
+import { Docente } from "@/src/app/types/Docente";
 import { fetchSemestres } from "@/src/app/services/semestreServices";
 import { Semestre } from "@/src/app/types/Semestre";
 import { handleFetchError } from "@/src/app/utils/errorHandler";

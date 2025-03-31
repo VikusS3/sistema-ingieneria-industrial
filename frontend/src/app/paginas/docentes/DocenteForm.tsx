@@ -6,7 +6,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import dayjs from "dayjs";
-import { DocenteFormProps } from "../../types";
+import { DocenteFormProps } from "@/src/app/types/Docente";
 
 export const DocenteForm: React.FC<DocenteFormProps> = ({
   docenteId,

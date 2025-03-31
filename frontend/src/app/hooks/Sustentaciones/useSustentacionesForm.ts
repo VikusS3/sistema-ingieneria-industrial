@@ -7,7 +7,7 @@ import {
 } from "@/src/app/services/sustentacionesServices";
 import { toast } from "sonner";
 import { fetchDocentesActivos } from "@/src/app/services/docenteService";
-import { Docente } from "@/src/app/types";
+import { Docente } from "@/src/app/types/Docente";
 import { handleFetchError } from "@/src/app/utils/errorHandler";
 
 export const useSustentacionesForm = (

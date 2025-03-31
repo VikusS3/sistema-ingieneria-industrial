@@ -3,25 +3,6 @@ import { Programa } from "@/src/app/types/Programa";
 import { Delegado } from "@/src/app/types/Delegado";
 import { Semestre } from "@/src/app/types/Semestre";
 
-export interface Docente {
-  id_docente: number;
-  nombre: string;
-  apellido: string;
-  biografia: string;
-  dni: string;
-  grado_academico: string;
-  telefono: string;
-  cumpleanios: string;
-  email: string;
-  contrato: string;
-  estado: string;
-}
-
-export interface DocenteCurso {
-  docente: string;
-  cursos: CursoHorario[];
-}
-
 export interface CursoHorario {
   id_horario: number;
   curso: string;
@@ -141,16 +122,6 @@ export interface AlumnosInscritosResponse {
   per_page: number;
   prev_page_url: string | null;
   to: number;
-  total: number;
-}
-
-export interface DocenteGradoStats {
-  grado_academico: string;
-  total: number;
-}
-
-export interface DocenteContratoStats {
-  contrato: string;
   total: number;
 }
 
@@ -473,25 +444,6 @@ export interface HorariosResponse {
   data: Paginacion;
   lastUpdated: string;
 }
-export interface DocenteResponse {
-  current_page: number;
-  data: Docente[];
-  first_page_url: string;
-  from: number;
-  last_page: number;
-  last_page_url: string;
-  links: Array<{
-    url: string | null;
-    label: string;
-    active: boolean;
-  }>;
-  next_page_url: string | null;
-  path: string;
-  per_page: number;
-  prev_page_url: string | null;
-  to: number;
-  total: number;
-}
 
 export interface DelegadoResponse {
   current_page: number;
@@ -613,12 +565,6 @@ export interface EventosTableUserProps {
   eventos: Eventos[];
 }
 
-export interface DocenteTableProps {
-  docentes: Docente[];
-  onDocenteChange: (id: number) => void;
-  handleDelete: (id: number) => void;
-}
-
 export interface RegistroHorarioTableProps {
   registroHorarios: RegistroHorario[];
   onRegistroHorarioChange: (id: number, semana: number) => void;
@@ -627,10 +573,6 @@ export interface RegistroHorarioTableProps {
 
 export interface AlumnosInscritosTableProps {
   alumnosInscritos: AlumnosInscritos[];
-}
-
-export interface DocenteTableUserProps {
-  docentes: Docente[];
 }
 
 export interface HorarioTableProps {
@@ -778,24 +720,6 @@ export interface AsistenciaDocenteFormProps {
 export interface RegistroAsistenciaDocenteListProps {
   shouldRefresh: boolean;
   onAsistenciaDocenteChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
-
-export interface DocenteListProps {
-  shouldRefresh: boolean;
-  onDocenteChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
-
-export interface DocenteFormProps {
-  docenteId?: number; // Para distinguir entre crear y editar
-  onDocenteChange: (id?: number) => void; // Prop para notificar al padre que se cambió el docente
-  onSubmitSuccess?: () => void; // Prop para notificar al padre que se guardó el docente
-}
-
-export interface DocenteListProps {
-  shouldRefresh: boolean;
-  onDocenteChange: (id?: number) => void;
   isModalOpen?: boolean;
 }
 

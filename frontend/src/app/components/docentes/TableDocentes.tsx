@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Pencil, ShieldBan } from "lucide-react";
-import { DocenteTableProps } from "@/src/app/types";
+import { DocenteTableProps } from "@/src/app/types/Docente";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 import { createColumn } from "../../utils/createColumns";

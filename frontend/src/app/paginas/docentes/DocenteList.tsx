@@ -6,7 +6,7 @@ import SkeletonDocentes from "@/src/app/components/skeletons/SkeletonDocentes";
 import { searchFieldsDocentes } from "@/src/app/constants/searchFields";
 import { useDocentes } from "@/src/app/hooks/Docentes/useDocentes";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
-import { DocenteListProps } from "../../types";
+import { DocenteListProps } from "@/src/app/types/Docente";
 
 export default function DocenteList({
   shouldRefresh,

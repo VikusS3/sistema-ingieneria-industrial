@@ -5,7 +5,7 @@ import {
   DocenteResponse,
   DocenteContratoStats,
   DocenteCurso,
-} from "@/src/app/types";
+} from "@/src/app/types/Docente";
 import { handleError } from "@/src/app/utils/errorHandler";
 
 export const fetchDocentes = async (page: number): Promise<DocenteResponse> => {

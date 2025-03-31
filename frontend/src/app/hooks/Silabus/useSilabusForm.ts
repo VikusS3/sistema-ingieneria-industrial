@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { fetchCursosAll } from "@/src/app/services/cursosServices";
 import { Curso } from "@/src/app/types";
 import { fetchDocentesActivos } from "@/src/app/services/docenteService";
-import { Docente } from "@/src/app/types";
+import { Docente } from "@/src/app/types/Docente";
 import { fetchProgramas } from "@/src/app/services/programasServices";
 import { Programa } from "@/src/app/types/Programa";
 import { fetchSemestres } from "@/src/app/services/semestreServices";
