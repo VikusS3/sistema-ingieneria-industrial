@@ -6,7 +6,7 @@ import { searchFieldsSustentaciones } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useSustentaciones } from "@/src/app/hooks/Sustentaciones/useSustentaciones";
 import SkeletonSustentaciones from "@/src/app/components/skeletons/SkeletonSustentaciones";
-import { SustentacionesListProps } from "@/src/app/types";
+import { SustentacionesListProps } from "@/src/app/types/Sustentaciones";
 
 export default function SustentacionesList({
   shouldRefresh,

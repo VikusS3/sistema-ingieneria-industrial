@@ -1,6 +1,6 @@
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
-import { AlumnosInscritosTableProps } from "@/src/app/types";
+import { AlumnosInscritosTableProps } from "@/src/app/types/AlumnosInscritos";
 import { createColumn } from "../../utils/createColumns";
 
 const columns: GridColDef[] = [

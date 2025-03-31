@@ -5,7 +5,7 @@ import {
   deleteAlumnosSemestre,
 } from "@/src/app/services/alumnosServices";
 import { useCallback } from "react";
-import { AlumnosInscritos } from "@/src/app/types";
+import { AlumnosInscritos } from "@/src/app/types/AlumnosInscritos";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 

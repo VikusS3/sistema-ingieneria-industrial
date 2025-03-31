@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { SustentacionesTableProps } from "@/src/app/types";
+import { SustentacionesTableProps } from "@/src/app/types/Sustentaciones";
 import { Pencil, Trash2 } from "lucide-react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";

@@ -1,4 +1,4 @@
-import { SilabusTableUserProps } from "@/src/app/types";
+import { SilabusTableUserProps } from "@/src/app/types/Silabus";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 import { createColumn } from "../../utils/createColumns";

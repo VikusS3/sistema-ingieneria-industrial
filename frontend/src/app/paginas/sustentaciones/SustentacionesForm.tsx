@@ -8,7 +8,7 @@ import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import dayjs from "@/src/app/lib/daysConfig";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { MENCIONES } from "@/src/app/constants/menciones";
-import { SustentacionesFormProps } from "../../types";
+import { SustentacionesFormProps } from "../../types/Sustentaciones";
 
 export default function SustentacionesForm({
   sustentacionId,

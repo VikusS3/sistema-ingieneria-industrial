@@ -95,96 +95,6 @@ export interface EventosMesStats {
   total: number;
   mes_nombre: string;
 }
-export interface SilabusSemestreStats {
-  semestre: string;
-  cantidad: number;
-}
-
-export interface SIlabusProgramaStats {
-  programa: string;
-  cantidad: number;
-}
-
-export interface GradoSustentacionesStats {
-  grado_sustentar: string;
-  total: number;
-}
-
-export interface SustentacionesMencionStats {
-  mencion: string;
-  total: number;
-}
-
-export interface SustentacionesAnioStats {
-  anio: number;
-  total: number;
-}
-
-export interface SustentacionesDocentesStats {
-  docente_id: string;
-  presidente: number;
-  examinador_1: number;
-  examinador_2: number;
-  asesor: number;
-}
-
-export interface SustentacionesResponse {
-  current_page: number;
-  data: Sustentaciones[];
-  first_page_url: string;
-  from: number;
-  last_page: number;
-  last_page_url: string;
-  links: Array<{
-    url: string | null;
-    label: string;
-    active: boolean;
-  }>;
-  next_page_url: string | null;
-  path: string;
-  per_page: number;
-  prev_page_url: string | null;
-  to: number;
-  total: number;
-}
-
-export interface SilabusPdf {
-  id_docente: number;
-  id_semestre: number; // Add this line
-  id_programa: number;
-  id_curso: number;
-  pdf_url?: string;
-  entregado: boolean;
-}
-
-export interface SilabusFormData {
-  id_docente: number;
-  id_semestre: number;
-  id_programa: number;
-  id_curso: number;
-  pdf: File | null;
-  entregado: boolean;
-}
-
-export interface SilabusResponse {
-  current_page: number;
-  data: Silabus[];
-  first_page_url: string;
-  from: number;
-  last_page: number;
-  last_page_url: string;
-  links: Array<{
-    url: string | null;
-    label: string;
-    active: boolean;
-  }>;
-  next_page_url: string | null;
-  path: string;
-  per_page: number;
-  prev_page_url: string | null;
-  to: number;
-  total: number;
-}
 
 export interface Paginacion {
   current_page: number;
@@ -290,12 +200,6 @@ export interface FormularioTableProps {
   handleDelete: (id: number) => void;
 }
 
-export interface SustentacionesTableProps {
-  sustentaciones: Sustentaciones[];
-  onSustentacionChange: (id: number) => void;
-  handleDelete: (id: number) => void;
-}
-
 export interface EventosTableProps {
   eventos: Eventos[];
   onEventoChange: (id: number) => void;
@@ -310,20 +214,6 @@ export interface RegistroHorarioTableProps {
   registroHorarios: RegistroHorario[];
   onRegistroHorarioChange: (id: number, semana: number) => void;
   handleDelete: (id: number) => void;
-}
-
-export interface SilabusTableProps {
-  silabus: Silabus[];
-  onSilabusChange: (id: number) => void;
-  handleDelete: (id: number) => void;
-}
-
-export interface SilabusTableUserProps {
-  silabus: Silabus[];
-}
-
-export interface SustentacionesTableUserProps {
-  sustentaciones: Sustentaciones[];
 }
 
 export interface ChartData {
@@ -485,35 +375,5 @@ export interface EventoListProps {
 export interface MesaDeAyudaListUserProps {
   shouldRefresh: boolean;
   onMesaDeAyudaChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
-
-export interface SilabusListUserProps {
-  shouldRefresh: boolean;
-  onSilabusChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
-
-export interface SilabusFormProps {
-  silabusId?: number;
-  onSilabusChange: (id?: number) => void;
-  onSubmitSuccess?: () => void;
-}
-
-export interface SilabusListProps {
-  shouldRefresh: boolean;
-  onSilabusChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
-
-export interface SustentacionesFormProps {
-  sustentacionId?: number;
-  onSustentacionChange: (id?: number) => void;
-  onSubmitSuccess?: () => void;
-}
-
-export interface SustentacionesListProps {
-  shouldRefresh: boolean;
-  onSustentacionChange: (id?: number) => void;
   isModalOpen?: boolean;
 }

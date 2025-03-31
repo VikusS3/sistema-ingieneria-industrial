@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { SustentacionesTableUserProps } from "@/src/app/types";
+import { SustentacionesTableUserProps } from "@/src/app/types/Sustentaciones";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
 import { createColumn } from "../../utils/createColumns";

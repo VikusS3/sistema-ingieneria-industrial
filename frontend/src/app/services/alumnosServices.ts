@@ -12,7 +12,7 @@ import {
   PostulantesEdadPromedioStats,
   PostulantesInscritosPorDiaStats,
   PostulantesUniversidadStats,
-} from "@/src/app/types";
+} from "@/src/app/types/AlumnosInscritos";
 import { handleError } from "@/src/app/utils/errorHandler";
 
 /*Funciones para obtener alumnos inscritos*/

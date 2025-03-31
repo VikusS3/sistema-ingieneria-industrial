@@ -6,7 +6,7 @@ import {
   SustentacionesDocentesStats,
   SustentacionesMencionStats,
   SustentacionesResponse,
-} from "@/src/app/types";
+} from "@/src/app/types/Sustentaciones";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchSustentaciones = async (

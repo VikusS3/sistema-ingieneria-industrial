@@ -3,7 +3,7 @@ import {
   deleteSilabus,
   fetchSilabusForUsers,
 } from "@/src/app/services/silabusServices";
-import { Silabus } from "@/src/app/types";
+import { Silabus } from "@/src/app/types/Silabus";
 import { toast } from "sonner";
 import { useCallback } from "react";
 import Swal from "sweetalert2";

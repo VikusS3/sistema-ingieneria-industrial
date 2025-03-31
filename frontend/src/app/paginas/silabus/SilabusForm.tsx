@@ -2,7 +2,7 @@
 import { useSilabusForm } from "@/src/app/hooks/Silabus/useSilabusForm";
 import { Eye } from "lucide-react";
 import Select from "react-select";
-import { SilabusFormProps } from "@/src/app/types";
+import { SilabusFormProps } from "@/src/app/types/Silabus";
 
 export default function SilabusForm({
   silabusId,

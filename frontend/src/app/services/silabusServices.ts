@@ -6,7 +6,7 @@ import {
   SIlabusProgramaStats,
   SilabusResponse,
   SilabusSemestreStats,
-} from "@/src/app/types";
+} from "@/src/app/types/Silabus";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchSilabus = async (page: number): Promise<SilabusResponse> => {

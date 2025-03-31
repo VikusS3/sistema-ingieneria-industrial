@@ -1,4 +1,7 @@
-import { Curso, Horario, Silabus, Sustentaciones } from "../types";
+import { Curso } from "../types/Curso";
+import { Horario } from "../types/Horario";
+import { Silabus } from "../types/Silabus";
+import { Sustentaciones } from "../types/Sustentaciones";
 import { SeguimientoDocente } from "../types/SeguimientoDocenteType";
 
 export const relatedFieldsCursos = {

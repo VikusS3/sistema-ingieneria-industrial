@@ -8,7 +8,7 @@ import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { relatedFieldsSilabus } from "@/src/app/constants/relatedFields";
 import { useState } from "react";
 import { RefreshCcw } from "lucide-react";
-import { SilabusListUserProps } from "@/src/app/types";
+import { SilabusListUserProps } from "@/src/app/types/Silabus";
 
 export default function SilabusListUser({
   shouldRefresh,

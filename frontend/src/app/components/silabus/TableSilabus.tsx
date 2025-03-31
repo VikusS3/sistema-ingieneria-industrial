@@ -1,4 +1,4 @@
-import { SilabusTableProps } from "@/src/app/types";
+import { SilabusTableProps } from "@/src/app/types/Silabus";
 import { Pencil, Trash2 } from "lucide-react";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { esES } from "@mui/x-data-grid/locales";
