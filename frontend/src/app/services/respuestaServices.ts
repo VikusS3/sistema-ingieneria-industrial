@@ -1,5 +1,5 @@
 import api from "@/src/app/lib/axiosConfig";
-import { FormularioPregunta } from "@/src/app/types";
+import { FormularioPregunta } from "@/src/app/types/Formulario";
 import { handleError } from "../utils/errorHandler";
 export const formulariosPreguntas = async (
   id: number
