@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchAulas, deleteAula } from "@/src/app/services/aulaServices";
-import { Aula } from "@/src/app/types";
+import { Aula } from "@/src/app/types/Aula";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";

@@ -1,4 +1,4 @@
-import { AulaCardUserProps } from "@/src/app/types";
+import { AulaCardUserProps } from "@/src/app/types/Aula";
 
 const AulaCardUser: React.FC<AulaCardUserProps> = ({ aula }) => {
   return (

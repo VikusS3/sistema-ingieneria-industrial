@@ -1,7 +1,7 @@
 "use client";
 
 import { useAulaForm } from "@/src/app/hooks/Aulas/useAulaForm";
-import { AulaFormProps } from "../../types";
+import { AulaFormProps } from "@/src/app/types/Aula";
 
 const AulaForm: React.FC<AulaFormProps> = ({
   aulaId,

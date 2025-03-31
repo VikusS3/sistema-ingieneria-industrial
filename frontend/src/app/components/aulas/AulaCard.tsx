@@ -1,6 +1,6 @@
 // AulaCard.tsx
 
-import { AulaCardProps } from "@/src/app/types";
+import { AulaCardProps } from "@/src/app/types/Aula";
 import { Pencil, Trash2 } from "lucide-react";
 
 const AulaCard: React.FC<AulaCardProps> = ({

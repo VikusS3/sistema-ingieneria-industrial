@@ -1,6 +1,6 @@
 // frontend/app/services/aulaServices.ts
 import api from "@/src/app/lib/axiosConfig";
-import { Aula } from "@/src/app/types";
+import { Aula } from "@/src/app/types/Aula";
 
 import { handleError } from "@/src/app/utils/errorHandler";
 

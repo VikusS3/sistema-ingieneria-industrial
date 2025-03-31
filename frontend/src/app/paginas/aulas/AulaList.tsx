@@ -6,7 +6,7 @@ import SkeletonAulaList from "@/src/app/components/skeletons/SkeletonAulaList";
 import { searchFieldsAulas } from "@/src/app/constants/searchFields";
 import { useAulas } from "@/src/app/hooks/Aulas/useAulas";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
-import { AulaListProps } from "../../types";
+import { AulaListProps } from "@/src/app/types/Aula";
 
 export default function AulaList({
   shouldRefresh,
