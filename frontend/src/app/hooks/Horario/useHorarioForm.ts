@@ -13,7 +13,7 @@ import { Curso } from "@/src/app/types";
 import { fetchDocentesActivos } from "@/src/app/services/docenteService";
 import { Docente } from "@/src/app/types";
 import { fetchSemestres } from "@/src/app/services/semestreServices";
-import { Semestre } from "@/src/app/types";
+import { Semestre } from "@/src/app/types/Semestre";
 import { handleFetchError } from "@/src/app/utils/errorHandler";
 
 export const useHorarioForm = (

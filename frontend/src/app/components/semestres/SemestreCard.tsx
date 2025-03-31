@@ -1,5 +1,5 @@
 // SemestreCard.tsx
-import { SemestreCardProps } from "@/src/app/types";
+import { SemestreCardProps } from "@/src/app/types/Semestre";
 import { Pencil, Trash2 } from "lucide-react";
 
 const SemestreCard: React.FC<SemestreCardProps> = ({

@@ -1,13 +1,7 @@
 import { Aula } from "@/src/app/types/Aula";
 import { Programa } from "@/src/app/types/Programa";
-
-export interface Semestre {
-  id_semestre: number;
-  nombre: string;
-  fecha_inicio: string;
-  fecha_fin: string;
-  estado: string;
-}
+import { Delegado } from "@/src/app/types/Delegado";
+import { Semestre } from "@/src/app/types/Semestre";
 
 export interface Docente {
   id_docente: number;
@@ -581,16 +575,6 @@ export interface UserCardProps {
   handleDelete: (id: number) => void;
 }
 
-export interface SemestreCardProps {
-  semestre: Semestre;
-  onSemestreChange: (id: number) => void;
-  handleDelete: (id: number) => void;
-}
-
-export interface SemestreCardUserProps {
-  semestre: Semestre;
-}
-
 export interface CursosTableProps {
   cursos: Curso[];
   onCursoChange: (id: number) => void;
@@ -863,23 +847,6 @@ export interface MesaDeAyudaListUserProps {
   shouldRefresh: boolean;
   onMesaDeAyudaChange: (id?: number) => void;
   isModalOpen?: boolean;
-}
-
-export interface SemestreListProps {
-  shouldRefresh: boolean;
-  onSemestreChange: (id?: number) => void;
-}
-
-export interface SemestreFormProps {
-  semestreId?: number;
-  onSemestreChange?: (id?: number) => void;
-  onSubmitSuccess?: () => void;
-}
-
-export interface SemestreListProps {
-  shouldRefresh: boolean;
-  onSemestreChange: (id?: number) => void;
-  isModalOpen: boolean;
 }
 
 export interface SilabusListUserProps {

@@ -3,7 +3,7 @@ import {
   fetchSemestres,
   deleteSemestre,
 } from "@/src/app/services/semestreServices";
-import { Semestre } from "@/src/app/types";
+import { Semestre } from "@/src/app/types/Semestre";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";

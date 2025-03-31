@@ -7,7 +7,7 @@ import SkeletonSemestre from "@/src/app/components/skeletons/SkeletonSemestre";
 import { searchFieldsSemestres } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useSemestre } from "@/src/app/hooks/Semestre/useSemestre";
-import { SemestreListProps } from "@/src/app/types";
+import { SemestreListProps } from "@/src/app/types/Semestre";
 
 export default function SemestreListUser({ shouldRefresh }: SemestreListProps) {
   const { semestres, loading } = useSemestre(shouldRefresh);

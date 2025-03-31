@@ -14,7 +14,7 @@ import { Docente } from "@/src/app/types";
 import { fetchProgramas } from "@/src/app/services/programasServices";
 import { Programa } from "@/src/app/types/Programa";
 import { fetchSemestres } from "@/src/app/services/semestreServices";
-import { Semestre } from "@/src/app/types";
+import { Semestre } from "@/src/app/types/Semestre";
 
 export const useSilabusForm = (
   silabusId?: number,
