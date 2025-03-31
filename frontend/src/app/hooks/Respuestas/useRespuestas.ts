@@ -5,7 +5,7 @@ import {
   storeRespuestas,
 } from "@/src/app/services/respuestaServices";
 import { toast } from "sonner";
-import { FormularioPregunta } from "@/src/app/types";
+import { FormularioPregunta } from "@/src/app/types/Formulario";
 import Swal from "sweetalert2";
 import { useRouter } from "next/navigation";
 
