@@ -1,5 +1,5 @@
 "use client";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import SkeletonUser from "@/src/app/components/skeletons/SkeletonUser";
 import UserCard from "@/src/app/components/usuario/UserCard";
 import { searchFieldsUsuarios } from "@/src/app/constants/searchFields";

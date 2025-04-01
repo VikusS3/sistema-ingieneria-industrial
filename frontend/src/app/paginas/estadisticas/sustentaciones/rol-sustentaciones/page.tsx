@@ -1,7 +1,7 @@
 "use client";
 
 import { BackButton } from "@/src/app/components/Buttons/BackButton";
-import { BentoBox } from "@/src/app/components/BentoBox";
+import { BentoBox } from "@/src/app/components/ui/BentoBox";
 import { LayoutGrid, BarChart3, PieChart, LineChart } from "lucide-react";
 import GradoSustentacionesChart from "../GradoSustentacionesChart";
 import SustentacionesAnioChart from "../SustentacionesAnioChart";

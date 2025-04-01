@@ -1,6 +1,6 @@
 "use client";
 import { BarChart2, LineChart, BarChart, PieChart } from "lucide-react";
-import { BentoBox } from "../BentoBox";
+import { BentoBox } from "../ui/BentoBox";
 import PostulantesPorgramaChart from "../../paginas/estadisticas/postulantes/PostulantesPorgramaChart";
 import { PostulantesSemestreChart } from "../../paginas/estadisticas/postulantes/PostulantesSemestreChart";
 import PostulantesSexoChart from "../../paginas/estadisticas/postulantes/PostulantesSexoChart";

@@ -2,7 +2,7 @@
 
 import { usePostulantes } from "@/src/app/hooks/Postulantes/usePostulantes";
 import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";
-import AuthGuard from "@/src/app/components/AuthGuard";
+import AuthGuard from "@/src/app/components/ui/AuthGuard";
 import AlumnosInscritosList from "./PostulantesList";
 import { ChartArea, RefreshCcw } from "lucide-react";
 import { useNavigateTo } from "../../utils/navigationUtils";

@@ -1,6 +1,6 @@
 "use client";
 
-import AuthGuard from "@/src/app/components/AuthGuard";
+import AuthGuard from "@/src/app/components/ui/AuthGuard";
 
 import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";
 

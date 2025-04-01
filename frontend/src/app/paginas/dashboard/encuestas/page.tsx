@@ -1,5 +1,5 @@
 "use client";
-import AuthGuard from "@/src/app/components/AuthGuard";
+import AuthGuard from "@/src/app/components/ui/AuthGuard";
 import Modal from "@/src/app/components/modals/Modal";
 import useModal from "@/src/app/hooks/Modal/useModal";
 import { useState } from "react";

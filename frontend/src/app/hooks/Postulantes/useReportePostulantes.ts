@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 export default function useReportePostulantes() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const PdfViewerComponent = dynamic(
-    () => import("@/src/app/components/PdfViewerComponent")
+    () => import("@/src/app/components/ui/PdfViewerComponent")
   );
 
   const handleDownload = () => {

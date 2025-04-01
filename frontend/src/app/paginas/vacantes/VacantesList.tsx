@@ -1,5 +1,5 @@
 import VacantesCard from "@/src/app/components/vacantes/VacantesCard";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import { searchFieldsVacantes } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useVacantes } from "@/src/app/hooks/Vacantes/useVacantes";

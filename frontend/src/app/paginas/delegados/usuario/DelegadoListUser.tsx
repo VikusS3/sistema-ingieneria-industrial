@@ -1,6 +1,6 @@
 "use client";
 import DelegadoTableUser from "@/src/app/components/delegados/TableDelagadosUser";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import SkeletonDelegadoList from "@/src/app/components/skeletons/SkeletonDelegadoList";
 import { searchFieldDelegados } from "@/src/app/constants/searchFields";
 import { useDelegadosForUser } from "@/src/app/hooks/Delegados/useDelegado";

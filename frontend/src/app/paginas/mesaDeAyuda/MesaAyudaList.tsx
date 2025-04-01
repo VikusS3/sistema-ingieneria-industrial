@@ -1,6 +1,6 @@
 "use client";
 import { TableMesaAyuda } from "@/src/app/components/mesaAyuda/TableMesaAyuda";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import { searchFieldsMesaDeAyuda } from "@/src/app/constants/searchFields";
 import { useMesaAyuda } from "@/src/app/hooks/MesaAyuda/useMesaAyuda";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";

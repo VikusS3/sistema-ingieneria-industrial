@@ -3,7 +3,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useRespuestas } from "@/src/app/hooks/Respuestas/useRespuestas";
-import { Loading } from "@/src/app/components/Loading";
+import { Loading } from "@/src/app/components/ui/Loading";
 
 const Page = () => {
   const searchParams = useSearchParams();

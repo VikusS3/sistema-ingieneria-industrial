@@ -1,6 +1,6 @@
 "use client";
 import { TableSilabusUser } from "@/src/app/components/silabus/TableSilabusUser";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import SkeletonHorario from "@/src/app/components/skeletons/SkeletonHorario";
 import { searchFieldsSilabus } from "@/src/app/constants/searchFields";
 import { useSilabus } from "@/src/app/hooks/Silabus/useSilabus";

@@ -1,5 +1,5 @@
 import ProgramaCard from "@/src/app/components/programas/ProgramaCard";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import SkeletonProgramaList from "@/src/app/components/skeletons/SkeletonProgramaList";
 import { searchFieldsProgramas } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";

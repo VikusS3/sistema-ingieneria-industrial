@@ -1,6 +1,6 @@
 "use client";
 
-import AuthGuard from "@/src/app/components/AuthGuard";
+import AuthGuard from "@/src/app/components/ui/AuthGuard";
 import Calendario from "../Calendario";
 import { BackToDashboardSustentaciones } from "@/src/app/components/backButtons/BackToDashboardSustentacion";
 

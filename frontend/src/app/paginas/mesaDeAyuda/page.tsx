@@ -6,7 +6,7 @@ import { MesaAyudaForm } from "./MesaAyudaForm";
 import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";
 import Modal from "@/src/app/components/modals/Modal";
 import useModal from "@/src/app/hooks/Modal/useModal";
-import AuthGuard from "@/src/app/components/AuthGuard";
+import AuthGuard from "@/src/app/components/ui/AuthGuard";
 import { useNavigateTo } from "../../utils/navigationUtils";
 import { ChartArea } from "lucide-react";
 

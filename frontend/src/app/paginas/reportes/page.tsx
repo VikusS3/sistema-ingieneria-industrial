@@ -1,5 +1,5 @@
 "use client";
-import AuthGuard from "@/src/app/components/AuthGuard";
+import AuthGuard from "@/src/app/components/ui/AuthGuard";
 import { reporteOptions } from "@/src/app/constants/reporteOptions";
 import CrudButton from "@/src/app/components/Buttons/CrudButtons";
 import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";

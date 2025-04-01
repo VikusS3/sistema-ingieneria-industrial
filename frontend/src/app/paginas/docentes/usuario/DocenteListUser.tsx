@@ -1,6 +1,6 @@
 "use client";
 import { TableDocentesUser } from "@/src/app/components/docentes/TableDocenteUser";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import SkeletonDocentes from "@/src/app/components/skeletons/SkeletonDocentes";
 import { searchFieldsDocentes } from "@/src/app/constants/searchFields";
 import { useDocentesForUser } from "@/src/app/hooks/Docentes/useDocentes";

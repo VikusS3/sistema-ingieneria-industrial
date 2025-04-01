@@ -1,6 +1,6 @@
 "use client";
 import CursosTable from "@/src/app/components/cursos/TableCursos";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import SkeletonCursos from "@/src/app/components/skeletons/SkeletonCursos";
 import { relatedFieldsCursos } from "@/src/app/constants/relatedFields";
 import { searchFieldsCursos } from "@/src/app/constants/searchFields";

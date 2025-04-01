@@ -1,6 +1,6 @@
 "use client";
 
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import { usePostulantes } from "@/src/app/hooks/Postulantes/usePostulantes";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { searchFieldsAlumnosInscritos } from "@/src/app/constants/searchFields";

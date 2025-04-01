@@ -1,6 +1,6 @@
 "use client";
 import { TableSustentacionesUser } from "@/src/app/components/sustentaciones/TableSustentacionesUser";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import SkeletonSustentaciones from "@/src/app/components/skeletons/SkeletonSustentaciones";
 import { searchFieldsSustentaciones } from "@/src/app/constants/searchFields";
 import { useSustentacionesForUser } from "@/src/app/hooks/Sustentaciones/useSustentaciones";

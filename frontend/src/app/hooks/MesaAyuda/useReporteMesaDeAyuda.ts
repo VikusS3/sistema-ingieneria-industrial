@@ -10,7 +10,7 @@ export default function useReporteMesaDeAyuda() {
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
 
   const PdfViewerComponent = dynamic(
-    () => import("@/src/app/components/PdfViewerComponent")
+    () => import("@/src/app/components/ui/PdfViewerComponent")
   );
 
   const handleDownload = useCallback((endpoint: string, filename: string) => {

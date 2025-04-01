@@ -2,7 +2,7 @@
 
 import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";
 import GradoSustentacionesChart from "./sustentaciones/GradoSustentacionesChart";
-import { BentoBox } from "@/src/app/components/BentoBox";
+import { BentoBox } from "@/src/app/components/ui/BentoBox";
 import {
   LayoutGrid,
   TrendingUp,

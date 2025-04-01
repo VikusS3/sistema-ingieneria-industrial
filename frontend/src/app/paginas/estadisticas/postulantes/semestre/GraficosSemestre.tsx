@@ -1,4 +1,4 @@
-import { BentoBox } from "@/src/app/components/BentoBox";
+import { BentoBox } from "@/src/app/components/ui/BentoBox";
 import {
   BarChart,
   BarChart2,

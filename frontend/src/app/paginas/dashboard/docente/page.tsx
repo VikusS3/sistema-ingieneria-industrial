@@ -1,5 +1,5 @@
 "use client";
-import AuthGuard from "@/src/app/components/AuthGuard";
+import AuthGuard from "@/src/app/components/ui/AuthGuard";
 import Perfil from "@/src/app/components/docentes/Perfil";
 
 import useAuth from "@/src/app/hooks/Auth/useAuth";

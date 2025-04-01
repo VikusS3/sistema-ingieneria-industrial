@@ -1,6 +1,6 @@
 "use client";
 import FormularioTable from "@/src/app/components/formularios/TableFormularios";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import SkeletonFormularios from "@/src/app/components/skeletons/SkeletonFormularios";
 import { searchFieldFormularios } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";

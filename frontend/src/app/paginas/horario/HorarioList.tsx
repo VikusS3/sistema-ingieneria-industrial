@@ -1,6 +1,6 @@
 "use client";
 import { TableHorario } from "@/src/app/components/horarios/TableHorario";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import SkeletonHorario from "@/src/app/components/skeletons/SkeletonHorario";
 import { relatedFieldsHorarios } from "@/src/app/constants/relatedFields";
 import { searchFieldsHorarios } from "@/src/app/constants/searchFields";

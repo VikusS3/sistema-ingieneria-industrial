@@ -1,7 +1,7 @@
 // frontend/app/components/AulaList.tsx
 "use client";
 import AulaCard from "@/src/app/components/aulas/AulaCard";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import SkeletonAulaList from "@/src/app/components/skeletons/SkeletonAulaList";
 import { searchFieldsAulas } from "@/src/app/constants/searchFields";
 import { useAulas } from "@/src/app/hooks/Aulas/useAulas";

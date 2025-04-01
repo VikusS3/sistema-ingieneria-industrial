@@ -4,7 +4,7 @@ import EventoList from "./EventoList";
 import { EventoForm } from "./EventoForm";
 import Modal from "@/src/app/components/modals/Modal";
 import useModal from "@/src/app/hooks/Modal/useModal";
-import AuthGuard from "@/src/app/components/AuthGuard";
+import AuthGuard from "@/src/app/components/ui/AuthGuard";
 import { useNavigateTo } from "@/src/app/utils/navigationUtils";
 import { ChartArea } from "lucide-react";
 import { BackToDashboardEventos } from "@/src/app/components/backButtons/BackToDashboardEventos";

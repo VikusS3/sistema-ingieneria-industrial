@@ -9,7 +9,7 @@ import { BackToDashboardSustentaciones } from "@/src/app/components/backButtons/
 export default function DownloadButton() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const PdfViewerComponent = dynamic(
-    () => import("@/src/app/components/PdfViewerComponent")
+    () => import("@/src/app/components/ui/PdfViewerComponent")
   );
   const handleDownload = useCallback((endpoint: string, filename: string) => {
     downloadPDF(endpoint, filename);

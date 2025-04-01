@@ -1,6 +1,6 @@
 "use client";
 import { TableSilabus } from "@/src/app/components/silabus/TableSilabus";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import { relatedFieldsSilabus } from "@/src/app/constants/relatedFields";
 import { searchFieldsSilabus } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";

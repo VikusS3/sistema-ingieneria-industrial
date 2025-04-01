@@ -1,6 +1,6 @@
 "use client";
 
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import SemestreCard from "@/src/app/components/semestres/SemestreCard";
 import SkeletonSemestre from "@/src/app/components/skeletons/SkeletonSemestre";
 import { searchFieldsSemestres } from "@/src/app/constants/searchFields";

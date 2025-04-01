@@ -1,7 +1,7 @@
 "use client";
 
 import PreguntaListComponent from "@/src/app/components/preguntas/PreguntasList";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import { usePreguntas } from "@/src/app/hooks/Preguntas/usePreguntas";
 import { searchFieldPreguntas } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";

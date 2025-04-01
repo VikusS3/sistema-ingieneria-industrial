@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import AuthGuard from "../../components/AuthGuard";
+import AuthGuard from "../../components/ui/AuthGuard";
 import { BackToDashboard } from "../../components/backButtons/BackToDashboard";
 import useModal from "../../hooks/Modal/useModal";
 import FormularioList from "./formulario/FormularioList";

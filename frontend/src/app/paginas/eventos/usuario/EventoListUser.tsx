@@ -2,7 +2,7 @@
 //desabilitar ESLint para variables no utilizadas
 /* eslint-disable no-unused-vars */
 import { TableEventosUser } from "@/src/app/components/eventos/TableEventosUser";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import SkeletonEventos from "@/src/app/components/skeletons/SkeletonEventos";
 import { searchFieldEventos } from "@/src/app/constants/searchFields";
 import { useEventosForUser } from "@/src/app/hooks/Eventos/useEventos";

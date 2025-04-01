@@ -1,6 +1,6 @@
 "use client";
 import { BackToDashboard } from "../../components/backButtons/BackToDashboard";
-import SearchBar from "../../components/SearchBar";
+import SearchBar from "../../components/ui/SearchBar";
 import { relatedFieldsSeguimientoDocente } from "../../constants/relatedFields";
 import { searchFieldSeguimientoDocente } from "../../constants/searchFields";
 import useFilter from "../../hooks/Filtros/useFilter";

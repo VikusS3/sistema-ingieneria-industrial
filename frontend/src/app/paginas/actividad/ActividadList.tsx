@@ -1,6 +1,6 @@
 "use client";
 import { TableActividad } from "../../components/actividad/TableActividad";
-import SearchBar from "../../components/SearchBar";
+import SearchBar from "../../components/ui/SearchBar";
 import { searchFieldsActividades } from "../../constants/searchFields";
 import useFilter from "../../hooks/Filtros/useFilter";
 import { useActividad } from "../../hooks/Actividad/useActividad";

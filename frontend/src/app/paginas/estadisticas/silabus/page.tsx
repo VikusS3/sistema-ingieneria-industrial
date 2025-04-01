@@ -1,6 +1,6 @@
 "use client";
 
-import { BentoBox } from "@/src/app/components/BentoBox";
+import { BentoBox } from "@/src/app/components/ui/BentoBox";
 import { LayoutGrid, AreaChart, PieChart } from "lucide-react";
 import SilabusSemestreChart from "./SilabusSemestreChart";
 import { BackButton } from "@/src/app/components/Buttons/BackButton";

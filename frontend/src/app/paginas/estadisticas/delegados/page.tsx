@@ -1,6 +1,6 @@
 "use client";
 
-import { BentoBox } from "@/src/app/components/BentoBox";
+import { BentoBox } from "@/src/app/components/ui/BentoBox";
 import { LayoutGrid, TrendingUp } from "lucide-react";
 import DelegadoSemestreChart from "./DelegadosSemestreChart";
 import { BackButton } from "@/src/app/components/Buttons/BackButton";

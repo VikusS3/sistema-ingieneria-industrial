@@ -1,6 +1,6 @@
 "use client";
 import { TableRegistroAsistenciaDocente } from "@/src/app/components/asistenciaDocente/TableAsistenciaDocente";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 import { searchFieldRegistroAsistenciaDocente } from "@/src/app/constants/searchFields";
 import { useAsistenciaDocente } from "@/src/app/hooks/AsistenciaDocente/useAsistenciaDocente";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";

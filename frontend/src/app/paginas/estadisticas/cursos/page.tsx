@@ -1,6 +1,6 @@
 "use client";
 
-import { BentoBox } from "@/src/app/components/BentoBox";
+import { BentoBox } from "@/src/app/components/ui/BentoBox";
 import { LayoutGrid, PieChart, BarChart2 } from "lucide-react";
 import CursosPorDelegadosChart from "./CursosPorDelegadosChart";
 import { CursosPorProgramaChart } from "./CursosPorProgramaChart";

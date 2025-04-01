@@ -1,6 +1,6 @@
 "use client";
 
-import { BentoBox } from "@/src/app/components/BentoBox";
+import { BentoBox } from "@/src/app/components/ui/BentoBox";
 import { LayoutGrid, Activity, RadarIcon, PieChart } from "lucide-react";
 import { DocentePorGradoChart } from "./DocentePorGradoChart";
 import CargaHorarioDocenteChart from "../horario/CargaHorarioDocenteChart";

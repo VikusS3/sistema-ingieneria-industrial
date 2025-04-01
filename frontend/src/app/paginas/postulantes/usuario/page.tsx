@@ -1,6 +1,6 @@
 "use client";
 
-import AuthGuard from "@/src/app/components/AuthGuard";
+import AuthGuard from "@/src/app/components/ui/AuthGuard";
 
 import { RefreshCcw } from "lucide-react";
 import { BackToDashboardUsuario } from "@/src/app/components/backButtons/BackToDashboardUsuario";

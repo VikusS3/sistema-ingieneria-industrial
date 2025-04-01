@@ -1,7 +1,7 @@
 "use client";
 import RegistroAsistenciaDocenteList from "./AsistenciaDocenteList";
 import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";
-import AuthGuard from "@/src/app/components/AuthGuard";
+import AuthGuard from "@/src/app/components/ui/AuthGuard";
 import { useNavigateTo } from "@/src/app/utils/navigationUtils";
 import { useState } from "react";
 import Modal from "@/src/app/components/modals/Modal";

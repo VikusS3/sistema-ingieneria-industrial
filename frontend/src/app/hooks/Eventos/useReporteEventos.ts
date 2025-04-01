@@ -10,7 +10,7 @@ export default function useReporteEventos() {
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
   const [filtersChanged, setFiltersChanged] = useState<boolean>(false);
   const PdfViewerComponent = dynamic(
-    () => import("@/src/app/components/PdfViewerComponent")
+    () => import("@/src/app/components/ui/PdfViewerComponent")
   );
 
   const handleDownload = () => {

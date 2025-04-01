@@ -1,5 +1,5 @@
 "use client";
-import AuthGuard from "@/src/app/components/AuthGuard";
+import AuthGuard from "@/src/app/components/ui/AuthGuard";
 
 import CrudButtonUsuario from "@/src/app/components/Buttons/CrudButtonsUsuario";
 import { sustentacionesOptions } from "@/src/app/constants/crudOptions";

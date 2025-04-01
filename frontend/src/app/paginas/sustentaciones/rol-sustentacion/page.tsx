@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Modal from "@/src/app/components/modals/Modal";
 import useModal from "@/src/app/hooks/Modal/useModal";
-import AuthGuard from "@/src/app/components/AuthGuard";
+import AuthGuard from "@/src/app/components/ui/AuthGuard";
 import SustentacionesList from "./SustentacionesList";
 import SustentacionesForm from "./SustentacionesForm";
 import { useNavigateTo } from "@/src/app/utils/navigationUtils";

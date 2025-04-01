@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useNavigateTo } from "./utils/navigationUtils";
 import CustomButton from "./components/Buttons/ButonPage";
 import { useFormulariosVisual } from "./hooks/Formularios/useFormularioVisual";
-import { Message } from "./components/Message";
+import { Message } from "./components/ui/Message";
 
 // Definir los enlaces en una constante
 const links = [

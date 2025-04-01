@@ -28,7 +28,7 @@ export default function DownloadButton() {
     number | null
   >(null);
   const PdfViewerComponent = dynamic(
-    () => import("@/src/app/components/PdfViewerComponent")
+    () => import("@/src/app/components/ui/PdfViewerComponent")
   );
 
   const docentesOptions = docentes.map((docente) => ({

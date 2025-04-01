@@ -1,6 +1,6 @@
 "use client";
 import { TableEventos } from "@/src/app/components/eventos/TableEventos";
-import SearchBar from "@/src/app/components/SearchBar";
+import SearchBar from "@/src/app/components/ui/SearchBar";
 
 import SkeletonTableEventos from "@/src/app/components/skeletons/SkeletonEventos";
 import { searchFieldEventos } from "@/src/app/constants/searchFields";

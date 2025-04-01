@@ -5,7 +5,7 @@ import { downloadPDF, fetchPDFPreview } from "@/src/app/lib/axiosConfig";
 export default function useReporteSustentaciones() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const PdfViewerComponent = dynamic(
-    () => import("@/src/app/components/PdfViewerComponent")
+    () => import("@/src/app/components/ui/PdfViewerComponent")
   );
   const handleDownload = useCallback((endpoint: string, filename: string) => {
     downloadPDF(endpoint, filename);

@@ -1,5 +1,5 @@
 "use client";
-import AuthGuard from "@/src/app/components/AuthGuard";
+import AuthGuard from "@/src/app/components/ui/AuthGuard";
 import { BackToDashboardUsuario } from "@/src/app/components/backButtons/BackToDashboardUsuario";
 import CursoListUser from "./CursoListUser";
 
