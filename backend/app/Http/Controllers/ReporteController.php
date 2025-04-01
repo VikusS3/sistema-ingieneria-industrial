@@ -79,7 +79,6 @@ class ReporteController extends Controller
         return $pdf->download('reporte-silabus-entregados.pdf');
     }
 
-
     public function obtenerSilabusEntregadosPorPrograma($codigoPrograma)
     {
         // Buscar el programa por su nombre
@@ -294,7 +293,6 @@ class ReporteController extends Controller
         return $pdf->download('reporte-mesa-de-ayuda-cerradas.pdf');
     }
 
-
     public function getSolicitudesMesaDeAyudaMesyAñoPdf($mes, $año)
     {
         $solicitudes = MesaDeAyuda::whereMonth('created_at', $mes)
@@ -316,9 +314,7 @@ class ReporteController extends Controller
         return $pdf->download("reporte-mesa-de-ayuda-{$mes}-{$año}.pdf");
     }
 
-
     //!se cambio del campo id al campo nombres_apellidos
-
     public function getSolicitudFichaTecnicaPdf($nombres_apellidos)
     {
         $solicitud = MesaDeAyuda::where('nombres_apellidos', $nombres_apellidos)->first();
@@ -337,8 +333,6 @@ class ReporteController extends Controller
 
         return $pdf->download("solicitud-mesa-de-ayuda-{$nombres_apellidos}.pdf");
     }
-
-
 
     /*Fin de los reportes que involucran a los mesa de ayuda */
 
