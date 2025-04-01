@@ -2,7 +2,7 @@
 import { Calendar, LogIn, Clock, BadgeHelp, ClipboardType } from "lucide-react";
 import Image from "next/image";
 import { useNavigateTo } from "./utils/navigationUtils";
-import CustomButton from "./components/ButonPage";
+import CustomButton from "./components/Buttons/ButonPage";
 import { useFormulariosVisual } from "./hooks/Formularios/useFormularioVisual";
 import { Message } from "./components/Message";
 
