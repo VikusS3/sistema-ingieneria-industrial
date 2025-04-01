@@ -3,7 +3,7 @@
 import { BentoBox } from "@/src/app/components/BentoBox";
 import { LayoutGrid, TrendingUp } from "lucide-react";
 import DelegadoSemestreChart from "./DelegadosSemestreChart";
-import { BackButton } from "@/src/app/components/BackButton";
+import { BackButton } from "@/src/app/components/Buttons/BackButton";
 
 export default function Page() {
   return (

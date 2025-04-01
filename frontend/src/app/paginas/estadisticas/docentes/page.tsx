@@ -4,7 +4,7 @@ import { BentoBox } from "@/src/app/components/BentoBox";
 import { LayoutGrid, Activity, RadarIcon, PieChart } from "lucide-react";
 import { DocentePorGradoChart } from "./DocentePorGradoChart";
 import CargaHorarioDocenteChart from "../horario/CargaHorarioDocenteChart";
-import { BackButton } from "@/src/app/components/BackButton";
+import { BackButton } from "@/src/app/components/Buttons/BackButton";
 import { DocentePorContratoChart } from "./DocentePorContratoChart";
 
 export default function Page() {

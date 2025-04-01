@@ -1,6 +1,6 @@
 "use client";
 import AuthGuard from "@/src/app/components/AuthGuard";
-import CrudButton from "@/src/app/components/CrudButtons";
+import CrudButton from "@/src/app/components/Buttons/CrudButtons";
 
 import { crudOperations } from "@/src/app/constants/crudOptions";
 import useAuth from "@/src/app/hooks/Auth/useAuth";

@@ -4,7 +4,7 @@ import { BentoBox } from "@/src/app/components/BentoBox";
 import { LayoutGrid, PieChart, BarChart2 } from "lucide-react";
 import CursosPorDelegadosChart from "./CursosPorDelegadosChart";
 import { CursosPorProgramaChart } from "./CursosPorProgramaChart";
-import { BackButton } from "@/src/app/components/BackButton";
+import { BackButton } from "@/src/app/components/Buttons/BackButton";
 
 export default function Page() {
   return (

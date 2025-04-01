@@ -1,7 +1,7 @@
 "use client";
 
 import { LayoutGrid } from "lucide-react";
-import { BackButton } from "@/src/app/components/BackButton";
+import { BackButton } from "@/src/app/components/Buttons/BackButton";
 
 import { useSemestre } from "@/src/app/hooks/Semestre/useSemestre";
 import Select from "react-select";

@@ -18,7 +18,7 @@ import {
   Filler,
 } from "chart.js";
 import "tailwindcss/tailwind.css";
-import { BackButton } from "@/src/app/components/BackButton";
+import { BackButton } from "@/src/app/components/Buttons/BackButton";
 import { LayoutGrid } from "lucide-react";
 import EncuestasCharts from "./EncuestasCharts";
 import { Loading } from "@/src/app/components/Loading";

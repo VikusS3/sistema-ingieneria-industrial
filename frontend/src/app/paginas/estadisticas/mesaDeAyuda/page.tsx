@@ -2,7 +2,7 @@
 import { BentoBox } from "@/src/app/components/BentoBox";
 import { LayoutGrid, PieChart, BarChart2 } from "lucide-react";
 import MesaDeAyudaEstadoChart from "./MesaDeAyudaEstadoChart";
-import { BackButton } from "@/src/app/components/BackButton";
+import { BackButton } from "@/src/app/components/Buttons/BackButton";
 import MesaDeAyudaPrioridadChart from "./MesaDeAyudaPrioridadChart";
 import MesaDeAyudaTecnicoChart from "./MesaDeAyudaTecnicoStats";
 import MesaDeAyudaPorMesChart from "./MesaDeAyudaPorMesChart";

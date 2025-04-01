@@ -3,7 +3,7 @@
 import { BentoBox } from "@/src/app/components/BentoBox";
 import { LayoutGrid, Activity, PieChart, BarChart } from "lucide-react";
 
-import { BackButton } from "@/src/app/components/BackButton";
+import { BackButton } from "@/src/app/components/Buttons/BackButton";
 import { EventoPorTipoChart } from "./EventoPorTipoChart";
 import { EventoPorAnioChart } from "./EventoPorAnioChart";
 import { EventoPorMesChart } from "./EventoPorMesChart";

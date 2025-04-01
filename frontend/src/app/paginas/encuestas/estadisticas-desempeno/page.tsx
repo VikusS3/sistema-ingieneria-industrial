@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useEstadisticaForm } from "@/src/app/hooks/Formularios/useEstadisticaForm";
-import { BackButton } from "@/src/app/components/BackButton";
+import { BackButton } from "@/src/app/components/Buttons/BackButton";
 import { Loading } from "@/src/app/components/Loading";
 import { Clipboard } from "lucide-react";
 import { useEvaluacionDocente } from "@/src/app/hooks/Formularios/useEvaluacionDocente";

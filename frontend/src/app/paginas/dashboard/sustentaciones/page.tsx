@@ -1,7 +1,7 @@
 "use client";
 import AuthGuard from "@/src/app/components/AuthGuard";
 
-import CrudButtonUsuario from "@/src/app/components/CrudButtonsUsuario";
+import CrudButtonUsuario from "@/src/app/components/Buttons/CrudButtonsUsuario";
 import { sustentacionesOptions } from "@/src/app/constants/crudOptions";
 import useAuth from "@/src/app/hooks/Auth/useAuth";
 import { LogOut, User } from "lucide-react";

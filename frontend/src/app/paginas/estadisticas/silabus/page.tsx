@@ -3,7 +3,7 @@
 import { BentoBox } from "@/src/app/components/BentoBox";
 import { LayoutGrid, AreaChart, PieChart } from "lucide-react";
 import SilabusSemestreChart from "./SilabusSemestreChart";
-import { BackButton } from "@/src/app/components/BackButton";
+import { BackButton } from "@/src/app/components/Buttons/BackButton";
 import SilabusProgramaChart from "./SilabusProgramaChart";
 
 export default function Page() {
