@@ -150,7 +150,7 @@
 
 ## MODULO TI
 
-    [] Completar la implementacion del crud y su reporte
+    [x] Completar la implementacion del crud y su reporte
 
 ## MODULO SEGUIMIENTO AL DOCENTE
 
