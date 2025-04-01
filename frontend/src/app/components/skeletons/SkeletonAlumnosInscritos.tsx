@@ -85,17 +85,6 @@ const TableSkeletonAlumnosInscritos = () => {
           </tr>
         </tfoot>
       </table>
-
-      <footer className="flex flex-col items-center mt-4 space-y-2">
-        <p className="text-sm text-gray-500 text-center">
-          Si subes un archivo de postulantes, refresca la página para ver los
-          cambios o haz click en el botón de refrescar.
-        </p>
-        <p className="text-sm text-gray-500 text-center">
-          Si buscas un registro en específico, usa el buscador y recuerda que si
-          no lo ves, pasa de página en página.
-        </p>
-      </footer>
     </div>
   );
 };
