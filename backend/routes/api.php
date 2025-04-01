@@ -7,7 +7,9 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CursoController;
 use App\Http\Controllers\DelegadoController;
 use App\Http\Controllers\DocenteController;
+use App\Http\Controllers\DocenteReporteController;
 use App\Http\Controllers\EstadisticasEncuestaController;
+use App\Http\Controllers\EvaluacionesReporteController;
 use App\Http\Controllers\EventoController;
 use App\Http\Controllers\FormularioController;
 use App\Http\Controllers\HorarioController;
@@ -22,6 +24,7 @@ use App\Http\Controllers\SeguimientoDocenteController;
 use App\Http\Controllers\SemestreController;
 use App\Http\Controllers\SilabusController;
 use App\Http\Controllers\SustentacionController;
+use App\Http\Controllers\SustentacionesReporteController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VacantesController;
@@ -71,18 +74,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('delegado/activos-list', [DelegadoController::class, 'showDelegadosActivos']);
 
     $reportRoutes = [
-        'reporte/docentes-pdf' => 'obtenerReporteDocentesPdf',
-        'reporte/docentes' => 'obtenerReporteDocentes',
-        'reporte/docentes-activos' => 'obtenerDocentesActivos',
-        'reporte/docentes-inactivos' => 'obtenerDocentesInactivos',
-        'reporte/docentes-grado/{grado}' => 'obtenerDocentesPorGrado',
-        'reporte/docentes-contrato/{contrato}' => 'obtenerDocentesPorContratoPdf',
-        'reporte-horario/{id_docente}' => 'obtenerHorarioPorDocentePdf',
-        'reporte/asistencia-docente/{id_docente}' => 'obtenerAsistenciasPorDocentePdf',
-        'reporte/sustentaciones-pdf' => 'obtenerReporteSustentacionesPdf',
-        'reporte/sustentaciones' => 'obtenerReporteSustentaciones',
-        'reporte/sustentaciones-pendientes' => 'obtenerSustentacionesPendientesPdf',
-        'reporte/sustentaciones-finalizadas' => 'obtenerSustentacionesFinalizadasPdf',
         'reporte/silabus-pdf' => 'obtenerReporteSilabusEntregadosPdf',
         'reporte/silabus-no-entregados' => 'obtenerSilabusNoEntregados',
         'reporte/silabus' => 'obtenerReporteSilabus',
@@ -99,8 +90,6 @@ Route::middleware('auth:sanctum')->group(function () {
         'reporte-mesa-ft/ficha-tecnica/{id}' => 'getSolicitudFichaTecnicaPdf',
         'reporte/alumnos-inscritos-pdf' => 'obtenerAlumnosInscritosPdf',
         'reporte/alumnos-inscritos/{semestre}' => 'obtenerAlumnosInscritosPdfPorSemestre',
-        'reporte/evaluacion-docente/{formularioId}' => 'obtenerEvaluacionDocentePdf',
-        'reporte/evaluacion-mesa/{formularioId}' => 'obtenerEvaluacionMesaPdf',
         'reporte/alumnos-programa-inscritos-semestre-pdf/{semestre}' => 'obtenerAlumnosInscritosPorProgramaSemestrePdf',
         'reporte/alumnos-inscritos-data-semestre/{semestre}' => 'obtenerDatosAlumnosInscritosPdf',
         'reporte/evidencia-actividad/{id}' => 'mostrarEvidenciaPdf',
@@ -109,6 +98,42 @@ Route::middleware('auth:sanctum')->group(function () {
 
     foreach ($reportRoutes as $uri => $method) {
         Route::get($uri, [ReporteController::class, $method]);
+    }
+
+    //Rutas para los reportes de docentes
+    $reporteDocenteRoutes = [
+        'reporte/docentes-pdf' => 'obtenerReporteDocentesPdf',
+        'reporte/docentes' => 'obtenerReporteDocentes',
+        'reporte/docentes-activos' => 'obtenerDocentesActivos',
+        'reporte/docentes-inactivos' => 'obtenerDocentesInactivos',
+        'reporte/docentes-grado/{grado}' => 'obtenerDocentesPorGrado',
+        'reporte/docentes-contrato/{contrato}' => 'obtenerDocentesPorContratoPdf',
+        'reporte-horario/{id_docente}' => 'obtenerHorarioPorDocentePdf',
+        'reporte/asistencia-docente/{id_docente}' => 'obtenerAsistenciasPorDocentePdf',
+    ];
+
+    foreach ($reporteDocenteRoutes as $uri => $method) {
+        Route::get($uri, [DocenteReporteController::class, $method]);
+    }
+
+    $reporteSustentacionRoutes = [
+        'reporte/sustentaciones-pdf' => 'obtenerReporteSustentacionesPdf',
+        'reporte/sustentaciones' => 'obtenerReporteSustentaciones',
+        'reporte/sustentaciones-pendientes' => 'obtenerSustentacionesPendientesPdf',
+        'reporte/sustentaciones-finalizadas' => 'obtenerSustentacionesFinalizadasPdf',
+    ];
+
+    foreach ($reporteSustentacionRoutes as $uri => $method) {
+        Route::get($uri, [SustentacionesReporteController::class, $method]);
+    }
+
+    $reporteEvaluacionRoutes = [
+        'reporte/evaluacion-docente/{formularioId}' => 'obtenerEvaluacionDocentePdf',
+        'reporte/evaluacion-mesa/{formularioId}' => 'obtenerEvaluacionMesaPdf',
+    ];
+
+    foreach ($reporteEvaluacionRoutes as $uri => $method) {
+        Route::get($uri, [EvaluacionesReporteController::class, $method]);
     }
 
     $estadisticaRoutes = [
