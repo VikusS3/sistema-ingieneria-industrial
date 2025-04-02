@@ -35,7 +35,7 @@ export default function UserForm({
       onSubmit={handleSubmit}
       className="grid grid-cols-2 gap-6 p-2 bg-white shadow-md rounded-md"
     >
-      <div className="col-span-2">
+      <div className="">
         <label className="block text-sm font-medium text-gray-700">
           Nombre
           <input
@@ -49,7 +49,7 @@ export default function UserForm({
         </label>
       </div>
 
-      <div className="col-span-2">
+      <div className="">
         <label className="block text-sm font-medium text-gray-700">
           Apellido
           <input
@@ -63,7 +63,7 @@ export default function UserForm({
         </label>
       </div>
 
-      <div className="col-span-2">
+      <div className="">
         <label className="block text-sm font-medium text-gray-700">
           Email
           <input
@@ -77,7 +77,7 @@ export default function UserForm({
         </label>
       </div>
 
-      <div className="col-span-2">
+      <div className="">
         <label className="block text-sm font-medium text-gray-700">
           DNI
           <input
@@ -139,7 +139,7 @@ export default function UserForm({
         </label>
       </div>
 
-      <div className="col-span-2 flex gap-4 justify-end">
+      <div className=" flex gap-4 justify-end">
         <button
           type="submit"
           className="bg-green-500 text-white px-4 py-2 rounded-md shadow-sm hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
