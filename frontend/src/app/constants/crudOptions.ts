@@ -101,7 +101,11 @@ export const visualOptions = [
     label: "Calendario de Eventos",
     href: "/paginas/calendarioEventos/usuario",
   },
-
+  {
+    icon: BookCopy,
+    label: "Encuestas",
+    href: "/paginas/encuestas/usuario",
+  },
   {
     icon: PencilRuler,
     label: "Postulantes",
