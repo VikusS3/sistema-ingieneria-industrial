@@ -9,9 +9,6 @@ export const useAulas = (shouldRefresh: boolean) => {
   const [aulas, setAulas] = useState<Aula[]>([]);
   const [loading, setLoading] = useState(true);
   const MySwal = withReactContent(Swal);
-  useEffect(() => {
-    loadAulas(); // Cargar las aulas cuando el componente se monta o shouldRefresh cambia
-  }, [shouldRefresh]); // Se vuelve a ejecutar cuando shouldRefresh cambia
 
   const loadAulas = async () => {
     try {
@@ -46,6 +43,10 @@ export const useAulas = (shouldRefresh: boolean) => {
       }
     });
   };
+
+  useEffect(() => {
+    loadAulas();
+  }, [shouldRefresh]);
 
   return { aulas, loading, handleDelete };
 };
