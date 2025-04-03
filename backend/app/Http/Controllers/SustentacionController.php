@@ -70,8 +70,6 @@ class SustentacionController extends Controller
         return response()->json($sustentacion, 200);
     }
 
-
-
     /**
      * Update the specified resource in storage.
      */
@@ -96,7 +94,6 @@ class SustentacionController extends Controller
             'lugar' => 'sometimes|required|string',
             'estado' => 'sometimes|required|string'
         ]);
-
 
         // Si la validación falla
         if ($validateData->fails()) {
@@ -138,7 +135,6 @@ class SustentacionController extends Controller
 
         return response()->json($sustentaciones, 200);
     }
-
 
     /* Funciones para obtener estadisticas */
     public function getGradoSustentacion()

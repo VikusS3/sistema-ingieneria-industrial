@@ -23,7 +23,6 @@ class MesaDeAyudaController extends Controller
         }
     }
 
-
     private function hasRecentRequest($email)
     {
         $fiveMinutesAgo = now()->subMinutes(5);
