@@ -91,20 +91,20 @@
 
         <table>
             <tr>
-                <th width="30%">Docente</th>
-                <td>{{ $reporte['docente'] }}</td>
-            </tr>
-            <tr>
-                <th>Curso</th>
-                <td>{{ $reporte['curso'] }}</td>
+                <th>Programa</th>
+                <td>{{ $reporte['programa'] }}</td>
             </tr>
             <tr>
                 <th>Ciclo</th>
                 <td>{{ $reporte['ciclo'] }}</td>
             </tr>
             <tr>
-                <th>Programa</th>
-                <td>{{ $reporte['programa'] }}</td>
+                <th>Curso</th>
+                <td>{{ $reporte['curso'] }}</td>
+            </tr>
+            <tr>
+                <th width="30%">Docente</th>
+                <td>{{ $reporte['docente'] }}</td>
             </tr>
             <tr>
                 <th>Porcentaje de Cumplimiento</th>
