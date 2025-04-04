@@ -37,6 +37,7 @@ class RegistroHorarioController extends Controller
                     'cursos.nombre',
                     'semestres.nombre'
                 )
+                ->orderBy('registro_horarios.updated_at', 'desc') // Ordenar por el último registro actualizado
                 ->get()
                 ->map(function ($registro) {
                     $registro->fecha_exacta_inicio = (new \DateTime())->setISODate(date('Y'), $registro->semana)->format('Y-m-d');
