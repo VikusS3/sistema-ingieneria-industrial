@@ -19,6 +19,10 @@ export const metadata: Metadata = {
   description: "Sistema de gestión de la Facultad de Ingeniería Industrial",
   creator: "Facultad de Ingeniería Industrial",
   publisher: "Facultad de Ingeniería Industrial",
+  authors: [
+    { name: "Facultad de Ingeniería Industrial Unidad PostGrado" },
+    { name: "Universidad Nacional Mayor de San Marcos" },
+  ],
 };
 
 export default function RootLayout({
