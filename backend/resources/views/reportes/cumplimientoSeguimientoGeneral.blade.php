@@ -81,9 +81,9 @@
             <tr>
                 <th>#</th>
                 <th>Docente</th>
-                <th>Curso</th>
-                <th>Ciclo</th>
                 <th>Programa</th>
+                <th>Ciclo</th>
+                <th>Curso</th>
                 <th>Cumplimiento</th>
             </tr>
         </thead>
@@ -92,9 +92,9 @@
                 <tr>
                     <td style="text-align: center;">{{ $index + 1 }}</td>
                     <td>{{ $fila['docente'] }}</td>
-                    <td>{{ $fila['curso'] }}</td>
-                    <td>{{ $fila['ciclo'] }}</td>
                     <td>{{ $fila['programa'] }}</td>
+                    <td>{{ $fila['ciclo'] }}</td>
+                    <td>{{ $fila['curso'] }}</td>
                     <td style="text-align: center;"><strong>{{ $fila['porcentaje_cumplimiento'] }}</strong></td>
                 </tr>
             @endforeach
