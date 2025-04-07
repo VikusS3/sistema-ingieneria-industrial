@@ -171,11 +171,28 @@ class DocenteController extends Controller
 
             return response()->json(['errors' => $messages], 400);
         }
+
         try {
+            DB::beginTransaction();
 
             $docente->update($validator->validated());
+
+            // Actualizar los campos relacionados en la tabla Usuario si están presentes en la solicitud
+            $fieldsToUpdate = [
+                'estado' => $request->estado ? 'inactivo' : 'activo',
+                'correo' => $request->email,
+                'dni' => $request->dni,
+                'nombre' => $request->nombre,
+                'apellido' => $request->apellido,
+                'telefono' => $request->telefono,
+            ];
+
+            $docente->usuario->update(array_filter($fieldsToUpdate, fn($value) => !is_null($value)));
+
+            DB::commit();
             return response()->json($docente);
         } catch (\Exception $e) {
+            DB::rollBack();
             return response()->json(['error' => 'Error al actualizar el docente', 'details' => $e->getMessage()], 500);
         }
     }
@@ -187,10 +204,16 @@ class DocenteController extends Controller
     {
         try {
             $docente = Docente::findOrFail($id);
+
+            // Cambiar el estado del docente a true (inactivo)
             $docente->update(['estado' => true]);
-            return response()->json(['message' => 'Estado del docente cambiado correctamente']);
+
+            // Cambiar el estado del usuario relacionado a 'inactivo'
+            $docente->usuario->update(['estado' => 'inactivo']);
+
+            return response()->json(['message' => 'Estado del docente y usuario cambiado correctamente']);
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Error al cambiar el estado del docente', 'details' => $e->getMessage()], 500);
+            return response()->json(['error' => 'Error al cambiar el estado del docente y usuario', 'details' => $e->getMessage()], 500);
         }
     }
 
