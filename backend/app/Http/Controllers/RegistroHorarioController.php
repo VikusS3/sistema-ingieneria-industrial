@@ -3,16 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\Horario;
 use App\Models\RegistroHorario;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class RegistroHorarioController extends Controller
 {
     public function index()
     {
         try {
+            $fechaActual = Carbon::now();
+            $anioActual = $fechaActual->year;
+            $mesActual = $fechaActual->month;
+
+            $codigoSemestre = $anioActual . ($mesActual <= 7 ? '-1' : '-2');
+
             $registro_horarios = RegistroHorario::query()
                 ->selectRaw("
                 registro_horarios.id_horario,
@@ -30,6 +35,7 @@ class RegistroHorarioController extends Controller
                 ->join('docentes', 'horarios.id_docente', '=', 'docentes.id_docente')
                 ->join('cursos', 'horarios.id_curso', '=', 'cursos.id_curso')
                 ->join('semestres', 'horarios.id_semestre', '=', 'semestres.id_semestre')
+                ->where('semestres.nombre', $codigoSemestre) // <-- filtro por semestre
                 ->groupBy(
                     'registro_horarios.id_horario',
                     'registro_horarios.semana',
@@ -37,7 +43,7 @@ class RegistroHorarioController extends Controller
                     'cursos.nombre',
                     'semestres.nombre'
                 )
-                ->orderBy('registro_horarios.updated_at', 'desc') // Ordenar por el último registro actualizado
+                ->orderBy('registro_horarios.updated_at', 'desc')
                 ->get()
                 ->map(function ($registro) {
                     $registro->fecha_exacta_inicio = (new \DateTime())->setISODate(date('Y'), $registro->semana)->format('Y-m-d');
@@ -56,6 +62,7 @@ class RegistroHorarioController extends Controller
             ], 500);
         }
     }
+
 
 
     // //! Posiblemente se cambie la $id_horario por la semana
