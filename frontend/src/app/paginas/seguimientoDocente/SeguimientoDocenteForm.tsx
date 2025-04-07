@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useCursos } from "@/src/app/hooks/Cursos/useCursos";
 import { useDocentes } from "@/src/app/hooks/Docentes/useDocentes";
+import { useNavigateTo } from "../../utils/navigationUtils";
 import Select from "react-select";
 
 interface SeguimientoDocenteFormProps {
@@ -16,6 +17,7 @@ const SeguimientoDocenteForm: React.FC<SeguimientoDocenteFormProps> = ({
   const { docentes } = useDocentes(false);
   const [idDocente, setIdDocente] = useState<number>(0);
   const [idCurso, setIdCurso] = useState<number>(0);
+  const { navigateTo } = useNavigateTo();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,9 +75,18 @@ const SeguimientoDocenteForm: React.FC<SeguimientoDocenteFormProps> = ({
           required
         />
       </div>
-      <button type="submit" className="bg-blue-500 text-white p-2 rounded-md">
-        Registrar
-      </button>
+      <div className="w-full flex justify-between items-center">
+        <button type="submit" className="bg-blue-500 text-white p-2 rounded-md">
+          Registrar
+        </button>
+        <button
+          onClick={() => navigateTo("./seguimientoDocente/reportes")}
+          type="button"
+          className="bg-green-500 text-white p-2 rounded-md"
+        >
+          Ver Reporte
+        </button>
+      </div>
     </form>
   );
 };

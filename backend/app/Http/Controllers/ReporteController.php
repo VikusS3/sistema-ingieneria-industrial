@@ -558,4 +558,43 @@ class ReporteController extends Controller
         $pdf = PDF::loadView('reportes.cumplimientoSeguimiento', $data);
         return $pdf->download('reporte-cumplimiento-seguimiento.pdf');
     }
+
+    public function reporteCumplimientoGeneral()
+    {
+        $seguimientos = SeguimientoDocente::with(['docente', 'curso.programa'])->get();
+
+        $totalClases = 16;
+        $totalCriterios = $totalClases * 3;
+
+        $reporte = [];
+
+        foreach ($seguimientos as $seguimiento) {
+            $cumplidos = 0;
+
+            foreach ($seguimiento->clases as $clase) {
+                if (!empty($clase['asistencia'])) $cumplidos++;
+                if (!empty($clase['material_subido'])) $cumplidos++;
+                if (!empty($clase['clase_grabada'])) $cumplidos++;
+            }
+
+            $porcentajeCumplimiento = ($cumplidos / $totalCriterios) * 100;
+
+            $reporte[] = [
+                'docente' => $seguimiento->docente->nombre . ' ' . $seguimiento->docente->apellido,
+                'curso' => $seguimiento->curso->nombre,
+                'ciclo' => $seguimiento->curso->ciclo,
+                'programa' => $seguimiento->curso->programa->nombre ?? 'N/A',
+                'porcentaje_cumplimiento' => round($porcentajeCumplimiento, 2) . '%'
+            ];
+        }
+
+        $data = [
+            'title' => 'Reporte General de Cumplimiento de Seguimiento Docente',
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
+            'reporte' => $reporte
+        ];
+
+        $pdf = PDF::loadView('reportes.cumplimientoSeguimientoGeneral', $data);
+        return $pdf->download('reporte-cumplimiento-seguimiento-general.pdf');
+    }
 }

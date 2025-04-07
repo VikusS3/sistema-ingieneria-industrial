@@ -8,6 +8,7 @@ import {
   HelpCircleIcon,
   PersonStanding,
   Calendar,
+  BookOpenCheck,
 } from "lucide-react";
 
 export const reporteOptions = [
@@ -40,7 +41,11 @@ export const reporteOptions = [
     label: "Horarios",
     href: "/paginas/horario/reportes",
   },
- 
+  {
+    icon: BookOpenCheck,
+    label: "Seguimiento Docente",
+    href: "/paginas/seguimientoDocente/reportes",
+  },
 ];
 
 export const reporteButtons = [
