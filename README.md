@@ -160,8 +160,8 @@
     [x] Esto se repetira por cada semana en total son 16
     [x] Optimizar el diseño
     [x] Ver que reportes se puede obtener de los registros
-    [] Ver en el reporte ver los registros de cada clase de lo que marco o lo que falto
-    []Ver reporte general del seguimiento en un solo reporte con su cumpliento
+    [x] Ver en el reporte ver los registros de cada clase de lo que marco o lo que falto
+    [x]Ver reporte general del seguimiento en un solo reporte con su cumpliento
     [] Poder editar el registro por si se confundio en algun dato
 
 ## Ordernar tablade asistencia docente
@@ -170,4 +170,4 @@
 
 [x] Agregar boton para ir a los reportes de asistencia docente
 
-- Mejorar la vista de docente para los docentes
+- Mejorar la vista de docente para los docentes (en veremos)
