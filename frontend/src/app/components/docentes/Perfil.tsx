@@ -29,6 +29,19 @@ export default function Perfil({
     setCursos(initialCursos);
   }, [initialCursos, setCursos]);
 
+  const cursosOrdenados = [...cursos].sort((a, b) => {
+    const hoy = new Date()
+      .toLocaleDateString("es-PE", { weekday: "long" })
+      .toLowerCase();
+
+    const esHoyA = a.dia.toLowerCase() === hoy;
+    const esHoyB = b.dia.toLowerCase() === hoy;
+
+    if (esHoyA && !esHoyB) return -1;
+    if (!esHoyA && esHoyB) return 1;
+    return 0; // si ambos son iguales o no son de hoy
+  });
+
   return (
     <div className="max-w-4xl mx-auto p-6 sm:p-8 bg-white rounded-xl shadow-lg">
       <h2 className="text-4xl font-bold text-center text-indigo-700 mb-8">
@@ -47,7 +60,7 @@ export default function Perfil({
 
           {cursos.length > 0 ? (
             <ul className="space-y-6">
-              {cursos.map((curso, index) => {
+              {cursosOrdenados.map((curso, index) => {
                 const puedeIniciar =
                   esDiaCorrecto(curso.dia) &&
                   habilitarInicio(curso.hora_inicio);
