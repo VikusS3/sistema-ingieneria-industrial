@@ -9,7 +9,7 @@ const VacantesCard: React.FC<VacantesCardProps> = ({
   return (
     <li
       key={vacante.id}
-      className="p-6 bg-white shadow-xl rounded-2xl mb-4 transition hover:shadow-2xl"
+      className="p-6 bg-white shadow-xl rounded-2xl mb-4 transition hover:shadow-2xl border border-gray-200"
     >
       <article className="flex flex-col justify-center items-center text-center space-y-3">
         <span className="text-sm text-gray-600 uppercase font-semibold tracking-wide">
