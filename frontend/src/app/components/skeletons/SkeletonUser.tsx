@@ -11,6 +11,7 @@ export default function SkeletonUser() {
             <th className="border border-gray-300 px-4 py-2">Dni</th>
             <th className="border border-gray-300 px-4 py-2">Estado</th>
             <th className="border border-gray-300 px-4 py-2">Rol</th>
+            <th className="border border-gray-300 px-4 py-2">Acciones</th>
           </tr>
         </thead>
         <tbody>
