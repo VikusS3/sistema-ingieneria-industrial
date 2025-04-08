@@ -167,10 +167,6 @@ class RegistroHorarioController extends Controller
     }
 
 
-
-    //funcione para las estadisticas
-
-
     //funcion para obtener cuantos registros el campo justificacion esta vacio y cuantos no
     public function getJustificaciones()
     {
