@@ -517,10 +517,9 @@ class ReporteController extends Controller
     /*Fin del reporte de la tabla evidencias */
 
 
-    /*Inicio de los reportes de seguimeinto docente */
     public function reporteCumplimientoPorSeguimiento($id_seguimiento)
     {
-        $seguimiento = SeguimientoDocente::with(['docente', 'curso'])
+        $seguimiento = SeguimientoDocente::with(['docente', 'curso.programa'])
             ->where('id_seguimiento', $id_seguimiento)
             ->first();
 
@@ -528,14 +527,20 @@ class ReporteController extends Controller
             return response()->json(['error' => 'Seguimiento no encontrado'], 404);
         }
 
-        $totalClases = 16;
-        $totalCriterios = $totalClases * 3; // 3 criterios por clase
+        // Verificar si el programa es MPRLA
+        $programaCodigo = $seguimiento->curso->programa->codigo ?? null;
+        $totalClases = ($programaCodigo === 'MPRLA') ? 6 : 16;
+        $totalCriterios = $totalClases * 3;
+
         $cumplidos = 0;
 
-        foreach ($seguimiento->clases as $clase) {
-            if ($clase['asistencia']) $cumplidos++;
-            if ($clase['material_subido']) $cumplidos++;
-            if ($clase['clase_grabada']) $cumplidos++;
+        // Evaluar solo las clases necesarias
+        $clasesEvaluadas = array_slice($seguimiento->clases, 0, $totalClases);
+
+        foreach ($clasesEvaluadas as $clase) {
+            if (!empty($clase['asistencia'])) $cumplidos++;
+            if (!empty($clase['material_subido'])) $cumplidos++;
+            if (!empty($clase['clase_grabada'])) $cumplidos++;
         }
 
         $porcentajeCumplimiento = ($cumplidos / $totalCriterios) * 100;
@@ -548,7 +553,6 @@ class ReporteController extends Controller
             'porcentaje_cumplimiento' => round($porcentajeCumplimiento, 2) . '%'
         ];
 
-        //return response()->json($reporte);
         $data = [
             'title' => 'Reporte de cumplimiento de seguimiento docente',
             'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
@@ -559,19 +563,26 @@ class ReporteController extends Controller
         return $pdf->download('reporte-cumplimiento-seguimiento.pdf');
     }
 
+
     public function reporteCumplimientoGeneral()
     {
         $seguimientos = SeguimientoDocente::with(['docente', 'curso.programa'])->get();
 
-        $totalClases = 16;
-        $totalCriterios = $totalClases * 3;
-
         $reporte = [];
 
         foreach ($seguimientos as $seguimiento) {
+            $programaCodigo = $seguimiento->curso->programa->codigo ?? null;
+
+            // Determinar cantidad de clases según el programa
+            $totalClases = ($programaCodigo === 'MPRLA') ? 6 : 16;
+            $totalCriterios = $totalClases * 3;
+
             $cumplidos = 0;
 
-            foreach ($seguimiento->clases as $clase) {
+            // Solo contar las clases necesarias (por si vienen 16 en el array pero solo se usan 6 en MPRLA)
+            $clasesEvaluadas = array_slice($seguimiento->clases, 0, $totalClases);
+
+            foreach ($clasesEvaluadas as $clase) {
                 if (!empty($clase['asistencia'])) $cumplidos++;
                 if (!empty($clase['material_subido'])) $cumplidos++;
                 if (!empty($clase['clase_grabada'])) $cumplidos++;
@@ -591,7 +602,10 @@ class ReporteController extends Controller
         $data = [
             'title' => 'Reporte General de Cumplimiento de Seguimiento Docente',
             'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
-            'reporte' => $reporte
+            'reporte' => $reporte,
+            'semestre' => now()->month <= 7 ?
+                now()->year . '-1' :
+                now()->year . '-2'
         ];
 
         $pdf = PDF::loadView('reportes.cumplimientoSeguimientoGeneral', $data);

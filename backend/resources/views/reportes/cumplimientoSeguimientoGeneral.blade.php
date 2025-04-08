@@ -14,7 +14,7 @@
 
         .title {
             text-align: center;
-            font-size: 18px;
+            font-size: 16px;
             font-weight: bold;
             text-transform: uppercase;
             margin-bottom: 10px;
@@ -73,7 +73,7 @@
     <!-- Encabezado del reporte -->
     @include('reportes.encabezado')
 
-    <div class="title">{{ $title }}</div>
+    <div class="title">{{ $title }} {{$semestre}}</div>
     <div class="date">Fecha: {{ $date }}</div>
 
     <table>
