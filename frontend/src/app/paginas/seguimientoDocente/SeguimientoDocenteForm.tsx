@@ -84,7 +84,7 @@ const SeguimientoDocenteForm: React.FC<SeguimientoDocenteFormProps> = ({
           type="button"
           className="bg-green-500 text-white p-2 rounded-md"
         >
-          Ver Reporte
+          Ir a Reportes
         </button>
       </div>
     </form>
