@@ -118,7 +118,7 @@
     [x] Cambiar el tipo de buscador segun el campo a buscar
     [x] Que al buscar si tiene paginas, que las quite segun el los resultados
     [x] Buscar una manera de almacenar la cantidad de registros segun se suba el archivo
-    [] ¿Aplicar buscador en las preguntas del formulario?
+    [x] ¿Aplicar buscador en las preguntas del formulario?
     [] Lograr que cuando se suba el archivo se recarga la lista
     [] Que permita actualizar el silabus
 
