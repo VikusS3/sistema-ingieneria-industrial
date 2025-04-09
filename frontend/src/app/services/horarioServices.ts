@@ -114,6 +114,7 @@ export const fetchHorarioDetails = async (
 export const createHorario = async (
   hora_inicio: string,
   hora_fin: string,
+  link_meet: string,
   dia: string,
   id_aula: number,
   id_curso: number,
@@ -126,6 +127,7 @@ export const createHorario = async (
     await api.post("/horarios", {
       hora_inicio,
       hora_fin,
+      link_meet,
       dia,
       id_aula,
       id_curso,
@@ -147,6 +149,7 @@ export const updateHorario = async (
   horarioId: number,
   hora_inicio: string,
   hora_fin: string,
+  link_meet: string,
   dia: string,
   id_aula: number,
   id_curso: number,
@@ -159,6 +162,7 @@ export const updateHorario = async (
     await api.put(`/horarios/${horarioId}`, {
       hora_inicio,
       hora_fin,
+      link_meet,
       dia,
       id_aula,
       id_curso,

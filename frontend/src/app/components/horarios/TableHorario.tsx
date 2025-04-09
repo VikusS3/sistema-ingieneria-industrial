@@ -12,6 +12,16 @@ export const TableHorario: React.FC<HorarioTableProps> = ({
     createColumn("hora_inicio", "HORA INICIO", 150),
     createColumn("hora_fin", "HORA FIN", 150),
     createColumn("dia", "DÍA", 100),
+    createColumn("link_meet", "LINK MEET", 200, (params) => (
+      <a
+        href={params.row.link_meet}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-blue-500 underline hover:text-blue-700"
+      >
+        {params.row.link_meet}
+      </a>
+    )),
     createColumn("id_aula", "AULA", 100),
     createColumn("codigo_programa", "PROGRAMA", 100),
     createColumn("id_curso", "CURSO", 250),
@@ -41,6 +51,7 @@ export const TableHorario: React.FC<HorarioTableProps> = ({
     id: horario.id_horario,
     hora_inicio: horario.hora_inicio,
     hora_fin: horario.hora_fin,
+    link_meet: horario.link_meet,
     dia: horario.dia,
     codigo_programa: horario.curso.programa.codigo,
     id_aula: horario.aula.nombre,

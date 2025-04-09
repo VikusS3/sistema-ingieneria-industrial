@@ -20,6 +20,7 @@ export default function HorarioForm({
     dia,
     id_aula,
     id_curso,
+    link_meet,
     id_docente,
     id_semestre,
     estado,
@@ -32,6 +33,7 @@ export default function HorarioForm({
     setHoraInicio,
     setHoraFin,
     setDia,
+    setLinkMeet,
     setIdAula,
     setIdCurso,
     setIdDocente,
@@ -213,6 +215,16 @@ export default function HorarioForm({
               className="basic-single"
               classNamePrefix="select"
               required
+            />
+          </div>
+          <div>
+            <label className="text-sm block mb-1">Link Meet</label>
+            <input
+              type="text"
+              value={link_meet}
+              onChange={(e) => setLinkMeet(e.target.value)}
+              disabled={loading}
+              className="input-primary w-full p-2 border border-gray-300 rounded"
             />
           </div>
           <div>

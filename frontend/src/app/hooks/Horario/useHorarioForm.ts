@@ -23,6 +23,7 @@ export const useHorarioForm = (
 ) => {
   const [hora_inicio, setHoraInicio] = useState("");
   const [hora_fin, setHoraFin] = useState("");
+  const [link_meet, setLinkMeet] = useState("");
   const [dia, setDia] = useState("");
   const [id_aula, setIdAula] = useState(0);
   const [id_curso, setIdCurso] = useState(0);
@@ -84,6 +85,7 @@ export const useHorarioForm = (
         const horario = await fetchHorarioDetails(horarioId);
         setHoraInicio(horario.hora_inicio);
         setHoraFin(horario.hora_fin);
+        setLinkMeet(horario.link_meet);
         setDia(horario.dia);
         setIdAula(horario.aula.id_aula);
         setIdCurso(horario.curso.id_curso);
@@ -110,6 +112,7 @@ export const useHorarioForm = (
           horarioId,
           hora_inicio,
           hora_fin,
+          link_meet,
           dia,
           id_aula,
           id_curso,
@@ -122,6 +125,7 @@ export const useHorarioForm = (
         await createHorario(
           hora_inicio,
           hora_fin,
+          link_meet,
           dia,
           id_aula,
           id_curso,
@@ -166,6 +170,7 @@ export const useHorarioForm = (
     cursos,
     docentes,
     semestres,
+    link_meet,
     loading,
     setHoraInicio,
     setHoraFin,
@@ -173,6 +178,7 @@ export const useHorarioForm = (
     setIdAula,
     setIdCurso,
     setIdDocente,
+    setLinkMeet,
     setIdSemestre,
     setEstado,
     setModalidad,

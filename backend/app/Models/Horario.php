@@ -16,6 +16,7 @@ class Horario extends Model
     protected $fillable = [
         'hora_inicio',
         'hora_fin',
+        'link_meet',
         'dia',
         'id_aula',
         'id_curso',

@@ -7,6 +7,7 @@ export interface Horario {
   id_horario: number;
   hora_inicio: string;
   hora_fin: string;
+  link_meet: string;
   dia: string;
   id_aula: number;
   id_curso: number;
