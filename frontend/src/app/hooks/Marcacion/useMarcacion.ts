@@ -24,11 +24,19 @@ export const useMarcacion = (initialCursos: CursoHorario[]) => {
     }
   };
 
-  const confirmarMarcacion = async (horarioId: string, estado: string) => {
+  const confirmarMarcacion = async (
+    horarioId: string,
+    estado: string,
+    horaInicio: string
+  ) => {
     const accion = estado === "en_curso" ? "iniciar" : "finalizar";
     const result = await MySwal.fire({
-      title: "¿Estás seguro?",
-      text: `¿Quieres ${accion} tú clase?`,
+      title: "Sistema de Marcacion Docente UPG FII",
+      html:
+        estado === "en_curso"
+          ? `
+        ¿Quieres <strong>${accion}</strong> tu clase? <br> <small>Hora de inicio: <strong>${horaInicio}</strong></small>`
+          : `¿Quieres <strong>${accion}</strong> tu clase? <br> <small>Hora actual: <strong>${new Date().toLocaleTimeString()}</strong></small>`,
       icon: "warning",
       showCancelButton: true,
       confirmButtonText: `Sí, ${accion}`,
@@ -36,6 +44,20 @@ export const useMarcacion = (initialCursos: CursoHorario[]) => {
     });
 
     if (result.isConfirmed) {
+      if (estado === "en_curso") {
+        await MySwal.fire({
+          title: "Clase iniciada",
+          text: `Estás iniciando tu clase a las ${horaInicio}`,
+          icon: "info",
+        });
+      }
+      if (estado === "finalizado") {
+        await MySwal.fire({
+          title: "Clase finalizada",
+          text: `Estás finalizando tu clase a las ${new Date().toLocaleTimeString()}`,
+          icon: "info",
+        });
+      }
       await marcarCurso(horarioId, estado);
     }
   };

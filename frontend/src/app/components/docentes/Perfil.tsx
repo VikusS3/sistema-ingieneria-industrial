@@ -29,17 +29,31 @@ export default function Perfil({
     setCursos(initialCursos);
   }, [initialCursos, setCursos]);
 
-  const cursosOrdenados = [...cursos].sort((a, b) => {
-    const hoy = new Date()
+  const obtenerDiaActual = () =>
+    new Date()
       .toLocaleDateString("es-PE", { weekday: "long" })
+      .normalize("NFD") // elimina acentos
+      .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase();
 
-    const esHoyA = a.dia.toLowerCase() === hoy;
-    const esHoyB = b.dia.toLowerCase() === hoy;
+  const diaActual = obtenerDiaActual();
+
+  const cursosOrdenados = [...cursos].sort((a, b) => {
+    const diaA = a.dia
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+    const diaB = b.dia
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+
+    const esHoyA = diaA === diaActual;
+    const esHoyB = diaB === diaActual;
 
     if (esHoyA && !esHoyB) return -1;
     if (!esHoyA && esHoyB) return 1;
-    return 0; // si ambos son iguales o no son de hoy
+    return 0;
   });
 
   return (
@@ -73,6 +87,7 @@ export default function Perfil({
                     className="bg-gray-50 border border-gray-300 rounded-xl p-6 shadow-sm"
                   >
                     <h4 className="text-xl font-bold text-indigo-700 mb-3">
+                      <span className="text-2xl">CURSO: </span>
                       {curso.curso}
                     </h4>
 
@@ -118,7 +133,13 @@ export default function Perfil({
                         onClick={() =>
                           confirmarMarcacion(
                             curso.id_horario.toString(),
-                            HorarioEstados.EN_CURSO
+                            HorarioEstados.EN_CURSO,
+                            //poner la hora actual
+                            new Date().toLocaleTimeString("es-PE", {
+                              hour: "2-digit",
+                              minute: "2-digit",
+                              second: "2-digit",
+                            })
                           )
                         }
                         className={`flex items-center justify-center gap-2 text-lg px-6 py-3 rounded-lg font-bold transition ${
@@ -141,7 +162,13 @@ export default function Perfil({
                         onClick={() =>
                           confirmarMarcacion(
                             curso.id_horario.toString(),
-                            HorarioEstados.FINALIZADO
+                            HorarioEstados.FINALIZADO,
+                            //poner la hora actual
+                            new Date().toLocaleTimeString("es-PE", {
+                              hour: "2-digit",
+                              minute: "2-digit",
+                              second: "2-digit",
+                            })
                           )
                         }
                         className={`flex items-center justify-center gap-2 text-lg px-6 py-3 rounded-lg font-bold transition ${
