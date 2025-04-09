@@ -69,7 +69,7 @@ export default function HorarioForm({
 
   const cursoOptions = cursos.map((curso) => ({
     value: curso.id_curso,
-    label: curso.nombre,
+    label: `${curso.nombre} - ${curso.programa.nombre}`,
   }));
 
   const semestreOptions = semestres.map((semestre) => ({
