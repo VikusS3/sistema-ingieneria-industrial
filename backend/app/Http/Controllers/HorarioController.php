@@ -17,7 +17,7 @@ class HorarioController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Horario::with(['aula', 'docente', 'semestre', 'curso'])->orderBy('hora_inicio', 'asc');
+        $query = Horario::with(['aula', 'docente', 'semestre', 'curso.programa'])->orderBy('hora_inicio', 'asc');
 
         // Aplicar filtro de búsqueda
         if ($request->has('search') && $request->has('field')) {
@@ -39,7 +39,7 @@ class HorarioController extends Controller
     public function getHorarioForUser()
     {
         try {
-            $horarios = Horario::with(['aula', 'docente', 'semestre', 'curso'])
+            $horarios = Horario::with(['aula', 'docente', 'semestre', 'curso.programa'])
                 ->orderBy('hora_inicio', 'asc')
                 ->get();
 
