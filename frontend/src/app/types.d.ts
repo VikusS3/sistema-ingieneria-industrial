@@ -170,3 +170,15 @@ export interface MesaDeAyudaListUserProps {
   onMesaDeAyudaChange: (id?: number) => void;
   isModalOpen?: boolean;
 }
+
+export interface HistorialMarcacion {
+  curso: string;
+  docente: string;
+  fecha_exacta_inicio: string;
+  hora_entrada: string;
+  hora_salida: string;
+  id_horario: number;
+  justificaciones: null;
+  semana: number;
+  semestre: string;
+}

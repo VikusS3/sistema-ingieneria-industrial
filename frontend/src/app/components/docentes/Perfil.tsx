@@ -4,6 +4,7 @@ import { CursoHorario } from "@/src/app/types/Curso";
 import { useCurrentTime } from "@/src/app/lib/currentTime";
 import { useMarcacion } from "@/src/app/hooks/Marcacion/useMarcacion";
 import { CheckCircle, Clock } from "lucide-react"; // Íconos opcionales
+import { useNavigateTo } from "../../utils/navigationUtils";
 
 export default function Perfil({
   docente,
@@ -15,6 +16,7 @@ export default function Perfil({
   loading: boolean;
 }) {
   const { currentTime } = useCurrentTime(); // Asegúrate de que se actualice cada minuto
+  const { navigateTo } = useNavigateTo();
   const {
     cursos,
     loading: marcacionLoading,
@@ -56,6 +58,10 @@ export default function Perfil({
     return 0;
   });
 
+  const handleNavigattionHistorial = (id_curso: string) => {
+    navigateTo(`/paginas/dashboard/docente/historial/?id=${id_curso}`);
+  };
+
   return (
     <div className="max-w-4xl mx-auto p-6 sm:p-8 bg-white rounded-xl shadow-lg">
       <h2 className="text-4xl font-bold text-center text-indigo-700 mb-8">
@@ -88,7 +94,7 @@ export default function Perfil({
                   >
                     <h4 className="text-xl font-bold text-indigo-700 mb-3">
                       <span className="text-2xl">CURSO: </span>
-                      {curso.curso}
+                      {curso.curso.nombre}
                     </h4>
 
                     <div className="text-lg text-gray-800 space-y-1 mb-4">
@@ -185,6 +191,17 @@ export default function Perfil({
                       >
                         <CheckCircle size={20} />
                         Finalizar clase
+                      </button>
+                      <button
+                        onClick={() =>
+                          handleNavigattionHistorial(
+                            curso.curso.id_curso.toString()
+                          )
+                        }
+                        className={`flex items-center justify-center gap-2 text-lg px-6 py-3 rounded-lg font-bold transition bg-blue-600 text-white hover:bg-blue-700`}
+                      >
+                        <CheckCircle size={20} />
+                        Ver Historial
                       </button>
                     </div>
                   </li>

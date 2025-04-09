@@ -63,38 +63,6 @@ class RegistroHorarioController extends Controller
         }
     }
 
-
-
-    // //! Posiblemente se cambie la $id_horario por la semana
-    // public function updateJustificacionPorSemana(Request $request, $semana)
-    // {
-    //     try {
-    //         $validatedData = $request->validate([
-    //             'justificacion' => 'required|string|max:255',
-    //         ]);
-
-    //         $registros = RegistroHorario::where('semana', $semana)->get();
-
-    //         if ($registros->isEmpty()) {
-    //             return response()->json(['message' => 'No se encontraron registros para la semana especificada'], 404);
-    //         }
-
-    //         foreach ($registros as $registro) {
-    //             $registro->justificacion = $validatedData['justificacion'];
-    //             $registro->save();
-    //         }
-
-    //         return response()->json([
-    //             'message' => 'Justificación actualizada correctamente para todos los registros',
-    //             'registros' => $registros
-    //         ]);
-    //     } catch (\Exception $e) {
-    //         return response()->json([
-    //             'error' => 'Error al actualizar la justificación',
-    //             'details' => $e->getMessage()
-    //         ], 500);
-    //     }
-    // }
     public function show(string $id_horario, string $semana)
     {
         try {
@@ -191,6 +159,57 @@ class RegistroHorarioController extends Controller
         } catch (\Exception $e) {
             return response()->json([
                 'error' => 'Error al obtener las estadísticas de justificaciones',
+                'details' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function obtenerMarcacionesCompletas($idCurso)
+    {
+        try {
+            // Obtener los registros de horario relacionados con el curso
+            $registro_horarios = RegistroHorario::query()
+                ->selectRaw("
+                registro_horarios.id_horario,
+                MIN(registro_horarios.hora_entrada) as hora_entrada,
+                MAX(registro_horarios.hora_salida) as hora_salida,
+                registro_horarios.semana,
+                GROUP_CONCAT(DISTINCT registro_horarios.justificacion SEPARATOR '; ') as justificaciones,
+                cursos.nombre as curso,
+                docentes.nombre as docente,
+                semestres.nombre as semestre
+            ")
+                ->join('horarios', 'registro_horarios.id_horario', '=', 'horarios.id_horario')
+                ->join('docentes', 'horarios.id_docente', '=', 'docentes.id_docente')
+                ->join('cursos', 'horarios.id_curso', '=', 'cursos.id_curso')
+                ->join('semestres', 'horarios.id_semestre', '=', 'semestres.id_semestre')
+                ->where('cursos.id_curso', $idCurso) // Filtrar por ID de curso
+                ->groupBy(
+                    'registro_horarios.id_horario',
+                    'registro_horarios.semana',
+                    'cursos.nombre',
+                    'docentes.nombre',
+                    'semestres.nombre'
+                )
+                ->orderBy('registro_horarios.updated_at', 'desc')
+                ->get()
+                ->map(function ($registro) {
+                    // Calcular la fecha exacta de inicio
+                    $registro->fecha_exacta_inicio = (new \DateTime())->setISODate(date('Y'), $registro->semana)->format('Y-m-d');
+                    return $registro;
+                });
+
+            // Si no se encuentran registros
+            if ($registro_horarios->isEmpty()) {
+                return response()->json(['message' => 'No se encontraron registros de horarios para este curso'], 404);
+            }
+
+            // Retornar los datos obtenidos
+            return response()->json($registro_horarios);
+        } catch (\Exception $e) {
+            // Manejo de errores
+            return response()->json([
+                'error' => 'Error al obtener los registros de horarios',
                 'details' => $e->getMessage()
             ], 500);
         }

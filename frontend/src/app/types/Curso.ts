@@ -13,7 +13,7 @@ export interface Curso {
 
 export interface CursoHorario {
   id_horario: number;
-  curso: string;
+  curso: Curso;
   aula: string;
   semestre: string;
   dia: string;

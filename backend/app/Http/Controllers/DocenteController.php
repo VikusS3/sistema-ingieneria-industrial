@@ -52,7 +52,10 @@ class DocenteController extends Controller
                 'cursos' => $docente->horarios->map(function ($horario) {
                     return [
                         'id_horario' => $horario->id_horario,
-                        'curso' => $horario->curso->nombre,
+                        'curso' => [
+                            'id_curso' => $horario->curso->id_curso,
+                            'nombre' => $horario->curso->nombre,
+                        ],
                         'aula' => $horario->aula->nombre,
                         'semestre' => $horario->semestre->nombre,
                         'dia' => $horario->dia,

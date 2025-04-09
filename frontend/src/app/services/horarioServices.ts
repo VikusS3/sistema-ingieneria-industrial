@@ -213,10 +213,20 @@ export const fetchCargaHorariaDocente = async (): Promise<
 
 export const handleMarcacion = async (horarioId: string, estado: string) => {
   try {
-    await api.put(`http://localhost:8000/api/horarios/${horarioId}/update`, {
+    await api.put(`/horarios/${horarioId}/update`, {
       estado,
     });
   } catch (error: any) {
     console.error(error);
+  }
+};
+
+export const getHistorialMarcacionDocente = async (id_curso: string) => {
+  try {
+    const response = await api.get(`marcacion/historial/${id_curso}`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
   }
 };
