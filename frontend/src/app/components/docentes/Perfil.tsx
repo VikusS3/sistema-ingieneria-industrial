@@ -90,23 +90,28 @@ export default function Perfil({
                 return (
                   <li
                     key={index}
-                    className="bg-gray-50 border border-gray-300 rounded-xl p-6 shadow-sm"
+                    className="bg-gray-50 border border-gray-300 rounded-2xl p-6 shadow-md transition hover:shadow-lg"
                   >
-                    <h4 className="text-xl font-bold text-indigo-700 mb-3">
-                      <span className="text-2xl">CURSO: </span>
-                      {curso.curso.nombre}
-                    </h4>
+                    <div className="mb-4">
+                      <h4 className="text-2xl font-extrabold text-center text-indigo-700 mb-3 drop-shadow-sm">
+                        {curso.curso.nombre}
+                      </h4>
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-center gap-4 text-lg text-gray-700 text-center">
+                        <div className="flex items-center gap-2">
+                          <Clock className="text-indigo-500" size={20} />
+                          <span className="font-semibold">
+                            {curso.hora_inicio} - {curso.hora_fin} HRS
+                          </span>
+                        </div>
+                        <span className="inline-block bg-indigo-100 text-indigo-700 text-sm font-semibold px-4 py-1 rounded-full">
+                          Aula: {curso.aula}
+                        </span>
+                      </div>
+                    </div>
 
-                    <div className="text-lg text-gray-800 space-y-1 mb-4">
+                    <div className="text-base text-gray-700 mt-6 space-y-1 px-2">
                       <p>
                         <strong>Día:</strong> {curso.dia}
-                      </p>
-                      <p>
-                        <strong>Hora:</strong> {curso.hora_inicio} -{" "}
-                        {curso.hora_fin}
-                      </p>
-                      <p>
-                        <strong>Aula:</strong> {curso.aula}
                       </p>
                       <p>
                         <strong>Modalidad:</strong> {curso.modalidad}
@@ -140,7 +145,6 @@ export default function Perfil({
                           confirmarMarcacion(
                             curso.id_horario.toString(),
                             HorarioEstados.EN_CURSO,
-                            //poner la hora actual
                             new Date().toLocaleTimeString("es-PE", {
                               hour: "2-digit",
                               minute: "2-digit",
@@ -169,7 +173,6 @@ export default function Perfil({
                           confirmarMarcacion(
                             curso.id_horario.toString(),
                             HorarioEstados.FINALIZADO,
-                            //poner la hora actual
                             new Date().toLocaleTimeString("es-PE", {
                               hour: "2-digit",
                               minute: "2-digit",
@@ -192,13 +195,14 @@ export default function Perfil({
                         <CheckCircle size={20} />
                         Finalizar clase
                       </button>
+
                       <button
                         onClick={() =>
                           handleNavigattionHistorial(
                             curso.curso.id_curso.toString()
                           )
                         }
-                        className={`flex items-center justify-center gap-2 text-lg px-6 py-3 rounded-lg font-bold transition bg-blue-600 text-white hover:bg-blue-700`}
+                        className="flex items-center justify-center gap-2 text-lg px-6 py-3 rounded-lg font-bold transition bg-blue-600 text-white hover:bg-blue-700"
                       >
                         <CheckCircle size={20} />
                         Ver Historial

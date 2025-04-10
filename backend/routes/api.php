@@ -223,6 +223,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('actividades-without-pdf-or-image', [ActividadesController::class, 'storeWithoutPdfOrImage']);
     Route::put('seguimiento-docente/{id}/clase/{numero_clase}', [SeguimientoDocenteController::class, 'updateClase']);
     Route::get('marcacion/historial/{id_curso}', [RegistroHorarioController::class, 'obtenerMarcacionesCompletas']);
+    Route::get('marcacion-ultima/historial/{id_curso}', [RegistroHorarioController::class, 'obtenerUltimaMarcacion']);
 });
 
 //Rutas de la API para el login

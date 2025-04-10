@@ -230,3 +230,13 @@ export const getHistorialMarcacionDocente = async (id_curso: string) => {
     return [];
   }
 };
+
+export const getUltimaMarcacionDocente = async (id_curso: string) => {
+  try {
+    const response = await api.get(`marcacion-ultima/historial/${id_curso}`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return null;
+  }
+};

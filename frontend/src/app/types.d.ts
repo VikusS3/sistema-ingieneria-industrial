@@ -172,8 +172,12 @@ export interface MesaDeAyudaListUserProps {
 }
 
 export interface HistorialMarcacion {
+  clase_fin: string;
+  clase_inicio: string;
   curso: string;
+  dia: string;
   docente: string;
+  fecha_clase: string;
   fecha_exacta_inicio: string;
   hora_entrada: string;
   hora_salida: string;
@@ -181,4 +185,14 @@ export interface HistorialMarcacion {
   justificaciones: null;
   semana: number;
   semestre: string;
+}
+
+export interface UltimaMarcacion {
+  curso: string;
+  docente: string;
+  fecha_registro: string;
+  hora_entrada: string | null;
+  hora_salida: string | null;
+  justificacion: string | null;
+  semana: number;
 }
