@@ -12,8 +12,6 @@ export const useHistorialMarcacion = (id_curso: string) => {
     setLoading(true);
     try {
       const data = await getHistorialMarcacionDocente(id_curso);
-      console.log("Historial de marcacion:", data);
-      console.log("ID curso:", id_curso);
       setHistorial(data);
     } catch (error) {
       console.error("Error fetching historial de marcacion:", error);
@@ -23,9 +21,8 @@ export const useHistorialMarcacion = (id_curso: string) => {
   }, [id_curso]);
 
   useEffect(() => {
-    // Llamamos a la función solo cuando el id_curso cambie
     fetchHistorialMarcacion();
-  }, [id_curso, fetchHistorialMarcacion]); // Dependemos de id_curso y fetchHistorialMarcacion
+  }, [id_curso, fetchHistorialMarcacion]);
 
   return { historial, loading, fetchHistorialMarcacion };
 };
