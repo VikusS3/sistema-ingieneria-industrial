@@ -171,4 +171,8 @@
 
 [x] Agregar boton para ir a los reportes de asistencia docente
 
-- Mejorar la vista de docente para los docentes (en veremos)
+[x] Mejorar la vista de docente para los docentes (en veremos)
+
+[] Mostrar el registro de marcacion del docente en la lista osea al momento
+
+[x] Que peude ver su historial de marcacion
