@@ -3,8 +3,6 @@ import { Calendar, LogIn, Clock, BadgeHelp, ClipboardType } from "lucide-react";
 import Image from "next/image";
 import { useNavigateTo } from "./utils/navigationUtils";
 import CustomButton from "./components/Buttons/ButonPage";
-import { useFormulariosVisual } from "./hooks/Formularios/useFormularioVisual";
-import { Message } from "./components/ui/Message";
 
 // Definir los enlaces en una constante
 const links = [
@@ -42,7 +40,6 @@ const links = [
 
 export default function Home() {
   const { navigateTo } = useNavigateTo();
-  const { notificationMessage } = useFormulariosVisual();
   const handleNavigation = (path: string) => {
     navigateTo(path);
   };
@@ -56,8 +53,6 @@ export default function Home() {
         backgroundPosition: "center",
       }}
     >
-      {/* Notification Message */}
-      {notificationMessage && <Message mensaje={notificationMessage} />}
       {/* Main Content Container */}
       <div className="max-w-3xl w-full text-center space-y-8">
         {/* Logo and Text Section */}

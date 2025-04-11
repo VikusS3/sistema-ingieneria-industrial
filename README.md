@@ -173,6 +173,10 @@
 
 [x] Mejorar la vista de docente para los docentes (en veremos)
 
-[] Mostrar el registro de marcacion del docente en la lista osea al momento
+[] Mostrar el registro de marcacion del docente en la lista osea al momento (NO LO LOGRE 😢)
 
 [x] Que peude ver su historial de marcacion
+
+[] Tratar de implementar useQuery en los demas hooks
+
+[] Solucionar los probemas de hydratacion

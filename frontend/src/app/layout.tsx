@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "./providers";
-import { Toaster } from "sonner";
 import { Suspense } from "react";
+import { ClientToaster } from "./components/providers/ClienteToaster";
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
   variable: "--font-geist-sans",
@@ -38,13 +38,8 @@ export default function RootLayout({
       >
         <Providers>
           <Suspense fallback={null}>
-            <Toaster
-              position="top-center"
-              richColors
-              expand={true}
-              closeButton
-            />
             {children}
+            <ClientToaster />
           </Suspense>
         </Providers>
       </body>
