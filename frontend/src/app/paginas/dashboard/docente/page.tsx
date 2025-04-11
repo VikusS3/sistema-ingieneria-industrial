@@ -28,7 +28,7 @@ export default function Page() {
   const handleLogout = () => {
     logout();
   };
-  if (loading) return <div>Cargando...</div>;
+
   if (error) return <div>Error al cargar los cursos</div>;
   return (
     <AuthGuard>
