@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Toaster } from "sonner";
-//import { Suspense } from "react";
+import { Suspense } from "react";
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
   variable: "--font-geist-sans",
@@ -37,8 +37,15 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Providers>
-          <Toaster position="top-center" richColors expand={true} closeButton />
-          {children}
+          <Suspense fallback={null}>
+            <Toaster
+              position="top-center"
+              richColors
+              expand={true}
+              closeButton
+            />
+            {children}
+          </Suspense>
         </Providers>
       </body>
     </html>
