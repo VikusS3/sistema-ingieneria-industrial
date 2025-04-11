@@ -180,3 +180,7 @@
 [] Tratar de implementar useQuery en los demas hooks
 
 [] Solucionar los probemas de hydratacion
+
+## Cosa a conversar y ver si se cambia
+
+[] Que si se actualiza el horario una vez ya marco su asistencia va a hber problemas para contralar su registro
