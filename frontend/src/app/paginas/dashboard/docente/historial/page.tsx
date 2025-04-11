@@ -12,7 +12,20 @@ import { useEffect, useState } from "react";
 export default function Page() {
   const searchParams = useSearchParams();
   const [idCurso, setIdCurso] = useState<string>("");
-  const { historial, loading } = useHistorialMarcacion(idCurso);
+
+  // Obtener el id del docente del localStorage
+  let idDocente = "";
+  try {
+    const usuario = localStorage.getItem("usuario");
+    if (usuario) {
+      const parsed = JSON.parse(usuario);
+      idDocente = parsed.id?.toString() ?? "";
+    }
+  } catch (error) {
+    console.error("Error parsing usuario from localStorage:", error);
+  }
+
+  const { historial, loading } = useHistorialMarcacion(idCurso, idDocente);
 
   //Estados para la paginacion
   const [currentPage, setCurrentPage] = useState(1);
@@ -94,7 +107,7 @@ export default function Page() {
                 <tbody className="text-gray-800 text-lg">
                   {paginatedData.map((item, index) => (
                     <tr
-                      key={item.id_horario}
+                      key={item.registro_id}
                       className={`border-b last:border-b-0 hover:bg-indigo-50 transition ${
                         index === 0 ? "bg-yellow-100" : ""
                       }`}

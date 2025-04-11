@@ -1,28 +1,14 @@
 import { useState } from "react";
-import {
-  handleMarcacion,
-  //getUltimaMarcacionDocente,
-} from "@/src/app/services/horarioServices";
+import { handleMarcacion } from "@/src/app/services/horarioServices";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 import { CursoHorario } from "@/src/app/types/Curso";
-//import { UltimaMarcacion } from "../../types";
 
 export const useMarcacion = (initialCursos: CursoHorario[]) => {
   const [loading, setLoading] = useState(false);
   const [cursos, setCursos] = useState<CursoHorario[]>(initialCursos);
-  //const [ultimaMarcacion, setUltimaMarcacion] = useState<UltimaMarcacion[]>();
   const MySwal = withReactContent(Swal);
-
-  // const getUltimaMarcacion = async (id_curso: string) => {
-  //   try {
-  //     const response = await getUltimaMarcacionDocente(id_curso);
-  //     setUltimaMarcacion(response);
-  //   } catch (error) {
-  //     console.error("Error fetching ultima marcacion:", error);
-  //   }
-  // };
 
   const marcarCurso = async (horarioId: string, estado: string) => {
     setLoading(true);
@@ -126,13 +112,6 @@ export const useMarcacion = (initialCursos: CursoHorario[]) => {
     );
   };
 
-  // useEffect(() => {
-  //   const idCurso = cursos[0]?.curso.id_curso; // Obtener el primer curso para la marcación
-  //   if (idCurso) {
-  //     getUltimaMarcacion(idCurso.toString());
-  //   }
-  // }, [cursos]);
-
   return {
     confirmarMarcacion,
     marcarCurso,
@@ -140,7 +119,6 @@ export const useMarcacion = (initialCursos: CursoHorario[]) => {
     habilitarInicio,
     habilitarFin,
     esDiaCorrecto,
-    //ultimaMarcacion,
     cursos,
     loading,
   };

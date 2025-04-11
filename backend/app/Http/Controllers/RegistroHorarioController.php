@@ -164,49 +164,50 @@ class RegistroHorarioController extends Controller
         }
     }
 
-    public function obtenerMarcacionesCompletas($idCurso)
+    public function obtenerMarcacionesCompletas($idCurso, $idDocente)
     {
         try {
-            // Obtener los registros de horario relacionados con el curso
             $registro_horarios = RegistroHorario::query()
                 ->selectRaw("
-                    registro_horarios.id_horario,
-                    MIN(registro_horarios.hora_entrada) as hora_entrada,
-                    MAX(registro_horarios.hora_salida) as hora_salida,
-                    registro_horarios.semana,
-                    GROUP_CONCAT(DISTINCT registro_horarios.justificacion SEPARATOR '; ') as justificaciones,
-                    cursos.nombre as curso,
-                    docentes.nombre as docente,
-                    semestres.nombre as semestre,
-                    horarios.dia,
-                    horarios.hora_inicio as clase_inicio,
-                    horarios.hora_fin as clase_fin
-                ")
+                registro_horarios.id_horario as id_horario_registro,
+                MIN(registro_horarios.hora_entrada) as hora_entrada,
+                MAX(registro_horarios.hora_salida) as hora_salida,
+                registro_horarios.semana,
+                GROUP_CONCAT(DISTINCT registro_horarios.justificacion SEPARATOR '; ') as justificaciones,
+                cursos.nombre as curso,
+                docentes.nombre as docente,
+                semestres.nombre as semestre,
+                horarios.id_horario,
+                horarios.dia,
+                horarios.hora_inicio as clase_inicio,
+                horarios.hora_fin as clase_fin
+            ")
                 ->join('horarios', 'registro_horarios.id_horario', '=', 'horarios.id_horario')
                 ->join('docentes', 'horarios.id_docente', '=', 'docentes.id_docente')
                 ->join('cursos', 'horarios.id_curso', '=', 'cursos.id_curso')
                 ->join('semestres', 'horarios.id_semestre', '=', 'semestres.id_semestre')
                 ->where('cursos.id_curso', $idCurso)
+                ->where('docentes.id_docente', $idDocente)
                 ->groupBy(
                     'registro_horarios.id_horario',
                     'registro_horarios.semana',
                     'cursos.nombre',
                     'docentes.nombre',
                     'semestres.nombre',
+                    'horarios.id_horario',
                     'horarios.dia',
                     'horarios.hora_inicio',
                     'horarios.hora_fin'
                 )
                 ->orderBy('registro_horarios.updated_at', 'desc')
                 ->get()
-                ->map(function ($registro) {
-                    // Calcular la fecha de inicio de semana (lunes)
-                    $fechaInicioSemana = (new \DateTime())->setISODate(date('Y'), $registro->semana);
+                ->map(function ($registro, $key) {
+                    // Índice incremental para evitar IDs duplicados
+                    $registro->registro_id = $key + 1;
 
-                    // Calcular número del día
+                    $fechaInicioSemana = (new \DateTime())->setISODate(date('Y'), $registro->semana);
                     $numeroDia = $this->obtenerNumeroDia($registro->dia);
 
-                    // Calcular la fecha exacta de clase
                     $registro->fecha_exacta_inicio = $fechaInicioSemana->format('Y-m-d');
                     $registro->fecha_clase = $fechaInicioSemana->modify("+$numeroDia days")->format('Y-m-d');
 
@@ -225,40 +226,6 @@ class RegistroHorarioController extends Controller
             ], 500);
         }
     }
-
-    public function obtenerUltimaMarcacion($idCurso)
-    {
-        try {
-            $ultimaMarcacion = RegistroHorario::query()
-                ->join('horarios', 'registro_horarios.id_horario', '=', 'horarios.id_horario')
-                ->join('docentes', 'horarios.id_docente', '=', 'docentes.id_docente')
-                ->join('cursos', 'horarios.id_curso', '=', 'cursos.id_curso')
-                ->where('cursos.id_curso', $idCurso)
-                ->orderByDesc('registro_horarios.hora_entrada') // o 'updated_at' si prefieres
-                ->select(
-                    'registro_horarios.hora_entrada',
-                    'registro_horarios.hora_salida',
-                    'registro_horarios.fecha_registro',
-                    'registro_horarios.semana',
-                    'registro_horarios.justificacion',
-                    'cursos.nombre as curso',
-                    'docentes.nombre as docente'
-                )
-                ->first();
-
-            if (!$ultimaMarcacion) {
-                return response()->json(['message' => 'No se encontró ninguna marcación para este curso'], 404);
-            }
-
-            return response()->json($ultimaMarcacion);
-        } catch (\Exception $e) {
-            return response()->json([
-                'error' => 'Error al obtener la última marcación',
-                'details' => $e->getMessage()
-            ], 500);
-        }
-    }
-
 
 
     private function obtenerNumeroDia($dia)

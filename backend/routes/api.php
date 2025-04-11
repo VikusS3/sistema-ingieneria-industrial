@@ -222,8 +222,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('postulantes-semestre-delete/{semestre}', [AlumnosInscritosController::class, 'deletePostulantesPorSemestre']);
     Route::post('actividades-without-pdf-or-image', [ActividadesController::class, 'storeWithoutPdfOrImage']);
     Route::put('seguimiento-docente/{id}/clase/{numero_clase}', [SeguimientoDocenteController::class, 'updateClase']);
-    Route::get('marcacion/historial/{id_curso}', [RegistroHorarioController::class, 'obtenerMarcacionesCompletas']);
-    Route::get('marcacion-ultima/historial/{id_curso}', [RegistroHorarioController::class, 'obtenerUltimaMarcacion']);
+    Route::get('marcacion/historial/{id_curso}/{id_docente}', [RegistroHorarioController::class, 'obtenerMarcacionesCompletas']);
 });
 
 //Rutas de la API para el login

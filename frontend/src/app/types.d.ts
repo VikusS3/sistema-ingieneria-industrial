@@ -185,6 +185,7 @@ export interface HistorialMarcacion {
   justificaciones: null;
   semana: number;
   semestre: string;
+  registro_id: number;
 }
 
 export interface UltimaMarcacion {

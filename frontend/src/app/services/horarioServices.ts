@@ -221,22 +221,17 @@ export const handleMarcacion = async (horarioId: string, estado: string) => {
   }
 };
 
-export const getHistorialMarcacionDocente = async (id_curso: string) => {
+export const getHistorialMarcacionDocente = async (
+  id_curso: string,
+  id_docente: string
+) => {
   try {
-    const response = await api.get(`marcacion/historial/${id_curso}`);
+    const response = await api.get(
+      `marcacion/historial/${id_curso}/${id_docente}`
+    );
     return response.data;
   } catch (error) {
     handleError(error);
     return [];
-  }
-};
-
-export const getUltimaMarcacionDocente = async (id_curso: string) => {
-  try {
-    const response = await api.get(`marcacion-ultima/historial/${id_curso}`);
-    return response.data;
-  } catch (error) {
-    handleError(error);
-    return null;
   }
 };
