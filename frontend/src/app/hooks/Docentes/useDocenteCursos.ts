@@ -1,32 +1,21 @@
 "use client";
 import { fectchCursosDocente } from "@/src/app/services/docenteService";
-import { CursoHorario } from "@/src/app/types/Curso";
-import { useEffect, useState } from "react";
+// import { CursoHorario } from "@/src/app/types/Curso";
+// import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 export const useDocenteCursos = (idDocente: number) => {
-  const [docente, setDocente] = useState<string | null>(null);
-  const [cursos, setCursos] = useState<CursoHorario[]>([]);
-  const [loading, setLoading] = useState(true);
+  const query = useQuery({
+    queryKey: ["docenteCursos", idDocente], // La clave única incluye el ID
+    queryFn: () => fectchCursosDocente(idDocente),
+    enabled: !!idDocente, // Solo se ejecuta si idDocente tiene valor
+    staleTime: 1000 * 60 * 5, // Los datos son "fresh" por 5 minutos
+  });
 
-  // Obtener los datos del docente
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const data = await fectchCursosDocente(idDocente);
-        setDocente(data.docente);
-        setCursos(data.cursos);
-      } catch (error) {
-        console.error("Error al obtener los cursos:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    if (idDocente) {
-      fetchData();
-    }
-  }, [idDocente]);
-
-  return { docente, cursos, loading };
+  return {
+    docente: query.data?.docente || null,
+    cursos: query.data?.cursos || [],
+    loading: query.isLoading,
+    error: query.error,
+  };
 };

@@ -22,10 +22,14 @@ export default function Page() {
     console.error("Error parsing usuario from localStorage:", error);
   }
 
-  const { cursos, docente, loading } = useDocenteCursos(Number(idDocente));
+  const { cursos, docente, loading, error } = useDocenteCursos(
+    Number(idDocente)
+  );
   const handleLogout = () => {
     logout();
   };
+  if (loading) return <div>Cargando...</div>;
+  if (error) return <div>Error al cargar los cursos</div>;
   return (
     <AuthGuard>
       <div className="min-h-screen bg-gray-100 p-8">
