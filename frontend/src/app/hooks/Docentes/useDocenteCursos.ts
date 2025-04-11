@@ -3,19 +3,11 @@ import { fectchCursosDocente } from "@/src/app/services/docenteService";
 import { CursoHorario } from "@/src/app/types/Curso";
 import { useEffect, useState } from "react";
 
-export const useDocenteCursos = () => {
+export const useDocenteCursos = (idDocente: number) => {
   const [docente, setDocente] = useState<string | null>(null);
   const [cursos, setCursos] = useState<CursoHorario[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Obtener el id del docente guardado en el localStorage
-  let usuarioData = null;
-  if (typeof window !== "undefined") {
-    const storedUsuario = localStorage.getItem("usuario");
-    usuarioData = storedUsuario ? JSON.parse(storedUsuario) : null;
-  }
-
-  const idDocente = usuarioData?.id;
   // Obtener los datos del docente
   useEffect(() => {
     const fetchData = async () => {

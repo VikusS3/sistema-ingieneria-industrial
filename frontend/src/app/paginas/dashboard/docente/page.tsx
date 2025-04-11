@@ -8,7 +8,21 @@ import { LogOut, User } from "lucide-react";
 
 export default function Page() {
   const { usuarioData, logout } = useAuth();
-  const { cursos, docente, loading } = useDocenteCursos();
+
+  //Obtener el idDocente del localStorage
+  // Obtener el id del docente del localStorage
+  let idDocente = "";
+  try {
+    const usuario = localStorage.getItem("usuario");
+    if (usuario) {
+      const parsed = JSON.parse(usuario);
+      idDocente = parsed.id?.toString() ?? "";
+    }
+  } catch (error) {
+    console.error("Error parsing usuario from localStorage:", error);
+  }
+
+  const { cursos, docente, loading } = useDocenteCursos(Number(idDocente));
   const handleLogout = () => {
     logout();
   };
