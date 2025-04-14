@@ -187,7 +187,7 @@ class RegistroHorarioController extends Controller
                 ->join('cursos', 'horarios.id_curso', '=', 'cursos.id_curso')
                 ->join('semestres', 'horarios.id_semestre', '=', 'semestres.id_semestre')
                 ->where('cursos.id_curso', $idCurso)
-                ->where('docentes.id_docente', $idDocente)
+                ->where('docentes.dni', $idDocente)
                 ->groupBy(
                     'registro_horarios.id_horario',
                     'registro_horarios.semana',

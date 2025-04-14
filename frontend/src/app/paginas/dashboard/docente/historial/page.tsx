@@ -19,7 +19,7 @@ export default function Page() {
     const usuario = localStorage.getItem("usuario");
     if (usuario) {
       const parsed = JSON.parse(usuario);
-      idDocente = parsed.id?.toString() ?? "";
+      idDocente = parsed.dni?.toString() ?? "";
     }
   } catch (error) {
     console.error("Error parsing usuario from localStorage:", error);
