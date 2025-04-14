@@ -108,7 +108,7 @@ export default function Perfil({
                           </span>
                         </div>
                         <span className="inline-block bg-indigo-100 text-indigo-700 text-sm font-semibold px-4 py-1 rounded-full">
-                          Aula: {curso.aula}
+                          {curso.aula}
                         </span>
                       </div>
                     </div>

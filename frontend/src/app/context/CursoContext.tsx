@@ -110,11 +110,18 @@ export const CursosProvider = ({ children }: { children: React.ReactNode }) => {
     return diferencia >= -900000 && diferencia <= 900000;
   };
 
-  const habilitarFin = (hora: string) => {
-    const fin = new Date(new Date().toDateString() + " " + hora);
+  const habilitarFin = (hora_fin: string) => {
     const ahora = new Date();
-    const diferencia = ahora.getTime() - fin.getTime();
-    return diferencia >= 0 && diferencia <= 900000;
+
+    const [hora, minutos] = hora_fin.split(":").map(Number);
+
+    const horaFin = new Date();
+    horaFin.setHours(hora, minutos, 0, 0); // fuerza 24h
+
+    const margenDespues = new Date(horaFin);
+    margenDespues.setMinutes(horaFin.getMinutes() + 15);
+
+    return ahora >= horaFin && ahora <= margenDespues;
   };
 
   const esDiaCorrecto = (diaCurso: string): boolean => {
