@@ -132,8 +132,8 @@ class HorarioController extends Controller
                 ], 409); // Código HTTP 409 para conflictos
             }
 
-            // Devolver otros errores de base de datos genéricos
-            return response()->json(['error' => 'Error al guardar el horario. Por favor, inténtelo de nuevo.'], 500);
+            // Mostrar el error de base de datos en específico
+            return response()->json(['error' => $e->getMessage()], 500);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Ocurrió un error inesperado.'], 500);
         }
