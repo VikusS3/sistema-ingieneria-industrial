@@ -25,7 +25,10 @@ export default function Page() {
     console.error("Error parsing usuario from localStorage:", error);
   }
 
-  const { historial, loading } = useHistorialMarcacion(idCurso, idDocente);
+  const { historial, loading, refetchHistorial } = useHistorialMarcacion(
+    idCurso,
+    idDocente
+  );
 
   //Estados para la paginacion
   const [currentPage, setCurrentPage] = useState(1);
@@ -60,59 +63,70 @@ export default function Page() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-200 p-8">
-      <div className="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-lg mt-10 mb-10">
+    <div className="min-h-screen bg-gray-100 p-6 sm:p-8">
+      <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl p-6 sm:p-10 mt-8 mb-12">
         <BackButton
           href="/paginas/dashboard/docente"
           title="Volver"
-          className="flex  bg-blue-400 text-white rounded-full px-4 py-2 mb-4 hover:bg-blue-500 transition-colors duration-300 "
+          className="inline-flex items-center bg-blue-500 text-white font-semibold rounded-full px-5 py-2 mb-6 hover:bg-blue-600 transition"
         />
-        <h1 className="text-3xl font-bold text-center text-indigo-700 mb-8">
+
+        <h1 className="text-4xl font-bold text-center text-indigo-700 mb-10">
           Historial de Marcación
         </h1>
 
-        {/* Selector de registros por página */}
-        <div className="flex justify-end items-center gap-4 mb-4">
-          <span className="text-gray-700 font-medium">
-            Registros por página:
-          </span>
-          <select
-            value={itemsPerPage}
-            onChange={(e) => {
-              setItemsPerPage(Number(e.target.value));
-              setCurrentPage(1); // Reiniciar a la primera página
-            }}
-            className="border border-gray-300 rounded-lg px-3 py-2 bg-white text-gray-700 shadow-sm"
+        {/* Botón actualizar */}
+        <div className="flex justify-between items-center mb-6 flex-col sm:flex-row gap-4">
+          <button
+            onClick={() => refetchHistorial()}
+            className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2 rounded-lg transition"
           >
-            {ITEMS_PER_PAGE_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+            Actualizar Historial
+          </button>
+
+          {/* Selector de registros por página */}
+          <div className="flex items-center gap-3">
+            <span className="text-gray-700 font-medium text-base">
+              Registros por página:
+            </span>
+            <select
+              value={itemsPerPage}
+              onChange={(e) => {
+                setItemsPerPage(Number(e.target.value));
+                setCurrentPage(1);
+              }}
+              className="border border-gray-300 rounded-md px-3 py-2 text-gray-700 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-300"
+            >
+              {ITEMS_PER_PAGE_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         {historial.length > 0 ? (
           <>
-            <div className="overflow-x-auto">
-              <table className="min-w-full text-left border border-gray-300 rounded-lg overflow-hidden">
-                <thead className="bg-indigo-100 text-indigo-800 text-lg">
+            <div className="overflow-x-auto rounded-lg border border-gray-300 shadow-sm">
+              <table className="min-w-full text-left bg-white">
+                <thead className="bg-indigo-100 text-indigo-800 text-base font-semibold">
                   <tr>
-                    <th className="px-6 py-3">Fecha</th>
-                    <th className="px-6 py-3">Horario</th>
-                    <th className="px-6 py-3">Entrada</th>
-                    <th className="px-6 py-3">Salida</th>
+                    <th className="px-6 py-4">Fecha</th>
+                    <th className="px-6 py-4">Horario</th>
+                    <th className="px-6 py-4">Entrada</th>
+                    <th className="px-6 py-4">Salida</th>
                   </tr>
                 </thead>
-                <tbody className="text-gray-800 text-lg">
+                <tbody className="text-gray-800 text-base">
                   {paginatedData.map((item, index) => (
                     <tr
                       key={item.registro_id}
-                      className={`border-b last:border-b-0 hover:bg-indigo-50 transition ${
-                        index === 0 ? "bg-yellow-100" : ""
+                      className={`border-t hover:bg-indigo-50 transition ${
+                        index === 0 ? "bg-yellow-50 font-semibold" : ""
                       }`}
                     >
-                      <td className="px-6 py-3 ">{item.fecha_clase}</td>
+                      <td className="px-6 py-3">{item.fecha_clase}</td>
                       <td className="px-6 py-3">
                         {item.clase_inicio} - {item.clase_fin} HRS.
                       </td>
@@ -127,7 +141,8 @@ export default function Page() {
                 </tbody>
               </table>
             </div>
-            <div className="flex justify-center mt-6">
+
+            <div className="flex justify-center mt-8">
               <PaginationsButtons
                 currentPage={currentPage}
                 setCurrentPage={setCurrentPage}
@@ -136,7 +151,7 @@ export default function Page() {
             </div>
           </>
         ) : (
-          <p className="text-center text-gray-600 text-lg mt-6">
+          <p className="text-center text-gray-600 text-lg mt-8">
             No hay registros de marcación disponibles.
           </p>
         )}

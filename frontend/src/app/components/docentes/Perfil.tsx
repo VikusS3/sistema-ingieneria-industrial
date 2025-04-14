@@ -24,8 +24,12 @@ export default function Perfil({
     setCursos,
     habilitarFin,
     esDiaCorrecto,
+    horaFin,
+    horaInicio,
     habilitarInicio,
-  } = useMarcacion(initialCursos);
+    cursosMarcados,
+    esCursoMarcado,
+  } = useMarcacion();
 
   useEffect(() => {
     setCursos(initialCursos);
@@ -138,7 +142,15 @@ export default function Perfil({
                         </span>
                       </p>
                     </div>
-
+                    <div className="mt-4 px-2 text-sm text-gray-600">
+                      <p>
+                        <strong>Hora de inicio (marcación):</strong>{" "}
+                        {horaInicio}
+                      </p>
+                      <p>
+                        <strong>Hora de fin (marcación):</strong> {horaFin}
+                      </p>
+                    </div>
                     <div className="flex flex-col sm:flex-row sm:space-x-4 gap-4 mt-6">
                       <button
                         onClick={() =>
@@ -154,13 +166,13 @@ export default function Perfil({
                         }
                         className={`flex items-center justify-center gap-2 text-lg px-6 py-3 rounded-lg font-bold transition ${
                           puedeIniciar &&
-                          curso.estado !== HorarioEstados.EN_CURSO
+                          !esCursoMarcado(curso.id_horario.toString())
                             ? "bg-yellow-500 text-white hover:bg-yellow-600"
                             : "bg-gray-300 text-gray-600 cursor-not-allowed"
                         }`}
                         disabled={
                           !puedeIniciar ||
-                          curso.estado === HorarioEstados.EN_CURSO ||
+                          esCursoMarcado(curso.id_horario.toString()) ||
                           marcacionLoading
                         }
                       >
@@ -182,13 +194,15 @@ export default function Perfil({
                         }
                         className={`flex items-center justify-center gap-2 text-lg px-6 py-3 rounded-lg font-bold transition ${
                           puedeFinalizar &&
-                          curso.estado !== HorarioEstados.FINALIZADO
+                          cursosMarcados[curso.id_horario.toString()] ===
+                            HorarioEstados.EN_CURSO
                             ? "bg-green-600 text-white hover:bg-green-700"
                             : "bg-gray-300 text-gray-600 cursor-not-allowed"
                         }`}
                         disabled={
                           !puedeFinalizar ||
-                          curso.estado === HorarioEstados.FINALIZADO ||
+                          cursosMarcados[curso.id_horario.toString()] !==
+                            HorarioEstados.EN_CURSO ||
                           marcacionLoading
                         }
                       >
