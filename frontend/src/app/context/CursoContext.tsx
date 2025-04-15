@@ -111,7 +111,7 @@ export const CursosProvider = ({ children }: { children: React.ReactNode }) => {
       toast.success(`Curso marcado como ${estado}`);
       actualizarEstadoCurso(horarioId, estado);
     } catch (error) {
-      toast.error("No se pudo marcar el curso");
+      toast.error("No se pudo marcar el curso contacte con el administrador");
       console.error(error);
     } finally {
       setLoading(false);
@@ -126,7 +126,7 @@ export const CursosProvider = ({ children }: { children: React.ReactNode }) => {
     const accion = estado === "en_curso" ? "iniciar" : "finalizar";
 
     const result = await MySwal.fire({
-      title: "Sistema de Marcación UPG",
+      title: "Sistema de Marcación FII - UPG",
       allowOutsideClick: false,
       showLoaderOnConfirm: true,
       html:
