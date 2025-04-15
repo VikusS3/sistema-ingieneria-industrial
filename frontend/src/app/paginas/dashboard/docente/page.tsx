@@ -21,7 +21,7 @@ export default function Page() {
     console.error("Error parsing usuario from localStorage:", error);
   }
 
-  const { cursos, docente, loading, error } = useDocenteCursos(
+  const { cursos, docente, loading, error, refetchCursos } = useDocenteCursos(
     Number(idDocente)
   );
   const handleLogout = () => {
@@ -52,7 +52,12 @@ export default function Page() {
             </button>
           </div>
         </div>
-        <Perfil docente={docente ?? ""} cursos={cursos} loading={loading} />
+        <Perfil
+          docente={docente ?? ""}
+          cursos={cursos}
+          loading={loading}
+          refetchCursos={refetchCursos}
+        />
       </div>
     </div>
   );
