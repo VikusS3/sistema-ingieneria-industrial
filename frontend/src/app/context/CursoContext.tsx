@@ -1,15 +1,20 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { CursoHorario } from "@/src/app/types/Curso";
 import { handleMarcacion } from "@/src/app/services/horarioServices";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 
+type CursoMarcado = {
+  estado: string;
+  horaInicio?: string;
+  horaFin?: string;
+  fechaMarcacion: string; // ISO string (ej: "2023-10-25T12:00:00Z")
+};
+
 type CursosContextType = {
   cursos: CursoHorario[];
   setCursos: (cursos: CursoHorario[]) => void;
-  horaInicio: string;
-  horaFin: string;
   confirmarMarcacion: (
     id: string,
     estado: string,
@@ -19,7 +24,7 @@ type CursosContextType = {
   habilitarFin: (horaFin: string) => boolean;
   esDiaCorrecto: (dia: string) => boolean;
   loading: boolean;
-  cursosMarcados: { [key: string]: string };
+  cursosMarcados: Record<string, CursoMarcado>;
   esCursoMarcado: (id: string) => boolean;
 };
 
@@ -27,24 +32,76 @@ const CursosContext = createContext<CursosContextType | null>(null);
 
 export const CursosProvider = ({ children }: { children: React.ReactNode }) => {
   const [cursos, setCursos] = useState<CursoHorario[]>([]);
-  const [horaInicio, setHoraInicio] = useState("");
-  const [horaFin, setHoraFin] = useState("");
+
   const [loading, setLoading] = useState(false);
-  const [cursosMarcados, setCursosMarcados] = useState<{
-    [key: string]: string;
-  }>({});
+  const [cursosMarcados, setCursosMarcados] = useState<
+    Record<string, CursoMarcado>
+  >({});
   const MySwal = withReactContent(Swal);
 
-  const actualizarEstadoCurso = (horarioId: string, nuevoEstado: string) => {
+  useEffect(() => {
+    const marcadosGuardados = localStorage.getItem("cursosMarcados");
+    if (marcadosGuardados) {
+      try {
+        const parsed: Record<string, CursoMarcado> =
+          JSON.parse(marcadosGuardados);
+        const hoy = new Date();
+
+        const filtrados = Object.fromEntries(
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
+          Object.entries(parsed).filter(([_, value]) => {
+            if (!value?.fechaMarcacion) return false; // Si no tiene fecha, lo descartamos
+            const fechaMarcacion = new Date(value.fechaMarcacion);
+            const diferenciaDias =
+              (hoy.getTime() - fechaMarcacion.getTime()) /
+              (1000 * 60 * 60 * 24);
+            return diferenciaDias <= 6; // Conservar solo los <= 6 días
+          })
+        );
+
+        setCursosMarcados(filtrados);
+        localStorage.setItem("cursosMarcados", JSON.stringify(filtrados));
+      } catch (error) {
+        console.error("Error al parsear cursosMarcados:", error);
+        localStorage.removeItem("cursosMarcados"); // Limpia si hay datos corruptos
+      }
+    }
+  }, []);
+
+  // Actualizamos el estado del curso con su nuevo estado
+  const actualizarEstadoCurso = (
+    horarioId: string,
+    nuevoEstado: string,
+    horaInicio?: string,
+    horaFin?: string
+  ) => {
     setCursos((prev) =>
       prev.map((c) =>
-        c.id_horario === Number(horarioId) ? { ...c, estado: nuevoEstado } : c
+        c.id_horario.toString() === horarioId
+          ? {
+              ...c,
+              estado: nuevoEstado,
+              hora_inicio: horaInicio || c.hora_inicio,
+              hora_fin: horaFin || c.hora_fin,
+            }
+          : c
       )
     );
-    setCursosMarcados((prev) => ({
-      ...prev,
-      [horarioId]: nuevoEstado,
-    }));
+
+    setCursosMarcados((prev) => {
+      const actualizados = {
+        ...prev,
+        [horarioId]: {
+          estado: nuevoEstado,
+          horaInicio: horaInicio ?? prev[horarioId]?.horaInicio,
+          horaFin: horaFin ?? prev[horarioId]?.horaFin,
+          fechaMarcacion: new Date().toISOString(), // Fecha en formato ISO
+        } as CursoMarcado, // Aseguramos el tipo
+      };
+
+      localStorage.setItem("cursosMarcados", JSON.stringify(actualizados));
+      return actualizados;
+    });
   };
 
   const marcarCurso = async (horarioId: string, estado: string) => {
@@ -69,7 +126,7 @@ export const CursosProvider = ({ children }: { children: React.ReactNode }) => {
     const accion = estado === "en_curso" ? "iniciar" : "finalizar";
 
     const result = await MySwal.fire({
-      title: "Sistema de Marcación",
+      title: "Sistema de Marcación UPG",
       allowOutsideClick: false,
       showLoaderOnConfirm: true,
       html:
@@ -84,20 +141,22 @@ export const CursosProvider = ({ children }: { children: React.ReactNode }) => {
 
     if (result.isConfirmed) {
       if (estado === "en_curso") {
-        setHoraInicio(horaInicioStr);
         await MySwal.fire({
           title: "Clase iniciada",
           text: `A las ${horaInicioStr}`,
           icon: "info",
         });
+        actualizarEstadoCurso(horarioId, "en_curso", horaInicioStr);
       } else {
         const horaSalida = new Date().toLocaleTimeString();
-        setHoraFin(horaSalida);
+        // Actualizar hora de fin solo para el curso específico
+
         await MySwal.fire({
           title: "Clase finalizada",
           text: `A las ${horaSalida}`,
           icon: "info",
         });
+        actualizarEstadoCurso(horarioId, "finalizado", undefined, horaSalida);
       }
       await marcarCurso(horarioId, estado);
     }
@@ -137,8 +196,16 @@ export const CursosProvider = ({ children }: { children: React.ReactNode }) => {
     return dias[new Date().getDay()] === diaCurso.toLowerCase();
   };
 
-  const esCursoMarcado = (id: string) => {
-    return !!cursosMarcados[id];
+  const esCursoMarcado = (id: string): boolean => {
+    const cursoMarcado = cursosMarcados[id];
+    if (!cursoMarcado?.fechaMarcacion) return false;
+
+    const fechaMarcacion = new Date(cursoMarcado.fechaMarcacion);
+    const hoy = new Date();
+    const diferenciaDias =
+      (hoy.getTime() - fechaMarcacion.getTime()) / (1000 * 60 * 60 * 24);
+
+    return diferenciaDias <= 6; // Válido solo si <= 6 días
   };
 
   return (
@@ -146,8 +213,6 @@ export const CursosProvider = ({ children }: { children: React.ReactNode }) => {
       value={{
         cursos,
         setCursos,
-        horaInicio,
-        horaFin,
         confirmarMarcacion,
         habilitarInicio,
         habilitarFin,

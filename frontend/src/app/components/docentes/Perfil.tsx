@@ -150,17 +150,31 @@ export default function Perfil({
                             </span>
                           </p>
                         </div>
-
-                        {/* <div className="text-sm text-gray-500 mt-2">
-                          <p>
-                            <strong>Hora de inicio (marcación):</strong>{" "}
-                            {curso.hora_inicio}
-                          </p>
-                          <p>
-                            <strong>Hora de fin (marcación):</strong>{" "}
-                            {curso.hora_fin}
-                          </p>
-                        </div> */}
+                        {/* Información de marcación si existe */}
+                        {cursosMarcados[curso.id_horario.toString()] && (
+                          <div className="text-sm text-gray-600 mt-2 space-y-1">
+                            {cursosMarcados[curso.id_horario.toString()]
+                              .horaInicio && (
+                              <p>
+                                🕒 <strong>Inicio registrado:</strong>{" "}
+                                {
+                                  cursosMarcados[curso.id_horario.toString()]
+                                    .horaInicio
+                                }
+                              </p>
+                            )}
+                            {cursosMarcados[curso.id_horario.toString()]
+                              .horaFin && (
+                              <p>
+                                ✅ <strong>Fin registrado:</strong>{" "}
+                                {
+                                  cursosMarcados[curso.id_horario.toString()]
+                                    .horaFin
+                                }
+                              </p>
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       <div className="flex flex-col space-y-4 w-full sm:w-auto sm:items-end">
