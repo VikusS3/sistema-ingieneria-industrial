@@ -207,15 +207,15 @@ export default function Perfil({
                           }
                           className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-white transition ${
                             puedeFinalizar &&
-                            cursosMarcados[curso.id_horario.toString()] ===
-                              HorarioEstados.EN_CURSO
+                            esCursoMarcado(curso.id_horario.toString()) &&
+                            cursosMarcados[curso.id_horario.toString()]
+                              .estado === HorarioEstados.EN_CURSO
                               ? "bg-green-600 hover:bg-green-700"
                               : "bg-gray-300 text-gray-600 cursor-not-allowed"
                           }`}
                           disabled={
                             !puedeFinalizar ||
-                            cursosMarcados[curso.id_horario.toString()] !==
-                              HorarioEstados.EN_CURSO ||
+                            !esCursoMarcado(curso.id_horario.toString()) ||
                             marcacionLoading
                           }
                           aria-label="Finalizar clase"
