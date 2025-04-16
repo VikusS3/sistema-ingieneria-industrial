@@ -1,3 +1,5 @@
+import { ChevronRight } from "lucide-react";
+
 interface PaginationsButtonsProps {
   currentPage: number;
   setCurrentPage: (page: number) => void;
@@ -20,7 +22,7 @@ export default function PaginationsButtons({
             : "bg-blue-500 text-white hover:bg-blue-600"
         }`}
       >
-        Anterior
+        <ChevronRight className="transform rotate-180" />
       </button>
       <span className="font-medium text-gray-700">
         Página {currentPage} de {totalPages}
@@ -34,7 +36,7 @@ export default function PaginationsButtons({
             : "bg-blue-500 text-white hover:bg-blue-600"
         }`}
       >
-        Siguiente
+        <ChevronRight className="transform rotate-0" />
       </button>
     </div>
   );
