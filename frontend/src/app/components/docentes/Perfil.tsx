@@ -1,3 +1,4 @@
+"use client";
 import { useEffect } from "react";
 import { HorarioEstados } from "@/src/app/constants/horarioEstados";
 import { CursoHorario } from "@/src/app/types/Curso";
@@ -71,7 +72,7 @@ export default function Perfil({
   return (
     <div className="max-w-5xl mx-auto p-6 sm:p-10 bg-white rounded-3xl shadow-xl space-y-8">
       <h2 className="text-5xl font-extrabold text-center text-indigo-700">
-        {currentTime}
+        {currentTime ?? "Cargando..."}
       </h2>
 
       {loading ? (
