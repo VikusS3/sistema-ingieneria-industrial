@@ -61,6 +61,7 @@ export const crudOperations = [
     href: "/paginas/mesaDeAyuda",
   },
   { icon: PencilRuler, label: "Postulantes", href: "/paginas/postulantes" },
+  { icon: BookOpenCheck, label: "Matriculados", href: "/paginas/matriculados" },
   {
     icon: TicketsPlane,
     label: "Vacantes",

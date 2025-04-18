@@ -131,6 +131,14 @@ export const searchFieldsAlumnosInscritos = [
   { label: "Centro Laboral", value: "centro_laboral" },
 ];
 
+export const searchFieldAlumnosMatriculados = [
+  { label: "Programa", value: "programa" },
+  { label: "Alumno", value: "alumno" },
+  { label: "Dni", value: "dni" },
+  { label: "Semestre", value: "semestre" },
+  { label: "Curso", value: "curso" },
+];
+
 export const searchFieldRegistroAsistenciaDocente = [
   { label: "Docente", value: "docente" },
   { label: "Fecha", value: "fecha" },

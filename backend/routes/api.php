@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ActividadesController;
 use App\Http\Controllers\AlumnosInscritosController;
+use App\Http\Controllers\AlumnosMatriculadosController;
 use App\Http\Controllers\AulaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CursoController;
@@ -60,6 +61,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'vacantes' => VacantesController::class,
         'programas' => ProgramaController::class,
         'seguimiento-docente' => SeguimientoDocenteController::class,
+        'alumnos-matriculados' => AlumnosMatriculadosController::class,
     ];
 
     foreach ($resources as $uri => $controller) {
@@ -194,6 +196,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/test/importar', [TestController::class, 'importar']);
     Route::post('/importar/alumnos-inscritos', [AlumnosInscritosController::class, 'importar']);
+    Route::post('/importar/alumnos-matriculados', [AlumnosMatriculadosController::class, 'importar']);
 
     $userRoutes = [
         'delegado/list-delegados' => [DelegadoController::class, 'getDelegadosForUser'],
@@ -220,6 +223,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('respuestas/formulario-desempeno-mesa/{formularioId}', [EstadisticasEncuestaController::class, 'estadisticasMesaDePartes']);
     Route::get('reporte/alumnos-programa-inscritos-semestre/{semestre}', [ReporteController::class, 'obtenerAlumnosInscritosPorProgramaSemestre']);
     Route::delete('postulantes-semestre-delete/{semestre}', [AlumnosInscritosController::class, 'deletePostulantesPorSemestre']);
+    Route::delete('matriculados-semestre-delete/{semestre}', [AlumnosMatriculadosController::class, 'deleteAlumnosMatriculadosPorSemestre']);
     Route::post('actividades-without-pdf-or-image', [ActividadesController::class, 'storeWithoutPdfOrImage']);
     Route::put('seguimiento-docente/{id}/clase/{numero_clase}', [SeguimientoDocenteController::class, 'updateClase']);
     Route::get('marcacion/historial/{id_curso}/{id_docente}', [RegistroHorarioController::class, 'obtenerMarcacionesCompletas']);
