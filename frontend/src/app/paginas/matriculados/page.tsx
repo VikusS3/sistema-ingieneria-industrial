@@ -34,7 +34,7 @@ const Page: React.FC = () => {
 
           <div className="flex justify-between items-center mb-8 border-b pb-4">
             <h1 className="text-3xl font-bold text-gray-800">
-              Subir Archivo de Postulantes
+              Subir Archivo de Matriculados
             </h1>
             <button
               onClick={handleEstadisticPage}
