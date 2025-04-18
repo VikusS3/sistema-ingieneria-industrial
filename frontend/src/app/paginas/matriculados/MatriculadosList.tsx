@@ -27,7 +27,7 @@ export default function AlumnosMatriculadosList({}: AlumnosMatriculadosListProps
 
   return (
     <div className="mt-4">
-      <h2 className="text-xl font-bold mb-4">Lista de Alumnos Inscritos</h2>
+      <h2 className="text-xl font-bold mb-4">Lista de Alumnos Matriculados</h2>
       {/*Buscador*/}
       <SearchBar
         fields={searchFieldAlumnosMatriculados}
