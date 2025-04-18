@@ -1,15 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { uploadExcel } from "@/src/app/lib/axiosConfig";
 import {
   fetchAlumnosInscritos,
   deleteAlumnosSemestre,
 } from "@/src/app/services/alumnosServices";
-import { useCallback } from "react";
 import { AlumnosInscritos } from "@/src/app/types/AlumnosInscritos";
 import Swal from "sweetalert2";
+import { useQuery } from "@tanstack/react-query";
 import withReactContent from "sweetalert2-react-content";
 
 const MySwal = withReactContent(Swal);
+
 export const handleFileChange = (
   e: React.ChangeEvent<HTMLInputElement>,
   setFile: React.Dispatch<React.SetStateAction<File | null>>
@@ -23,7 +24,7 @@ export const handleSubmit = async (
   e: React.FormEvent<HTMLFormElement>,
   file: File | null,
   semestre: string,
-  loadAlumnosInscritos: () => void,
+  refetch: () => void,
   setLoading: React.Dispatch<React.SetStateAction<boolean>>
 ) => {
   e.preventDefault();
@@ -48,7 +49,7 @@ export const handleSubmit = async (
         title: "Archivo subido correctamente",
         icon: "success",
       });
-      loadAlumnosInscritos();
+      refetch();
     } else {
       if ("message" in response) {
         MySwal.fire({
@@ -57,7 +58,6 @@ export const handleSubmit = async (
           icon: "warning",
           text: response.message,
         });
-
         console.error(response.message);
       } else {
         alert("Error al subir el archivo");
@@ -70,21 +70,24 @@ export const handleSubmit = async (
 export const usePostulantes = () => {
   const [file, setFile] = useState<File | null>(null);
   const [semestre, setSemestre] = useState<string>("");
-  const [alumnosInscritos, setAlumnosInscritos] = useState<AlumnosInscritos[]>(
-    []
-  );
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
-  const loadAlumnosInscritos = useCallback(async () => {
+  const {
+    data: alumnosInscritos = [],
+    isLoading: queryLoading,
+    refetch,
+  } = useQuery<AlumnosInscritos[]>({
+    queryKey: ["alumnosInscritos"],
+    queryFn: fetchAlumnosInscritos,
+  });
+
+  const refetchAlumnosInscritos = async () => {
     try {
-      const alumnosInscritosData = await fetchAlumnosInscritos();
-      setAlumnosInscritos(alumnosInscritosData);
+      await refetch();
     } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
+      console.error("Error al refetch alumnos matriculados:", error);
     }
-  }, []);
+  };
 
   const deleteAlumnos = async (semestre: string) => {
     if (!semestre.trim()) {
@@ -94,6 +97,7 @@ export const usePostulantes = () => {
       });
       return;
     }
+
     const result = await MySwal.fire({
       title: "¿Está seguro?",
       text: "No podrá revertir esta acción",
@@ -110,7 +114,7 @@ export const usePostulantes = () => {
           title: "Alumnos eliminados correctamente",
           icon: "success",
         });
-        loadAlumnosInscritos();
+        refetch();
       } catch (error) {
         console.error(error);
         MySwal.fire({
@@ -121,19 +125,18 @@ export const usePostulantes = () => {
     }
   };
 
-  useEffect(() => {
-    loadAlumnosInscritos();
-  }, [loadAlumnosInscritos]);
-
   return {
     handleFileChange: (e: React.ChangeEvent<HTMLInputElement>) =>
       handleFileChange(e, setFile),
     handleSubmit: (e: React.FormEvent<HTMLFormElement>) =>
-      handleSubmit(e, file, semestre, loadAlumnosInscritos, setLoading),
+      handleSubmit(e, file, semestre, refetch, setLoading),
     setSemestre,
+    setFile,
+    file,
+    refetchAlumnosInscritos,
     semestre,
     alumnosInscritos,
-    loading,
+    loading: loading || queryLoading,
     deleteAlumnos,
   };
 };

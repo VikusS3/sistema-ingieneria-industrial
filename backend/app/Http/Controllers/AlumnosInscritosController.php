@@ -100,7 +100,6 @@ class AlumnosInscritosController extends Controller
 
     public function index()
     {
-        // Paginado de 10 en 10 y ordenado por semestre en orden descendente
         $alumnosInscritos = AlumnosInscritos::orderByRaw("SUBSTRING_INDEX(semestre, '-', 1) DESC, SUBSTRING_INDEX(semestre, '-', -1) DESC")->get();
 
         if ($alumnosInscritos->isEmpty()) {

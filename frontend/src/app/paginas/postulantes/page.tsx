@@ -16,6 +16,7 @@ const SubirArchivo: React.FC = () => {
     setSemestre,
     semestre,
     loading,
+    refetchAlumnosInscritos,
     deleteAlumnos,
   } = usePostulantes();
   const { semestres } = useSemestre(false);
@@ -97,11 +98,7 @@ const SubirArchivo: React.FC = () => {
                 </button>
 
                 <button
-                  onClick={() => {
-                    if (typeof window !== "undefined") {
-                      window.location.reload();
-                    }
-                  }}
+                  onClick={() => refetchAlumnosInscritos()}
                   type="button"
                   className="w-full py-2 px-4 text-sm font-medium rounded-lg text-gray-600 bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 shadow-sm transition duration-300"
                 >
