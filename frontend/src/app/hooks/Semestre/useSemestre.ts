@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import {
   fetchSemestres,
   deleteSemestre,
@@ -7,27 +6,18 @@ import { Semestre } from "@/src/app/types/Semestre";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
+import { useQuery } from "@tanstack/react-query";
 
 export const useSemestre = (shouldRefresh: boolean) => {
-  const [semestres, setSemestres] = useState<Semestre[]>([]);
-  const [loading, setLoading] = useState(true);
   const MySwal = withReactContent(Swal);
 
-  useEffect(() => {
-    loadSemestres();
-  }, [shouldRefresh]);
-
-  const loadSemestres = async () => {
-    try {
-      const semestresData = await fetchSemestres();
-      setSemestres(semestresData);
-    } catch (error) {
-      console.error(error);
-      toast.error("No se pudieron cargar los semestres");
-    } finally {
-      setLoading(false);
-    }
-  };
+  const query = useQuery<Semestre[]>({
+    queryKey: ["semestres"],
+    queryFn: fetchSemestres,
+    enabled: shouldRefresh, // Solo se ejecuta si shouldRefresh es true
+    staleTime: 1000 * 60 * 5, // Los datos son "fresh" por 5 minutos
+    refetchOnWindowFocus: false, // No refetch al regresar al navegador
+  });
 
   const handleDelete = async (id: number) => {
     MySwal.fire({
@@ -40,11 +30,8 @@ export const useSemestre = (shouldRefresh: boolean) => {
       if (result.isConfirmed) {
         try {
           await deleteSemestre(id);
-          setSemestres((prev) =>
-            prev.filter((semestre) => semestre.id_semestre !== id)
-          );
+          query.refetch(); // Refetch the data using react-query
           toast.warning("Semestre eliminado correctamente");
-          loadSemestres();
         } catch (error) {
           console.error(error);
           toast.error("No se pudo eliminar el semestre");
@@ -53,5 +40,14 @@ export const useSemestre = (shouldRefresh: boolean) => {
     });
   };
 
-  return { semestres, loading, handleDelete };
+  return {
+    semestres: query.data || [], // Devuelve los semestres o un array vacío si no hay datos
+    loading: query.isLoading, // Estado de carga
+    error: query.error, // Error en caso de que ocurra
+    refetchSemestres: query.refetch, // Función para refetch
+    isFetching: query.isFetching, // Estado de si se están obteniendo los datos
+    isError: query.isError, // Estado de error
+    handleDelete, // Función para eliminar un semestre
+    deleteLoading: query.isLoading, // Estado de carga al eliminar
+  };
 };
