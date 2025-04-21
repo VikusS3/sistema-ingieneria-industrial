@@ -9,6 +9,7 @@ use App\Http\Controllers\CursoController;
 use App\Http\Controllers\DelegadoController;
 use App\Http\Controllers\DocenteController;
 use App\Http\Controllers\DocenteReporteController;
+use App\Http\Controllers\EstadisticaMatriculadosController;
 use App\Http\Controllers\EstadisticasEncuestaController;
 use App\Http\Controllers\EvaluacionesReporteController;
 use App\Http\Controllers\EventoController;
@@ -191,6 +192,26 @@ Route::middleware('auth:sanctum')->group(function () {
     ];
 
     foreach ($estadisticaRoutes as $uri => $action) {
+        Route::get($uri, $action);
+    }
+
+    $estadisticaRoutesMatriculados = [
+        'estadistica/matriculados-total' => [EstadisticaMatriculadosController::class, 'totalMatriculados'],
+        'estadistica/matriculados-semestre' => [EstadisticaMatriculadosController::class, 'totalPorSemestre'],
+        'estadistica/matriculados-programa' => [EstadisticaMatriculadosController::class, 'totalPorPrograma'],
+
+        /*?? esta funcion puede servir para un reporte
+        'estadistica/matriculados-cursos-alumno' => [EstadisticaMatriculadosController::class, 'cursosPorAlumno'],
+        */
+        'estadistica/total-matriculados-semestre/{semestre}' => [EstadisticaMatriculadosController::class, 'totalMatriculadosSemestre'],
+        'estadistica/matriculados-programa-semestre/{semestre}' => [EstadisticaMatriculadosController::class, 'totalPorProgramaSemestre'],
+        'estadistica/matriculados-distribucion-cursos' =>
+        [EstadisticaMatriculadosController::class, 'distribucionCursosMatriculados'],
+        'estadistica/solicitudes-recientes/{semestre}' => [EstadisticaMatriculadosController::class, 'solicitudesRecientes'],
+
+    ];
+
+    foreach ($estadisticaRoutesMatriculados as $uri => $action) {
         Route::get($uri, $action);
     }
 

@@ -16,3 +16,23 @@ export interface AlumnosMatriculados {
 export interface AlumnosMatriculadosTableProps {
   alumnosMatriculados: AlumnosMatriculados[];
 }
+
+export interface EstadisticaTotalMatriculados {
+  total_matriculados: number;
+}
+
+export interface EstadisticaTotalSemestre {
+  semestre: string;
+  total: number;
+}
+
+export interface EstadisticaTotalPrograma {
+  programa: string;
+  total: number;
+}
+
+export interface EstadisticaSolicitudesRecientes {
+  acumulado: number;
+  fecha: string;
+  total: number;
+}

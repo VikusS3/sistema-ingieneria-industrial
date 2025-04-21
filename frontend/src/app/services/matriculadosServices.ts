@@ -1,5 +1,11 @@
 import api from "../lib/axiosConfig";
-import { AlumnosMatriculados } from "../types/AlumnosMatriculados";
+import {
+  AlumnosMatriculados,
+  EstadisticaSolicitudesRecientes,
+  EstadisticaTotalMatriculados,
+  EstadisticaTotalPrograma,
+  EstadisticaTotalSemestre,
+} from "../types/AlumnosMatriculados";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchAlumnosMatriculados = async (): Promise<
@@ -21,5 +27,86 @@ export const deleteAlumnosMatriculadosSemestre = async (
     await api.delete(`/matriculados-semestre-delete/${semestre}`);
   } catch (error) {
     handleError(error);
+  }
+};
+
+/*
+  Funciones para las estadisticas de matriculados
+*/
+
+export const totalAlumnosMatriculados =
+  async (): Promise<EstadisticaTotalMatriculados> => {
+    try {
+      const response = await api.get(`/estadistica/matriculados-total`);
+      return response.data;
+    } catch (error) {
+      handleError(error);
+      return { total_matriculados: 0 };
+    }
+  };
+
+export const totalAlumnosMatriculadosSemestre = async (): Promise<
+  EstadisticaTotalSemestre[]
+> => {
+  try {
+    const response = await api.get(`/estadistica/matriculados-semestre`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const totalAlumnosMatriculadosPrograma = async (): Promise<
+  EstadisticaTotalPrograma[]
+> => {
+  try {
+    const response = await api.get(`/estadistica/matriculados-programa`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const totalAlumnosMatriculadosPorSemestre = async (
+  semestre: string
+): Promise<EstadisticaTotalMatriculados> => {
+  try {
+    const response = await api.get(
+      `/estadistica/total-matriculados-semestre/${semestre}`
+    );
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return { total_matriculados: 0 };
+  }
+};
+
+export const totalAlumnosMatriculadosProgramaPorSemestre = async (
+  semestre: string
+): Promise<EstadisticaTotalPrograma[]> => {
+  try {
+    const response = await api.get(
+      `/estadistica/matriculados-programa-semestre/${semestre}`
+    );
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const solicitudesRecientesSemestre = async (
+  semestre: string
+): Promise<EstadisticaSolicitudesRecientes[]> => {
+  try {
+    const response = await api.get(
+      `/estadistica/solicitudes-recientes/${semestre}`
+    );
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
   }
 };
