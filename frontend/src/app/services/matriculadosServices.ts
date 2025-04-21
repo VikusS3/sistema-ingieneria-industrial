@@ -7,7 +7,6 @@ export const fetchAlumnosMatriculados = async (): Promise<
 > => {
   try {
     const response = await api.get(`/alumnos-matriculados`);
-    console.log("Response data:", response.data); // Log the response data
     return response.data;
   } catch (error) {
     handleError(error);
