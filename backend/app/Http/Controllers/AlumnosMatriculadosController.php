@@ -26,9 +26,9 @@ class AlumnosMatriculadosController extends Controller
         $importados = 0;
 
         foreach ($data[0] as $index => $row) {
-            // Saltar la primera fila
-            if ($index === 0) {
-                continue; // Omite la primera fila
+            // Saltar las dos primeras filas
+            if ($index < 2) {
+                continue; // Omite las dos primeras filas
             }
 
             $record = [

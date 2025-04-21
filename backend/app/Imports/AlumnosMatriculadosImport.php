@@ -25,8 +25,8 @@ class AlumnosMatriculadosImport implements ToModel
         static $rowNumber = 0;
         $rowNumber++;
 
-        // Ignore the first row (header row)
-        if ($rowNumber === 1) {
+        // Ignore the first two rows (header rows)
+        if ($rowNumber <= 2) {
             return null;
         }
 
