@@ -16,7 +16,7 @@ const SemestreCard: React.FC<SemestreCardProps> = ({
           : "bg-white border border-blue-100"
       } rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300`}
     >
-      <article className="flex flex-col justify-between h-full p-6">
+      <article className="flex flex-col justify-between h-full p-4 ">
         <div className="space-y-3">
           <h3 className="text-2xl font-bold text-gray-800">
             {semestre.nombre}
@@ -43,7 +43,7 @@ const SemestreCard: React.FC<SemestreCardProps> = ({
           </div>
         </div>
 
-        <div className="mt-6 flex justify-end gap-3">
+        <div className="mt-6 flex justify-end gap-3 items-center">
           <button
             className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 shadow transition"
             onClick={() => onSemestreChange(semestre.id_semestre)}

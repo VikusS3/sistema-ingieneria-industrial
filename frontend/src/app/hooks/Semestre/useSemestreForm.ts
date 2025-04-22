@@ -6,6 +6,7 @@ import {
   updateSemestre,
 } from "@/src/app/services/semestreServices";
 import { toast } from "sonner";
+import { useSemestre } from "./useSemestre";
 
 export const useSemestreForm = (
   semestreId?: number,
@@ -18,6 +19,7 @@ export const useSemestreForm = (
   const [estado, setEstado] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const { refetchSemestres } = useSemestre(false);
   const resetForm = () => {
     setNombre("");
     setFechaInicio("");
@@ -52,8 +54,10 @@ export const useSemestreForm = (
     try {
       if (semestreId) {
         await updateSemestre(semestreId, nombre, fechaInicio, fechaFin, estado);
+        refetchSemestres();
       } else {
         await createSemestre(nombre, fechaInicio, fechaFin, estado);
+        refetchSemestres();
       }
       toast.success(
         `El semestre ${semestreId ? "se ha actualizado" : "se ha creado"}`
