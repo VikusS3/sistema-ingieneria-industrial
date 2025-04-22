@@ -193,4 +193,5 @@
 
 [x] agregar las estadisticas
 
-[] agregar estadisticas comparativas entre la tabla de matriculados y la de inscritos
+[x] agregar estadisticas comparativas entre la tabla de matriculados y la de inscritos
+|
