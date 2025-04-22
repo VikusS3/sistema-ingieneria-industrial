@@ -20,6 +20,7 @@ import {
   TicketsPlane,
   Workflow,
   BookOpenCheck,
+  Laugh,
 } from "lucide-react";
 
 export const crudOperations = [
@@ -61,7 +62,7 @@ export const crudOperations = [
     href: "/paginas/mesaDeAyuda",
   },
   { icon: PencilRuler, label: "Postulantes", href: "/paginas/postulantes" },
-  { icon: BookOpenCheck, label: "Matriculados", href: "/paginas/matriculados" },
+  { icon: Laugh, label: "Matriculados", href: "/paginas/matriculados" },
   {
     icon: TicketsPlane,
     label: "Vacantes",
