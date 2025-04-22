@@ -208,6 +208,10 @@ Route::middleware('auth:sanctum')->group(function () {
         'estadistica/matriculados-distribucion-cursos' =>
         [EstadisticaMatriculadosController::class, 'distribucionCursosMatriculados'],
         'estadistica/solicitudes-recientes/{semestre}' => [EstadisticaMatriculadosController::class, 'solicitudesRecientes'],
+        'estadistica/comparacion-inscritos-matriculados' => [EstadisticaMatriculadosController::class, 'compararTotales'],
+        'estadistica/comparacion-semestre' => [EstadisticaMatriculadosController::class, 'compararPorSemestre'],
+        'estadistica/comparacion-programa-semestre/{semestre}' => [EstadisticaMatriculadosController::class, 'compararPorProgramaYSemestre'],
+        'estadistica/comparacion-inscritos-matriculados-semestre/{semestre}' => [EstadisticaMatriculadosController::class, 'compararTotalesSemestre'],
 
     ];
 

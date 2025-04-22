@@ -5,6 +5,10 @@ import {
   EstadisticaTotalMatriculados,
   EstadisticaTotalPrograma,
   EstadisticaTotalSemestre,
+  EstadisticaTotalProgramaYSemestre,
+  EstadisticaInscritosMatriculados,
+  EstadisticaInscritosMatriculadosSemestre,
+  EstadisticaTotalSemestreComparacion,
 } from "../types/AlumnosMatriculados";
 import { handleError } from "../utils/errorHandler";
 
@@ -103,6 +107,60 @@ export const solicitudesRecientesSemestre = async (
   try {
     const response = await api.get(
       `/estadistica/solicitudes-recientes/${semestre}`
+    );
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+// Cambia el tipo de retorno a un objeto
+export const totalAlumnosMatriculadosComparacion =
+  async (): Promise<EstadisticaInscritosMatriculados> => {
+    try {
+      const response = await api.get(
+        `/estadistica/comparacion-inscritos-matriculados`
+      );
+      return response.data;
+    } catch (error) {
+      handleError(error);
+      return { total_inscritos: 0, total_matriculados: 0 };
+    }
+  };
+
+export const totalAlumnosMatriculadosSemestreComparacion = async (): Promise<
+  EstadisticaTotalSemestreComparacion[]
+> => {
+  try {
+    const response = await api.get("/estadistica/comparacion-semestre");
+    console.log(response.data);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const totalAlumnosMatriculadosComparacionPorSemestre = async (
+  semestre: string
+): Promise<EstadisticaInscritosMatriculadosSemestre> => {
+  try {
+    const response = await api.get(
+      `/estadistica/comparacion-inscritos-matriculados-semestre/${semestre}`
+    );
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return { semestre: "", total_inscritos: 0, total_matriculados: 0 };
+  }
+};
+
+export const totalComparacionProgramaSemestre = async (
+  semestre: string
+): Promise<EstadisticaTotalProgramaYSemestre[]> => {
+  try {
+    const response = await api.get(
+      `/estadistica/comparacion-programa-semestre/${semestre}`
     );
     return response.data;
   } catch (error) {

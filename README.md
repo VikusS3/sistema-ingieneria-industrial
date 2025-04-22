@@ -173,7 +173,7 @@
 
 [x] Mejorar la vista de docente para los docentes (en veremos)
 
-[] Mostrar el registro de marcacion del docente en la lista osea al momento (NO LO LOGRE 😢)
+[x] Mostrar el registro de marcacion del docente en la lista osea al momento (SI LO LOGRE 🎉)
 
 [x] Que peude ver su historial de marcacion
 
@@ -184,3 +184,13 @@
 ## Cosa a conversar y ver si se cambia
 
 [] Que si se actualiza el horario una vez ya marco su asistencia va a hber problemas para contralar su registro
+
+## Tema de la tabla de alumnos matriculados
+
+[x] implementar el backend
+
+[x] implementar el frontend
+
+[x] agregar las estadisticas
+
+[] agregar estadisticas comparativas entre la tabla de matriculados y la de inscritos

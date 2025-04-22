@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AlumnosInscritos;
 use Illuminate\Http\Request;
 use App\Models\AlumnosMatriculados;
 use Carbon\Carbon;
@@ -132,5 +133,105 @@ class EstadisticaMatriculadosController extends Controller
         })->values();
 
         return response()->json($data);
+    }
+
+    public function compararTotales()
+    {
+        $inscritos = AlumnosInscritos::count();
+        $matriculados = AlumnosMatriculados::count();
+
+        return response()->json([
+            'total_inscritos' => $inscritos,
+            'total_matriculados' => $matriculados,
+        ]);
+    }
+
+    public function compararTotalesSemestre($semestre)
+    {
+        $inscritos = AlumnosInscritos::where('semestre', $semestre)->count();
+        $matriculados = AlumnosMatriculados::where('semestre', $semestre)->count();
+
+        return response()->json([
+            'semestre' => $semestre,
+            'total_inscritos' => $inscritos,
+            'total_matriculados' => $matriculados,
+        ]);
+    }
+
+    public function compararPorSemestre()
+    {
+        $inscritos = AlumnosInscritos::select('semestre', DB::raw('count(*) as total'))
+            ->groupBy('semestre')
+            ->get()
+            ->keyBy('semestre');
+
+        $matriculados = AlumnosMatriculados::select('semestre', DB::raw('count(*) as total'))
+            ->groupBy('semestre')
+            ->get()
+            ->keyBy('semestre');
+
+        $semestres = $inscritos->keys()->merge($matriculados->keys())->unique()->values();
+
+        $comparacion = $semestres->map(function ($semestre) use ($inscritos, $matriculados) {
+            return [
+                'semestre' => $semestre,
+                'inscritos' => $inscritos[$semestre]->total ?? 0,
+                'matriculados' => $matriculados[$semestre]->total ?? 0,
+            ];
+        });
+
+        return response()->json($comparacion);
+    }
+
+    public function compararPorProgramaYSemestre($semestre)
+    {
+        $inscritos = AlumnosInscritos::select('programa', 'semestre', DB::raw('count(*) as total'))
+            ->where('semestre', $semestre)
+            ->groupBy('programa', 'semestre')
+            ->get()
+            ->map(function ($item) {
+                $item->programa = preg_replace('/[^A-Z]/', '', $item->programa);
+                return $item;
+            });
+
+        $matriculados = AlumnosMatriculados::select('programa', 'semestre', DB::raw('count(*) as total'))
+            ->where('semestre', $semestre)
+            ->groupBy('programa', 'semestre')
+            ->get()
+            ->map(function ($item) {
+                $item->programa = preg_replace('/[^A-Z]/', '', $item->programa);
+                return $item;
+            });
+
+        // Crear índices por programa y semestre
+        $data = [];
+
+        foreach ($inscritos as $inscrito) {
+            $programa = trim(preg_replace('/^\s*-\s*|\s*-\s*$/', '', $inscrito->programa));
+            $key = $programa . '|' . $inscrito->semestre;
+            $data[$key] = [
+                'programa' => $programa,
+                'semestre' => $inscrito->semestre,
+                'inscritos' => $inscrito->total,
+                'matriculados' => 0
+            ];
+        }
+
+        foreach ($matriculados as $matriculado) {
+            $programa = trim(preg_replace('/^\s*-\s*|\s*-\s*$/', '', $matriculado->programa));
+            $key = $programa . '|' . $matriculado->semestre;
+            if (!isset($data[$key])) {
+                $data[$key] = [
+                    'programa' => $programa,
+                    'semestre' => $matriculado->semestre,
+                    'inscritos' => 0,
+                    'matriculados' => $matriculado->total
+                ];
+            } else {
+                $data[$key]['matriculados'] = $matriculado->total;
+            }
+        }
+
+        return response()->json(array_values($data));
     }
 }

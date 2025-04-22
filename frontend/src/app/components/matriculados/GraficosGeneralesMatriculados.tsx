@@ -4,6 +4,8 @@ import { BentoBox } from "../ui/BentoBox";
 import MatriculadosCantidadChart from "../../paginas/estadisticas/matriculados/MatriculadosCantidadChart";
 import MatriculadosProgramaChart from "../../paginas/estadisticas/matriculados/MatriculadosProgramaChart";
 import MatriculadosPorSemestre from "../../paginas/estadisticas/matriculados/MatriculadosPorSemestre";
+import MatriculadosInscritosChart from "../../paginas/estadisticas/matriculados/MatriculadosInscritosChart";
+import MatriculadosComparacionSemestre from "../../paginas/estadisticas/matriculados/MatriculadosComparacionSemestre";
 
 export default function GraficosGeneralesMatriculados() {
   return (
@@ -26,41 +28,20 @@ export default function GraficosGeneralesMatriculados() {
           </div>
           <MatriculadosPorSemestre />
         </BentoBox>
-        {/* <BentoBox title="Postulantes Por Sexo" className="h-[300px] ">
+        <BentoBox title="Postulantes Por Inscritos" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
-            <PieChart className="w-4 h-4 text-purple-500" />
-            <span
-              className="text-sm text
-            -gray-600"
-            >
-              Por Sexo
-            </span>
+            <BarChart2 className="w-4 h-4 text-purple-500" />
+            <span className="text-sm text-gray-600">Por Inscritos</span>
           </div>
+          <MatriculadosInscritosChart />
         </BentoBox>
-        <BentoBox title="Postulantes Por Estado Civil" className="h-[300px] ">
+        <BentoBox title="Postulantes Por Semestre" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
-            <BarChart className="w-4 h-4 text-purple-500" />
-            <span className="text-sm text-gray-600">Por Estado Civil</span>
+            <BarChart2 className="w-4 h-4 text-purple-500" />
+            <span className="text-sm text-gray-600">Por Semestre</span>
           </div>
+          <MatriculadosComparacionSemestre />
         </BentoBox>
-        <BentoBox title="Postulantes Por Discapacidad" className="h-[300px] ">
-          <div className="flex items-center gap-2 mb-2">
-            <PieChart className="w-4 h-4 text-purple-500" />
-            <span className="text-sm text-gray-600">Por Discapacidad</span>
-          </div>
-        </BentoBox>
-        <BentoBox title="Postulantes Por País" className="h-[300px] ">
-          <div className="flex items-center gap-2 mb-2">
-            <BarChart className="w-4 h-4 text-purple-500" />
-            <span className="text-sm text-gray-600">Por País</span>
-          </div>
-        </BentoBox>
-        <BentoBox title="Distribución de Edad" className="h-[300px] ">
-          <div className="flex items-center gap-2 mb-2">
-            <BarChart className="w-4 h-4 text-purple-500" />
-            <span className="text-sm text-gray-600">Por Edad</span>
-          </div>
-        </BentoBox> */}
       </div>
     </>
   );

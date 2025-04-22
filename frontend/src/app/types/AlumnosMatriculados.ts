@@ -36,3 +36,27 @@ export interface EstadisticaSolicitudesRecientes {
   fecha: string;
   total: number;
 }
+
+export interface EstadisticaInscritosMatriculados {
+  total_inscritos: number;
+  total_matriculados: number;
+}
+
+export interface EstadisticaInscritosMatriculadosSemestre {
+  semestre: string;
+  total_inscritos: number;
+  total_matriculados: number;
+}
+
+export interface EstadisticaTotalSemestreComparacion {
+  semestre: string;
+  inscritos: number;
+  matriculados: number;
+}
+
+export interface EstadisticaTotalProgramaYSemestre {
+  programa: string;
+  semestre: string;
+  inscritos: number;
+  matriculados: number;
+}
