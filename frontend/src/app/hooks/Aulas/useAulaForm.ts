@@ -7,7 +7,6 @@ import {
 } from "@/src/app/services/aulaServices";
 import { toast } from "sonner";
 import { handleFetchError } from "@/src/app/utils/errorHandler";
-import { useAulas } from "./useAulas";
 
 export const useAulaForm = (
   aulaId?: number,
@@ -17,7 +16,7 @@ export const useAulaForm = (
   const [nombre, setNombre] = useState("");
   const [capacidad, setCapacidad] = useState(0);
   const [loading, setLoading] = useState(false);
-  const { refetchAulas } = useAulas(false);
+
   const resetForm = () => {
     setNombre("");
     setCapacidad(0);
@@ -52,10 +51,8 @@ export const useAulaForm = (
     try {
       if (aulaId) {
         await updateAula(aulaId, nombre, capacidad);
-        refetchAulas();
       } else {
         await createAula(nombre, capacidad);
-        refetchAulas();
       }
 
       toast.success(`Aula ${aulaId ? "actualizada" : "creada"} correctamente`);

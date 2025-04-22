@@ -1,19 +1,26 @@
+import { useEffect, useState } from "react";
 import { fetchAulas, deleteAula } from "@/src/app/services/aulaServices";
 import { Aula } from "@/src/app/types/Aula";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
-import { useQuery } from "@tanstack/react-query";
 import withReactContent from "sweetalert2-react-content";
 
 export const useAulas = (shouldRefresh: boolean) => {
+  const [aulas, setAulas] = useState<Aula[]>([]);
+  const [loading, setLoading] = useState(true);
   const MySwal = withReactContent(Swal);
-  const query = useQuery<Aula[]>({
-    queryKey: ["aulas"],
-    queryFn: fetchAulas,
-    enabled: shouldRefresh, // Solo se ejecuta si shouldRefresh es true
-    staleTime: 1000 * 60 * 5, // Los datos son "fresh" por 5 minutos
-    refetchOnWindowFocus: false, // No refetch al regresar al navegador
-  });
+
+  const loadAulas = async () => {
+    try {
+      const aulasData = await fetchAulas();
+      setAulas(aulasData);
+    } catch (error) {
+      console.error(error);
+      toast.error("No se pudieron cargar las aulas");
+    } finally {
+      setLoading(false); // Ocultar el loading al finalizar
+    }
+  };
 
   const handleDelete = async (id: number) => {
     MySwal.fire({
@@ -26,8 +33,9 @@ export const useAulas = (shouldRefresh: boolean) => {
       if (result.isConfirmed) {
         try {
           await deleteAula(id);
-          query.refetch(); // Refetch the data using react-query
+          setAulas((prev) => prev.filter((aula) => aula.id_aula !== id)); // Filtrar el aula eliminada
           toast.warning("Aula eliminada correctamente");
+          loadAulas(); // Recargar las aulas
         } catch (error) {
           console.error(error);
           toast.error("No se pudo eliminar el aula");
@@ -36,14 +44,9 @@ export const useAulas = (shouldRefresh: boolean) => {
     });
   };
 
-  return {
-    aulas: query.data || [],
-    loading: query.isLoading,
-    error: query.error,
-    refetchAulas: query.refetch,
-    isFetching: query.isFetching,
-    isError: query.isError,
-    handleDelete,
-    deleteLoading: query.isLoading,
-  };
+  useEffect(() => {
+    loadAulas();
+  }, [shouldRefresh]);
+
+  return { aulas, loading, handleDelete };
 };
