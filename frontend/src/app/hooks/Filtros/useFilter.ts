@@ -5,29 +5,42 @@ export default function useFilter<T>(
   initialField: keyof T | string,
   relatedFields?: { [key: string]: (item: T) => string }
 ) {
-  const [filteredData, setFilteredData] = useState<T[]>(data || []);
+  const [filteredData, setFilteredData] = useState<T[]>([]);
   const [searchField, setSearchField] = useState<keyof T | string>(
     initialField
   );
   const [query, setQuery] = useState<string>("");
 
   useEffect(() => {
-    const filtered = (data || []).filter((item) => {
+    if (!data || !Array.isArray(data)) {
+      setFilteredData([]);
+      return;
+    }
+
+    // Solo actualizar si el contenido de los datos realmente cambia
+    const filtered = data.filter((item) => {
       if (relatedFields) {
         for (const key in relatedFields) {
           const fieldValue = relatedFields[key](item);
-          if (fieldValue.toLowerCase().includes(query.toLowerCase())) {
+          if (fieldValue?.toLowerCase().includes(query.toLowerCase())) {
             return true;
           }
         }
       }
-      const fieldValue = item[searchField as keyof T] as unknown as string;
-      return fieldValue
-        ? fieldValue.toString().toLowerCase().includes(query.toLowerCase())
-        : false;
+
+      const rawValue = item[searchField as keyof T];
+      const fieldValue =
+        typeof rawValue === "string" ? rawValue : rawValue?.toString?.();
+      return fieldValue?.toLowerCase().includes(query.toLowerCase());
     });
-    setFilteredData(filtered);
-  }, [data, searchField, query, relatedFields]);
+
+    if (
+      filtered.length !== filteredData.length ||
+      filtered.some((item, i) => item !== filteredData[i])
+    ) {
+      setFilteredData(filtered);
+    }
+  }, [data, searchField, query, relatedFields, filteredData]); // Asegúrate de que 'data' no esté cambiando sin control
 
   return {
     filteredData,
