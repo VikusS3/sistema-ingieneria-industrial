@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { fetchSemestres } from "@/src/app/services/semestreServices";
 import { Semestre } from "@/src/app/types/Semestre";
 import { handleFetchError } from "@/src/app/utils/errorHandler";
+import { useDelegados } from "./useDelegado";
 
 export const useDelegadoForm = (
   delegadoId?: number,
@@ -24,6 +25,7 @@ export const useDelegadoForm = (
   const [estado, setEstado] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const { refetchDelegados } = useDelegados();
   const resetForm = () => {
     setNombre("");
     setDni("");
@@ -71,8 +73,10 @@ export const useDelegadoForm = (
           email,
           estado
         );
+        refetchDelegados();
       } else {
         await createDelegado(nombre, dni, telefono, semestre, email, estado);
+        refetchDelegados();
       }
       toast.success(
         delegadoId

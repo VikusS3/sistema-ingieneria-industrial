@@ -10,7 +10,7 @@ import { useNavigateTo } from "../../utils/navigationUtils";
 import { ChartArea } from "lucide-react";
 
 export default function Page() {
-  const [shouldFetch, setShouldFetch] = useState(false);
+  const [shouldFetch, setShouldFetch] = useState(true);
   const { navigateTo } = useNavigateTo();
   const {
     isModalOpen,

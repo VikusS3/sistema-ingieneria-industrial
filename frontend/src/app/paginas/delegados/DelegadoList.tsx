@@ -8,13 +8,14 @@ import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { DelegadoListProps } from "../../types/Delegado";
 
 export default function DelegadoList({
-  shouldRefresh,
   onDelegadoChange,
   isModalOpen,
 }: DelegadoListProps) {
-  const { loading, handleDelete, delegados } = useDelegados(shouldRefresh);
+  const { loading, handleDelete, delegados } = useDelegados();
+
+  // Si 'delegados' cambia, asegúrate de que no se dispara un re-render infinito.
   const { filteredData, setQuery, setSearchField } = useFilter(
-    delegados,
+    delegados ?? [],
     "nombre"
   );
 
