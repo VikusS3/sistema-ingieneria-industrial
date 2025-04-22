@@ -3,10 +3,15 @@ import { Horario } from "../types/Horario";
 import { Silabus } from "../types/Silabus";
 import { Sustentaciones } from "../types/Sustentaciones";
 import { SeguimientoDocente } from "../types/SeguimientoDocenteType";
+import { AlumnosMatriculados } from "../types/AlumnosMatriculados";
 
 export const relatedFieldsCursos = {
   programa: (item: Curso) => item.programa.nombre,
   delegado: (item: Curso) => item.delegado.nombre,
+};
+
+export const relatedFieldsMatriculados = {
+  nombreCompleto: (item: AlumnosMatriculados) => item.alumno + " " + item.dni,
 };
 
 export const relatedFieldsHorarios = {
