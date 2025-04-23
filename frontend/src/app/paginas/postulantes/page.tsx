@@ -19,7 +19,7 @@ const SubirArchivo: React.FC = () => {
     refetchAlumnosInscritos,
     deleteAlumnos,
   } = usePostulantes();
-  const { semestres } = useSemestre(false);
+  const { semestres } = useSemestre();
   const { navigateTo } = useNavigateTo();
   const handleEstadisticPage = () => {
     navigateTo("./estadisticas/postulantes");

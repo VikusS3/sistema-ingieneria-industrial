@@ -18,7 +18,7 @@ const Page: React.FC = () => {
     deleteAlumnos,
     refetchAlumnosMatriculados,
   } = useMatriculados();
-  const { semestres } = useSemestre(true);
+  const { semestres } = useSemestre();
   const { navigateTo } = useNavigateTo();
   const handleEstadisticPage = () => {
     navigateTo("./estadisticas/matriculados");
