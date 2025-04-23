@@ -8,13 +8,8 @@ import { searchFieldsAulas } from "@/src/app/constants/searchFields";
 import { useAulas } from "@/src/app/hooks/Aulas/useAulas";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 
-interface AulaListProps {
-  shouldRefresh: boolean;
-  onAulaChange: (id?: number) => void;
-}
-
-export default function AulaListUser({ shouldRefresh }: AulaListProps) {
-  const { aulas, loading } = useAulas(shouldRefresh);
+export default function AulaListUser() {
+  const { aulas, loading } = useAulas();
 
   const { filteredData, setSearchField, setQuery } = useFilter(aulas, "nombre");
 

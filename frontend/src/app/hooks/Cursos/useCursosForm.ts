@@ -11,6 +11,7 @@ import { Programa } from "@/src/app/types/Programa";
 import { fetchDelegadosActivos } from "@/src/app/services/delegadoServices";
 import { Delegado } from "@/src/app/types/Delegado";
 import { handleFetchError } from "@/src/app/utils/errorHandler";
+import { useCursos } from "./useCursos";
 
 export const useCursosForm = (
   cursoId?: number,
@@ -26,6 +27,8 @@ export const useCursosForm = (
   const [programas, setProgramas] = useState<Programa[]>([]);
   const [delegados, setDelegados] = useState<Delegado[]>([]);
   const [loading, setLoading] = useState(false);
+
+  const { refetchCursos } = useCursos();
 
   // Fetch programas y delegados data
   useEffect(() => {
@@ -95,6 +98,7 @@ export const useCursosForm = (
           id_programa,
           id_delegado
         );
+        refetchCursos(); // Refrescar la lista de cursos después de actualizar
       } else {
         await createCurso(
           nombre,
@@ -104,6 +108,7 @@ export const useCursosForm = (
           id_programa,
           id_delegado
         );
+        refetchCursos(); // Refrescar la lista de cursos después de crear
       }
       toast.success(
         `Curso ${cursoId ? "actualizado" : "creado"} correctamente`

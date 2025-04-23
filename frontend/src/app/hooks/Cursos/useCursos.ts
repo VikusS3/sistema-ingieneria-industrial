@@ -5,29 +5,19 @@ import {
 } from "@/src/app/services/cursosServices";
 import { Curso } from "@/src/app/types/Curso";
 import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 
-export const useCursos = (shouldRefresh: boolean) => {
-  const [cursos, setCursos] = useState<Curso[]>([]);
-  const [loading, setLoading] = useState(true);
-
+export const useCursos = () => {
   const MySwal = withReactContent(Swal);
-  const loadCursos = useCallback(async () => {
-    try {
-      const cursosData = await fetchCursosForUser();
-      setCursos(cursosData);
-    } catch (error) {
-      console.error(error);
-      toast.error("No se pudieron cargar los cursos");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
 
-  useEffect(() => {
-    loadCursos();
-  }, [shouldRefresh, loadCursos]);
+  const query = useQuery<Curso[]>({
+    queryKey: ["cursos"],
+    queryFn: fetchCursosForUser,
+    staleTime: 1000 * 60 * 5, // Los datos son "fresh" por 5 minutos
+    refetchOnWindowFocus: false, // No refetch al regresar al navegador
+  });
 
   const handleDelete = async (id: number) => {
     MySwal.fire({
@@ -40,9 +30,8 @@ export const useCursos = (shouldRefresh: boolean) => {
       if (result.isConfirmed) {
         try {
           await deleteCurso(id);
-          setCursos((prev) => prev.filter((curso) => curso.id_curso !== id));
+          query.refetch(); // Refrescar los datos después de eliminar
           toast.warning("Curso eliminado correctamente");
-          loadCursos();
         } catch (error) {
           console.error(error);
           toast.error("No se pudo eliminar el curso");
@@ -52,9 +41,14 @@ export const useCursos = (shouldRefresh: boolean) => {
   };
 
   return {
-    cursos,
-    loading,
+    cursos: query.data || [],
+    loading: query.isLoading,
+    error: query.error,
+    refetchCursos: query.refetch,
+    isFetching: query.isFetching,
+    isError: query.isError,
     handleDelete,
+    deleteLoading: query.isLoading,
   };
 };
 
