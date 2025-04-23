@@ -15,11 +15,7 @@ export default function Page() {
 
           {/* Lista de aulas */}
           <div className="flex flex-col gap-4">
-            <SemestreListUser
-              shouldRefresh={false} // Prop para refrescar la lista
-              onSemestreChange={() => {}} // Prop para actualizar la lista
-              isModalOpen={false} // Prop para indicar si el modal está abierto
-            />
+            <SemestreListUser />
           </div>
         </div>
       </div>
