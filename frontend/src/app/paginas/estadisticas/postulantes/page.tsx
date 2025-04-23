@@ -11,7 +11,7 @@ import GraficosSemestre from "./semestre/GraficosSemestre";
 
 export default function Page() {
   const [semestre, setSemestre] = useState<string | null>(null);
-  const { semestres } = useSemestre(false);
+  const { semestres } = useSemestre();
   return (
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-7xl mx-auto">
