@@ -19,7 +19,7 @@ export const useSemestreForm = (
   const [estado, setEstado] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const { refetchSemestres } = useSemestre(false);
+  const { refetchSemestres } = useSemestre();
   const resetForm = () => {
     setNombre("");
     setFechaInicio("");

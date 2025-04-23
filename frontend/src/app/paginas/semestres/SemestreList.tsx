@@ -9,12 +9,10 @@ import { useSemestre } from "@/src/app/hooks/Semestre/useSemestre";
 import { SemestreListProps } from "@/src/app/types/Semestre";
 
 export default function SemestreList({
-  shouldRefresh,
   onSemestreChange,
   isModalOpen,
 }: SemestreListProps) {
-  const { semestres, loading, handleDelete, refetchSemestres } =
-    useSemestre(shouldRefresh);
+  const { semestres, loading, handleDelete, refetchSemestres } = useSemestre();
 
   const { setQuery, filteredData, setSearchField } = useFilter(
     semestres,

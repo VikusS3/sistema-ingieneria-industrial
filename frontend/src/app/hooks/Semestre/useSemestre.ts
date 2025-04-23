@@ -8,13 +8,13 @@ import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 import { useQuery } from "@tanstack/react-query";
 
-export const useSemestre = (shouldRefresh: boolean) => {
+export const useSemestre = () => {
   const MySwal = withReactContent(Swal);
 
   const query = useQuery<Semestre[]>({
     queryKey: ["semestres"],
     queryFn: fetchSemestres,
-    enabled: shouldRefresh, // Solo se ejecuta si shouldRefresh es true
+
     staleTime: 1000 * 60 * 5, // Los datos son "fresh" por 5 minutos
     refetchOnWindowFocus: false, // No refetch al regresar al navegador
   });
