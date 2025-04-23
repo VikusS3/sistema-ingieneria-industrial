@@ -11,7 +11,7 @@ import GraficosSemestreMatriculados from "./semestre/GraficoSemestreMatriculados
 
 export default function Page() {
   const [semestre, setSemestre] = useState<string | null>(null);
-  const { semestres } = useSemestre(true); //recodar cambiar a false para ver si funciona
+  const { semestres } = useSemestre(); //recodar cambiar a false para ver si funciona
   return (
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-7xl mx-auto">
