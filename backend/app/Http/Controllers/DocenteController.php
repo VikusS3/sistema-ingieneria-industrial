@@ -142,9 +142,6 @@ class DocenteController extends Controller
         }
     }
 
-
-
-
     /**
      * Update the specified resource in storage.
      */
@@ -155,6 +152,8 @@ class DocenteController extends Controller
         if (!$docente) {
             return response()->json('Docente no encontrado', 404);
         }
+
+
 
         $validator = Validator::make($request->all(), [
             'nombre' => 'sometimes|required|max:100',
@@ -189,6 +188,11 @@ class DocenteController extends Controller
                 'apellido' => $request->apellido,
                 'telefono' => $request->telefono,
             ];
+
+
+            if ($docente->usuario) {
+                $docente->usuario->update(array_filter($fieldsToUpdate, fn($value) => !is_null($value)));
+            }
 
             $docente->usuario->update(array_filter($fieldsToUpdate, fn($value) => !is_null($value)));
 

@@ -65,6 +65,8 @@ Route::middleware('auth:sanctum')->group(function () {
         'alumnos-matriculados' => AlumnosMatriculadosController::class,
     ];
 
+
+
     foreach ($resources as $uri => $controller) {
         Route::apiResource($uri, $controller);
     }
