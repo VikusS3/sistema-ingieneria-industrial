@@ -12,7 +12,7 @@ export default function DownloadButton() {
     handlePreviewPostulantesSemestreVacantes,
     handlePreviewPostulantesDatosSemestre,
   } = useReportePostulantes();
-  const { semestres } = useSemestre(false);
+  const { semestres } = useSemestre();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-200 p-6 text-black">
