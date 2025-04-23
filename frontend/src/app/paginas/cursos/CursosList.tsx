@@ -14,11 +14,10 @@ interface CursosListProps {
 }
 
 export default function CursosList({
-  shouldRefresh,
   onCursoChange,
   isModalOpen,
 }: CursosListProps) {
-  const { cursos, loading, handleDelete } = useCursos(shouldRefresh);
+  const { cursos, loading, handleDelete } = useCursos();
 
   const { filteredData, setSearchField, setQuery } = useFilter(
     cursos,
