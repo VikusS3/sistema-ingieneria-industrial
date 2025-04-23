@@ -13,7 +13,7 @@ const SeguimientoDocenteForm: React.FC<SeguimientoDocenteFormProps> = ({
   addSeguimiento,
   loading,
 }) => {
-  const { cursos } = useCursos(false);
+  const { cursos } = useCursos();
   const { docentes } = useDocentes(false);
   const [idDocente, setIdDocente] = useState<number>(0);
   const [idCurso, setIdCurso] = useState<number>(0);
