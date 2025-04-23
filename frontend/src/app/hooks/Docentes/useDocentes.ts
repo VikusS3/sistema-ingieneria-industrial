@@ -4,32 +4,20 @@ import {
   fetchDocentesForUsers,
 } from "@/src/app/services/docenteService";
 import { Docente } from "@/src/app/types/Docente";
+import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 
-export const useDocentes = (shouldRefresh: boolean) => {
-  const [docentes, setDocentes] = useState<Docente[]>([]);
-
-  const [loading, setLoading] = useState(true);
-
+export const useDocentes = () => {
   const MySwal = withReactContent(Swal);
 
-  const loadDocentes = useCallback(async () => {
-    try {
-      const docenteData = await fetchDocentesForUsers();
-      setDocentes(docenteData);
-    } catch (error) {
-      console.error(error);
-      toast.error("No se pudieron cargar los docentes");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadDocentes();
-  }, [shouldRefresh, loadDocentes]);
+  const query = useQuery<Docente[]>({
+    queryKey: ["docentes"],
+    queryFn: fetchDocentesForUsers,
+    staleTime: 1000 * 60 * 5, // Los datos son "fresh" por 5 minutos
+    refetchOnWindowFocus: false, // No refetch al regresar al navegador
+  });
 
   const handleDelete = async (id: number) => {
     const result = await MySwal.fire({
@@ -43,11 +31,8 @@ export const useDocentes = (shouldRefresh: boolean) => {
     if (result.isConfirmed) {
       try {
         await deleteDocente(id);
-        setDocentes((prev) =>
-          prev.filter((docente) => docente.id_docente !== id)
-        );
+        query.refetch(); // Refrescar los datos después de eliminar
         toast.warning("Docente inactivado correctamente");
-        loadDocentes();
       } catch (error) {
         console.error(error);
         toast.error("No se pudo inactivar el docente");
@@ -56,9 +41,14 @@ export const useDocentes = (shouldRefresh: boolean) => {
   };
 
   return {
-    docentes,
-    loading,
+    docentes: query.data || [],
+    loading: query.isLoading,
+    error: query.error,
+    refetchDocentes: query.refetch,
+    isFetching: query.isFetching,
+    isError: query.isError,
     handleDelete,
+    deleteLoading: query.isLoading,
   };
 };
 

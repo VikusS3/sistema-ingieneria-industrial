@@ -7,6 +7,7 @@ import {
 } from "@/src/app/services/docenteService";
 import { toast } from "sonner";
 import { handleFetchError } from "@/src/app/utils/errorHandler";
+import { useDocentes } from "./useDocentes";
 
 export const useDocenteForm = (
   docenteId?: number,
@@ -24,6 +25,8 @@ export const useDocenteForm = (
   const [contrato, setContrato] = useState("");
   const [estado, setEstado] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const { refetchDocentes } = useDocentes();
 
   const resetForm = () => {
     setNombre("");
@@ -83,6 +86,7 @@ export const useDocenteForm = (
           contrato,
           estado
         );
+        refetchDocentes(); // Refrescar la lista de docentes después de actualizar
       } else {
         await createDocente(
           nombre,
@@ -96,6 +100,7 @@ export const useDocenteForm = (
           contrato,
           estado
         );
+        refetchDocentes(); // Refrescar la lista de docentes después de crear
       }
       toast.success(
         docenteId

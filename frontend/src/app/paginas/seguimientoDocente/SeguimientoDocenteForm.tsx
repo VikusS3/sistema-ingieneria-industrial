@@ -14,7 +14,7 @@ const SeguimientoDocenteForm: React.FC<SeguimientoDocenteFormProps> = ({
   loading,
 }) => {
   const { cursos } = useCursos();
-  const { docentes } = useDocentes(false);
+  const { docentes } = useDocentes();
   const [idDocente, setIdDocente] = useState<number>(0);
   const [idCurso, setIdCurso] = useState<number>(0);
   const { navigateTo } = useNavigateTo();

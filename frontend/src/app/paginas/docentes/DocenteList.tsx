@@ -9,11 +9,10 @@ import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { DocenteListProps } from "@/src/app/types/Docente";
 
 export default function DocenteList({
-  shouldRefresh,
   onDocenteChange,
   isModalOpen,
 }: DocenteListProps) {
-  const { docentes, loading, handleDelete } = useDocentes(shouldRefresh);
+  const { docentes, loading, handleDelete } = useDocentes();
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     docentes,

@@ -15,7 +15,7 @@ import { useReportesHorario } from "@/src/app/hooks/Horario/useReportesHorario";
 import dynamic from "next/dynamic";
 
 export default function DownloadButton() {
-  const { docentes, loading } = useDocentes(false);
+  const { docentes, loading } = useDocentes();
   const {
     handleDownloadAsistenciaDocente,
     handleDownloadDocenteHorario,
