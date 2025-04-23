@@ -7,6 +7,7 @@ import {
 } from "@/src/app/services/aulaServices";
 import { toast } from "sonner";
 import { handleFetchError } from "@/src/app/utils/errorHandler";
+import { useAulas } from "./useAulas";
 
 export const useAulaForm = (
   aulaId?: number,
@@ -16,6 +17,8 @@ export const useAulaForm = (
   const [nombre, setNombre] = useState("");
   const [capacidad, setCapacidad] = useState(0);
   const [loading, setLoading] = useState(false);
+
+  const { refetchAulas } = useAulas(); // Para refrescar la lista de aulas después de crear/actualizar
 
   const resetForm = () => {
     setNombre("");
@@ -51,8 +54,10 @@ export const useAulaForm = (
     try {
       if (aulaId) {
         await updateAula(aulaId, nombre, capacidad);
+        refetchAulas(); // Refrescar la lista de aulas después de actualizar
       } else {
         await createAula(nombre, capacidad);
+        refetchAulas(); // Refrescar la lista de aulas después de crear
       }
 
       toast.success(`Aula ${aulaId ? "actualizada" : "creada"} correctamente`);

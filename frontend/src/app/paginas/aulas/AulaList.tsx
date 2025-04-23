@@ -9,11 +9,10 @@ import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { AulaListProps } from "@/src/app/types/Aula";
 
 export default function AulaList({
-  shouldRefresh,
   onAulaChange,
   isModalOpen, // Recibimos el nuevo prop
 }: AulaListProps) {
-  const { aulas, loading, handleDelete } = useAulas(shouldRefresh);
+  const { aulas, loading, handleDelete } = useAulas();
 
   const { filteredData, setSearchField, setQuery } = useFilter(aulas, "nombre");
 
