@@ -9,7 +9,6 @@ import SkeletonMesaDeAyuda from "@/src/app/components/skeletons/SkeletonMesaDeAy
 import { MesaAyudaListProps } from "../../types/MesaDeAyuda";
 
 export default function MesaAyudaList({
-  shouldRefresh,
   onMesaAyudaChange,
   isModalOpen,
 }: MesaAyudaListProps) {
@@ -19,7 +18,7 @@ export default function MesaAyudaList({
     handleDelete,
 
     handleDownloadFichaTecnica,
-  } = useMesaAyuda(shouldRefresh);
+  } = useMesaAyuda();
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     mesaAyuda,

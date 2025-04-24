@@ -1,4 +1,3 @@
-import { useCallback, useEffect, useState } from "react";
 import {
   fetchMesaDeAyuda,
   deleteMesaDeAyuda,
@@ -7,29 +6,18 @@ import { MesaDeAyuda } from "../../types/MesaDeAyuda";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
+import { useQuery } from "@tanstack/react-query";
 import { downloadPDF } from "@/src/app/lib/axiosConfig";
 
-export const useMesaAyuda = (shouldRefresh: boolean) => {
-  const [mesaAyuda, setMesaAyuda] = useState<MesaDeAyuda[]>([]);
-  const [loading, setLoading] = useState(true);
-
+export const useMesaAyuda = () => {
   const MySwal = withReactContent(Swal);
 
-  const loadMesaAyuda = useCallback(async () => {
-    try {
-      const mesaAyudaData = await fetchMesaDeAyuda();
-      setMesaAyuda(mesaAyudaData);
-    } catch (error) {
-      console.error(error);
-      toast.error("No se pudieron cargar los docentes");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadMesaAyuda();
-  }, [shouldRefresh, loadMesaAyuda]);
+  const query = useQuery<MesaDeAyuda[]>({
+    queryKey: ["mesaAyuda"],
+    queryFn: fetchMesaDeAyuda,
+    staleTime: 1000 * 60 * 5, // Los datos son "fresh" por 5 minutos
+    refetchOnWindowFocus: false, // No refetch al regresar al navegador
+  });
 
   const handleDelete = async (id: number) => {
     MySwal.fire({
@@ -42,11 +30,8 @@ export const useMesaAyuda = (shouldRefresh: boolean) => {
       if (result.isConfirmed) {
         try {
           await deleteMesaDeAyuda(id);
-          setMesaAyuda((prev) =>
-            prev.filter((mesaAyuda) => mesaAyuda.id_mesa_de_ayuda !== id)
-          );
+          query.refetch();
           toast.warning("Registro inactivado correctamente");
-          loadMesaAyuda();
         } catch (error) {
           console.error(error);
           toast.error("No se pudo realizar la acción");
@@ -69,9 +54,14 @@ export const useMesaAyuda = (shouldRefresh: boolean) => {
   };
 
   return {
-    mesaAyuda,
-    loading,
+    mesaAyuda: query.data || [],
+    loading: query.isLoading,
+    error: query.error,
+    refetchMesaAyuda: query.refetch,
+    isFetching: query.isFetching,
+    isError: query.isError,
     handleDelete,
+    deleteLoading: query.isLoading,
     handleDownloadFichaTecnica,
   };
 };

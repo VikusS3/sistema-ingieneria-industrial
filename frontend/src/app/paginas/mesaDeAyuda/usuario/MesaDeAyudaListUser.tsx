@@ -5,23 +5,17 @@ import { searchFieldsMesaDeAyuda } from "@/src/app/constants/searchFields";
 import { useMesaAyuda } from "@/src/app/hooks/MesaAyuda/useMesaAyuda";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { RefreshCcw } from "lucide-react";
-import { useState } from "react";
 import { MesaDeAyudaListUserProps } from "@/src/app/types";
 
 export default function MesaDeAyudaListUser({
   isModalOpen,
 }: MesaDeAyudaListUserProps) {
-  const [refreshKey, setRefreshKey] = useState(0);
-  const { mesaAyuda, loading } = useMesaAyuda(refreshKey > 0);
+  const { mesaAyuda, loading, refetchMesaAyuda } = useMesaAyuda();
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     mesaAyuda,
     "nombres_apellidos"
   );
-
-  const handleRefresh = () => {
-    setRefreshKey((prev) => prev + 1);
-  };
 
   if (loading && !isModalOpen) {
     return <p>Cargando...</p>;
@@ -45,7 +39,9 @@ export default function MesaDeAyudaListUser({
 
       <div className=" mb-4  ">
         <button
-          onClick={handleRefresh}
+          onClick={() => refetchMesaAyuda()}
+          type="button"
+          aria-label="Refresh"
           className="flex items-center px-4 py-2 gap-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition duration-200"
         >
           <RefreshCcw size={16} />

@@ -15,6 +15,7 @@ import {
 } from "@/src/app/constants/mesaDeAyuda";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
+import { useMesaAyuda } from "./useMesaAyuda";
 
 export const useMesaAyudaForm = (
   mesaDeAyudaId?: number,
@@ -35,6 +36,8 @@ export const useMesaAyudaForm = (
   const [informacion_de_tecnico, setInformacionDeTecnico] = useState("");
   const [estado, setEstado] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const { refetchMesaAyuda } = useMesaAyuda();
 
   const [solicitudDetails, setSolicitudDetails] = useState<
     Partial<MesaDeAyuda>
@@ -162,6 +165,8 @@ export const useMesaAyudaForm = (
           calificacion: calificacion || "",
           estado: estado || "",
         });
+        refetchMesaAyuda();
+        setSolicitudDetails(data); //! posiblemente esto la malogre
         toast.success("Solicitud actualizada correctamente");
       } else {
         // Create logic
