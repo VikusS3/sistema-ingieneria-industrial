@@ -6,12 +6,8 @@ import timeGridPlugin from "@fullcalendar/timegrid";
 import { ModalCalendar } from "@/src/app/components/modals/ModalCalendar";
 import { useState } from "react";
 
-export default function CalendarioEventos({
-  shouldRefresh,
-}: {
-  shouldRefresh: boolean;
-}) {
-  const { eventos } = useEventos(shouldRefresh);
+export default function CalendarioEventos() {
+  const { eventos } = useEventos();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedEvento, setSelectedEvento] = useState<number | null>(null);
 

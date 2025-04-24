@@ -5,30 +5,19 @@ import {
 } from "@/src/app/services/eventoServices";
 import { Eventos } from "@/src/app/types/Eventos";
 import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 
-export const useEventos = (shouldRefresh: boolean) => {
-  const [eventos, setEventos] = useState<Eventos[]>([]);
-  const [loading, setLoading] = useState(true);
-
+export const useEventos = () => {
   const MySwal = withReactContent(Swal);
 
-  const loadEventos = useCallback(async () => {
-    try {
-      const eventosData = await fetchEventosForUser();
-      setEventos(eventosData);
-    } catch (error) {
-      console.error(error);
-      toast.error("No se pudieron cargar los eventos");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadEventos();
-  }, [shouldRefresh, loadEventos]);
+  const query = useQuery<Eventos[]>({
+    queryKey: ["eventos"],
+    queryFn: fetchEventosForUser,
+    staleTime: 1000 * 60 * 5, // Los datos son "fresh" por 5 minutos
+    refetchOnWindowFocus: false, // No refetch al regresar al navegador
+  });
 
   const handleDelete = async (id: number) => {
     MySwal.fire({
@@ -41,11 +30,8 @@ export const useEventos = (shouldRefresh: boolean) => {
       if (result.isConfirmed) {
         try {
           await deleteEvento(id);
-          setEventos((prev) =>
-            prev.filter((evento) => evento.id_evento !== id)
-          );
+          query.refetch(); // Refrescar los datos después de eliminar
           toast.warning("Evento eliminado correctamente");
-          loadEventos();
         } catch (error) {
           console.error(error);
           toast.error("No se pudo eliminar el evento");
@@ -55,9 +41,14 @@ export const useEventos = (shouldRefresh: boolean) => {
   };
 
   return {
-    eventos,
-    loading,
+    eventos: query.data || [],
+    loading: query.isLoading,
+    error: query.error,
+    refetchEventos: query.refetch,
+    isFetching: query.isFetching,
+    isError: query.isError,
     handleDelete,
+    deleteLoading: query.isLoading,
   };
 };
 

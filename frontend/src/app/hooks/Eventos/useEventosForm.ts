@@ -7,6 +7,7 @@ import {
 } from "@/src/app/services/eventoServices";
 import { toast } from "sonner";
 import { handleFetchError } from "@/src/app/utils/errorHandler";
+import { useEventos } from "./useEventos";
 
 export const useEventosForm = (
   eventoId?: number,
@@ -22,6 +23,8 @@ export const useEventosForm = (
   const [detalles, setDetalles] = useState("");
   const [estado, setEstado] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const { refetchEventos } = useEventos();
 
   const resetForm = () => {
     setTipo("");
@@ -75,6 +78,7 @@ export const useEventosForm = (
           detalles,
           estado
         );
+        refetchEventos();
       } else {
         await createEvento(
           tipo,
@@ -86,6 +90,7 @@ export const useEventosForm = (
           detalles,
           estado
         );
+        refetchEventos();
       }
       toast.success(eventoId ? "Evento actualizado" : "Evento creado");
       resetForm();

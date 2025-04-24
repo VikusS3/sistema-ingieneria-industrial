@@ -9,11 +9,10 @@ import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { EventoListProps } from "@/src/app/types/Eventos";
 
 export default function EventoList({
-  shouldRefresh,
   onEventoChange,
   isModalOpen,
 }: EventoListProps) {
-  const { eventos, loading, handleDelete } = useEventos(shouldRefresh);
+  const { eventos, loading, handleDelete } = useEventos();
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     eventos,
