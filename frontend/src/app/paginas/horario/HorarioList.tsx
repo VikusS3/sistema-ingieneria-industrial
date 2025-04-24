@@ -9,11 +9,10 @@ import { useHorarios } from "@/src/app/hooks/Horario/useHorario";
 import { HorarioListProps } from "../../types/Horario";
 
 export default function HorarioList({
-  shouldRefresh,
   onHorarioChange,
   isModalOpen,
 }: HorarioListProps) {
-  const { handleDelete, loading, horarios } = useHorarios(shouldRefresh);
+  const { handleDelete, loading, horarios } = useHorarios();
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     horarios,

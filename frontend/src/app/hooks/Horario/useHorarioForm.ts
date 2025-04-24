@@ -15,6 +15,7 @@ import { Docente } from "@/src/app/types/Docente";
 import { fetchSemestres } from "@/src/app/services/semestreServices";
 import { Semestre } from "@/src/app/types/Semestre";
 import { handleFetchError } from "@/src/app/utils/errorHandler";
+import { useHorarios } from "./useHorario";
 
 export const useHorarioForm = (
   horarioId?: number,
@@ -36,6 +37,8 @@ export const useHorarioForm = (
   const [docentes, setDocentes] = useState<Docente[]>([]);
   const [semestres, setSemestres] = useState<Semestre[]>([]);
   const [loading, setLoading] = useState(false);
+
+  const { refetchHorarios } = useHorarios();
 
   const resetForm = () => {
     setHoraInicio("");
@@ -121,6 +124,7 @@ export const useHorarioForm = (
           estado,
           modalidad
         );
+        refetchHorarios();
       } else {
         await createHorario(
           hora_inicio,
@@ -134,6 +138,7 @@ export const useHorarioForm = (
           estado,
           modalidad
         );
+        refetchHorarios();
       }
       toast.success(
         `Horario ${horarioId ? "actualizado" : "creado"} correctamente`

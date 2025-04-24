@@ -10,24 +10,15 @@ import { useHorarios } from "@/src/app/hooks/Horario/useHorario";
 
 import { HorarioListProps } from "@/src/app/types/Horario";
 import { RefreshCcw } from "lucide-react";
-import { useState } from "react";
 
-export default function HorarioListUser({
-  shouldRefresh,
-  isModalOpen,
-}: HorarioListProps) {
-  const [refreshKey, setRefreshKey] = useState(0);
-  const { loading, horarios } = useHorarios(refreshKey > 0 || shouldRefresh);
+export default function HorarioListUser({ isModalOpen }: HorarioListProps) {
+  const { loading, horarios, refetchHorarios } = useHorarios();
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     horarios,
     "hora_inicio",
     relatedFieldsHorarios
   );
-
-  const handleRefresh = () => {
-    setRefreshKey((prev) => prev + 1);
-  };
 
   if (loading && !isModalOpen) {
     return <SkeletonHorario />;
@@ -50,7 +41,9 @@ export default function HorarioListUser({
 
       <div className=" mb-4  ">
         <button
-          onClick={handleRefresh}
+          onClick={() => refetchHorarios()}
+          type="button"
+          aria-label="Refresh"
           className="flex items-center px-4 py-2 gap-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition duration-200"
         >
           <RefreshCcw />
