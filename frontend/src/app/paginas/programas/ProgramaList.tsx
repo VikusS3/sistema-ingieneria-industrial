@@ -7,11 +7,10 @@ import { useProgramas } from "@/src/app/hooks/Programas/useProgramas";
 import { ProgramaListProps } from "@/src/app/types/Programa";
 
 export default function ProgramaList({
-  shouldRefresh,
   onProgramaChange,
   isModalOpen,
 }: ProgramaListProps) {
-  const { handleDelete, loading, programas } = useProgramas(shouldRefresh);
+  const { handleDeletePrograma, loading, programas } = useProgramas();
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     programas,
@@ -37,7 +36,7 @@ export default function ProgramaList({
             key={programa.id_programa}
             programa={programa}
             onProgramaChange={onProgramaChange}
-            handleDelete={handleDelete}
+            handleDelete={handleDeletePrograma}
           />
         ))}
       </ul>

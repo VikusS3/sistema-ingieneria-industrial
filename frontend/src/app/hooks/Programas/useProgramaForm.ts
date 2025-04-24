@@ -6,6 +6,7 @@ import {
   updatePrograma,
 } from "@/src/app/services/programasServices";
 import { toast } from "sonner";
+import { useProgramas } from "./useProgramas";
 
 export const useProgramaForm = (
   programaId?: number,
@@ -16,6 +17,8 @@ export const useProgramaForm = (
   const [nombre, setNombre] = useState("");
   const [descripcion, setDescripcion] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const { refetchProgramas } = useProgramas();
 
   useEffect(() => {
     if (programaId) {
@@ -56,9 +59,11 @@ export const useProgramaForm = (
       if (programaId) {
         await updatePrograma(programaId, codigo, nombre, descripcion);
         toast.success("Programa actualizado correctamente");
+        refetchProgramas();
       } else {
         await createPrograma(codigo, nombre, descripcion);
         toast.success("Programa creado correctamente");
+        refetchProgramas();
       }
       if (onSubmitSuccess) onSubmitSuccess();
       setCodigo("");

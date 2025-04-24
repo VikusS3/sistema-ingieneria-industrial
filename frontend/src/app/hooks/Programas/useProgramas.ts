@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Programa } from "@/src/app/types/Programa";
 import {
   deletePrograma,
@@ -7,27 +6,17 @@ import {
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
+import { useQuery } from "@tanstack/react-query";
 
-export const useProgramas = (shouldRefresh: boolean) => {
-  const [programas, setProgramas] = useState<Programa[]>([]);
-  const [loading, setLoading] = useState(true);
+export const useProgramas = () => {
   const MySwal = withReactContent(Swal);
 
-  useEffect(() => {
-    loadProgramas();
-  }, [shouldRefresh]);
-
-  const loadProgramas = async () => {
-    try {
-      const programaData = await fetchProgramas();
-      setProgramas(programaData);
-    } catch (error) {
-      console.error(error);
-      toast.error("No se pudieron cargar los programas");
-    } finally {
-      setLoading(false);
-    }
-  };
+  const query = useQuery<Programa[]>({
+    queryKey: ["programas"],
+    queryFn: fetchProgramas,
+    staleTime: 1000 * 60 * 5, // Los datos son "fresh" por 5 minutos
+    refetchOnWindowFocus: false, // No refetch al regresar al navegador
+  });
 
   const handleDelete = async (id: number) => {
     MySwal.fire({
@@ -40,11 +29,8 @@ export const useProgramas = (shouldRefresh: boolean) => {
       if (result.isConfirmed) {
         try {
           await deletePrograma(id);
-          setProgramas((prev) =>
-            prev.filter((programa) => programa.id_programa !== id)
-          );
+          query.refetch();
           toast.warning("Programa eliminado correctamente");
-          loadProgramas();
         } catch (error) {
           console.error(error);
           toast.error("No se pudo eliminar el programa");
@@ -53,5 +39,11 @@ export const useProgramas = (shouldRefresh: boolean) => {
     });
   };
 
-  return { programas, loading, handleDelete };
+  return {
+    programas: query.data || [],
+    loading: query.isLoading,
+    error: query.error,
+    refetchProgramas: query.refetch,
+    handleDeletePrograma: handleDelete,
+  };
 };

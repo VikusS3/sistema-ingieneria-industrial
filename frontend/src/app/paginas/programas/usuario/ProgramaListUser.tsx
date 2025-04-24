@@ -5,13 +5,8 @@ import { searchFieldsProgramas } from "@/src/app/constants/searchFields";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { useProgramas } from "@/src/app/hooks/Programas/useProgramas";
 
-interface ProgramaListProps {
-  shouldRefresh: boolean;
-  onProgramaChange: (id?: number) => void;
-}
-
-export default function ProgramaListUser({ shouldRefresh }: ProgramaListProps) {
-  const { loading, programas } = useProgramas(shouldRefresh);
+export default function ProgramaListUser() {
+  const { loading, programas } = useProgramas();
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     programas,
