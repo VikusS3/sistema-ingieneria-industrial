@@ -13,7 +13,7 @@ export default function Page() {
         <div className="mb-5">
           <BackToDashboard />
         </div>
-        <Calendario shouldRefresh />
+        <Calendario />
       </div>
     </AuthGuard>
   );

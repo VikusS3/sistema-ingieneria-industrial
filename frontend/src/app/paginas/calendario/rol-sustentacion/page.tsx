@@ -11,7 +11,7 @@ export default function Page() {
         <div className="mb-5">
           <BackToDashboardSustentaciones />
         </div>
-        <Calendario shouldRefresh />
+        <Calendario />
       </div>
     </AuthGuard>
   );
