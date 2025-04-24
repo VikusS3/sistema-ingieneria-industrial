@@ -1,31 +1,19 @@
-import { useState, useEffect, useCallback } from "react";
 import { fetchSustentacionAll } from "@/src/app/services/sustentacionesServices";
 import { Sustentaciones } from "@/src/app/types/Sustentaciones";
+import { useQuery } from "@tanstack/react-query";
 
-import { toast } from "sonner";
-
-export const useSustentacionesPublic = (shouldRefresh: boolean) => {
-  const [sustentaciones, setSustentaciones] = useState<Sustentaciones[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  const loadSustentaciones = useCallback(async () => {
-    try {
-      const sustentacionesData = await fetchSustentacionAll();
-      setSustentaciones(sustentacionesData);
-    } catch (error) {
-      console.error(error);
-      toast.error("No se pudieron cargar las sustentaciones");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadSustentaciones();
-  }, [shouldRefresh, loadSustentaciones]);
+export const useSustentacionesPublic = () => {
+  const query = useQuery<Sustentaciones[]>({
+    queryKey: ["sustentaciones"],
+    queryFn: fetchSustentacionAll,
+    staleTime: 1000 * 60 * 5, // 5 minutes
+    refetchOnWindowFocus: false,
+  });
 
   return {
-    sustentaciones,
-    loading,
+    sustentaciones: query.data || [],
+    loading: query.isLoading,
+    error: query.error,
+    refetchSustentaciones: query.refetch,
   };
 };

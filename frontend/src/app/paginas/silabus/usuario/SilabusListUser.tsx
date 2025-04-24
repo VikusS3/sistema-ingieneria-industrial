@@ -6,17 +6,11 @@ import { searchFieldsSilabus } from "@/src/app/constants/searchFields";
 import { useSilabus } from "@/src/app/hooks/Silabus/useSilabus";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { relatedFieldsSilabus } from "@/src/app/constants/relatedFields";
-import { useState } from "react";
 import { RefreshCcw } from "lucide-react";
 import { SilabusListUserProps } from "@/src/app/types/Silabus";
 
-export default function SilabusListUser({
-  shouldRefresh,
-
-  isModalOpen,
-}: SilabusListUserProps) {
-  const [refreshKey, setRefreshKey] = useState(0);
-  const { loading, silabus } = useSilabus(refreshKey > 0 || shouldRefresh);
+export default function SilabusListUser({ isModalOpen }: SilabusListUserProps) {
+  const { loading, silabus, refetchSilabus } = useSilabus();
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     silabus,
@@ -27,10 +21,6 @@ export default function SilabusListUser({
   if (loading && !isModalOpen) {
     return <SkeletonHorario />;
   }
-
-  const handleRefresh = () => {
-    setRefreshKey((prev) => prev + 1);
-  };
 
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
@@ -50,7 +40,9 @@ export default function SilabusListUser({
 
       <div className=" mb-4  ">
         <button
-          onClick={handleRefresh}
+          onClick={() => refetchSilabus()}
+          type="button"
+          aria-label="Refresh"
           className="flex items-center px-4 py-2 gap-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition duration-200"
         >
           <RefreshCcw />

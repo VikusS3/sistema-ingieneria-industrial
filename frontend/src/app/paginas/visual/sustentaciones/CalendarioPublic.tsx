@@ -7,12 +7,8 @@ import timeGridPlugin from "@fullcalendar/timegrid";
 import { useState } from "react";
 import { useSustentacionesPublic } from "@/src/app/hooks/Sustentaciones/useSustentacionesPublic";
 
-export default function CalendarioPublic({
-  shouldRefresh,
-}: {
-  shouldRefresh: boolean;
-}) {
-  const { sustentaciones } = useSustentacionesPublic(shouldRefresh);
+export default function CalendarioPublic() {
+  const { sustentaciones } = useSustentacionesPublic();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedSustentacion, setSelectedSustentacion] = useState<
     number | null

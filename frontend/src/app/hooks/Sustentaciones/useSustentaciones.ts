@@ -7,28 +7,17 @@ import { Sustentaciones } from "@/src/app/types/Sustentaciones";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
 
-export const useSustentaciones = (shouldRefresh: boolean) => {
-  const [sustentaciones, setSustentaciones] = useState<Sustentaciones[]>([]);
-  const [loading, setLoading] = useState(true);
-
+export const useSustentaciones = () => {
   const MySwal = withReactContent(Swal);
 
-  const loadSustentaciones = useCallback(async () => {
-    try {
-      const sustentacionesData = await fetchSustentacionAll();
-      setSustentaciones(sustentacionesData);
-    } catch (error) {
-      console.error(error);
-      toast.error("No se pudieron cargar las sustentaciones");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadSustentaciones();
-  }, [shouldRefresh, loadSustentaciones]);
+  const query = useQuery<Sustentaciones[]>({
+    queryKey: ["sustentaciones"],
+    queryFn: fetchSustentacionAll,
+    staleTime: 1000 * 60 * 5, // 5 minutes
+    refetchOnWindowFocus: false,
+  });
 
   const handleDelete = async (id: number) => {
     MySwal.fire({
@@ -41,11 +30,8 @@ export const useSustentaciones = (shouldRefresh: boolean) => {
       if (result.isConfirmed) {
         try {
           await deleteSustentacion(id);
-          setSustentaciones((prev) =>
-            prev.filter((sustentacion) => sustentacion.id_sustentacion !== id)
-          );
+          query.refetch();
           toast.warning("Sustentación eliminada correctamente");
-          loadSustentaciones();
         } catch (error) {
           console.error(error);
           toast.error("No se pudo eliminar la sustentación");
@@ -55,9 +41,11 @@ export const useSustentaciones = (shouldRefresh: boolean) => {
   };
 
   return {
-    sustentaciones,
-    loading,
+    sustentaciones: query.data || [],
+    loading: query.isLoading,
+    error: query.error,
     handleDelete,
+    refetchSustentaciones: query.refetch,
   };
 };
 

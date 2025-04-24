@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { fetchDocentesActivos } from "@/src/app/services/docenteService";
 import { Docente } from "@/src/app/types/Docente";
 import { handleFetchError } from "@/src/app/utils/errorHandler";
+import { useSustentaciones } from "./useSustentaciones";
 
 export const useSustentacionesForm = (
   sustentacionId?: number,
@@ -29,6 +30,8 @@ export const useSustentacionesForm = (
   const [estado, setEstado] = useState("");
   const [docentes, setDocentes] = useState<Docente[]>([]);
   const [loading, setLoading] = useState(false);
+
+  const { refetchSustentaciones } = useSustentaciones();
 
   const resetForm = () => {
     setNombreSustentador("");
@@ -108,6 +111,7 @@ export const useSustentacionesForm = (
           lugar,
           estado
         );
+        refetchSustentaciones();
       } else {
         await createSustentacion(
           nombre_sustentador,
@@ -123,6 +127,7 @@ export const useSustentacionesForm = (
           lugar,
           estado
         );
+        refetchSustentaciones();
       }
       toast.success(
         `La sustentación ${

@@ -15,6 +15,7 @@ import { fetchProgramas } from "@/src/app/services/programasServices";
 import { Programa } from "@/src/app/types/Programa";
 import { fetchSemestres } from "@/src/app/services/semestreServices";
 import { Semestre } from "@/src/app/types/Semestre";
+import { useSilabus } from "./useSilabus";
 
 export const useSilabusForm = (
   silabusId?: number,
@@ -34,6 +35,8 @@ export const useSilabusForm = (
   const [programas, setProgramas] = useState<Programa[]>([]);
   const [cursos, setCursos] = useState<Curso[]>([]);
   const [loading, setLoading] = useState(false);
+
+  const { refetchSilabus } = useSilabus();
 
   const resetForm = () => {
     setIdDocente(0);
@@ -117,12 +120,14 @@ export const useSilabusForm = (
       setLoading(true);
       if (silabusId) {
         await updateSilabus(silabusId, formData);
-
+        refetchSilabus();
         if (pdf) {
           await updateSilabusPdf(silabusId, formData);
+          refetchSilabus();
         }
       } else {
         await createSilabus(formData);
+        refetchSilabus();
       }
       toast.success("Silabus guardado correctamente");
       if (onSubmitSuccess) onSubmitSuccess();

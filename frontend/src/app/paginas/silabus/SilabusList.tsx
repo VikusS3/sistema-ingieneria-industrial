@@ -9,11 +9,10 @@ import SkeletonHorario from "@/src/app/components/skeletons/SkeletonHorario";
 import { SilabusListProps } from "@/src/app/types/Silabus";
 
 export default function SilabusList({
-  shouldRefresh,
   onSilabusChange,
   isModalOpen,
 }: SilabusListProps) {
-  const { handleDelete, loading, silabus } = useSilabus(shouldRefresh);
+  const { handleDeleteSilabus, loading, silabus } = useSilabus();
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     silabus,
@@ -38,7 +37,7 @@ export default function SilabusList({
       <TableSilabus
         silabus={filteredData}
         onSilabusChange={onSilabusChange}
-        handleDelete={handleDelete}
+        handleDelete={handleDeleteSilabus}
       />
     </div>
   );

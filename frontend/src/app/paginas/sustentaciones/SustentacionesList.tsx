@@ -9,12 +9,10 @@ import SkeletonSustentaciones from "@/src/app/components/skeletons/SkeletonSuste
 import { SustentacionesListProps } from "../../types/Sustentaciones";
 
 export default function SustentacionesList({
-  shouldRefresh,
   onSustentacionChange,
   isModalOpen,
 }: SustentacionesListProps) {
-  const { handleDelete, loading, sustentaciones } =
-    useSustentaciones(shouldRefresh);
+  const { handleDelete, loading, sustentaciones } = useSustentaciones();
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     sustentaciones,

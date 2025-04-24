@@ -6,12 +6,8 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import { useState } from "react";
 
-export default function Calendario({
-  shouldRefresh,
-}: {
-  shouldRefresh: boolean;
-}) {
-  const { sustentaciones } = useSustentaciones(shouldRefresh);
+export default function Calendario() {
+  const { sustentaciones } = useSustentaciones();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedSustentacion, setSelectedSustentacion] = useState<
     number | null
