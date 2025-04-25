@@ -12,12 +12,8 @@ interface UserListProps {
   isModalOpen: boolean;
 }
 
-export default function UserList({
-  shouldRefresh,
-  onUserChange,
-  isModalOpen,
-}: UserListProps) {
-  const { handleDelete, loading, usuarios } = useUsuarios(shouldRefresh);
+export default function UserList({ onUserChange, isModalOpen }: UserListProps) {
+  const { handleDelete, loading, usuarios } = useUsuarios();
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     usuarios,

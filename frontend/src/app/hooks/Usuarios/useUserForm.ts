@@ -6,6 +6,7 @@ import {
   updateUsuario,
 } from "@/src/app/services/usuarioServices";
 import { toast } from "sonner";
+import { useUsuarios } from "./useUser";
 
 export const useUserForm = (
   usuarioId?: number,
@@ -19,6 +20,8 @@ export const useUserForm = (
   const [rol, setRol] = useState("");
   const [estado, setEstado] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const { refetchUsuarios } = useUsuarios();
 
   useEffect(() => {
     if (usuarioId) {
@@ -65,9 +68,11 @@ export const useUserForm = (
           rol,
           estado
         );
+        refetchUsuarios();
         toast.success("Usuario actualizado correctamente");
       } else {
         await createUsuario(nombre, apellido, email, dni, rol, estado);
+        refetchUsuarios();
         toast.success("Usuario creado correctamente");
       }
       if (onSubmitSuccess) onSubmitSuccess();
