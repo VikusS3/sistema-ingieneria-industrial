@@ -14,7 +14,6 @@ export const useSemestre = () => {
   const query = useQuery<Semestre[]>({
     queryKey: ["semestres"],
     queryFn: fetchSemestres,
-
     staleTime: 1000 * 60 * 5, // Los datos son "fresh" por 5 minutos
     refetchOnWindowFocus: false, // No refetch al regresar al navegador
   });
