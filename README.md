@@ -194,3 +194,5 @@
 [x] agregar las estadisticas
 
 [x] agregar estadisticas comparativas entre la tabla de matriculados y la de inscritos
+
+### CAMBIAR LA TABLA DE MATRICULADOS PARA UN NUEVO FORMATO DE DATA
