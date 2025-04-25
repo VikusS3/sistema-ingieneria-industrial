@@ -6,6 +6,7 @@ import {
   fetchVacanteDetails,
 } from "@/src/app/services/vacantesServices";
 import { toast } from "sonner";
+import { useVacantes } from "./useVacantes";
 
 export const useVacanteForm = (
   vacanteId?: number,
@@ -15,6 +16,8 @@ export const useVacanteForm = (
   const [programa, setPrograma] = useState("");
   const [vacantes_disponibles, setVacantes_disponibles] = useState(0);
   const [loading, setLoading] = useState(false);
+
+  const { refecthVacantes } = useVacantes();
 
   useEffect(() => {
     if (vacanteId) {
@@ -51,9 +54,11 @@ export const useVacanteForm = (
     try {
       if (vacanteId) {
         await updateVacante(vacanteId, programa, vacantes_disponibles);
+        refecthVacantes();
         toast.success("Vacante actualizada correctamente");
       } else {
         await createVacante(programa, vacantes_disponibles);
+        refecthVacantes();
         toast.success("Vacante creada correctamente");
       }
       if (onSubmitSuccess) onSubmitSuccess();

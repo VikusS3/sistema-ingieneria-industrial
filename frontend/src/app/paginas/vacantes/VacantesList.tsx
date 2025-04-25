@@ -7,11 +7,10 @@ import { VacantesListProps } from "@/src/app/types/Vacantes";
 import SkeletonVacantesList from "@/src/app/components/skeletons/SkeletonVacantesList";
 
 export default function VacantesList({
-  shouldRefresh,
   onVacanteChange,
   isModalOpen,
 }: VacantesListProps) {
-  const { handleDelete, loading, vacantes } = useVacantes(shouldRefresh);
+  const { handleDelete, loading, vacantes } = useVacantes();
 
   const { filteredData, setQuery, setSearchField } = useFilter(
     vacantes,
