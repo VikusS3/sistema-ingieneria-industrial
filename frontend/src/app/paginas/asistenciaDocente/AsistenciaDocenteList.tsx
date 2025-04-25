@@ -7,11 +7,10 @@ import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { RegistroAsistenciaDocenteListProps } from "../../types";
 
 export default function RegistroAsistenciaDocenteList({
-  shouldRefresh,
   onAsistenciaDocenteChange,
   isModalOpen,
 }: RegistroAsistenciaDocenteListProps) {
-  const { registroHorario, loading } = useAsistenciaDocente(shouldRefresh);
+  const { registroHorario, loading } = useAsistenciaDocente();
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     registroHorario,

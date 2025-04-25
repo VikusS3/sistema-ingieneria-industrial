@@ -6,6 +6,7 @@ import {
 } from "@/src/app/services/registroHorarioServices";
 import { toast } from "sonner";
 import { handleError } from "@/src/app/utils/errorHandler";
+import { useAsistenciaDocente } from "./useAsistenciaDocente";
 
 export const useAsistenciaDocenteForm = (
   registroId?: number,
@@ -23,6 +24,8 @@ export const useAsistenciaDocenteForm = (
   const [justificacion, setJustificacion] = useState("");
   const [fechaMarcacion, setFechaMarcacion] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const { refetchRegistroHorarios } = useAsistenciaDocente();
 
   useEffect(() => {
     if (!registroId) {
@@ -65,6 +68,7 @@ export const useAsistenciaDocenteForm = (
     try {
       setLoading(true);
       await updateJustificacion(registroId, selectedSemana ?? 0, justificacion);
+      refetchRegistroHorarios();
       toast.success("Justificación actualizada");
       if (onSubmitSuccess) {
         onSubmitSuccess();

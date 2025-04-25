@@ -1,31 +1,21 @@
-import { useCallback, useEffect, useState } from "react";
 import { RegistroHorario } from "@/src/app/types";
 import { fetchRegistroHorario } from "@/src/app/services/registroHorarioServices";
-import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
 
-export const useAsistenciaDocente = (shouldRefresh: boolean) => {
-  const [registroHorario, setRegistroHorario] = useState<RegistroHorario[]>([]);
-
-  const [loading, setLoading] = useState(true);
-
-  const loadRegistroHorario = useCallback(async () => {
-    try {
-      const registroHorarioData = await fetchRegistroHorario();
-      setRegistroHorario(registroHorarioData);
-    } catch (error) {
-      console.error(error);
-      toast.error("No se pudieron cargar los registros de horario");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadRegistroHorario();
-  }, [shouldRefresh, loadRegistroHorario]);
+export const useAsistenciaDocente = () => {
+  const query = useQuery<RegistroHorario[]>({
+    queryKey: ["registroHorario"],
+    queryFn: fetchRegistroHorario,
+    staleTime: 1000 * 60 * 5,
+    refetchOnWindowFocus: false,
+  });
 
   return {
-    registroHorario,
-    loading,
+    registroHorario: query.data || [],
+    loading: query.isLoading,
+    error: query.error,
+    refetchRegistroHorarios: query.refetch,
+    isFetching: query.isFetching,
+    isError: query.isError,
   };
 };
