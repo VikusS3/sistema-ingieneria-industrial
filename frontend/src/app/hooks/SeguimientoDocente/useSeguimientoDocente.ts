@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react";
-import { SeguimientoDocente } from "@/src/app/types/SeguimientoDocenteType";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   getAllSeguimientos,
   createSeguimiento,
@@ -7,54 +6,53 @@ import {
   updateRegistroSeguimiento,
   deleteSeguimiento,
 } from "@/src/app/services/seguimientoDocente";
+import { SeguimientoDocente } from "@/src/app/types/SeguimientoDocenteType";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 import { downloadPDF } from "../../lib/axiosConfig";
 import { toast } from "sonner";
 
 export const useSeguimientoDocente = () => {
-  const [seguimientos, setSeguimientos] = useState<SeguimientoDocente[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
   const MySwal = withReactContent(Swal);
 
-  // Obtener todos los seguimientos
-  const fetchSeguimientos = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await getAllSeguimientos();
-      setSeguimientos(data);
-    } catch (error) {
-      setError("Error al obtener los seguimientos.");
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  // ✅ Obtener todos los seguimientos
+  const {
+    data: seguimientos = [],
+    isLoading,
+    isError,
+    error,
+  } = useQuery<SeguimientoDocente[], Error>({
+    queryKey: ["seguimientos"],
+    queryFn: getAllSeguimientos,
+    staleTime: 1000 * 60 * 5,
+    refetchOnWindowFocus: false,
+  });
 
-  // Crear seguimiento y reflejarlo inmediatamente
-  const addSeguimiento = async (id_docente: number, id_curso: number) => {
-    setLoading(true);
-    setError(null);
-    try {
-      await createSeguimiento(id_docente, id_curso);
-      await fetchSeguimientos(); // 🔥 Recargar la lista completa para evitar datos incompletos
+  // ✅ Crear seguimiento
+  const { mutateAsync: addSeguimiento } = useMutation({
+    mutationFn: ({
+      id_docente,
+      id_curso,
+    }: {
+      id_docente: number;
+      id_curso: number;
+    }) => createSeguimiento(id_docente, id_curso),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["seguimientos"] });
       MySwal.fire({
         title: "¡Creado!",
         text: "El seguimiento ha sido creado correctamente.",
         icon: "success",
         confirmButtonText: "Aceptar",
       });
-    } catch (error) {
-      setError("Error al crear el seguimiento.");
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    onError: () => {
+      toast.error("Error al crear el seguimiento.");
+    },
+  });
 
-  // Editar una clase y reflejar cambios inmediatamente
+  // ✅ Editar una clase
   const editClase = async (
     id: number,
     numero_clase: number,
@@ -65,60 +63,56 @@ export const useSeguimientoDocente = () => {
       observaciones: string | undefined;
     }>
   ) => {
-    // setLoading(true);
-    setError(null);
-
-    // Clonar el estado actual para edición instantánea
-    const prevSeguimientos = structuredClone(seguimientos);
-    const updatedSeguimientos = prevSeguimientos.map((seg) =>
-      seg.id_seguimiento === id
-        ? {
-            ...seg,
-            clases: {
-              ...seg.clases,
-              [numero_clase]: { ...seg.clases[numero_clase], ...data },
-            },
-          }
-        : seg
-    );
-    setSeguimientos(updatedSeguimientos); // 🚀 Reflejar cambios en UI inmediatamente
     try {
-      await updateClase(id, numero_clase, data); // 🔥 Enviar cambios al backend
+      await updateClase(id, numero_clase, data);
+      queryClient.invalidateQueries({ queryKey: ["seguimientos"] });
     } catch (error) {
-      setError("Error al actualizar la clase.");
-      console.error(error);
-      setSeguimientos(prevSeguimientos); // ❌ Revertir cambios si hay error
-    } finally {
-      // setLoading(false);
+      console.error("Error al actualizar la clase:", error);
+      toast.error("Error al actualizar la clase.");
     }
   };
 
-  const editRegistro = async (
-    id: number,
-    data: Partial<SeguimientoDocente>
-  ) => {
-    setLoading(true);
-    setError(null);
-    try {
-      await updateRegistroSeguimiento(id, data);
-      await fetchSeguimientos(); // 🔥 Recargar la lista completa para evitar datos incompletos
+  // ✅ Editar seguimiento completo
+  const { mutateAsync: editRegistro } = useMutation({
+    mutationFn: ({
+      id,
+      data,
+    }: {
+      id: number;
+      data: Partial<SeguimientoDocente>;
+    }) => updateRegistroSeguimiento(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["seguimientos"] });
       MySwal.fire({
         title: "¡Actualizado!",
         text: "El seguimiento ha sido actualizado correctamente.",
         icon: "success",
         confirmButtonText: "Aceptar",
       });
-    } catch (error) {
-      setError("Error al actualizar el seguimiento.");
-      console.error(error);
-    }
-    setLoading(false);
-  };
+    },
+    onError: () => {
+      toast.error("Error al actualizar el seguimiento.");
+    },
+  });
 
-  // Eliminar un seguimiento y actualizar UI inmediatamente
-  const deleteSeguimientoRegistro = async (id: number) => {
-    setLoading(true);
-    setError(null);
+  // ✅ Eliminar seguimiento
+  const { mutateAsync: deleteSeguimientoRegistro } = useMutation({
+    mutationFn: (id: number) => deleteSeguimiento(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["seguimientos"] });
+      MySwal.fire({
+        title: "¡Eliminado!",
+        text: "El seguimiento ha sido eliminado correctamente.",
+        icon: "success",
+        confirmButtonText: "Aceptar",
+      });
+    },
+    onError: () => {
+      toast.error("Error al eliminar el seguimiento.");
+    },
+  });
+
+  const handleDeleteConfirm = async (id: number) => {
     const result = await MySwal.fire({
       title: "¿Estás seguro?",
       text: "No podrás revertir esta acción",
@@ -129,28 +123,11 @@ export const useSeguimientoDocente = () => {
     });
 
     if (result.isConfirmed) {
-      try {
-        await deleteSeguimiento(id);
-        setSeguimientos((prev) =>
-          prev.filter((seg) => seg.id_seguimiento !== id)
-        );
-        MySwal.fire({
-          title: "¡Eliminado!",
-          text: "El seguimiento ha sido eliminado correctamente.",
-          icon: "success",
-          confirmButtonText: "Aceptar",
-        });
-      } catch (error) {
-        setError("Error al eliminar el seguimiento.");
-        console.error(error);
-      } finally {
-        setLoading(false);
-      }
-    } else {
-      setLoading(false);
+      await deleteSeguimientoRegistro(id);
     }
   };
 
+  // ✅ Descargar PDF
   const handleDownLoadSeguimientoDocentePdf = async (
     id: number,
     nombre: string
@@ -166,19 +143,17 @@ export const useSeguimientoDocente = () => {
     }
   };
 
-  useEffect(() => {
-    fetchSeguimientos();
-  }, []);
-
   return {
-    loading,
-    error,
     seguimientos,
-    fetchSeguimientos,
-    addSeguimiento,
-    editRegistro,
+    isLoading,
+    isError,
+    error,
+    addSeguimiento: (id_docente: number, id_curso: number) =>
+      addSeguimiento({ id_docente, id_curso }),
     editClase,
-    deleteSeguimientoRegistro,
+    editRegistro: (id: number, data: Partial<SeguimientoDocente>) =>
+      editRegistro({ id, data }),
+    deleteSeguimientoRegistro: handleDeleteConfirm,
     handleDownLoadSeguimientoDocentePdf,
   };
 };

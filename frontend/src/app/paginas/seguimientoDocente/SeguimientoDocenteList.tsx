@@ -39,7 +39,9 @@ const SeguimientoDocenteList = ({
 
       {loading && <p className="text-blue-500 text-center">Cargando...</p>}
       {error && (
-        <p className="text-red-500 text-center font-semibold">{error}</p>
+        <p className="text-red-500 text-center font-semibold">
+          {error.message}
+        </p>
       )}
 
       {/* Selector de registros por página */}

@@ -11,8 +11,8 @@ import SeguimientoDocenteList from "./SeguimientoDocenteList";
 
 export default function SeguimientoDocente() {
   const {
-    loading,
     error,
+    isLoading,
     seguimientos,
     addSeguimiento,
     editClase,
@@ -46,7 +46,7 @@ export default function SeguimientoDocente() {
             </h2>
             <SeguimientoDocenteForm
               addSeguimiento={addSeguimiento}
-              loading={loading}
+              loading={isLoading}
             />
           </div>
 
@@ -67,9 +67,9 @@ export default function SeguimientoDocente() {
               📌 Lista de Seguimientos
             </h2>
             <SeguimientoDocenteList
-              loading={loading}
-              error={error}
+              loading={isLoading}
               seguimientos={filteredData}
+              error={error}
               editClase={editClase}
               editarRegistro={editRegistro}
               deleteSeguimientoRegistro={deleteSeguimientoRegistro}

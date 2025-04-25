@@ -57,7 +57,7 @@ export interface Docente {
 
 export interface SeguimientoDocenteListProps {
   loading: boolean;
-  error: string | null;
+  error: Error | null;
   seguimientos: SeguimientoDocente[];
   editClase: (
     id: number,
@@ -72,7 +72,7 @@ export interface SeguimientoDocenteListProps {
   editarRegistro: (
     id: number,
     data: Partial<SeguimientoDocente>
-  ) => Promise<void>;
+  ) => Promise<SeguimientoDocente>;
   deleteSeguimientoRegistro: (id: number) => Promise<void>;
   handleDownLoadSeguimientoDocentePdf: (
     id: number,

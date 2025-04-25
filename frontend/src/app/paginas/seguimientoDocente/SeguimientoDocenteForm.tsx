@@ -3,9 +3,13 @@ import { useCursos } from "@/src/app/hooks/Cursos/useCursos";
 import { useDocentes } from "@/src/app/hooks/Docentes/useDocentes";
 import { useNavigateTo } from "../../utils/navigationUtils";
 import Select from "react-select";
+import { SeguimientoDocente } from "../../types/SeguimientoDocenteType";
 
 interface SeguimientoDocenteFormProps {
-  addSeguimiento: (id_docente: number, id_curso: number) => Promise<void>;
+  addSeguimiento: (
+    id_docente: number,
+    id_curso: number
+  ) => Promise<SeguimientoDocente>;
   loading: boolean;
 }
 
