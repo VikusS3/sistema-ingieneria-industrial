@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import {
   deleteActividad,
   fetchActividades,
@@ -7,30 +6,17 @@ import { Actividad } from "../../types/Actividad";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
-import { useCallback } from "react";
+import { useQuery } from "@tanstack/react-query";
 
-export const useActividad = (shouldRefresh: boolean) => {
-  const [actividades, setActividades] = useState<Actividad[]>([]);
-  const [loading, setLoading] = useState(true);
-
+export const useActividad = () => {
   const MySwal = withReactContent(Swal);
 
-  const loadActividades = useCallback(async () => {
-    try {
-      const actividadesData = await fetchActividades();
-      setActividades(actividadesData);
-    } catch (error) {
-      console.error(error);
-
-      toast.error("No se pudieron cargar las actividades");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadActividades();
-  }, [shouldRefresh, loadActividades]);
+  const query = useQuery<Actividad[]>({
+    queryKey: ["actividades"],
+    queryFn: fetchActividades,
+    staleTime: 1000 * 60 * 5, // Los datos son "fresh" por 5 minutos
+    refetchOnWindowFocus: false, // No refetch al regresar al navegador
+  });
 
   const handleDelete = async (id: number) => {
     MySwal.fire({
@@ -43,11 +29,8 @@ export const useActividad = (shouldRefresh: boolean) => {
       if (result.isConfirmed) {
         try {
           await deleteActividad(id);
-          setActividades((prev) =>
-            prev.filter((actividad) => actividad.id !== id)
-          );
+          query.refetch();
           toast.warning("Actividad eliminada correctamente");
-          loadActividades();
         } catch (error) {
           console.error(error);
           toast.error("No se pudo eliminar la actividad");
@@ -57,8 +40,13 @@ export const useActividad = (shouldRefresh: boolean) => {
   };
 
   return {
-    actividades,
-    loading,
+    actividades: query.data || [],
+    loading: query.isLoading,
+    error: query.error,
+    refetchActividades: query.refetch,
+    isFetching: query.isFetching,
+    isError: query.isError,
     handleDelete,
+    deleteLoading: query.isLoading,
   };
 };

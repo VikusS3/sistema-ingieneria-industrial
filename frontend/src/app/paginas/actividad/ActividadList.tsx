@@ -8,11 +8,10 @@ import { ActividadListProps } from "../../types/Actividad";
 import useReporteActividad from "../../hooks/Actividad/useReporteActividad";
 
 export default function ActividadList({
-  shouldRefresh,
   onActividadChange,
   isModalOpen,
 }: ActividadListProps) {
-  const { handleDelete, loading, actividades } = useActividad(shouldRefresh);
+  const { handleDelete, loading, actividades } = useActividad();
   const { handleDownloadFichaEvidencia } = useReporteActividad();
   const { filteredData, setQuery, setSearchField } = useFilter(
     actividades,

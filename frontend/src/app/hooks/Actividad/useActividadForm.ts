@@ -6,6 +6,7 @@ import {
   updateActividad,
 } from "../../services/actividadServices";
 import { toast } from "sonner";
+import { useActividad } from "./useActividad";
 
 export const useActividadForm = (
   actividadId?: number,
@@ -28,6 +29,8 @@ export const useActividadForm = (
   const [observaciones, setObservaciones] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
+
+  const { refetchActividades } = useActividad();
 
   const resetForm = () => {
     setNombreEmpleado("");
@@ -94,12 +97,15 @@ export const useActividadForm = (
       setLoading(true);
       if (actividadId) {
         await updateActividad(actividadId, formData);
+        refetchActividades();
         toast.success("Actividad actualizada correctamente");
       } else {
         if (evidencia_imagen || pdf) {
           await createActividad(formData);
+          refetchActividades();
         } else {
           await createActividadWithoutPdfOrImage(formData);
+          refetchActividades();
         }
         toast.success("Actividad creada correctamente");
         resetForm();
