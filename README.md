@@ -119,8 +119,8 @@
     [x] Que al buscar si tiene paginas, que las quite segun el los resultados
     [x] Buscar una manera de almacenar la cantidad de registros segun se suba el archivo
     [x] ¿Aplicar buscador en las preguntas del formulario?
-    [] Lograr que cuando se suba el archivo se recarga la lista
-    [] Que permita actualizar el silabus
+    [x] Lograr que cuando se suba el archivo se recarga la lista (gracias react query 😊)
+    [] Que permita actualizar el silabus (no se como hacerlo 🤔)
 
 ### COSAS POR HACER CUANDO ESTES CON LA MAQUINA EN CASA
 
@@ -162,8 +162,8 @@
     [x] Ver que reportes se puede obtener de los registros
     [x] Ver en el reporte ver los registros de cada clase de lo que marco o lo que falto
     [x]Ver reporte general del seguimiento en un solo reporte con su cumpliento
-    [] Añadir un filtro para el reporte del seguimiento docente?
-    [] Poder editar el registro por si se confundio en algun dato
+    [] Añadir un filtro para el reporte del seguimiento docente? (no se si lo hice :v)
+    [] Poder editar el registro por si se confundio en algun dato (ni de broma lo hago asi esta bien 🎉)
 
 ## Ordernar tablade asistencia docente
 
@@ -177,9 +177,9 @@
 
 [x] Que peude ver su historial de marcacion
 
-[] Tratar de implementar useQuery en los demas hooks
+[x] Tratar de implementar useQuery en los demas hooks
 
-[] Solucionar los probemas de hydratacion
+[] Solucionar los probemas de hydratacionb (IDK man 🤔)
 
 ## Cosa a conversar y ver si se cambia
 
