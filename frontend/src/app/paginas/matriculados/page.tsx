@@ -1,24 +1,24 @@
 "use client";
-import { useMatriculados } from "../../hooks/Matriculados/useMatriculados";
 import { BackToDashboard } from "@/src/app/components/backButtons/BackToDashboard";
 import AuthGuard from "@/src/app/components/ui/AuthGuard";
 import { useNavigateTo } from "../../utils/navigationUtils";
-import { useSemestre } from "../../hooks/Semestre/useSemestre";
 import Select from "react-select";
 import AlumnosMatriculadosList from "./MatriculadosList";
 import { ChartArea, RefreshCcw } from "lucide-react";
+import { useMatriculadosMat } from "../../hooks/Matriculados/useMatriculadosMat";
+import { useProgramas } from "../../hooks/Programas/useProgramas";
 
 const Page: React.FC = () => {
   const {
     handleFileChange,
     handleSubmit,
-    setSemestre,
-    semestre,
+    setMaestria,
+    maestria,
     loading,
     deleteAlumnos,
     refetchAlumnosMatriculados,
-  } = useMatriculados();
-  const { semestres } = useSemestre();
+  } = useMatriculadosMat();
+  const { programas } = useProgramas();
   const { navigateTo } = useNavigateTo();
   const handleEstadisticPage = () => {
     navigateTo("./estadisticas/matriculados");
@@ -50,22 +50,21 @@ const Page: React.FC = () => {
               <div>
                 <label
                   className="block text-sm font-semibold text-gray-700 mb-2"
-                  htmlFor="semestre"
+                  htmlFor="maestria"
                 >
-                  Semestre
+                  Maestría
                 </label>
                 <Select
-                  id="semestre"
-                  name="semestre"
-                  value={semestres.find(
-                    (s) => s.nombre === semestre || s.id_semestre === +semestre
-                  )}
+                  id="maestria"
+                  name="maestria"
+                  placeholder="Seleccione una maestría"
+                  value={programas.find((option) => option.codigo === maestria)}
                   onChange={(selected) => {
-                    setSemestre(selected?.nombre || "");
+                    setMaestria(selected?.codigo || "");
                   }}
-                  options={semestres}
+                  options={programas}
                   getOptionLabel={(option) => option.nombre}
-                  getOptionValue={(option) => option.nombre}
+                  getOptionValue={(option) => option.codigo}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-600 hover:file:bg-indigo-100"
                   required
                 />
@@ -106,7 +105,7 @@ const Page: React.FC = () => {
                 </button>
 
                 <button
-                  onClick={() => deleteAlumnos(semestre)}
+                  onClick={() => deleteAlumnos(maestria)}
                   type="button"
                   className="w-full py-2 px-4 text-sm font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 shadow-md transition duration-300"
                 >

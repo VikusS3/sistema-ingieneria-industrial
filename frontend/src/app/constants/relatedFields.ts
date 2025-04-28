@@ -4,6 +4,7 @@ import { Silabus } from "../types/Silabus";
 import { Sustentaciones } from "../types/Sustentaciones";
 import { SeguimientoDocente } from "../types/SeguimientoDocenteType";
 import { AlumnosMatriculados } from "../types/AlumnosMatriculados";
+import { AlumnosMat } from "../types/AlumnosMat";
 
 export const relatedFieldsCursos = {
   programa: (item: Curso) => item.programa.nombre,
@@ -12,6 +13,12 @@ export const relatedFieldsCursos = {
 
 export const relatedFieldsMatriculados = {
   nombreCompleto: (item: AlumnosMatriculados) => item.alumno + " " + item.dni,
+};
+
+export const relatedFieldsMatriculadosMat = {
+  nombreCompleto: (item: AlumnosMat) =>
+    item.ape_paterno + " " + item.ape_materno + " " + item.nom_alumno,
+  asignaturas: (item: AlumnosMat) => item.des_asignaturas,
 };
 
 export const relatedFieldsHorarios = {

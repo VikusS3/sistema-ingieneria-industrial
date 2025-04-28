@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ActividadesController;
 use App\Http\Controllers\AlumnosInscritosController;
+use App\Http\Controllers\AlumnosMatController;
 use App\Http\Controllers\AlumnosMatriculadosController;
 use App\Http\Controllers\AulaController;
 use App\Http\Controllers\AuthController;
@@ -30,6 +31,7 @@ use App\Http\Controllers\SustentacionesReporteController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VacantesController;
+use App\Models\AlumnosMat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -63,9 +65,8 @@ Route::middleware('auth:sanctum')->group(function () {
         'programas' => ProgramaController::class,
         'seguimiento-docente' => SeguimientoDocenteController::class,
         'alumnos-matriculados' => AlumnosMatriculadosController::class,
+        'alumnos-mat' => AlumnosMatController::class,
     ];
-
-
 
     foreach ($resources as $uri => $controller) {
         Route::apiResource($uri, $controller);
@@ -221,9 +222,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get($uri, $action);
     }
 
+    //Rutas para la importación de datos
     Route::post('/test/importar', [TestController::class, 'importar']);
     Route::post('/importar/alumnos-inscritos', [AlumnosInscritosController::class, 'importar']);
     Route::post('/importar/alumnos-matriculados', [AlumnosMatriculadosController::class, 'importar']);
+    Route::post('/importar/alumnos-mat', [AlumnosMatController::class, 'importar']);
 
     $userRoutes = [
         'delegado/list-delegados' => [DelegadoController::class, 'getDelegadosForUser'],
@@ -251,6 +254,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('reporte/alumnos-programa-inscritos-semestre/{semestre}', [ReporteController::class, 'obtenerAlumnosInscritosPorProgramaSemestre']);
     Route::delete('postulantes-semestre-delete/{semestre}', [AlumnosInscritosController::class, 'deletePostulantesPorSemestre']);
     Route::delete('matriculados-semestre-delete/{semestre}', [AlumnosMatriculadosController::class, 'deleteAlumnosMatriculadosPorSemestre']);
+    Route::delete('alumnos-mat-delete/{cod_maestria}', [AlumnosMatController::class, 'deleteAlumnosMat']);
     Route::post('actividades-without-pdf-or-image', [ActividadesController::class, 'storeWithoutPdfOrImage']);
     Route::put('seguimiento-docente/{id}/clase/{numero_clase}', [SeguimientoDocenteController::class, 'updateClase']);
     Route::get('marcacion/historial/{id_curso}/{id_docente}', [RegistroHorarioController::class, 'obtenerMarcacionesCompletas']);

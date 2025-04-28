@@ -1,0 +1,36 @@
+// src/types/AlumnosMat.ts
+
+export interface AlumnosMat {
+  cod_alumno: number;
+  ape_paterno: string;
+  ape_materno: string;
+  nom_alumno: string;
+  anio_ingreso: number;
+  cod_semestre: string;
+  cod_asignatura: string;
+  cod_maestria: string;
+  cod_plan: string;
+  cod_especialidad: number;
+  cod_seccion: number;
+  num_ciclo_ano_asig: number;
+  cod_grupo: string | null;
+  cod_aula: string | null;
+  num_creditaje: number;
+  mod_user: string;
+  mod_fecha: string;
+  rep_plan_actual: number;
+  sede_alumno: string;
+  rep_x_equiv: string;
+  coe_alumno: string;
+  correo_alumno: string;
+  des_asignaturas: string; // Asignaturas concatenadas
+}
+
+// Cambiar este tipo para reflejar que recibes un objeto con claves cod_alumno
+export interface AlumnosMatResponse {
+  [cod_alumno: number]: AlumnosMat;
+}
+
+export interface AlumnosMatriculadosMatTableProps {
+  alumnosMatriculados: AlumnosMat[];
+}
