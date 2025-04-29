@@ -1,5 +1,5 @@
 import { Line } from "react-chartjs-2";
-import { totalAlumnosMatriculadosSemestre } from "@/src/app/services/matriculadosServices";
+import { totalAlumnosMatriculadosAnioIngreso } from "@/src/app/services/alumnosMat";
 import { useQuery } from "@tanstack/react-query";
 
 import {
@@ -35,17 +35,23 @@ ChartJS.register(
   Legend
 );
 
-export default function MatriculadosPorSemestre() {
+export default function MatriculadosPorAnioIngreso(
+  {
+    codSemestre,
+  }: {
+    codSemestre?: string;
+  } = { codSemestre: undefined }
+) {
   const { data: totalMatriculadosSemestre } = useQuery({
-    queryKey: ["totalMatriculadosSemestre"],
-    queryFn: totalAlumnosMatriculadosSemestre,
+    queryKey: ["totalMatriculadosSemestre", codSemestre],
+    queryFn: () => totalAlumnosMatriculadosAnioIngreso(codSemestre),
     refetchOnWindowFocus: false,
     staleTime: 1000 * 60 * 5, // 5 minutos
     retry: 1,
   });
 
   const chartData: ChartData<"line"> = {
-    labels: totalMatriculadosSemestre?.map((item) => item.semestre) as string[],
+    labels: totalMatriculadosSemestre?.map((item) => item.anio_ingreso),
     datasets: [
       {
         label: "Cantidad de Matriculados",

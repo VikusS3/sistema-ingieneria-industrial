@@ -1,6 +1,6 @@
-import { Bar } from "react-chartjs-2";
+import { Pie } from "react-chartjs-2";
 import { commonOptions } from "@/src/app/constants/graficos";
-import { totalAlumnosMatriculadosComparacion } from "@/src/app/services/matriculadosServices";
+import { totalAlumnosMatriculadosCilco } from "@/src/app/services/alumnosMat";
 import { useQuery } from "@tanstack/react-query";
 
 import {
@@ -19,7 +19,7 @@ import {
   ChartData,
 } from "chart.js";
 
-import { BarChartSkeleton } from "@/src/app/components/skeletons/estadisticas/SkeletonsCharts";
+import { PieChartSkeleton } from "@/src/app/components/skeletons/estadisticas/SkeletonsCharts";
 
 ChartJS.register(
   ArcElement,
@@ -36,36 +36,58 @@ ChartJS.register(
   Legend
 );
 
-export default function MatriculadosInscritosChart() {
+export default function MatriculadosCicloChart(
+  { codSemestre }: { codSemestre?: string } = { codSemestre: undefined }
+) {
   const { data: comparacion, isLoading } = useQuery({
-    queryKey: ["totalMatriculadosComparacion"],
-    queryFn: totalAlumnosMatriculadosComparacion,
+    queryKey: ["totalMatriculadosComparacion", codSemestre],
+    queryFn: () => totalAlumnosMatriculadosCilco(codSemestre),
     refetchOnWindowFocus: false,
     staleTime: 1000 * 60 * 5, // 5 minutos
     retry: 1,
   });
 
-  if (isLoading || !comparacion) return <BarChartSkeleton />;
+  if (isLoading || !comparacion) return <PieChartSkeleton />;
 
-  const chartData: ChartData<"bar"> = {
-    labels: ["Matrícula vs Inscripción"],
+  const chartData: ChartData<"pie"> = {
+    labels: comparacion.map((item) => item.num_ciclo_ano_asig),
     datasets: [
       {
-        label: "Matriculados",
-        data: [comparacion.total_matriculados],
-        backgroundColor: "#36A2EB",
-      },
-      {
-        label: "Inscritos",
-        data: [comparacion.total_inscritos],
-        backgroundColor: "#FF6384",
+        label: "Cantidad de Matriculados",
+        data: comparacion.map((item) => item.total),
+        backgroundColor: [
+          "#36A2EB",
+          "#FFCE56",
+          "#FF6384",
+          "#4BC0C0",
+          "#FF9F40",
+          "#FF6384",
+        ],
+        hoverBackgroundColor: [
+          "#36A2EB",
+          "#FFCE56",
+          "#FF6384",
+          "#4BC0C0",
+          "#FF9F40",
+          "#FF6384",
+        ],
       },
     ],
   };
 
+  const options = {
+    ...commonOptions,
+    plugins: {
+      legend: {
+        display: true, // Ensure the legend is displayed
+        position: "top" as const, // Position the legend at the top
+      },
+    },
+  };
+
   return (
     <div className="h-full w-full">
-      <Bar options={commonOptions} data={chartData} />
+      <Pie options={options} data={chartData} />
     </div>
   );
 }

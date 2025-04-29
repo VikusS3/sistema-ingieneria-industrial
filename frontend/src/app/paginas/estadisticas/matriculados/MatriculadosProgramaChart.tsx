@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { totalAlumnosMatriculadosPrograma } from "@/src/app/services/matriculadosServices";
+import { totalAlumnosMatriculadosPrograma } from "@/src/app/services/alumnosMat";
 import { ChartData } from "@/src/app/types";
 
 import {
@@ -36,17 +36,21 @@ ChartJS.register(
   plugins
 );
 
-export default function MatriculadosProgramaChart() {
+export default function MatriculadosProgramaChart(
+  { codSemestre }: { codSemestre?: string } = { codSemestre: undefined }
+) {
   const { data: totalMatriculadosPrograma } = useQuery({
-    queryKey: ["totalMatriculadosPrograma"],
-    queryFn: totalAlumnosMatriculadosPrograma,
+    queryKey: ["totalMatriculadosPrograma", codSemestre],
+    queryFn: () => totalAlumnosMatriculadosPrograma(codSemestre),
     refetchOnWindowFocus: false,
     staleTime: 1000 * 60 * 5, // 5 minutos
     retry: 1,
   });
 
   const chartData: ChartData = {
-    labels: totalMatriculadosPrograma?.map((item) => item.programa) as string[],
+    labels: totalMatriculadosPrograma?.map(
+      (item) => item.cod_maestria
+    ) as string[],
     datasets: [
       {
         label: "Cantidad de Matriculados",

@@ -34,3 +34,28 @@ export interface AlumnosMatResponse {
 export interface AlumnosMatriculadosMatTableProps {
   alumnosMatriculados: AlumnosMat[];
 }
+
+export interface TotalAlumnosMat {
+  total: number;
+}
+
+export interface TotalAlumnosMatPrograma {
+  cod_maestria: string;
+  total: number;
+}
+
+export interface TotalAlumnosMatCiclo {
+  num_ciclo_ano_asig: number;
+  total: number;
+}
+
+export interface TotalAlumnosMatAnioIngreso {
+  anio_ingreso: number;
+  total: number;
+}
+
+export interface TotalAlumnosMatFechaMatriculacion {
+  acumulado: number;
+  fecha: string;
+  total: number;
+}

@@ -1,11 +1,11 @@
 "use client";
-import { BarChart2, LineChart } from "lucide-react";
+import { BarChart2, LineChart, PieChart } from "lucide-react";
 import { BentoBox } from "../ui/BentoBox";
 import MatriculadosCantidadChart from "../../paginas/estadisticas/matriculados/MatriculadosCantidadChart";
 import MatriculadosProgramaChart from "../../paginas/estadisticas/matriculados/MatriculadosProgramaChart";
-import MatriculadosPorSemestre from "../../paginas/estadisticas/matriculados/MatriculadosPorSemestre";
-import MatriculadosInscritosChart from "../../paginas/estadisticas/matriculados/MatriculadosInscritosChart";
-import MatriculadosComparacionSemestre from "../../paginas/estadisticas/matriculados/MatriculadosComparacionSemestre";
+import MatriculadosCicloChart from "../../paginas/estadisticas/matriculados/MatriculadosInscritosChart";
+import MatriculadosPorAnioIngreso from "../../paginas/estadisticas/matriculados/MatriculadosPorSemestre";
+import MatriculadosFecha from "../../paginas/estadisticas/matriculados/MatriculadosComparacionSemestre";
 
 export default function GraficosGeneralesMatriculados() {
   return (
@@ -13,34 +13,36 @@ export default function GraficosGeneralesMatriculados() {
       <div className="mb-6 w-full">
         <MatriculadosCantidadChart />
       </div>
+      <div className="mb-6 w-full">
+        <BentoBox title="Matriculados Por Día">
+          <div className="flex items-center gap-2 mb-2">
+            <LineChart className="w-4 h-4 text-purple-500" />
+            <span className="text-sm text-gray-600">Por Día</span>
+          </div>
+          <MatriculadosFecha />
+        </BentoBox>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
-        <BentoBox title="Postulantes Por Programa" className="h-[300px] ">
+        <BentoBox title="Matriculados Por Programa" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
             <BarChart2 className="w-4 h-4 text-purple-500" />
             <span className="text-sm text-gray-600">Por Pograma</span>
           </div>
           <MatriculadosProgramaChart />
         </BentoBox>
-        <BentoBox title="Postulantes Por Semestre" className="h-[300px] ">
+        <BentoBox title="Matriculados Año Ingreso" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
             <LineChart className="w-4 h-4 text-purple-500" />
-            <span className="text-sm text-gray-600">Por Semestre</span>
+            <span className="text-sm text-gray-600">Por Año de Ingreso</span>
           </div>
-          <MatriculadosPorSemestre />
+          <MatriculadosPorAnioIngreso />
         </BentoBox>
-        <BentoBox title="Postulantes Por Inscritos" className="h-[300px] ">
+        <BentoBox title="Matriculados por Ciclo" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
-            <BarChart2 className="w-4 h-4 text-purple-500" />
-            <span className="text-sm text-gray-600">Por Inscritos</span>
+            <PieChart className="w-4 h-4 text-purple-500" />
+            <span className="text-sm text-gray-600">Por Ciclo</span>
           </div>
-          <MatriculadosInscritosChart />
-        </BentoBox>
-        <BentoBox title="Postulantes Por Semestre" className="h-[300px] ">
-          <div className="flex items-center gap-2 mb-2">
-            <BarChart2 className="w-4 h-4 text-purple-500" />
-            <span className="text-sm text-gray-600">Por Semestre</span>
-          </div>
-          <MatriculadosComparacionSemestre />
+          <MatriculadosCicloChart />
         </BentoBox>
       </div>
     </>

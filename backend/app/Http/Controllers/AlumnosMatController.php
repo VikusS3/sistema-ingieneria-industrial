@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Imports\AlumnosMatImport;
 use App\Models\AlumnosMat;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -103,8 +106,10 @@ class AlumnosMatController extends Controller
                 'rep_x_equiv' => $grupo->first()->rep_x_equiv,
                 'coe_alumno' => $grupo->first()->coe_alumno,
                 'correo_alumno' => $grupo->first()->coe_alumno,
-                // Concatenar todos los cursos de este alumno
-                'des_asignaturas' => $grupo->pluck('des_asignatura')->implode(', ')
+                // Concatenar todos los cursos y sus créditos de este alumno
+                'des_asignaturas' => $grupo->map(function ($item) {
+                    return $item->des_asignatura . ' (' . $item->num_creditaje . ' créditos)';
+                })->implode(', ')
             ];
         });
 
@@ -120,5 +125,115 @@ class AlumnosMatController extends Controller
         AlumnosMat::where('cod_maestria', $cod_maestria)->delete();
 
         return response()->json(['message' => 'Registros eliminados con éxito.']);
+    }
+
+
+    /*
+        Funciones para las estadisticas
+    */
+
+    public function totalAlumnosMat(Request $request)
+    {
+        $query = AlumnosMat::query();
+
+        if ($request->has('cod_semestre')) {
+            $query->where('cod_semestre', $request->cod_semestre);
+        }
+
+        $total = $query->distinct('cod_alumno')->count('cod_alumno');
+
+        return response()->json(['total' => $total]);
+    }
+
+    public function totalAlumnosMatPorMaestria(Request $request)
+    {
+        $query = AlumnosMat::query();
+
+        if ($request->has('cod_semestre')) {
+            $query->where('cod_semestre', $request->cod_semestre);
+        }
+
+        $totalPorMaestria = $query->select('cod_maestria', DB::raw('COUNT(DISTINCT cod_alumno) as total'))
+            ->groupBy('cod_maestria')
+            ->get();
+
+        return response()->json($totalPorMaestria);
+    }
+
+    public function totalAlumnosMatPorCiclo(Request $request)
+    {
+        $query = AlumnosMat::query();
+
+        if ($request->has('cod_semestre')) {
+            $query->where('cod_semestre', $request->cod_semestre);
+        }
+
+        $totalPorCiclo = $query->select('num_ciclo_ano_asig', DB::raw('COUNT(DISTINCT cod_alumno) as total'))
+            ->groupBy('num_ciclo_ano_asig')
+            ->get();
+
+        return response()->json($totalPorCiclo);
+    }
+
+    public function totalAlumnosMatPorAnioIngreso(Request $request)
+    {
+        $query = AlumnosMat::query();
+
+        if ($request->has('cod_semestre')) {
+            $query->where('cod_semestre', $request->cod_semestre);
+        }
+
+        $totalPorAnioIngreso = $query->select('anio_ingreso', DB::raw('COUNT(DISTINCT cod_alumno) as total'))
+            ->whereNotNull('anio_ingreso')
+            ->groupBy('anio_ingreso')
+            ->get();
+
+        return response()->json($totalPorAnioIngreso);
+    }
+
+    public function fechaDeMatriculacion(Request $request)
+    {
+        $query = AlumnosMat::query();
+
+        // Filtro opcional por semestre
+        if ($request->has('cod_semestre')) {
+            $query->where('cod_semestre', $request->cod_semestre);
+        }
+
+        // Obtener registros con fechas no nulas
+        $registros = $query->select('cod_alumno', 'mod_fecha')
+            ->whereNotNull('mod_fecha')
+            ->get()
+            ->unique('cod_alumno'); // Cada alumno solo una vez
+
+
+        // Agrupar por fecha formateada
+        $agrupados = $registros->map(function ($item) {
+            try {
+                // Parsear formato tipo "28/03/2025 15:36:44"
+                $fecha = Carbon::createFromFormat('d/m/Y H:i:s', $item->mod_fecha)->format('Y-m-d');
+            } catch (\Exception $e) {
+                $fecha = null;
+            }
+
+            return ['fecha' => $fecha];
+        })
+            ->filter(fn($item) => $item['fecha'] !== null)
+            ->groupBy('fecha')
+            ->map(fn($items) => count($items))
+            ->sortKeys();
+
+        // Generar array con total y acumulado
+        $acumulado = 0;
+        $data = $agrupados->map(function ($count, $fecha) use (&$acumulado) {
+            $acumulado += $count;
+            return [
+                'fecha' => $fecha,
+                'total' => $count,
+                'acumulado' => $acumulado
+            ];
+        })->values();
+
+        return response()->json($data);
     }
 }

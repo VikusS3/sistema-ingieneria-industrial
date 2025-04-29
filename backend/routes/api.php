@@ -199,23 +199,11 @@ Route::middleware('auth:sanctum')->group(function () {
     }
 
     $estadisticaRoutesMatriculados = [
-        'estadistica/matriculados-total' => [EstadisticaMatriculadosController::class, 'totalMatriculados'],
-        'estadistica/matriculados-semestre' => [EstadisticaMatriculadosController::class, 'totalPorSemestre'],
-        'estadistica/matriculados-programa' => [EstadisticaMatriculadosController::class, 'totalPorPrograma'],
-
-        /*?? esta funcion puede servir para un reporte
-        'estadistica/matriculados-cursos-alumno' => [EstadisticaMatriculadosController::class, 'cursosPorAlumno'],
-        */
-        'estadistica/total-matriculados-semestre/{semestre}' => [EstadisticaMatriculadosController::class, 'totalMatriculadosSemestre'],
-        'estadistica/matriculados-programa-semestre/{semestre}' => [EstadisticaMatriculadosController::class, 'totalPorProgramaSemestre'],
-        'estadistica/matriculados-distribucion-cursos' =>
-        [EstadisticaMatriculadosController::class, 'distribucionCursosMatriculados'],
-        'estadistica/solicitudes-recientes/{semestre}' => [EstadisticaMatriculadosController::class, 'solicitudesRecientes'],
-        'estadistica/comparacion-inscritos-matriculados' => [EstadisticaMatriculadosController::class, 'compararTotales'],
-        'estadistica/comparacion-semestre' => [EstadisticaMatriculadosController::class, 'compararPorSemestre'],
-        'estadistica/comparacion-programa-semestre/{semestre}' => [EstadisticaMatriculadosController::class, 'compararPorProgramaYSemestre'],
-        'estadistica/comparacion-inscritos-matriculados-semestre/{semestre}' => [EstadisticaMatriculadosController::class, 'compararTotalesSemestre'],
-
+        'estadistica/matriculados-total' => [AlumnosMatController::class, 'totalAlumnosMat'],
+        'estadistica/matriculados-programa' => [AlumnosMatController::class, 'totalAlumnosMatPorMaestria'],
+        'estadistica/matriculados-ciclo' => [AlumnosMatController::class, 'totalAlumnosMatPorCiclo'],
+        'estadistica/matriculados-anio-ingreso' => [AlumnosMatController::class, 'totalAlumnosMatPorAnioIngreso'],
+        'estadistica/matriculados-fecha-matriculacion' => [AlumnosMatController::class, 'fechaDeMatriculacion'],
     ];
 
     foreach ($estadisticaRoutesMatriculados as $uri => $action) {
