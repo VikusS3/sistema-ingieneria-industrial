@@ -237,6 +237,21 @@ class AlumnosMatController extends Controller
         return response()->json($data);
     }
 
+    public function totalDeAlumnosPorMaestriaPorCiclo(Request $request)
+    {
+        $query = AlumnosMat::query();
+
+        if ($request->has('cod_semestre')) {
+            $query->where('cod_semestre', $request->cod_semestre);
+        }
+
+        $totalPorMaestriaPorCiclo = $query->select('cod_maestria', 'num_ciclo_ano_asig', DB::raw('COUNT(DISTINCT cod_alumno) as total'))
+            ->groupBy('cod_maestria', 'num_ciclo_ano_asig')
+            ->get();
+
+        return response()->json($totalPorMaestriaPorCiclo);
+    }
+
 
     /*
         Funciones para los reportes

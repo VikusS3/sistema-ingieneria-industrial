@@ -204,11 +204,20 @@ Route::middleware('auth:sanctum')->group(function () {
         'estadistica/matriculados-ciclo' => [AlumnosMatController::class, 'totalAlumnosMatPorCiclo'],
         'estadistica/matriculados-anio-ingreso' => [AlumnosMatController::class, 'totalAlumnosMatPorAnioIngreso'],
         'estadistica/matriculados-fecha-matriculacion' => [AlumnosMatController::class, 'fechaDeMatriculacion'],
+        'estadistica/matriculados-maestria-ciclo' => [AlumnosMatController::class, 'totalDeAlumnosPorMaestriaPorCiclo'],
     ];
 
     foreach ($estadisticaRoutesMatriculados as $uri => $action) {
         Route::get($uri, $action);
     }
+
+    $reporteRoutesAlumnosMat = [
+        'reporte/alumnos-mat-total-cursos' => [AlumnosMatController::class, 'totalAlumnosPorCurso'],
+    ];
+    foreach ($reporteRoutesAlumnosMat as $uri => $action) {
+        Route::get($uri, $action);
+    }
+
 
     //Rutas para la importación de datos
     Route::post('/test/importar', [TestController::class, 'importar']);

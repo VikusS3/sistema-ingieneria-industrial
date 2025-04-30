@@ -59,3 +59,9 @@ export interface TotalAlumnosMatFechaMatriculacion {
   fecha: string;
   total: number;
 }
+
+export interface TotalAlumnosMatMaestriaCiclo {
+  cod_maestria: string;
+  num_ciclo_ano_asig: number;
+  total: number;
+}

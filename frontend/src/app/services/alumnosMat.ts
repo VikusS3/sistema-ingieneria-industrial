@@ -7,6 +7,7 @@ import {
   TotalAlumnosMatPrograma,
   TotalAlumnosMatAnioIngreso,
   TotalAlumnosMatFechaMatriculacion,
+  TotalAlumnosMatMaestriaCiclo,
 } from "../types/AlumnosMat";
 import { handleError } from "../utils/errorHandler";
 
@@ -107,6 +108,22 @@ export const totalAlumnosMatriculadosFechaMatriculacion = async (
         },
       }
     );
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const TotalAlumnosMatMaestriaPorCiclo = async (
+  codSemestre?: string
+): Promise<TotalAlumnosMatMaestriaCiclo[]> => {
+  try {
+    const response = await api.get(`/estadistica/matriculados-maestria-ciclo`, {
+      params: {
+        cod_semestre: codSemestre,
+      },
+    });
     return response.data;
   } catch (error) {
     handleError(error);

@@ -5,7 +5,7 @@ import MatriculadosCantidadChart from "../../paginas/estadisticas/matriculados/M
 import MatriculadosProgramaChart from "../../paginas/estadisticas/matriculados/MatriculadosProgramaChart";
 import MatriculadosCicloChart from "../../paginas/estadisticas/matriculados/MatriculadosInscritosChart";
 import MatriculadosPorAnioIngreso from "../../paginas/estadisticas/matriculados/MatriculadosPorSemestre";
-import MatriculadosFecha from "../../paginas/estadisticas/matriculados/MatriculadosComparacionSemestre";
+import { MatriculadosPorMaestriaCiclo } from "../../paginas/estadisticas/matriculados/MatriculadosPorMaestriaCiclo";
 
 export default function GraficosGeneralesMatriculados() {
   return (
@@ -14,14 +14,13 @@ export default function GraficosGeneralesMatriculados() {
         <MatriculadosCantidadChart />
       </div>
       <div className="mb-6 w-full">
-        <BentoBox title="Matriculados Por Día">
-          <div className="flex items-center gap-2 mb-2">
-            <LineChart className="w-4 h-4 text-purple-500" />
-            <span className="text-sm text-gray-600">Por Día</span>
-          </div>
-          <MatriculadosFecha />
-        </BentoBox>
+        <div className="flex items-center gap-2 mb-2">
+          <PieChart className="w-4 h-4 text-purple-500" />
+          <span className="text-sm text-gray-600">Por Maestría y Ciclo</span>
+        </div>
+        <MatriculadosPorMaestriaCiclo />
       </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
         <BentoBox title="Matriculados Por Programa" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
