@@ -54,7 +54,8 @@
         }
 
         th {
-            background-color: #e0e0e0;
+            background-color: #09032e;
+            color: #fff;
         }
 
         tr:nth-child(even) {

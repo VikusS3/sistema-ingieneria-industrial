@@ -6,7 +6,7 @@ use App\Imports\AlumnosMatImport;
 use App\Models\AlumnosMat;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
-
+use Barryvdh\DomPDF\Facade\Pdf as PDF;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -235,5 +235,29 @@ class AlumnosMatController extends Controller
         })->values();
 
         return response()->json($data);
+    }
+
+
+    /*
+        Funciones para los reportes
+    */
+    public function totalAlumnosPorCurso(Request $request)
+    {
+        $query = AlumnosMat::query();
+
+        if ($request->has('cod_semestre')) {
+            $query->where('cod_semestre', $request->cod_semestre);
+        }
+
+        $totalPorCurso = $query->select('cod_asignatura', 'des_asignatura', DB::raw('COUNT(DISTINCT cod_alumno) as total'))
+            ->groupBy('cod_asignatura', 'des_asignatura')
+            ->get();
+
+        $pdf = PDF::loadView('reportes.totalAlumnosPorCurso', [
+            'totalPorCurso' => $totalPorCurso
+        ]);
+
+        //return response()->json($totalPorCurso);
+        return $pdf->download('reporte-total-alumnos-por-curso.pdf');
     }
 }

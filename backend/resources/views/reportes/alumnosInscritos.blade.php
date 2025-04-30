@@ -54,6 +54,10 @@
             border: 1px solid #000;
         }
 
+        thead {
+            background-color: #09032e;
+        }
+
         th,
         td {
             padding: 6px;
@@ -61,11 +65,11 @@
         }
 
         th {
-            background-color: #e0e0e0;
+            background-color: #09032e;
         }
 
         tr:nth-child(even) {
-            background-color: #f9f9f9;
+            background-color: #09032e;
         }
 
         .record-count {
