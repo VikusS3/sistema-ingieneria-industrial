@@ -108,7 +108,7 @@ class AlumnosMatController extends Controller
                 'correo_alumno' => $grupo->first()->coe_alumno,
                 // Concatenar todos los cursos y sus créditos de este alumno
                 'des_asignaturas' => $grupo->map(function ($item) {
-                    return $item->des_asignatura . ' (' . $item->num_creditaje . ' créditos)';
+                    return $item->des_asignatura . ' (' . $item->num_creditaje . ' créditos) - Ciclo: ' . $item->num_ciclo_ano_asig;
                 })->implode(', ')
             ];
         });
@@ -125,6 +125,41 @@ class AlumnosMatController extends Controller
         AlumnosMat::where('cod_maestria', $cod_maestria)->delete();
 
         return response()->json(['message' => 'Registros eliminados con éxito.']);
+    }
+
+    public function obtenerTodasAsignaturas()
+    {
+        $asignaturas = AlumnosMat::distinct('cod_asignatura')->get();
+
+        return response()->json($asignaturas);
+    }
+
+    public function obtenerTodosLosCiclos()
+    {
+        $ciclos = AlumnosMat::distinct('num_ciclo_ano_asig')->get();
+
+        return response()->json($ciclos);
+    }
+
+    public function obtenerTodosLosMaestrias()
+    {
+        $maestrias = AlumnosMat::distinct('cod_maestria')->get();
+
+        return response()->json($maestrias);
+    }
+
+    public function obtenerTodosLosSemestres()
+    {
+        $semestres = AlumnosMat::distinct('cod_semestre')->get();
+
+        return response()->json($semestres);
+    }
+
+    public function obtenerTodasLasSecciones()
+    {
+        $secciones = AlumnosMat::distinct('cod_seccion')->get();
+
+        return response()->json($secciones);
     }
 
 
@@ -274,5 +309,45 @@ class AlumnosMatController extends Controller
 
         //return response()->json($totalPorCurso);
         return $pdf->download('reporte-total-alumnos-por-curso.pdf');
+    }
+
+    public function alumnosPorCurso(Request $request)
+    {
+        $query = AlumnosMat::query()
+            ->select(
+                'cod_alumno',
+                'ape_paterno',
+                'ape_materno',
+                'nom_alumno',
+                'anio_ingreso',
+                'cod_semestre',
+                'cod_maestria',
+                'cod_asignatura',
+                'des_asignatura',
+                'cod_seccion',
+                'num_ciclo_ano_asig',
+                'cod_grupo',
+                'cod_aula'
+            );
+
+        // Filtros opcionales
+        if ($request->has('cod_semestre')) {
+            $query->where('cod_semestre', $request->cod_semestre);
+        }
+
+        if ($request->has('cod_maestria')) {
+            $query->where('cod_maestria', $request->cod_maestria);
+        }
+
+        if ($request->has('cod_asignatura')) {
+            $query->where('cod_asignatura', $request->cod_asignatura);
+        }
+
+        $alumnos = $query->orderBy('cod_asignatura')
+            ->orderBy('cod_seccion')
+            ->orderBy('ape_paterno')
+            ->get();
+
+        return response()->json($alumnos);
     }
 }

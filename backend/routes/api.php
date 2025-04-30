@@ -213,6 +213,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     $reporteRoutesAlumnosMat = [
         'reporte/alumnos-mat-total-cursos' => [AlumnosMatController::class, 'totalAlumnosPorCurso'],
+        'reporte/alumnos-mat-total-cursos-alumnos' => [AlumnosMatController::class, 'alumnosPorCurso'],
     ];
     foreach ($reporteRoutesAlumnosMat as $uri => $action) {
         Route::get($uri, $action);
