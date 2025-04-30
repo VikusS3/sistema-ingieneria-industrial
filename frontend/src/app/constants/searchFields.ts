@@ -132,27 +132,13 @@ export const searchFieldsAlumnosInscritos = [
 ];
 
 export const searchFieldAlumnosMatriculados = [
-  { label: "Código Alumno", value: "cod_alumno" },
   { label: "Apellido Paterno", value: "ape_paterno" },
   { label: "Apellido Materno", value: "ape_materno" },
   { label: "Nombre Alumno", value: "nom_alumno" },
-  { label: "Año Ingreso", value: "anio_ingreso" },
-  { label: "Código Semestre", value: "cod_semestre" },
-  { label: "Código Plan", value: "cod_plan" },
-  { label: "Código Especialidad", value: "cod_especialidad" },
-  { label: "Código Asignatura", value: "cod_asignatura" },
   { label: "Código Sección", value: "cod_seccion" },
   { label: "Número Ciclo Año Asig", value: "num_ciclo_ano_asig" },
-  { label: "Código Grupo", value: "cod_grupo" },
-  { label: "Código Aula", value: "cod_aula" },
   { label: "Código Maestría", value: "cod_maestria" },
   { label: "Descripción Asignatura", value: "des_asignatura" },
-  { label: "Número Creditaje", value: "num_creditaje" },
-  { label: "Modificado Por", value: "mod_user" },
-  { label: "Fecha Modificación", value: "mod_fecha" },
-  { label: "Repetición Plan Actual", value: "rep_plan_actual" },
-  { label: "Sede Alumno", value: "sede_alumno" },
-  { label: "Repetición por Equivalencia", value: "rep_x_equiv" },
   { label: "COE Alumno", value: "coe_alumno" },
 ];
 
