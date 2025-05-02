@@ -7,7 +7,6 @@ export const fetchActividades = async (): Promise<Actividad[]> => {
     const response = await api.get("/actividades");
     return response.data;
   } catch (error) {
-    console.log(error);
     handleError(error);
     return [];
   }
@@ -18,7 +17,6 @@ export const fetchActividad = async (id: number): Promise<Actividad> => {
     const response = await api.get(`/actividades/${id}`);
     return response.data;
   } catch (error) {
-    console.log(error);
     handleError(error);
     return {} as Actividad;
   }
@@ -32,7 +30,6 @@ export const createActividad = async (data: FormData): Promise<void> => {
       },
     });
   } catch (error) {
-    console.log(error);
     handleError(error);
   }
 };
@@ -43,7 +40,6 @@ export const createActividadWithoutPdfOrImage = async (
   try {
     await api.post("/actividades-without-pdf-or-image", data, {});
   } catch (error) {
-    console.log(error);
     handleError(error);
   }
 };
@@ -55,7 +51,6 @@ export const updateActividad = async (
   try {
     await api.put(`/actividades/${id}`, data, {});
   } catch (error) {
-    console.log(error);
     handleError(error);
   }
 };
@@ -71,7 +66,6 @@ export const updateActividadPdf = async (
       },
     });
   } catch (error) {
-    console.log(error);
     handleError(error);
   }
 };
@@ -87,7 +81,6 @@ export const updateActividadImagen = async (
       },
     });
   } catch (error) {
-    console.log(error);
     handleError(error);
   }
 };
@@ -95,7 +88,6 @@ export const deleteActividad = async (id: number): Promise<void> => {
   try {
     await api.delete(`/actividades/${id}`);
   } catch (error) {
-    console.log(error);
     handleError(error);
   }
 };
