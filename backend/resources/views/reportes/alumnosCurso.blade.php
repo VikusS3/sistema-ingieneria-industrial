@@ -15,7 +15,7 @@
         }
 
         header {
-            background-color: #2c3e50;
+            background-color: #09032e;
             color: white;
             padding: 15px 20px;
             text-align: center;
@@ -69,7 +69,7 @@
         }
 
         th {
-            background-color: #2c3e50;
+            background-color: #09032e;
             color: white;
             font-size: 13px;
         }
