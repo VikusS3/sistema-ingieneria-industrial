@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html>
 
 <head>
-    <meta charset="UTF-8">
-    <title>Reporte de Alumnos por Curso</title>
+    <title>Horario del Docente</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -35,7 +34,7 @@
 
         h1 {
             margin: 0;
-            font-size: 20px;
+            font-size: 24px;
         }
 
         .container {
@@ -60,18 +59,24 @@
             margin-top: 20px;
         }
 
+        table,
         th,
         td {
             border: 1px solid #bdc3c7;
-            padding: 8px;
-            font-size: 11px;
-            text-align: center;
         }
 
         th {
             background-color: #2c3e50;
             color: white;
-            font-size: 13px;
+            font-size: 14px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        td {
+            padding: 10px;
+            font-size: 12px;
+            text-align: center;
         }
 
         tr:nth-child(even) {
@@ -92,35 +97,57 @@
 <body>
 
     <header>
-        <h1>Reporte de Alumnos por Curso</h1>
+        <h1>Horario del Docente</h1>
     </header>
 
     <div class="container">
         <div class="info">
-            <p><strong>Maestría:</strong> {{ $filtros['cod_maestria'] }}</p>
-            <p><strong>Semestre:</strong> {{ $filtros['cod_semestre'] }}</p>
-            <p><strong>Sección:</strong> {{ $filtros['cod_seccion'] }}</p>
-            <p><strong>Ciclo:</strong> {{ $filtros['num_ciclo_ano_asig'] }}</p>
-            <p><strong>Código de Asignatura:</strong> {{ $filtros['cod_asignatura'] }}</p>
-            <p><strong>Nombre de la Asignatura:</strong> {{ $nombre_asignatura }}</p>
+            <p><strong>Nombre:</strong> {{ $docente->nombre }} {{ $docente->apellido }}</p>
+            <p><strong>Grado Académico:</strong> {{ $docente->grado_academico }}</p>
+            <p><strong>Contrato:</strong> {{ $docente->contrato }}</p>
+            <p><strong>Email:</strong> {{ $docente->email }}</p>
         </div>
 
+        <h2>Horarios</h2>
         <table>
             <thead>
                 <tr>
-                    <th>#</th>
-                    <th>Código</th>
-                    <th>Alumno</th>
-                    <th>Año Ingreso</th>
+                    <th>
+                        Programa
+                    </th>
+                    <th>Curso</th>
+                    <th>Ciclo</th>
+                    <th>Seccion</th>
+                    <th>Día</th>
+                    <th>Hora Inicio</th>
+                    <th>Hora Fin</th>
+                    <th>Aula</th>
+                    <th>Modalidad</th>
+
                 </tr>
             </thead>
             <tbody>
-                @foreach ($alumnos as $index => $alumno)
+                @foreach ($docente->horarios as $horario)
                     <tr>
-                        <td>{{ $index + 1 }}</td>
-                        <td>{{ $alumno->cod_alumno }}</td>
-                        <td>{{ $alumno->ape_paterno }} {{ $alumno->ape_materno }}, {{ $alumno->nom_alumno }}</td>
-                        <td>{{ $alumno->anio_ingreso }}</td>
+                        <td>
+                            {{ $horario->curso->programa->codigo }}
+                        </td>
+                        <td>{{ $horario->curso->nombre }}</td>
+                        <td>
+                            {{ $horario->curso->ciclo }}
+                        </td>
+                        <td>
+                            {{ $horario->curso->seccion }}
+                        </td>
+                        <td>{{ $horario->dia }}</td>
+                        <td>{{ $horario->hora_inicio }}</td>
+                        <td>{{ $horario->hora_fin }}</td>
+
+
+
+                        <td>{{ $horario->aula->nombre }}</td>
+                        <td>{{ $horario->modalidad }}</td>
+
                     </tr>
                 @endforeach
             </tbody>
@@ -129,7 +156,7 @@
 
     <footer>
         <p>Generado el {{ date('d/m/Y') }} a las {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }} | Sistema
-            de Gestión de Alumnos</p>
+            de Gestión de Horarios</p>
     </footer>
 
 </body>
