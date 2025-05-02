@@ -1,0 +1,50 @@
+// useReporteAlumnosCurso.ts (un custom hook)
+import { useState } from "react";
+import { downloadPDF, fetchPDFPreview } from "@/src/app/lib/axiosConfig";
+import dynamic from "next/dynamic";
+
+interface Filters {
+  cod_maestria: string;
+  cod_seccion: string;
+  cod_semestre: string;
+  num_ciclo_ano_asig: string;
+  cod_asignatura: string;
+}
+
+export const useReporteAlumnosCurso = (filters: Filters | null = null) => {
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+
+  const PdfViewerComponent = dynamic(
+    () => import("@/src/app/components/ui/PdfViewerComponent")
+  );
+  // Función para descargar el PDF
+  const handleDownload = () => {
+    // Pasamos los filtros a la URL cuando descargamos el PDF
+    downloadPDF(
+      `alumnos-mat-alumnos-por-curso?cod_maestria=${filters?.cod_maestria}&cod_seccion=${filters?.cod_seccion}&cod_semestre=${filters?.cod_semestre}&num_ciclo_ano_asig=${filters?.num_ciclo_ano_asig}&cod_asignatura=${filters?.cod_asignatura}`,
+      `reporte-alumnos-por-curso-${filters?.cod_asignatura}.pdf`
+    );
+  };
+
+  // Función para previsualizar el PDF
+  const handlePreview = async () => {
+    // Pasamos los filtros a la URL cuando previsualizamos el PDF
+    const result = await fetchPDFPreview(
+      `alumnos-mat-alumnos-por-curso?cod_maestria=${filters?.cod_maestria}&cod_seccion=${filters?.cod_seccion}&cod_semestre=${filters?.cod_semestre}&num_ciclo_ano_asig=${filters?.num_ciclo_ano_asig}&cod_asignatura=${filters?.cod_asignatura}`
+    );
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
+    }
+  };
+
+  return {
+    pdfUrl,
+    handleDownload,
+    handlePreview,
+    setPdfUrl,
+    PdfViewerComponent,
+  };
+};

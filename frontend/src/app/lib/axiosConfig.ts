@@ -107,6 +107,7 @@ export const fetchPDFPreview = async (url: string) => {
     return pdfUrl;
   } catch (error: any) {
     if (error.response) {
+      console.error("Error al obtener la vista previa del PDF:", error);
       // El servidor respondió con un código de error (ej. 404, 500, etc.)
       return {
         message: error.response.data?.message || "Error desconocido",

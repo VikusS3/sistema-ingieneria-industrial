@@ -65,3 +65,8 @@ export interface TotalAlumnosMatMaestriaCiclo {
   num_ciclo_ano_asig: number;
   total: number;
 }
+
+export interface AlumnosMatTypes {
+  label: string;
+  value: string | number;
+}

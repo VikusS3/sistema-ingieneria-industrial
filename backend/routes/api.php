@@ -72,6 +72,21 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource($uri, $controller);
     }
 
+
+    $AlumnosMatriculadosRoutes = [
+        'alumnos-mat-ciclos' => [AlumnosMatController::class, 'obtenerTodosLosCiclos'],
+        'alumnos-mat-secciones' => [AlumnosMatController::class, 'obtenerTodasLasSecciones'],
+        'alumnos-mat-maestrias' => [AlumnosMatController::class, 'obtenerTodosLosMaestrias'],
+        'alumnos-mat-semestres' => [AlumnosMatController::class, 'obtenerTodosLosSemestres'],
+        'alumnos-mat-asignaturas-filtradas' => [AlumnosMatController::class, 'obtenerAsignaturasPorMaestriaYCiclo'],
+        'alumnos-mat-alumnos-por-curso' => [AlumnosMatController::class, 'obtenerAlumnosDeCurso'],
+        'alumnos-mat-asignaturas' => [AlumnosMatController::class, 'obtenerTodasAsignaturas'],
+    ];
+
+    foreach ($AlumnosMatriculadosRoutes as $uri => $action) {
+        Route::get($uri, $action);
+    }
+
     Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);
     Route::get('curso/all-cursos', [CursoController::class, 'showAll']);
     Route::put('silabus/{id}/pdf', [SilabusController::class, 'updatePdf']);

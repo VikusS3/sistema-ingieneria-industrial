@@ -127,40 +127,158 @@ class AlumnosMatController extends Controller
         return response()->json(['message' => 'Registros eliminados con éxito.']);
     }
 
+
     public function obtenerTodasAsignaturas()
     {
-        $asignaturas = AlumnosMat::distinct('cod_asignatura')->get();
-
+        $asignaturas = AlumnosMat::select('cod_asignatura', 'des_asignatura')
+            ->distinct()
+            ->orderBy('cod_asignatura', 'asc')
+            ->pluck('cod_asignatura', 'des_asignatura')
+            ->filter()
+            ->map(fn($asignatura, $key) => ['value' => $asignatura, 'label' => (string) $key])
+            ->values();
         return response()->json($asignaturas);
-    }
-
-    public function obtenerTodosLosCiclos()
-    {
-        $ciclos = AlumnosMat::distinct('num_ciclo_ano_asig')->get();
-
-        return response()->json($ciclos);
     }
 
     public function obtenerTodosLosMaestrias()
     {
-        $maestrias = AlumnosMat::distinct('cod_maestria')->get();
+        $maestrias = AlumnosMat::select('cod_maestria')
+            ->distinct()
+            ->orderBy('cod_maestria', 'asc')
+            ->pluck('cod_maestria')
+            ->filter()
+            ->map(fn($maestria) => ['value' => $maestria, 'label' => (string) $maestria])
+            ->values();
 
         return response()->json($maestrias);
     }
 
     public function obtenerTodosLosSemestres()
     {
-        $semestres = AlumnosMat::distinct('cod_semestre')->get();
+        $semestres = AlumnosMat::select('cod_semestre')
+            ->distinct()
+            ->orderBy('cod_semestre')
+            ->pluck('cod_semestre')
+            ->filter()
+            ->map(fn($semestre) => ['value' => $semestre, 'label' => (string) $semestre])
+            ->values();
+
 
         return response()->json($semestres);
     }
 
     public function obtenerTodasLasSecciones()
     {
-        $secciones = AlumnosMat::distinct('cod_seccion')->get();
+        $secciones = AlumnosMat::select('cod_seccion')
+            ->distinct()
+            ->orderBy('cod_seccion')
+            ->pluck('cod_seccion')
+            ->filter()
+            ->map(fn($seccion) => ['value' => $seccion, 'label' => (string) $seccion])
+            ->values();
 
         return response()->json($secciones);
     }
+
+    public function obtenerTodosLosCiclos()
+    {
+        $ciclos = AlumnosMat::select('num_ciclo_ano_asig')
+            ->distinct()
+            ->orderBy('num_ciclo_ano_asig')
+            ->pluck('num_ciclo_ano_asig')
+            ->filter() // elimina valores nulos si los hay
+            ->map(fn($ciclo) => ['value' => $ciclo, 'label' => (string) $ciclo])
+            ->values();
+
+        return response()->json($ciclos);
+    }
+
+    public function obtenerAsignaturasPorMaestriaYCiclo(Request $request)
+    {
+        $request->validate([
+            'cod_maestria' => 'required|exists:alumnos_mat,cod_maestria',
+            'num_ciclo_ano_asig' => 'required|integer'
+        ]);
+
+        $asignaturas = AlumnosMat::where('cod_maestria', $request->cod_maestria)
+            ->where('num_ciclo_ano_asig', $request->num_ciclo_ano_asig)
+            ->select('cod_asignatura', 'des_asignatura')
+            ->distinct()
+            ->orderBy('des_asignatura')
+            ->get()
+            ->map(fn($asig) => [
+                'value' => $asig->cod_asignatura,
+                'label' => $asig->des_asignatura,
+            ]);
+
+        return response()->json($asignaturas);
+    }
+
+
+
+    /*
+        Funciones para los reportes
+    */
+    public function totalAlumnosPorCurso(Request $request)
+    {
+        $query = AlumnosMat::query();
+
+        if ($request->has('cod_semestre')) {
+            $query->where('cod_semestre', $request->cod_semestre);
+        }
+
+        $totalPorCurso = $query->select('cod_asignatura', 'des_asignatura', DB::raw('COUNT(DISTINCT cod_alumno) as total'))
+            ->groupBy('cod_asignatura', 'des_asignatura')
+            ->get();
+
+        $pdf = PDF::loadView('reportes.totalAlumnosPorCurso', [
+            'totalPorCurso' => $totalPorCurso
+        ]);
+
+        //return response()->json($totalPorCurso);
+        return $pdf->download('reporte-total-alumnos-por-curso.pdf');
+    }
+
+    public function obtenerAlumnosDeCurso(Request $request)
+    {
+        $validated = $request->validate([
+            'cod_maestria' => 'required|exists:alumnos_mat,cod_maestria',
+            'cod_seccion' => 'required|exists:alumnos_mat,cod_seccion',
+            'cod_semestre' => 'required|exists:alumnos_mat,cod_semestre',
+            'num_ciclo_ano_asig' => 'required|exists:alumnos_mat,num_ciclo_ano_asig',
+            'cod_asignatura' => 'required|exists:alumnos_mat,cod_asignatura',
+        ]);
+
+        $alumnos = AlumnosMat::where('cod_maestria', $validated['cod_maestria'])
+            ->where('cod_seccion', $validated['cod_seccion'])
+            ->where('cod_semestre', $validated['cod_semestre'])
+            ->where('num_ciclo_ano_asig', $validated['num_ciclo_ano_asig'])
+            ->where('cod_asignatura', $validated['cod_asignatura'])
+            ->select([
+                'cod_alumno',
+                'ape_paterno',
+                'ape_materno',
+                'nom_alumno',
+                'anio_ingreso',
+                'cod_maestria',
+                'cod_asignatura',
+                'des_asignatura', // Include the name of the subject
+                'cod_seccion',
+                'cod_semestre',
+                'num_ciclo_ano_asig',
+            ])
+            ->orderBy('ape_paterno')
+            ->get();
+
+        $pdf = Pdf::loadView('reportes.alumnosCurso', [
+            'alumnos' => $alumnos,
+            'filtros' => $validated,
+            'nombre_asignatura' => $alumnos->first()->des_asignatura ?? 'N/A', // Pass the subject name
+        ]);
+
+        return $pdf->download('reporte-alumnos-por-curso.pdf');
+    }
+
 
 
     /*
@@ -285,69 +403,5 @@ class AlumnosMatController extends Controller
             ->get();
 
         return response()->json($totalPorMaestriaPorCiclo);
-    }
-
-
-    /*
-        Funciones para los reportes
-    */
-    public function totalAlumnosPorCurso(Request $request)
-    {
-        $query = AlumnosMat::query();
-
-        if ($request->has('cod_semestre')) {
-            $query->where('cod_semestre', $request->cod_semestre);
-        }
-
-        $totalPorCurso = $query->select('cod_asignatura', 'des_asignatura', DB::raw('COUNT(DISTINCT cod_alumno) as total'))
-            ->groupBy('cod_asignatura', 'des_asignatura')
-            ->get();
-
-        $pdf = PDF::loadView('reportes.totalAlumnosPorCurso', [
-            'totalPorCurso' => $totalPorCurso
-        ]);
-
-        //return response()->json($totalPorCurso);
-        return $pdf->download('reporte-total-alumnos-por-curso.pdf');
-    }
-
-    public function alumnosPorCurso(Request $request)
-    {
-        $query = AlumnosMat::query()
-            ->select(
-                'cod_alumno',
-                'ape_paterno',
-                'ape_materno',
-                'nom_alumno',
-                'anio_ingreso',
-                'cod_semestre',
-                'cod_maestria',
-                'cod_asignatura',
-                'des_asignatura',
-                'cod_seccion',
-                'num_ciclo_ano_asig',
-                'cod_grupo',
-                'cod_aula'
-            );
-
-        // Filtros opcionales
-        if ($request->has('cod_semestre')) {
-            $query->where('cod_semestre', $request->cod_semestre);
-        }
-
-        if ($request->has('cod_maestria')) {
-            $query->where('cod_maestria', $request->cod_maestria);
-        }
-
-        if ($request->has('cod_asignatura')) {
-            $query->where('cod_asignatura', $request->cod_asignatura);
-        }
-
-        $alumnos = $query->orderBy('cod_asignatura')
-            ->orderBy('cod_seccion')
-            ->orderBy('ape_paterno')
-            ->get();
-
-        return response()->json($alumnos);
     }
 }
