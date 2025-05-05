@@ -44,8 +44,8 @@ export default function AlumnosMatriculadosList({}: AlumnosMatriculadosListProps
       <h2 className="text-xl font-bold mb-4">Lista de Alumnos Matriculados</h2>
 
       <SearchBar
-        fields={searchFieldAlumnosMatriculados} // Los campos que se pueden buscar
-        onSearch={handleSearch} // La función que maneja la búsqueda
+        fields={searchFieldAlumnosMatriculados}
+        onSearch={handleSearch}
       />
       <MatriculadosMatTable alumnosMatriculados={filteredData} />
     </div>
