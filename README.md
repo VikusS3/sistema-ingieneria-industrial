@@ -198,3 +198,7 @@
 ### CAMBIAR LA TABLA DE MATRICULADOS PARA UN NUEVO FORMATO DE DATA
 
 [x] HACER EL REPORTE DE MOSTRAR EL CURSO -> PONER SUS ALUMNOS
+
+## NUEVAS TAREAS
+
+[] Mostrar el porcentaje de seguimiento en base a sus registros de clase osea mostrar hasta que clase corresponde su porcentaje
