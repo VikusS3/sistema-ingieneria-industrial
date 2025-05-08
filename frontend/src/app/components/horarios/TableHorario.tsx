@@ -80,10 +80,10 @@ export const TableHorario: React.FC<HorarioTableProps> = ({
         rows={rows}
         columns={columns}
         initialState={{
-          pagination: { paginationModel: { pageSize: 6, page: 0 } },
+          pagination: { paginationModel: { pageSize: 8, page: 0 } },
         }}
         pagination
-        pageSizeOptions={[6, 12, 18, 24]}
+        pageSizeOptions={[8, 12, 18, 24]}
         localeText={esES.components.MuiDataGrid.defaultProps.localeText}
         getRowClassName={getRowClassName}
       />
