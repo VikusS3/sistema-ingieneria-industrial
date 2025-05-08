@@ -22,7 +22,7 @@ export default function Modal({
     <div className="fixed inset-0 bg-gray-900 bg-opacity-50 flex justify-center items-center z-10 overflow-auto">
       <div
         className={`bg-white rounded-lg shadow-lg p-6 mx-4 sm:mx-6 md:mx-8 lg:mx-10 ${
-          className || "w-full max-w-[45rem]"
+          className || "w-full max-w-[48rem]"
         }`}
       >
         {/* Header del modal */}
