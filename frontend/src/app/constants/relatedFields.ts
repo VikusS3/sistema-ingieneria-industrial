@@ -22,10 +22,10 @@ export const relatedFieldsMatriculadosMat = {
 };
 
 export const relatedFieldsHorarios = {
-  aula: (item: Horario) => item.aula.nombre,
-  curso: (item: Horario) => item.curso.nombre,
-  docente: (item: Horario) => item.docente.nombre,
-  semestre: (item: Horario) => item.semestre.nombre,
+  aula: (item: Horario) => item.aula?.nombre || "N/A",
+  curso: (item: Horario) => item.curso?.nombre || "N/A",
+  docente: (item: Horario) => item.docente?.nombre || "N/A",
+  semestre: (item: Horario) => item.semestre?.nombre || "N/A",
 };
 
 export const relatedFieldsSilabus = {

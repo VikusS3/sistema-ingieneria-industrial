@@ -27,7 +27,7 @@ export const useHorarioForm = (
   const [hora_fin, setHoraFin] = useState("");
   const [link_meet, setLinkMeet] = useState("");
   const [dia, setDia] = useState("");
-  const [id_aula, setIdAula] = useState(0);
+  const [id_aula, setIdAula] = useState<number | null>(null);
   const [id_curso, setIdCurso] = useState(0);
   const [id_docente, setIdDocente] = useState(0);
   const [id_semestre, setIdSemestre] = useState(0);
@@ -41,7 +41,7 @@ export const useHorarioForm = (
     setHoraInicio("");
     setHoraFin("");
     setDia("");
-    setIdAula(0);
+    setIdAula(0 || null);
     setIdCurso(0);
     setIdDocente(0);
     setIdSemestre(0);

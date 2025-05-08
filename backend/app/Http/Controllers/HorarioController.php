@@ -106,34 +106,47 @@ class HorarioController extends Controller
             'hora_inicio' => 'required|date_format:H:i:s|before:hora_fin',
             'hora_fin' => 'required|date_format:H:i:s|after:hora_inicio',
             'link_meet' => 'nullable|string|max:255',
-            'id_aula' => 'required|integer',
-            'id_curso' => 'required|integer',
-            'id_docente' => 'required|integer',
-            'id_semestre' => 'required|integer',
+            'id_aula' => 'nullable|integer|exists:aulas,id_aula',
+            'id_curso' => 'required|integer|exists:cursos,id_curso',
+            'id_docente' => 'required|integer|exists:docentes,id_docente',
+            'id_semestre' => 'required|integer|exists:semestres,id_semestre',
             'estado' => 'required|string|in:pendiente,en_curso,finalizado',
             'modalidad' => 'required|string|in:presencial,virtual',
         ]);
 
-        // Si la validación falla mostrar errores personalizados
         if ($validateData->fails()) {
-            $errors = $validateData->errors()->all();
-            return response()->json(['errors' => $errors], 400);
+            return response()->json(['errors' => $validateData->errors()->all()], 400);
         }
 
+        $data = $validateData->validated();
 
-        try {
-            $horario = Horario::create($validateData->validate());
-            return response()->json($horario, 201);
-        } catch (\Illuminate\Database\QueryException $e) {
-            // Verificar si la excepción es causada por la restricción única
-            if ($e->getCode() == "23000") { // Código SQLSTATE para errores de restricción
-                return response()->json([
-                    'error' => 'Ya existe un horario para la misma aula, día, y hora dentro del mismo semestre.'
-                ], 409); // Código HTTP 409 para conflictos
+        // ✅ Validación adicional si modalidad es presencial
+        if ($data['modalidad'] === 'presencial') {
+            if (!$data['id_aula']) {
+                return response()->json(['error' => 'El campo id_aula es obligatorio en modalidad presencial.'], 422);
             }
 
-            // Mostrar el error de base de datos en específico
-            return response()->json(['error' => $e->getMessage()], 500);
+            $conflicto = Horario::where('dia', $data['dia'])
+                ->where('id_semestre', $data['id_semestre'])
+                ->where('id_aula', $data['id_aula'])
+                ->where(function ($query) use ($data) {
+                    $query->whereBetween('hora_inicio', [$data['hora_inicio'], $data['hora_fin']])
+                        ->orWhereBetween('hora_fin', [$data['hora_inicio'], $data['hora_fin']])
+                        ->orWhere(function ($q) use ($data) {
+                            $q->where('hora_inicio', '<', $data['hora_inicio'])
+                                ->where('hora_fin', '>', $data['hora_fin']);
+                        });
+                })
+                ->exists();
+
+            if ($conflicto) {
+                return response()->json(['error' => 'Ya existe un horario presencial en esa aula para ese rango de horas.'], 409);
+            }
+        }
+
+        try {
+            $horario = Horario::create($data);
+            return response()->json($horario, 201);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Ocurrió un error inesperado.'], 500);
         }
@@ -157,7 +170,7 @@ class HorarioController extends Controller
     public function update(Request $request, string $id)
     {
         $horario = Horario::find($id);
-        if ($horario === null) {
+        if (!$horario) {
             return response()->json(['message' => 'Horario no encontrado.'], 404);
         }
 
@@ -166,62 +179,77 @@ class HorarioController extends Controller
             'hora_inicio' => 'sometimes|required|date_format:H:i:s',
             'hora_fin' => 'sometimes|required|date_format:H:i:s|after:hora_inicio',
             'link_meet' => 'sometimes|nullable|string|max:255',
-            'id_aula' => 'sometimes|required|integer',
-            'id_curso' => 'sometimes|required|integer',
-            'id_docente' => 'sometimes|required|integer',
-            'id_semestre' => 'sometimes|required|integer',
+            'id_aula' => 'sometimes|nullable|integer|exists:aulas,id_aula',
+            'id_curso' => 'sometimes|required|integer|exists:cursos,id_curso',
+            'id_docente' => 'sometimes|required|integer|exists:docentes,id_docente',
+            'id_semestre' => 'sometimes|required|integer|exists:semestres,id_semestre',
             'estado' => 'sometimes|required|string|in:pendiente,en_curso,finalizado',
             'modalidad' => 'sometimes|required|string|in:presencial,virtual',
         ]);
 
         if ($validateData->fails()) {
-            $errors = $validateData->errors()->all();
-            return response()->json(['errors' => $errors], 400);
+            return response()->json(['errors' => $validateData->errors()->all()], 400);
         }
 
         try {
-            $data = $validateData->validate();
+            $data = $validateData->validated();
 
-            // Registrar cambios en la tabla 'registro_horarios'
-            $registroData = [
-                'id_horario' => $horario->id_horario,
-                'estado' => $data['estado'],
-                'fecha_registro' => now()->setTimezone('America/Lima'), // Guardar la fecha de registro
-                'semana' => now()->weekOfYear, // Guardar el número de la semana
-            ];
+            // Mezclar datos originales y actualizados para validación completa
+            $merged = array_merge($horario->toArray(), $data);
 
-            // Si el estado es "en_curso", registrar la hora de entrada
-            if ($data['estado'] === 'en_curso') {
-                $registroData['hora_entrada'] = now()->setTimezone('America/Lima');
+            // Validación de conflicto solo si es presencial
+            if (($merged['modalidad'] ?? $horario->modalidad) === 'presencial') {
+                if (empty($merged['id_aula'])) {
+                    return response()->json(['error' => 'El campo id_aula es obligatorio en modalidad presencial.'], 422);
+                }
+
+                $conflicto = Horario::where('id_horario', '!=', $horario->id_horario)
+                    ->where('dia', $merged['dia'])
+                    ->where('id_semestre', $merged['id_semestre'])
+                    ->where('id_aula', $merged['id_aula'])
+                    ->where(function ($query) use ($merged) {
+                        $query->whereBetween('hora_inicio', [$merged['hora_inicio'], $merged['hora_fin']])
+                            ->orWhereBetween('hora_fin', [$merged['hora_inicio'], $merged['hora_fin']])
+                            ->orWhere(function ($q) use ($merged) {
+                                $q->where('hora_inicio', '<', $merged['hora_inicio'])
+                                    ->where('hora_fin', '>', $merged['hora_fin']);
+                            });
+                    })
+                    ->exists();
+
+                if ($conflicto) {
+                    return response()->json(['error' => 'Ya existe un horario presencial en esa aula para ese rango de horas.'], 409);
+                }
             }
 
-            // Si el estado es "finalizado", registrar la hora de salida
-            if ($data['estado'] === 'finalizado') {
-                $registroData['hora_salida'] = now()->setTimezone('America/Lima');
+            // Registrar cambios de estado (si viene incluido)
+            if (isset($data['estado'])) {
+                $registroData = [
+                    'id_horario' => $horario->id_horario,
+                    'estado' => $data['estado'],
+                    'fecha_registro' => now()->setTimezone('America/Lima'),
+                    'semana' => now()->weekOfYear,
+                ];
+
+                if ($data['estado'] === 'en_curso') {
+                    $registroData['hora_entrada'] = now()->setTimezone('America/Lima');
+                } elseif ($data['estado'] === 'finalizado') {
+                    $registroData['hora_salida'] = now()->setTimezone('America/Lima');
+                }
+
+                RegistroHorario::create($registroData);
             }
 
-            // Crear el registro de la marcación
-            RegistroHorario::create($registroData);
-
-            // Actualizar el horario
             $horario->update($data);
-            return response()->json($horario, 201);
-        } catch (\Illuminate\Database\QueryException $e) {
-
-            // Verificar si la excepción es causada por la restricción única
-            if ($e->getCode() == "23000") {
-                return response()->json([
-                    'error' => 'Ya existe un horario para la misma aula, día, y hora dentro del mismo semestre.'
-                ], 409); // Código HTTP 409 para conflictos
-            }
-
-
-            return response()->json(['error' => 'Error al guardar el horario. Por favor, inténtelo de nuevo.'], 500);
+            return response()->json($horario, 200);
         } catch (\Exception $e) {
-
-            return response()->json(['error' => 'Error inesperado', 'details' => $e->getMessage()], 500);
+            return response()->json([
+                'error' => 'Error inesperado',
+                'details' => $e->getMessage()
+            ], 500);
         }
     }
+
 
     /**
      * Remove the specified resource from storage.

@@ -9,7 +9,7 @@ export interface Horario {
   hora_fin: string;
   link_meet: string;
   dia: string;
-  id_aula: number;
+  id_aula: number | null;
   id_curso: number;
   id_docente: number;
   id_semestre: number;

@@ -79,6 +79,12 @@ export default function HorarioForm({
     label: semestre.nombre,
   }));
 
+  useEffect(() => {
+    if (modalidad === "virtual") {
+      setIdAula(null); // o null, según cómo lo manejes
+    }
+  }, [modalidad, setIdAula]);
+
   return (
     <div className="w-full">
       <form onSubmit={handleSubmit}>
@@ -146,13 +152,17 @@ export default function HorarioForm({
                 onChange={(selectedOption) =>
                   setIdAula(selectedOption?.value ?? 0)
                 }
-                isDisabled={loading}
+                isDisabled={loading || modalidad !== "presencial"}
                 isClearable
-                placeholder="Buscar aula..."
+                placeholder={
+                  modalidad === "virtual"
+                    ? "No se requiere aula (virtual)"
+                    : "Buscar aula..."
+                }
                 className="basic-single w-full"
                 classNamePrefix="select"
-                required
               />
+
               {/* 
               <button
                 type="button"

@@ -54,7 +54,7 @@ export const TableHorario: React.FC<HorarioTableProps> = ({
     link_meet: horario.link_meet,
     dia: horario.dia,
     codigo_programa: horario.curso.programa.codigo,
-    id_aula: horario.aula.nombre,
+    id_aula: horario.aula?.nombre || "No asignada",
     id_curso: horario.curso.nombre,
     id_docente: horario.docente.nombre + " " + horario.docente.apellido,
     id_semestre: horario.semestre.nombre,
