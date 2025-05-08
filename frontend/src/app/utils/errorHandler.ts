@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { toast } from "sonner";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
 
 export const handleFetchError = (error: unknown) => {
   console.error(error);
@@ -22,6 +24,7 @@ const getErrorMessage = (data: any): string => {
 };
 
 export const handleError = (error: any): Error => {
+  const MySwal = withReactContent(Swal);
   if (error.response) {
     const { status, data } = error.response;
     const errorMessage = getErrorMessage(data);
@@ -30,10 +33,20 @@ export const handleError = (error: any): Error => {
 
     switch (status) {
       case 409:
-        alert(errorMessage);
+        MySwal.fire({
+          title: "Conflicto",
+          text: errorMessage,
+          icon: "error",
+          confirmButtonText: "Aceptar",
+        });
         return new Error(`Conflicto: ${errorMessage}`);
       case 429:
-        alert(errorMessage);
+        MySwal.fire({
+          title: "Demasiadas solicitudes",
+          text: errorMessage,
+          icon: "warning",
+          confirmButtonText: "Aceptar",
+        });
         return new Error(`Demasiadas solicitudes: ${errorMessage}`);
       default:
         return new Error(`Error ${status}: ${errorMessage}`);
