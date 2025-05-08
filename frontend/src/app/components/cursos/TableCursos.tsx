@@ -49,14 +49,14 @@ const CursosTable: React.FC<CursosTableProps> = ({
     id_delegado: curso.delegado.nombre,
   }));
   return (
-    <div style={{ height: 500, width: "100%" }}>
+    <div style={{ height: 550, width: "100%" }}>
       <DataGrid
         rows={rows}
         columns={columns}
         initialState={{
-          pagination: { paginationModel: { pageSize: 7, page: 0 } },
+          pagination: { paginationModel: { pageSize: 8, page: 0 } },
         }}
-        pageSizeOptions={[7, 12, 20]}
+        pageSizeOptions={[8, 12, 20]}
         pagination
         localeText={esES.components.MuiDataGrid.defaultProps.localeText}
       />
