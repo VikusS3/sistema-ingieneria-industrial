@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import {
   fetchCursoDetails,
@@ -11,6 +10,7 @@ import { Programa } from "@/src/app/types/Programa";
 import { fetchDelegadosActivos } from "@/src/app/services/delegadoServices";
 import { Delegado } from "@/src/app/types/Delegado";
 import { handleFetchError } from "@/src/app/utils/errorHandler";
+import { useQuery } from "@tanstack/react-query";
 import { useCursos } from "./useCursos";
 
 export const useCursosForm = (
@@ -18,36 +18,35 @@ export const useCursosForm = (
   onCursoChange?: (id?: number) => void,
   onSubmitSuccess?: () => void
 ) => {
-  const [nombre, setNombre] = useState("");
-  const [ciclo, setCiclo] = useState("");
-  const [seccion, setSeccion] = useState("");
-  const [creditaje, setCreditaje] = useState(0);
-  const [id_programa, setIdPrograma] = useState(0);
-  const [id_delegado, setIdDelegado] = useState(0);
-  const [programas, setProgramas] = useState<Programa[]>([]);
-  const [delegados, setDelegados] = useState<Delegado[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [nombre, setNombre] = useState<string>("");
+  const [ciclo, setCiclo] = useState<string>("");
+  const [seccion, setSeccion] = useState<string>("");
+  const [creditaje, setCreditaje] = useState<number>(0);
+  const [id_programa, setIdPrograma] = useState<number>(0);
+  const [id_delegado, setIdDelegado] = useState<number>(0);
+  const [loading, setLoading] = useState<boolean>(false);
 
   const { refetchCursos } = useCursos();
 
-  // Fetch programas y delegados data
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [programasData, delegadosData] = await Promise.all([
-          fetchProgramas(),
-          fetchDelegadosActivos(),
-        ]);
-        setProgramas(programasData);
-        setDelegados(delegadosData);
-      } catch (error: any) {
-        console.error(error);
-        toast.error(error.message || "Error al cargar los datos");
-      }
-    };
+  // Carga de programas con useQuery
+  const {
+    data: programas = [] as Programa[],
+    isLoading: loadingProgramas,
+    error: errorProgramas,
+  } = useQuery<Programa[]>({
+    queryKey: ["programas"],
+    queryFn: fetchProgramas,
+  });
 
-    fetchData();
-  }, []);
+  // Carga de delegados activos con useQuery
+  const {
+    data: delegados = [] as Delegado[],
+    isLoading: loadingDelegados,
+    error: errorDelegados,
+  } = useQuery<Delegado[]>({
+    queryKey: ["delegadosActivos"],
+    queryFn: fetchDelegadosActivos,
+  });
 
   const resetForm = () => {
     setNombre("");
@@ -58,6 +57,7 @@ export const useCursosForm = (
     setIdDelegado(0);
   };
 
+  // Cargar los datos del curso cuando cursoId cambia
   useEffect(() => {
     if (!cursoId) {
       resetForm();
@@ -98,7 +98,7 @@ export const useCursosForm = (
           id_programa,
           id_delegado
         );
-        refetchCursos(); // Refrescar la lista de cursos después de actualizar
+        refetchCursos();
       } else {
         await createCurso(
           nombre,
@@ -108,7 +108,7 @@ export const useCursosForm = (
           id_programa,
           id_delegado
         );
-        refetchCursos(); // Refrescar la lista de cursos después de crear
+        refetchCursos();
       }
       toast.success(
         `Curso ${cursoId ? "actualizado" : "creado"} correctamente`
@@ -136,7 +136,7 @@ export const useCursosForm = (
     ciclo,
     seccion,
     creditaje,
-    loading,
+    loading: loading || loadingProgramas || loadingDelegados,
     id_programa,
     id_delegado,
     programas,
@@ -149,5 +149,7 @@ export const useCursosForm = (
     setIdPrograma,
     setIdDelegado,
     handleSubmit,
+    errorProgramas,
+    errorDelegados,
   };
 };

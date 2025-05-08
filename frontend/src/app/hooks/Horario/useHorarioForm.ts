@@ -14,6 +14,7 @@ import { fetchDocentesActivos } from "@/src/app/services/docenteService";
 import { Docente } from "@/src/app/types/Docente";
 import { fetchSemestres } from "@/src/app/services/semestreServices";
 import { Semestre } from "@/src/app/types/Semestre";
+import { useQuery } from "@tanstack/react-query";
 import { handleFetchError } from "@/src/app/utils/errorHandler";
 import { useHorarios } from "./useHorario";
 
@@ -32,10 +33,6 @@ export const useHorarioForm = (
   const [id_semestre, setIdSemestre] = useState(0);
   const [estado, setEstado] = useState("");
   const [modalidad, setModalidad] = useState("");
-  const [aulas, setAulas] = useState<Aula[]>([]);
-  const [cursos, setCursos] = useState<Curso[]>([]);
-  const [docentes, setDocentes] = useState<Docente[]>([]);
-  const [semestres, setSemestres] = useState<Semestre[]>([]);
   const [loading, setLoading] = useState(false);
 
   const { refetchHorarios } = useHorarios();
@@ -52,29 +49,42 @@ export const useHorarioForm = (
     setModalidad("");
   };
 
-  // Fetch aulas, cursos, docentes y semestres data
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [aulasData, cursosData, docentesData, semestresData] =
-          await Promise.all([
-            fetchAulas(),
-            fetchCursosAll(),
-            fetchDocentesActivos(),
-            fetchSemestres(),
-          ]);
-        setAulas(aulasData);
-        setCursos(cursosData);
-        setDocentes(docentesData);
-        setSemestres(semestresData);
-      } catch (error) {
-        console.error(error);
-        toast.error("Error al cargar los datos");
-      }
-    };
+  // cargar los datos correspondientes usando useQuery
+  const {
+    data: aulas = [] as Aula[],
+    isLoading: loadingAulas,
+    error: errorAulas,
+  } = useQuery<Aula[]>({
+    queryKey: ["aulas"],
+    queryFn: fetchAulas,
+  });
 
-    fetchData();
-  }, []);
+  const {
+    data: cursos = [] as Curso[],
+    isLoading: loadingCursos,
+    error: errorCursos,
+  } = useQuery<Curso[]>({
+    queryKey: ["cursos"],
+    queryFn: fetchCursosAll,
+  });
+
+  const {
+    data: docentes = [] as Docente[],
+    isLoading: loadingDocentes,
+    error: errorDocentes,
+  } = useQuery<Docente[]>({
+    queryKey: ["docentes"],
+    queryFn: fetchDocentesActivos,
+  });
+
+  const {
+    data: semestres = [] as Semestre[],
+    isLoading: loadingSemestres,
+    error: errorSemestres,
+  } = useQuery<Semestre[]>({
+    queryKey: ["semestres"],
+    queryFn: fetchSemestres,
+  });
 
   useEffect(() => {
     if (!horarioId) {
@@ -176,7 +186,16 @@ export const useHorarioForm = (
     docentes,
     semestres,
     link_meet,
-    loading,
+    loading:
+      loading ||
+      loadingAulas ||
+      loadingCursos ||
+      loadingDocentes ||
+      loadingSemestres,
+    errorAulas,
+    errorCursos,
+    errorDocentes,
+    errorSemestres,
     setHoraInicio,
     setHoraFin,
     setDia,
