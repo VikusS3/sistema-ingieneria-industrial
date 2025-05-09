@@ -84,7 +84,9 @@ export default function HorarioVisual() {
                 <td className="py-4 px-4">
                   {horario.docente.nombre} {horario.docente.apellido}
                 </td>
-                <td className="py-4 px-4">{horario.aula.nombre}</td>
+                <td className="py-4 px-4">
+                  {horario.aula?.nombre || "Virtual"}
+                </td>
                 <td className="py-4 px-4">
                   <span
                     className={`inline-block px-3 py-1 rounded-full text-xs font-bold uppercase ${
