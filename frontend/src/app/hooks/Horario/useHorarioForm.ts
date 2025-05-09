@@ -100,7 +100,7 @@ export const useHorarioForm = (
         setHoraFin(horario.hora_fin);
         setLinkMeet(horario.link_meet);
         setDia(horario.dia);
-        setIdAula(horario.aula.id_aula);
+        setIdAula(horario.aula?.id_aula || null);
         setIdCurso(horario.curso.id_curso);
         setIdDocente(horario.docente.id_docente);
         setIdSemestre(horario.semestre.id_semestre);
