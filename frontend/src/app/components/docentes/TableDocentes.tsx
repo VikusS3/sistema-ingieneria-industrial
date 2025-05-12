@@ -14,11 +14,11 @@ export const TableDocentes: React.FC<DocenteTableProps> = ({
     createColumn("nombre", "NOMBRES", 150),
     createColumn("apellido", "APELLIDOS", 150),
     createColumn("dni", "DNI", 130),
-    createColumn("grado_academico", "GRADO ACADÉMICO", 180),
+    //createColumn("grado_academico", "GRADO ACADÉMICO", 180),
     createColumn("telefono", "TELÉFONO", 130),
     createColumn("cumpleanios", "CUMPLEAÑOS", 130),
     createColumn("email", "EMAIL", 200),
-    createColumn("contrato", "CONTRATO", 130),
+    //createColumn("contrato", "CONTRATO", 130),
     createColumn("acciones", "ACCIONES", 150, (params) => (
       <div className="flex justify-center gap-2">
         <button

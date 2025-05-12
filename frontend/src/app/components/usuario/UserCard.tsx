@@ -46,22 +46,36 @@ const UserCard: React.FC<UserCardProps> = ({
       field: "actions",
       headerName: "ACCIONES",
       width: 150,
-      renderCell: (params) => (
-        <div className="flex justify-center gap-2">
-          <button
-            onClick={() => onUserChange(params.row.id_usuario)}
-            className="p-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition duration-200"
-          >
-            <Pencil />
-          </button>
-          <button
-            className="px-3 py-2 rounded bg-red-500 text-white hover:bg-red-600 transition duration-200"
-            onClick={() => handleDelete(params.row.id_usuario)}
-          >
-            <Trash2 />
-          </button>
-        </div>
-      ),
+      renderCell: (params) => {
+        const isDocente = params.row.rol === "docente";
+
+        return (
+          <div className="flex justify-center gap-2">
+            <button
+              onClick={() => !isDocente && onUserChange(params.row.id_usuario)}
+              disabled={isDocente}
+              className={`p-2 rounded transition duration-200 ${
+                isDocente
+                  ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                  : "bg-blue-500 text-white hover:bg-blue-600"
+              }`}
+            >
+              <Pencil />
+            </button>
+            <button
+              onClick={() => !isDocente && handleDelete(params.row.id_usuario)}
+              disabled={isDocente}
+              className={`px-3 py-2 rounded transition duration-200 ${
+                isDocente
+                  ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                  : "bg-red-500 text-white hover:bg-red-600"
+              }`}
+            >
+              <Trash2 />
+            </button>
+          </div>
+        );
+      },
     },
   ];
 
