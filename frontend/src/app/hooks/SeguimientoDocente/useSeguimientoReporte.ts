@@ -24,10 +24,31 @@ export default function useSeguimientoReporte() {
     }
   };
 
+  const handleDownloadReportePrograma = (codigoPrograma: string) => {
+    downloadPDF(
+      `reporte/seguimiento-docente-por-programa/${codigoPrograma}`,
+      `reporte-seguimiento-docente-programa-${codigoPrograma}.pdf`
+    );
+  };
+
+  const handlePreviewReportePrograma = async (codigoPrograma: string) => {
+    const result = await fetchPDFPreview(
+      `reporte/seguimiento-docente-por-programa/${codigoPrograma}`
+    );
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
+    }
+  };
+
   return {
     pdfUrl,
     handleDownload,
     handlePreview,
+    handleDownloadReportePrograma,
+    handlePreviewReportePrograma,
     PdfViewerComponent,
   };
 }

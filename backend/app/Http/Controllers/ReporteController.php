@@ -659,7 +659,7 @@ class ReporteController extends Controller
         $promedioGeneral = is_null($promedioGeneral) ? 'N/A' : round($promedioGeneral, 2) . '%';
 
         $data = [
-            'title' => 'Reporte General de Cumplimiento de Seguimiento Docente',
+            'title' => 'Reporte General de Cumplimiento de Seguimiento Docente Por Programa',
             'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'reporte' => $reporte,
             'semestre' => now()->month <= 7 ? now()->year . '-1' : now()->year . '-2',
@@ -668,6 +668,81 @@ class ReporteController extends Controller
         ];
 
         $pdf = PDF::loadView('reportes.cumplimientoSeguimientoGeneral', $data);
+        return $pdf->download('reporte-cumplimiento-seguimiento-general.pdf');
+    }
+
+    public function reporteCumplimientoGeneralPrograma($programa)
+    {
+        $seguimientos = SeguimientoDocente::with(['docente', 'curso.programa'])
+            ->whereHas('curso.programa', function ($query) use ($programa) {
+                $query->where('codigo', 'like', '%' . $programa . '%');
+            })
+            ->get();
+
+        // if ($seguimientos->isEmpty()) {
+        //     return response()->json(['error' => 'No se encontraron seguimientos para el programa especificado'], 404);
+        // }
+
+        $reporte = [];
+
+        foreach ($seguimientos as $seguimiento) {
+            $programaCodigo = $seguimiento->curso->programa->codigo ?? null;
+
+            // Determinar cantidad de clases según el programa
+            $totalClases = ($programaCodigo === 'MPRLA') ? 6 : 16;
+
+            $clasesEvaluadas = array_slice($seguimiento->clases, 0, $totalClases);
+
+            $clasesDictadas = 0;
+            $cumplidos = 0;
+
+            foreach ($clasesEvaluadas as $clase) {
+                $tieneAlMenosUnCriterio = false;
+
+                if (!empty($clase['asistencia'])) {
+                    $cumplidos++;
+                    $tieneAlMenosUnCriterio = true;
+                }
+                if (!empty($clase['material_subido'])) {
+                    $cumplidos++;
+                    $tieneAlMenosUnCriterio = true;
+                }
+                if (!empty($clase['clase_grabada'])) {
+                    $cumplidos++;
+                    $tieneAlMenosUnCriterio = true;
+                }
+
+                if ($tieneAlMenosUnCriterio) {
+                    $clasesDictadas++;
+                }
+            }
+
+            // Si no hay clases dictadas, el porcentaje es 0
+            $totalCriteriosPosibles = $clasesDictadas * 3;
+            $porcentajeCumplimiento = $totalCriteriosPosibles > 0
+                ? ($cumplidos / $totalCriteriosPosibles) * 100
+                : 0;
+
+            $reporte[] = [
+                'docente' => $seguimiento->docente->nombre . ' ' . $seguimiento->docente->apellido,
+                'curso' => $seguimiento->curso->nombre,
+                'ciclo' => $seguimiento->curso->ciclo,
+                'programa' => $seguimiento->curso->programa->nombre ?? 'N/A',
+                'clases_dictadas' => $clasesDictadas,
+                'porcentaje_cumplimiento' => round($porcentajeCumplimiento, 2) . '%',
+
+            ];
+        }
+
+        $data = [
+            'title' => 'Reporte General de Cumplimiento de Seguimiento Docente',
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
+            'reporte' => $reporte,
+            'semestre' => now()->month <= 7 ? now()->year . '-1' : now()->year . '-2',
+            'maestria' => $programa,
+        ];
+
+        $pdf = PDF::loadView('reportes.cumplimientoSeguimientoPrograma', $data);
         return $pdf->download('reporte-cumplimiento-seguimiento-general.pdf');
     }
 }

@@ -116,6 +116,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'reporte/evidencia-actividad/{id}' => 'mostrarEvidenciaPdf',
         'reporte/seguimiento-docente/{id}' => 'reporteCumplimientoPorSeguimiento',
         'reporte/seguimiento-docente-general' => 'reporteCumplimientoGeneral',
+        'reporte/seguimiento-docente-por-programa/{id}' => 'reporteCumplimientoGeneralPrograma',
     ];
 
     foreach ($reportRoutes as $uri => $method) {

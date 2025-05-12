@@ -76,7 +76,7 @@
 
     <div class="title">{{ $title }} {{ $semestre }}</div>
     <div class="date">Fecha: {{ $date }}</div>
-
+    {{-- 
     <table>
         <thead>
             <tr>
@@ -103,8 +103,8 @@
             @endforeach
         </tbody>
     </table>
-    <br><br>
-    <h4>Resumen de Promedios por Programa</h4>
+    <br><br> --}}
+    <h4>Promedios por Programa</h4>
     <table>
         <thead>
             <tr>
