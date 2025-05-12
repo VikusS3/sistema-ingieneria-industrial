@@ -13,7 +13,7 @@ interface UserListProps {
 }
 
 export default function UserList({ onUserChange, isModalOpen }: UserListProps) {
-  const { handleDelete, loading, usuarios } = useUsuarios();
+  const { handleDelete, loading, usuarios, refetchUsuarios } = useUsuarios();
 
   const { setSearchField, setQuery, filteredData } = useFilter(
     usuarios,
@@ -33,6 +33,15 @@ export default function UserList({ onUserChange, isModalOpen }: UserListProps) {
           setQuery(searchQuery);
         }}
       />
+
+      <button
+        className="bg-blue-500 text-white px-4 py-2 rounded mb-4"
+        onClick={() => {
+          refetchUsuarios();
+        }}
+      >
+        Refrescar
+      </button>
       <UserCard
         usuario={filteredData}
         onUserChange={onUserChange}
