@@ -3,6 +3,7 @@ import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackTo
 import { reporteButtons } from "@/src/app/constants/reporteOptions";
 import useSegumientoReporte from "@/src/app/hooks/SeguimientoDocente/useSeguimientoReporte";
 import { DownloadIcon, Eye } from "lucide-react";
+import { useEffect } from "react";
 import Select from "react-select";
 
 export default function Page() {
@@ -11,8 +12,14 @@ export default function Page() {
     handleDownload,
     handlePreview,
     pdfUrl,
+    setPdfUrl,
     handlePreviewReportePrograma,
   } = useSegumientoReporte();
+
+  //POSIBLEMENTE ESTO LO MALOGRE :(
+  useEffect(() => {
+    setPdfUrl(null);
+  }, [setPdfUrl]);
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-100 via-gray-200 to-gray-300 p-6 text-black">
       <div className="max-w-6xl mx-auto p-10 bg-white rounded-3xl shadow-2xl space-y-10">

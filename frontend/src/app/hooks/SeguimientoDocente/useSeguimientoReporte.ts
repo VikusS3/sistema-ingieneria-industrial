@@ -45,6 +45,7 @@ export default function useSeguimientoReporte() {
 
   return {
     pdfUrl,
+    setPdfUrl,
     handleDownload,
     handlePreview,
     handleDownloadReportePrograma,
