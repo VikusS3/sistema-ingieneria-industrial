@@ -77,6 +77,12 @@
         .inline {
             font-weight: bold;
         }
+
+        .section-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 15px;
+        }
     </style>
 </head>
 
@@ -89,9 +95,10 @@
         <div class="title">{{ $title }}</div>
         <div class="date">Fecha: {{ $date }}</div>
 
+        <div class="section-title">Datos del Curso y Docente</div>
         <table>
             <tr>
-                <th>Programa</th>
+                <th width="30%">Programa</th>
                 <td>{{ $reporte['programa'] }}</td>
             </tr>
             <tr>
@@ -103,8 +110,12 @@
                 <td>{{ $reporte['curso'] }}</td>
             </tr>
             <tr>
-                <th width="30%">Docente</th>
+                <th>Docente</th>
                 <td>{{ $reporte['docente'] }}</td>
+            </tr>
+            <tr>
+                <th>Clases Dictadas</th>
+                <td>{{ $reporte['clases_dictadas'] }} (el porcentaje se calcula sobre estas clases)</td>
             </tr>
             <tr>
                 <th>Porcentaje de Cumplimiento</th>

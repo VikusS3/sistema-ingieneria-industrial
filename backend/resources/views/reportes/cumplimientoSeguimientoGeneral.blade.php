@@ -50,6 +50,7 @@
         td {
             padding: 8px;
             background-color: #f9f9f9;
+            text-align: center;
         }
 
         .footer {
@@ -73,7 +74,7 @@
     <!-- Encabezado del reporte -->
     @include('reportes.encabezado')
 
-    <div class="title">{{ $title }} {{$semestre}}</div>
+    <div class="title">{{ $title }} {{ $semestre }}</div>
     <div class="date">Fecha: {{ $date }}</div>
 
     <table>
@@ -84,20 +85,44 @@
                 <th>Programa</th>
                 <th>Ciclo</th>
                 <th>Curso</th>
-                <th>Cumplimiento</th>
+                <th>Clases Dictadas</th>
+                <th>% Cumplimiento</th>
             </tr>
         </thead>
         <tbody>
             @foreach ($reporte as $index => $fila)
                 <tr>
-                    <td style="text-align: center;">{{ $index + 1 }}</td>
-                    <td>{{ $fila['docente'] }}</td>
-                    <td>{{ $fila['programa'] }}</td>
+                    <td>{{ $index + 1 }}</td>
+                    <td style="text-align: left;">{{ $fila['docente'] }}</td>
+                    <td style="text-align: left;">{{ $fila['programa'] }}</td>
                     <td>{{ $fila['ciclo'] }}</td>
-                    <td>{{ $fila['curso'] }}</td>
-                    <td style="text-align: center;"><strong>{{ $fila['porcentaje_cumplimiento'] }}</strong></td>
+                    <td style="text-align: left;">{{ $fila['curso'] }}</td>
+                    <td>{{ $fila['clases_dictadas'] }}</td>
+                    <td><strong>{{ $fila['porcentaje_cumplimiento'] }}</strong></td>
                 </tr>
             @endforeach
+        </tbody>
+    </table>
+    <br><br>
+    <h4>Resumen de Promedios por Programa</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Programa</th>
+                <th>Promedio de Cumplimiento</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($promedios_por_programa as $fila)
+                <tr>
+                    <td style="text-align: left;">{{ $fila['programa'] }}</td>
+                    <td><strong>{{ $fila['promedio'] }}</strong></td>
+                </tr>
+            @endforeach
+            <tr>
+                <td style="text-align: left;"><strong>Promedio General</strong></td>
+                <td><strong>{{ $promedio_general }}</strong></td>
+            </tr>
         </tbody>
     </table>
 

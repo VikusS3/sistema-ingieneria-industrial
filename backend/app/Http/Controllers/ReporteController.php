@@ -12,6 +12,7 @@ use App\Models\Silabus;
 use App\Models\MesaDeAyuda;
 use App\Models\Vacante;
 use App\Models\SeguimientoDocente;
+use Illuminate\Support\Collection;
 use Barryvdh\DomPDF\Facade\Pdf as PDF;
 use Illuminate\Support\Facades\DB;
 
@@ -530,27 +531,40 @@ class ReporteController extends Controller
         // Verificar si el programa es MPRLA
         $programaCodigo = $seguimiento->curso->programa->codigo ?? null;
         $totalClases = ($programaCodigo === 'MPRLA') ? 6 : 16;
-        $totalCriterios = $totalClases * 3;
-
-        $cumplidos = 0;
-
-        // Evaluar solo las clases necesarias
         $clasesEvaluadas = array_slice($seguimiento->clases, 0, $totalClases);
 
+        $cumplidos = 0;
+        $clasesDictadas = 0;
+
         foreach ($clasesEvaluadas as $clase) {
-            if (!empty($clase['asistencia'])) $cumplidos++;
-            if (!empty($clase['material_subido'])) $cumplidos++;
-            if (!empty($clase['clase_grabada'])) $cumplidos++;
+            $criterios = [
+                !empty($clase['asistencia']),
+                !empty($clase['material_subido']),
+                !empty($clase['clase_grabada'])
+            ];
+
+            $cumplidos += count(array_filter($criterios));
+
+            // Contar la clase solo si al menos uno fue marcado
+            if (in_array(true, $criterios, true)) {
+                $clasesDictadas++;
+            }
         }
 
-        $porcentajeCumplimiento = ($cumplidos / $totalCriterios) * 100;
+        $totalCriterios = $clasesDictadas * 3;
+
+        // Evitar división por cero
+        $porcentajeCumplimiento = $totalCriterios > 0
+            ? ($cumplidos / $totalCriterios) * 100
+            : 0;
 
         $reporte = [
             'docente' => $seguimiento->docente->nombre . ' ' . $seguimiento->docente->apellido,
             'curso' => $seguimiento->curso->nombre,
             'ciclo' => $seguimiento->curso->ciclo,
             'programa' => $seguimiento->curso->programa->nombre ?? 'N/A',
-            'porcentaje_cumplimiento' => round($porcentajeCumplimiento, 2) . '%'
+            'porcentaje_cumplimiento' => round($porcentajeCumplimiento, 2) . '%',
+            'clases_dictadas' => $clasesDictadas
         ];
 
         $data = [
@@ -575,37 +589,82 @@ class ReporteController extends Controller
 
             // Determinar cantidad de clases según el programa
             $totalClases = ($programaCodigo === 'MPRLA') ? 6 : 16;
-            $totalCriterios = $totalClases * 3;
 
-            $cumplidos = 0;
-
-            // Solo contar las clases necesarias (por si vienen 16 en el array pero solo se usan 6 en MPRLA)
             $clasesEvaluadas = array_slice($seguimiento->clases, 0, $totalClases);
 
+            $clasesDictadas = 0;
+            $cumplidos = 0;
+
             foreach ($clasesEvaluadas as $clase) {
-                if (!empty($clase['asistencia'])) $cumplidos++;
-                if (!empty($clase['material_subido'])) $cumplidos++;
-                if (!empty($clase['clase_grabada'])) $cumplidos++;
+                $tieneAlMenosUnCriterio = false;
+
+                if (!empty($clase['asistencia'])) {
+                    $cumplidos++;
+                    $tieneAlMenosUnCriterio = true;
+                }
+                if (!empty($clase['material_subido'])) {
+                    $cumplidos++;
+                    $tieneAlMenosUnCriterio = true;
+                }
+                if (!empty($clase['clase_grabada'])) {
+                    $cumplidos++;
+                    $tieneAlMenosUnCriterio = true;
+                }
+
+                if ($tieneAlMenosUnCriterio) {
+                    $clasesDictadas++;
+                }
             }
 
-            $porcentajeCumplimiento = ($cumplidos / $totalCriterios) * 100;
+            // Si no hay clases dictadas, el porcentaje es 0
+            $totalCriteriosPosibles = $clasesDictadas * 3;
+            $porcentajeCumplimiento = $totalCriteriosPosibles > 0
+                ? ($cumplidos / $totalCriteriosPosibles) * 100
+                : 0;
 
             $reporte[] = [
                 'docente' => $seguimiento->docente->nombre . ' ' . $seguimiento->docente->apellido,
                 'curso' => $seguimiento->curso->nombre,
                 'ciclo' => $seguimiento->curso->ciclo,
                 'programa' => $seguimiento->curso->programa->nombre ?? 'N/A',
+                'clases_dictadas' => $clasesDictadas,
                 'porcentaje_cumplimiento' => round($porcentajeCumplimiento, 2) . '%'
             ];
         }
+
+        // Agrupar por programa y calcular promedios Posiblemente lo quite :v
+        $porPrograma = collect($reporte)->groupBy('programa');
+        $promedios = [];
+
+        foreach ($porPrograma as $programa => $items) {
+            // Promedio solo de docentes que hayan dictado al menos una clase
+            $promedio = collect($items)
+                ->filter(fn($item) => $item['clases_dictadas'] > 0)
+                ->avg(function ($item) {
+                    return floatval(str_replace('%', '', $item['porcentaje_cumplimiento']));
+                });
+
+            $promedios[] = [
+                'programa' => $programa,
+                'promedio' => is_null($promedio) ? 'N/A' : round($promedio, 2) . '%',
+            ];
+        }
+
+        $promedioGeneral = collect($reporte)
+            ->filter(fn($item) => $item['clases_dictadas'] > 0)
+            ->avg(function ($item) {
+                return floatval(str_replace('%', '', $item['porcentaje_cumplimiento']));
+            });
+
+        $promedioGeneral = is_null($promedioGeneral) ? 'N/A' : round($promedioGeneral, 2) . '%';
 
         $data = [
             'title' => 'Reporte General de Cumplimiento de Seguimiento Docente',
             'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'reporte' => $reporte,
-            'semestre' => now()->month <= 7 ?
-                now()->year . '-1' :
-                now()->year . '-2'
+            'semestre' => now()->month <= 7 ? now()->year . '-1' : now()->year . '-2',
+            'promedios_por_programa' => $promedios,
+            'promedio_general' => $promedioGeneral
         ];
 
         $pdf = PDF::loadView('reportes.cumplimientoSeguimientoGeneral', $data);
