@@ -19,7 +19,7 @@ export default function Page() {
         <div className="max-w-6xl mx-auto">
           <div className="flex justify-between items-center mb-8">
             <h1 className="text-3xl font-bold text-gray-800">
-              Facultad Inginere Industrial - Unidad de Posgrado
+              Facultad Ingeniería Industrial - Unidad de Posgrado
             </h1>
             <div className="flex items-center space-x-4">
               <div className="flex items-center bg-white rounded-full px-4 py-2 shadow-md">
