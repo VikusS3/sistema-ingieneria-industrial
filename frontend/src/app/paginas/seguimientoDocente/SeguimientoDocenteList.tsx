@@ -86,7 +86,8 @@ const SeguimientoDocenteList = ({
                   }
                 >
                   <h3 className="text-lg font-semibold text-gray-900">
-                    {seg.docente.nombre} - {seg.curso.nombre}
+                    {seg.docente.nombre} {seg.docente.apellido} -{" "}
+                    {seg.curso.nombre}
                   </h3>
                   <button className="text-sm text-blue-600 flex items-center gap-2 font-medium hover:text-blue-800">
                     {expanded === seg.id_seguimiento ? (
