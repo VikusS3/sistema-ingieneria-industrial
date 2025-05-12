@@ -40,7 +40,7 @@ const SeguimientoDocenteForm: React.FC<SeguimientoDocenteFormProps> = ({
 
   const cursoOptions = cursos.map((curso) => ({
     value: curso.id_curso,
-    label: `${curso.nombre} - ${curso.programa.nombre}`,
+    label: `${curso.nombre} (${curso.programa.nombre}) - Ciclo: ${curso.ciclo}`,
   }));
 
   return (
