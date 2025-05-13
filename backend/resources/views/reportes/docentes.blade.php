@@ -104,6 +104,9 @@
     <table class="table-container">
         <thead>
             <tr>
+                <th>
+                    #
+                </th>
                 <th>Nombre</th>
                 <th>Apellido</th>
                 <th>Correo</th>
@@ -114,6 +117,7 @@
         <tbody>
             @foreach ($docentes as $docente)
                 <tr>
+                    <td>{{ $loop->iteration }}</td>
                     <td>{{ $docente->nombre }}</td>
                     <td>{{ $docente->apellido }}</td>
                     <td>{{ $docente->email }}</td>

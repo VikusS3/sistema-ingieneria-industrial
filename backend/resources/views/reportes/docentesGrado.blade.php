@@ -78,9 +78,9 @@
         <table>
             <thead>
                 <tr>
+                    <th>#</th>
                     <th>Nombre</th>
                     <th>Apellido</th>
-
                     <th>DNI</th>
                     <th>Grado Académico</th>
                     <th>Teléfono</th>
@@ -92,6 +92,7 @@
             <tbody>
                 @foreach ($docentes as $docente)
                     <tr>
+                        <td>{{ $loop->iteration }}</td>
                         <td>{{ $docente->nombre }}</td>
                         <td>{{ $docente->apellido }}</td>
 
