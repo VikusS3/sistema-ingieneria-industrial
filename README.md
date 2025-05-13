@@ -201,4 +201,4 @@
 
 ## NUEVAS TAREAS
 
-[] Mostrar el porcentaje de seguimiento en base a sus registros de clase osea mostrar hasta que clase corresponde su porcentaje
+[x] Mostrar el porcentaje de seguimiento en base a sus registros de clase osea mostrar hasta que clase corresponde su porcentaje
