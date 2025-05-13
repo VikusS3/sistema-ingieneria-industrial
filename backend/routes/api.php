@@ -171,7 +171,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'estadistica/docentes-contrato' => [DocenteController::class, 'getDocentesPorContrato'],
         'estadistica/silabus-semestre' => [SilabusController::class, 'getEntregadosPorSemestre'],
         'estadistica/silabus-programa' => [SilabusController::class, 'getEntregadosPorPrograma'],
-        'estadistica/horarios-docente' => [HorarioController::class, 'getCargaHorarioDocente'],
+        'estadistica/horarios-docente' => [HorarioController::class, 'getTopDocentesConMasCargaHorario'],
         'estadistica/eventos-tipo' => [EventoController::class, 'getEventosByTipo'],
         'estadistica/eventos-anio' => [EventoController::class, 'getEventosByAnio'],
         'estadistica/eventos-mes' => [EventoController::class, 'getEventosByMonth'],

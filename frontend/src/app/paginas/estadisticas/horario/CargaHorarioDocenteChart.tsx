@@ -101,7 +101,7 @@ export default function CargaHorarioDocenteChart() {
   };
 
   return (
-    <div className="h-48">
+    <div className="w-full h-full">
       {chartData ? (
         <Bar data={chartData} options={barOptions} />
       ) : (

@@ -1,7 +1,7 @@
 "use client";
 
 import { BentoBox } from "@/src/app/components/ui/BentoBox";
-import { LayoutGrid, Activity, RadarIcon, PieChart } from "lucide-react";
+import { LayoutGrid, RadarIcon, PieChart, BarChart2 } from "lucide-react";
 import { DocentePorGradoChart } from "./DocentePorGradoChart";
 import CargaHorarioDocenteChart from "../horario/CargaHorarioDocenteChart";
 import { BackButton } from "@/src/app/components/Buttons/BackButton";
@@ -37,16 +37,6 @@ export default function Page() {
           <DocentePorGradoChart />
         </BentoBox>
 
-        <BentoBox title="Carga Horaria" className="h-[300px] ">
-          <div className="flex items-center gap-2 mb-2">
-            <Activity className="w-4 h-4 text-indigo-500" />
-            <span className="text-sm text-gray-600">
-              Horas de trabajo por docente
-            </span>
-          </div>
-          <CargaHorarioDocenteChart />
-        </BentoBox>
-
         <BentoBox title="Docente Por Contrato" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
             <PieChart className="w-4 h-4 text-blue-500" />
@@ -55,6 +45,17 @@ export default function Page() {
             </span>
           </div>
           <DocentePorContratoChart />
+        </BentoBox>
+      </div>
+      <div className="max-w-7xl mx-auto mt-6">
+        <BentoBox title="Carga Horaria" className="h-[400px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <BarChart2 className="w-4 h-4 text-indigo-500" />
+            <span className="text-sm text-gray-600">
+              Top 5 docentes con mayor carga horaria
+            </span>
+          </div>
+          <CargaHorarioDocenteChart />
         </BentoBox>
       </div>
     </div>

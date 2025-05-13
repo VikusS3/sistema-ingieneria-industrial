@@ -293,17 +293,19 @@ class HorarioController extends Controller
         Estadisitcas para el horario
     */
 
-    public function getCargaHorarioDocente()
+    public function getTopDocentesConMasCargaHorario()
     {
         try {
             $data = Horario::select('id_docente', DB::raw('SUM(TIMESTAMPDIFF(HOUR, hora_inicio, hora_fin)) as total_horas'))
                 ->groupBy('id_docente')
-                ->with('docente:id_docente,nombre')
+                ->with('docente:id_docente,nombre,apellido')
+                ->orderBy('total_horas', 'desc')
+                ->limit(5)
                 ->get();
 
             $result = $data->map(function ($item) {
                 return [
-                    'docente' => $item->docente->nombre,
+                    'docente' => $item->docente->nombre . ' ' . $item->docente->apellido,
                     'total_horas' => $item->total_horas,
                 ];
             });
