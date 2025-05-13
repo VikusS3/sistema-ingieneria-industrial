@@ -79,10 +79,9 @@
             <thead>
                 <tr>
                     <th>Programa</th>
-                    <th>Nombre</th>
                     <th>Ciclo</th>
                     <th>Sección</th>
-
+                    <th>Nombre del Curso</th>
                     <th>Delegado</th>
                 </tr>
             </thead>
@@ -90,9 +89,9 @@
                 @foreach ($cursos as $curso)
                     <tr>
                         <td>{{ $curso->programa->codigo ?? 'n/a' }}</td>
-                        <td>{{ $curso->nombre }}</td>
                         <td>{{ $curso->ciclo }}</td>
                         <td>{{ $curso->seccion }}</td>
+                        <td>{{ $curso->nombre }}</td>
                         <td>{{ $curso->delegado->nombre ?? 'n/a' }}</td>
                     </tr>
                 @endforeach
