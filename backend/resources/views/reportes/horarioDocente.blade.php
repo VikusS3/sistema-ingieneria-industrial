@@ -145,7 +145,7 @@
 
 
 
-                        <td>{{ $horario->aula->nombre }}</td>
+                        <td>{{ $horario->aula->nombre ?? 'No asignada' }}</td>
                         <td>{{ $horario->modalidad }}</td>
 
                     </tr>
