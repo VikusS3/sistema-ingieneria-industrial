@@ -33,7 +33,7 @@ export default function DownloadButton() {
 
   const docentesOptions = docentes.map((docente) => ({
     value: docente.id_docente,
-    label: docente.nombre,
+    label: `${docente.nombre} ${docente.apellido}`,
   }));
 
   return (

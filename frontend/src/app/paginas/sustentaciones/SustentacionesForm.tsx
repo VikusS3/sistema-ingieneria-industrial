@@ -52,22 +52,22 @@ export default function SustentacionesForm({
 
   const juradoPresidenteOptions = docentes.map((docente) => ({
     value: docente.id_docente,
-    label: docente.nombre,
+    label: `${docente.nombre} ${docente.apellido}`,
   }));
 
   const juradoExaminador1Options = docentes.map((docente) => ({
     value: docente.id_docente,
-    label: docente.nombre,
+    label: `${docente.nombre} ${docente.apellido}`,
   }));
 
   const juradoExaminador2Options = docentes.map((docente) => ({
     value: docente.id_docente,
-    label: docente.nombre,
+    label: `${docente.nombre} ${docente.apellido}`,
   }));
 
   const asesorOptions = docentes.map((docente) => ({
     value: docente.id_docente,
-    label: docente.nombre,
+    label: `${docente.nombre} ${docente.apellido}`,
   }));
 
   return (
