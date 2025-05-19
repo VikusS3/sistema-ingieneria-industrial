@@ -19,6 +19,11 @@ export const useVacanteForm = (
 
   const { refecthVacantes } = useVacantes();
 
+  const resetForm = () => {
+    setPrograma("");
+    setVacantes_disponibles(0);
+  };
+
   useEffect(() => {
     if (vacanteId) {
       setLoading(true);
@@ -61,6 +66,7 @@ export const useVacanteForm = (
         refecthVacantes();
         toast.success("Vacante creada correctamente");
       }
+      resetForm();
       if (onSubmitSuccess) onSubmitSuccess();
     } catch (error: any) {
       console.error(error);
@@ -71,9 +77,9 @@ export const useVacanteForm = (
   };
 
   const handleCancel = () => {
-    setPrograma("");
-    setVacantes_disponibles(0);
-    if (onVacanteChange) onVacanteChange();
+    resetForm();
+    onVacanteChange?.();
+    onSubmitSuccess?.();
   };
 
   return {
