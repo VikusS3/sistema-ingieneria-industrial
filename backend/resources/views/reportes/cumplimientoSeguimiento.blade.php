@@ -128,7 +128,7 @@
             </tr>
             <tr>
                 <th>Clases Dictadas</th>
-                <td>{{ $reporte['clases_dictadas'] }} (se evaluaron {{ count($reporte['detalle_clases']) }} clases)</td>
+                <td>{{ $reporte['clases_dictadas'] }} (se evaluaron de {{ count($reporte['detalle_clases']) }} clases)</td>
             </tr>
             <tr>
                 <th>Porcentaje de Cumplimiento</th>
@@ -142,8 +142,8 @@
                 <tr>
                     <th>N° Clase</th>
                     <th>Asistencia</th>
-                    <th>Material Subido</th>
-                    <th>Clase Grabada</th>
+                    <th>Silabus</th>
+                    <th>Grabación</th>
                 </tr>
             </thead>
             <tbody>
