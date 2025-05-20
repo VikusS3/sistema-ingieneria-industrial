@@ -41,7 +41,7 @@ export default function Page() {
           </h2>
           <Select
             options={semestres.map((semestre) => ({
-              value: semestre.nombre,
+              value: semestre.nombre.replace("-", ""),
               label: semestre.nombre,
             }))}
             onChange={(selectedOption) =>
