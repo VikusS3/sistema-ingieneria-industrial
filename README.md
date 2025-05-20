@@ -213,7 +213,7 @@
 
 [] Mejorar el diseño del formulario de la actividad
 
-[] Verificar las estadisticas de Matriculados, especificamente la de semestres
+[x] Verificar las estadisticas de Matriculados, especificamente la de semestres
 
 [x] Verificar el reporte de horarios
 
@@ -227,6 +227,6 @@
 
 [] Tratar de poner el link del meet en el reporte de cursos
 
-[] Arreglar el buscador de docentes del horario
+[x] Arreglar el buscador de docentes del horario
 
 [] Reporte para saber de que carrera son los postulantes
