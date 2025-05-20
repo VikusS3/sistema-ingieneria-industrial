@@ -528,32 +528,35 @@ class ReporteController extends Controller
             return response()->json(['error' => 'Seguimiento no encontrado'], 404);
         }
 
-        // Verificar si el programa es MPRLA
         $programaCodigo = $seguimiento->curso->programa->codigo ?? null;
         $totalClases = ($programaCodigo === 'MPRLA') ? 6 : 16;
         $clasesEvaluadas = array_slice($seguimiento->clases, 0, $totalClases);
 
         $cumplidos = 0;
         $clasesDictadas = 0;
+        $detalleClases = [];
 
-        foreach ($clasesEvaluadas as $clase) {
-            $criterios = [
-                !empty($clase['asistencia']),
-                !empty($clase['material_subido']),
-                !empty($clase['clase_grabada'])
-            ];
+        foreach ($clasesEvaluadas as $index => $clase) {
+            $asistencia = !empty($clase['asistencia']);
+            $material = !empty($clase['material_subido']);
+            $grabacion = !empty($clase['clase_grabada']);
 
+            $criterios = [$asistencia, $material, $grabacion];
             $cumplidos += count(array_filter($criterios));
 
-            // Contar la clase solo si al menos uno fue marcado
             if (in_array(true, $criterios, true)) {
                 $clasesDictadas++;
             }
+
+            $detalleClases[] = [
+                'numero_clase' => $index + 1,
+                'asistencia' => $asistencia,
+                'material_subido' => $material,
+                'clase_grabada' => $grabacion,
+            ];
         }
 
         $totalCriterios = $clasesDictadas * 3;
-
-        // Evitar división por cero
         $porcentajeCumplimiento = $totalCriterios > 0
             ? ($cumplidos / $totalCriterios) * 100
             : 0;
@@ -564,7 +567,8 @@ class ReporteController extends Controller
             'ciclo' => $seguimiento->curso->ciclo,
             'programa' => $seguimiento->curso->programa->nombre ?? 'N/A',
             'porcentaje_cumplimiento' => round($porcentajeCumplimiento, 2) . '%',
-            'clases_dictadas' => $clasesDictadas
+            'clases_dictadas' => $clasesDictadas,
+            'detalle_clases' => $detalleClases
         ];
 
         $data = [
@@ -573,6 +577,7 @@ class ReporteController extends Controller
             'reporte' => $reporte
         ];
 
+        //return response()->json($data);
         $pdf = PDF::loadView('reportes.cumplimientoSeguimiento', $data);
         return $pdf->download('reporte-cumplimiento-seguimiento.pdf');
     }

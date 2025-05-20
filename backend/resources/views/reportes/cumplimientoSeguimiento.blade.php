@@ -81,14 +81,27 @@
         .section-title {
             font-weight: bold;
             font-size: 14px;
-            margin-top: 15px;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        .check {
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .check-yes {
+            color: green;
+        }
+
+        .check-no {
+            color: red;
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Encabezado del reporte -->
     @include('reportes.encabezado')
 
     <div class="container">
@@ -115,12 +128,40 @@
             </tr>
             <tr>
                 <th>Clases Dictadas</th>
-                <td>{{ $reporte['clases_dictadas'] }} (el porcentaje se calcula sobre estas clases)</td>
+                <td>{{ $reporte['clases_dictadas'] }} (se evaluaron {{ count($reporte['detalle_clases']) }} clases)</td>
             </tr>
             <tr>
                 <th>Porcentaje de Cumplimiento</th>
                 <td><strong>{{ $reporte['porcentaje_cumplimiento'] }}</strong></td>
             </tr>
+        </table>
+
+        <div class="section-title">Detalle de Criterios por Clase</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>N° Clase</th>
+                    <th>Asistencia</th>
+                    <th>Material Subido</th>
+                    <th>Clase Grabada</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($reporte['detalle_clases'] as $clase)
+                    <tr>
+                        <td class="check">{{ $clase['numero_clase'] }}</td>
+                        <td class="check {{ $clase['asistencia'] ? 'check-yes' : 'check-no' }}">
+                            {{ $clase['asistencia'] ? 'Si' : 'No' }}
+                        </td>
+                        <td class="check {{ $clase['material_subido'] ? 'check-yes' : 'check-no' }}">
+                            {{ $clase['material_subido'] ? 'Si' : 'No' }}
+                        </td>
+                        <td class="check {{ $clase['clase_grabada'] ? 'check-yes' : 'check-no' }}">
+                            {{ $clase['clase_grabada'] ? 'Si' : 'No' }}
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
         </table>
     </div>
 
