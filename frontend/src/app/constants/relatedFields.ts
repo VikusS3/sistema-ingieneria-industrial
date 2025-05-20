@@ -24,28 +24,33 @@ export const relatedFieldsMatriculadosMat = {
 export const relatedFieldsHorarios = {
   aula: (item: Horario) => item.aula?.nombre || "N/A",
   curso: (item: Horario) => item.curso?.nombre || "N/A",
-  docente: (item: Horario) => item.docente?.nombre || "N/A",
+  docente: (item: Horario) =>
+    item.docente?.nombre + " " + item.docente?.apellido || "N/A",
   semestre: (item: Horario) => item.semestre?.nombre || "N/A",
 };
 
 export const relatedFieldsSilabus = {
   curso: (item: Silabus) => item.curso.nombre,
-  docente: (item: Silabus) => item.docente.nombre,
+  docente: (item: Silabus) =>
+    item.docente?.nombre + " " + item.docente?.apellido || "N/A",
   programa: (item: Silabus) => item.programa.nombre,
   semestre: (item: Silabus) => item.semestre.nombre,
 };
 
 export const relatedFieldsSustentaciones = {
-  jurado_presidente: (item: Sustentaciones) => item.jurado_presidente.nombre,
+  jurado_presidente: (item: Sustentaciones) =>
+    item.jurado_presidente?.nombre + " " + item.jurado_presidente?.apellido,
   jurado_examinador_1: (item: Sustentaciones) =>
-    item.jurado_examinador_1.nombre,
+    item.jurado_examinador_1?.nombre + " " + item.jurado_examinador_1?.apellido,
   jurado_examinador_2: (item: Sustentaciones) =>
-    item.jurado_examinador_2.nombre,
-  asesor: (item: Sustentaciones) => item.asesor.nombre,
+    item.jurado_examinador_2?.nombre + " " + item.jurado_examinador_2?.apellido,
+  asesor: (item: Sustentaciones) =>
+    item.asesor?.nombre + " " + item.asesor?.apellido,
 };
 
 export const relatedFieldsSeguimientoDocente = {
-  docente: (item: SeguimientoDocente) => item.docente.nombre,
+  docente: (item: SeguimientoDocente) =>
+    item.docente?.nombre + " " + item.docente?.apellido || "N/A",
   curso: (item: SeguimientoDocente) => item.curso.nombre,
   programa: (item: SeguimientoDocente) => item.curso.programa.nombre,
   ciclo: (item: SeguimientoDocente) => item.curso.ciclo,
