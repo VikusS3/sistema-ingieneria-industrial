@@ -122,9 +122,9 @@
                     <th>#</th>
                     <th>Código Asignatura</th>
                     <th>Nombre de la Asignatura</th>
+                    <th>Sección</th>
                     <th>Créditos</th>
                     <th>Ciclo</th>
-                    <th>Sección</th>
                 </tr>
             </thead>
             <tbody>
@@ -143,9 +143,9 @@
                         <td>{{ $index + 1 }}</td>
                         <td>{{ trim($curso['cod_asignatura']) }}</td>
                         <td>{{ $curso['des_asignatura'] }}</td>
+                        <td>{{ seccionLetra($curso['cod_seccion']) }}</td>
                         <td>{{ $curso['num_creditaje'] }}</td>
                         <td>{{ $curso['num_ciclo_ano_asig'] }}</td>
-                        <td>{{ seccionLetra($curso['cod_seccion']) }}</td>
                     </tr>
                 @endforeach
                 <tr class="total-row">
