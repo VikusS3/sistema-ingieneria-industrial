@@ -70,3 +70,8 @@ export interface AlumnosMatTypes {
   label: string;
   value: string | number;
 }
+
+export interface AlumnosMatDatos {
+  label: string;
+  value: number;
+}

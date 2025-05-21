@@ -1,5 +1,5 @@
 import api from "../lib/axiosConfig";
-import { AlumnosMatTypes } from "../types/AlumnosMat";
+import { AlumnosMatDatos, AlumnosMatTypes } from "../types/AlumnosMat";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchCiclos = async (): Promise<AlumnosMatTypes[]> => {
@@ -59,6 +59,19 @@ export const fetchAsignaturasMaestriaYCiclo = async (
           num_ciclo_ano_asig: numCiclo,
         },
       }
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching AlumnosMat:", error);
+    handleError(error);
+    return [];
+  }
+};
+
+export const fetchAlumnosDatos = async (): Promise<AlumnosMatDatos[]> => {
+  try {
+    const response = await api.get<AlumnosMatDatos[]>(
+      "/alumnos-mat-nombre-completo"
     );
     return response.data;
   } catch (error) {

@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   fetchCiclos,
   fetchAsignaturasMaestriaYCiclo,
+  fetchAlumnosDatos,
   fetchMaestrias,
   fetchSecciones,
   fetchSemestres,
@@ -40,17 +41,24 @@ export const useReporteMatriculados = (
     enabled: !!codMaestria && numCiclo !== undefined,
   });
 
+  const { data: alumnosDatos, isLoading: alumnosDatosLoading } = useQuery({
+    queryKey: ["alumnosDatos"],
+    queryFn: fetchAlumnosDatos,
+  });
+
   return {
     ciclos,
     maestrias,
     semestres,
     secciones,
     asignaturas,
+    alumnosDatos,
     isLoading:
       ciclosLoading ||
       maestriasLoading ||
       semestresLoading ||
       seccionesLoading ||
-      asignaturasLoading,
+      asignaturasLoading ||
+      alumnosDatosLoading,
   };
 };

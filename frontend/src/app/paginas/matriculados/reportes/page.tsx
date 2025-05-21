@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { Eye, DownloadIcon } from "lucide-react";
 import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackToDashboardReporte";
@@ -25,9 +26,20 @@ export default function Page() {
   const [selectedAsignatura, setSelectedAsignatura] =
     useState<SelectOption | null>(null);
 
+  const [selectedAlumno, setSelectedAlumno] = useState<SelectOption | null>(
+    null
+  );
+
   // Obtener los datos de los filtros con base en la maestría y ciclo seleccionados
-  const { maestrias, ciclos, semestres, secciones, asignaturas, isLoading } =
-    useReporteMatriculados(selectedMaestria?.value, selectedCiclo?.value);
+  const {
+    maestrias,
+    ciclos,
+    semestres,
+    secciones,
+    asignaturas,
+    alumnosDatos,
+    isLoading,
+  } = useReporteMatriculados(selectedMaestria?.value, selectedCiclo?.value);
 
   // Configurar los filtros a enviar al backend
   const filters = {
@@ -45,6 +57,8 @@ export default function Page() {
     pdfUrl,
     PdfViewerComponent,
     setPdfUrl,
+    handleDownloadFichaAlumnoCursos,
+    handlePreviewFichaAlumnoCursos,
   } = useReporteAlumnosCurso(filters);
 
   useEffect(() => {
@@ -55,12 +69,13 @@ export default function Page() {
     selectedSemestre,
     selectedSeccion,
     selectedAsignatura,
+    selectedAlumno,
     setPdfUrl,
   ]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 p-8 text-black">
-      <div className="max-w-6xl mx-auto p-8 bg-white rounded-3xl shadow-2xl space-y-10">
+    <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 p-6 text-black">
+      <div className="max-w-6xl mx-auto p-10 bg-white rounded-3xl shadow-2xl space-y-10">
         {/* Volver */}
         <BackToDashboardReportes />
 
@@ -70,128 +85,124 @@ export default function Page() {
         </h2>
 
         {/* Filtros */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1">
-              Maestría
-            </label>
-            <Select
-              options={maestrias?.map((item) => ({
-                ...item,
-                value: String(item.value),
-              }))}
-              value={selectedMaestria}
-              onChange={(value) => {
-                setSelectedMaestria(value);
-                setSelectedAsignatura(null);
-              }}
-              isLoading={isLoading}
-              placeholder="Selecciona una maestría"
-            />
+        <section className="bg-gray-50 border border-gray-200 p-6 rounded-2xl shadow-inner">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                label: "Maestría",
+                value: selectedMaestria,
+                options: maestrias,
+                onChange: (v: any) => {
+                  setSelectedMaestria(v);
+                  setSelectedAsignatura(null);
+                },
+              },
+              {
+                label: "Ciclo",
+                value: selectedCiclo,
+                options: ciclos,
+                onChange: (v: any) => {
+                  setSelectedCiclo(v);
+                  setSelectedAsignatura(null);
+                },
+              },
+              {
+                label: "Semestre",
+                value: selectedSemestre,
+                options: semestres,
+                onChange: setSelectedSemestre,
+              },
+              {
+                label: "Sección",
+                value: selectedSeccion,
+                options: secciones,
+                onChange: setSelectedSeccion,
+              },
+              {
+                label: "Asignatura",
+                value: selectedAsignatura,
+                options: asignaturas,
+                onChange: setSelectedAsignatura,
+                isDisabled: !selectedMaestria || !selectedCiclo,
+              },
+              {
+                label: "Ficha de curso por alumno",
+                value: selectedAlumno,
+                options: alumnosDatos,
+                onChange: setSelectedAlumno,
+              },
+            ].map(({ label, value, options, onChange, isDisabled }, i) => (
+              <div key={i}>
+                <label className="block text-sm font-semibold text-gray-700 mb-1">
+                  {label}
+                </label>
+                <Select
+                  value={value}
+                  options={options?.map((item) => ({
+                    ...item,
+                    value: String(item.value),
+                  }))}
+                  onChange={onChange}
+                  placeholder={`Selecciona ${label.toLowerCase()}`}
+                  isLoading={isLoading}
+                  isClearable
+                  isDisabled={isDisabled}
+                  //className="z-10"
+                  classNamePrefix="select"
+                />
+              </div>
+            ))}
           </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1">
-              Ciclo
-            </label>
-            <Select
-              options={ciclos?.map((item) => ({
-                ...item,
-                value: String(item.value),
-              }))}
-              value={selectedCiclo}
-              onChange={(value) => {
-                setSelectedCiclo(value);
-                setSelectedAsignatura(null);
-              }}
-              isLoading={isLoading}
-              placeholder="Selecciona un ciclo"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1">
-              Semestre
-            </label>
-            <Select
-              options={semestres?.map((item) => ({
-                ...item,
-                value: String(item.value),
-              }))}
-              value={selectedSemestre}
-              onChange={setSelectedSemestre}
-              isLoading={isLoading}
-              placeholder="Selecciona un semestre"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1">
-              Sección
-            </label>
-            <Select
-              options={secciones?.map((item) => ({
-                ...item,
-                value: String(item.value),
-              }))}
-              value={selectedSeccion}
-              onChange={setSelectedSeccion}
-              isLoading={isLoading}
-              placeholder="Selecciona una sección"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1">
-              Asignatura
-            </label>
-            <Select
-              options={asignaturas?.map((item) => ({
-                ...item,
-                value: String(item.value),
-              }))}
-              value={selectedAsignatura}
-              onChange={setSelectedAsignatura}
-              isLoading={isLoading}
-              placeholder="Selecciona una asignatura"
-              isDisabled={!selectedMaestria || !selectedCiclo}
-            />
-          </div>
-        </div>
+        </section>
 
         {/* Botones */}
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-6 mt-4">
+        <section className="flex flex-col sm:flex-row justify-center items-center gap-6">
           <button
             className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white text-lg font-medium rounded-full shadow hover:bg-blue-700 transition"
-            onClick={handlePreview}
+            onClick={() => {
+              if (selectedAlumno) {
+                handlePreviewFichaAlumnoCursos(selectedAlumno.value);
+              } else {
+                handlePreview();
+              }
+            }}
           >
             <Eye className="w-5 h-5" />
-            Ver Reporte
+            {selectedAlumno ? "Ver Ficha del Alumno" : "Ver Reporte"}
           </button>
 
           <button
             className={`flex items-center gap-2 px-6 py-3 text-white text-lg font-medium rounded-full shadow transition
-                ${
-                  pdfUrl
-                    ? "bg-green-600 hover:bg-green-700"
-                    : "bg-gray-400 cursor-not-allowed"
-                }`}
-            onClick={handleDownload}
+           ${
+             pdfUrl
+               ? "bg-green-600 hover:bg-green-700"
+               : "bg-gray-400 cursor-not-allowed"
+           }`}
+            onClick={() => {
+              if (!pdfUrl) return;
+              if (selectedAlumno) {
+                handleDownloadFichaAlumnoCursos(selectedAlumno.value);
+              } else {
+                handleDownload();
+              }
+            }}
             disabled={!pdfUrl}
           >
             <DownloadIcon className="w-5 h-5" />
-            Descargar PDF
+            {selectedAlumno ? "Descargar Ficha" : "Descargar PDF"}
           </button>
-        </div>
+        </section>
 
         {/* Vista previa */}
         {pdfUrl && (
-          <div className="mt-8 p-4 border border-gray-200 rounded-xl bg-gray-50 shadow-inner">
+          <section className="mt-8 p-6 bg-white border border-gray-200 rounded-2xl shadow-lg -z-10">
             <h3 className="text-xl font-semibold text-center text-gray-800 mb-4">
-              Vista previa del reporte
+              Vista Previa del Reporte
             </h3>
-            <PdfViewerComponent pdfUrl={pdfUrl} />
-          </div>
+            <div className="rounded-md overflow-hidden shadow">
+              <PdfViewerComponent pdfUrl={pdfUrl} />
+            </div>
+          </section>
         )}
       </div>
     </div>

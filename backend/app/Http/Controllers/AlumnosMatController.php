@@ -214,6 +214,19 @@ class AlumnosMatController extends Controller
         return response()->json($asignaturas);
     }
 
+    public function obtenerAlumnosNombreCompleto()
+    {
+        $alumnos = AlumnosMat::select('cod_alumno', 'ape_paterno', 'ape_materno', 'nom_alumno')
+            ->distinct()
+            ->orderBy('ape_paterno')
+            ->get()
+            ->map(fn($alumno) => [
+                'value' => $alumno->cod_alumno,
+                'label' => $alumno->ape_paterno . ' ' . $alumno->ape_materno . ' ' . $alumno->nom_alumno,
+            ]);
+
+        return response()->json($alumnos);
+    }
 
 
     /*
@@ -279,7 +292,54 @@ class AlumnosMatController extends Controller
         return $pdf->download('reporte-alumnos-por-curso.pdf');
     }
 
+    //funcion para obtener los cursos del alumno 
+    public function obtenerCursosAlumnoPdf(Request $request)
+    {
+        $codAlumno = $request->cod_alumno;
 
+        // Obtener todos los cursos
+        $registros = AlumnosMat::where('cod_alumno', $codAlumno)
+            ->orderBy('num_ciclo_ano_asig')
+            ->get();
+
+        if ($registros->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron cursos para el alumno.'], 404);
+        }
+
+        // Datos del alumno (desde el primer registro)
+        $primero = $registros->first();
+
+        $alumno = [
+            'cod_alumno' => $primero->cod_alumno,
+            'ape_paterno' => $primero->ape_paterno,
+            'ape_materno' => $primero->ape_materno,
+            'nom_alumno' => $primero->nom_alumno,
+            'anio_ingreso' => $primero->anio_ingreso,
+            'cod_maestria' => $primero->cod_maestria,
+            'cod_semestre' => $primero->cod_semestre,
+            'correo' => trim($primero->coe_alumno), // <- aquí usando trim
+        ];
+
+
+        // Limpiar datos de cursos
+        $cursos = $registros->map(function ($curso) {
+            return [
+                'cod_asignatura' => trim($curso->cod_asignatura),
+                'des_asignatura' => $curso->des_asignatura,
+                'num_creditaje' => $curso->num_creditaje,
+                'cod_seccion' => $curso->cod_seccion,
+                'num_ciclo_ano_asig' => $curso->num_ciclo_ano_asig,
+                'cod_semestre' => $curso->cod_semestre,
+            ];
+        });
+
+        $pdf = PDF::loadView('reportes.fichaCursosAlumno', [
+            'alumno' => $alumno,
+            'cursos' => $cursos
+        ]);
+
+        return $pdf->download("reporte-ficha-cursos-alumno-{$codAlumno}.pdf");
+    }
 
     /*
         Funciones para las estadisticas

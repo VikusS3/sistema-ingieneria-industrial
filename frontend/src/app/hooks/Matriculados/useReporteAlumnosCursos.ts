@@ -9,6 +9,7 @@ interface Filters {
   cod_semestre: string;
   num_ciclo_ano_asig: string;
   cod_asignatura: string;
+  cod_alumno?: string;
 }
 
 export const useReporteAlumnosCurso = (filters: Filters | null = null) => {
@@ -40,10 +41,31 @@ export const useReporteAlumnosCurso = (filters: Filters | null = null) => {
     }
   };
 
+  const handleDownloadFichaAlumnoCursos = (cod_alumno: string) => {
+    downloadPDF(
+      `alumnos-cursos-pdf?cod_alumno=${cod_alumno}`,
+      `reporte-alumnos-cursos-${cod_alumno}.pdf`
+    );
+  };
+
+  const handlePreviewFichaAlumnoCursos = async (cod_alumno: string) => {
+    const result = await fetchPDFPreview(
+      `alumnos-cursos-pdf?cod_alumno=${cod_alumno}`
+    );
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
+    }
+  };
+
   return {
     pdfUrl,
     handleDownload,
     handlePreview,
+    handleDownloadFichaAlumnoCursos,
+    handlePreviewFichaAlumnoCursos,
     setPdfUrl,
     PdfViewerComponent,
   };

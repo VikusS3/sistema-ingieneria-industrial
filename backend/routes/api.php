@@ -10,7 +10,6 @@ use App\Http\Controllers\CursoController;
 use App\Http\Controllers\DelegadoController;
 use App\Http\Controllers\DocenteController;
 use App\Http\Controllers\DocenteReporteController;
-use App\Http\Controllers\EstadisticaMatriculadosController;
 use App\Http\Controllers\EstadisticasEncuestaController;
 use App\Http\Controllers\EvaluacionesReporteController;
 use App\Http\Controllers\EventoController;
@@ -31,7 +30,6 @@ use App\Http\Controllers\SustentacionesReporteController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VacantesController;
-use App\Models\AlumnosMat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -81,6 +79,8 @@ Route::middleware('auth:sanctum')->group(function () {
         'alumnos-mat-asignaturas-filtradas' => [AlumnosMatController::class, 'obtenerAsignaturasPorMaestriaYCiclo'],
         'alumnos-mat-alumnos-por-curso' => [AlumnosMatController::class, 'obtenerAlumnosDeCurso'],
         'alumnos-mat-asignaturas' => [AlumnosMatController::class, 'obtenerTodasAsignaturas'],
+        'alumnos-mat-nombre-completo' => [AlumnosMatController::class, 'obtenerAlumnosNombreCompleto'],
+        'alumnos-cursos-pdf' => [AlumnosMatController::class, 'obtenerCursosAlumnoPdf'],
     ];
 
     foreach ($AlumnosMatriculadosRoutes as $uri => $action) {
