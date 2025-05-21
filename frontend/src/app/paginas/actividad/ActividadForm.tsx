@@ -49,51 +49,40 @@ export default function ActividadForm({
         </div>
       )}
       <form onSubmit={handleSubmit} encType="multipart/form-data">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Nombre del Empleado */}
           <div>
-            <label
-              htmlFor="nombre_empleado"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
+            <label htmlFor="nombre_empleado" className="form-label">
               Nombre del Empleado
             </label>
             <input
               type="text"
               id="nombre_empleado"
-              name="nombre_empleado"
               value={nombre_empleado}
               onChange={(e) => setNombreEmpleado(e.target.value)}
               required
-              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+              className="form-input"
             />
           </div>
 
           {/* Responsable de Supervisión */}
           <div>
-            <label
-              htmlFor="responsable_supervision"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
+            <label htmlFor="responsable_supervision" className="form-label">
               Responsable de Supervisión
             </label>
             <input
               type="text"
               id="responsable_supervision"
-              name="responsable_supervision"
               value={responsable_supervision}
               onChange={(e) => setResponsableSupervision(e.target.value)}
               required
-              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+              className="form-input"
             />
           </div>
 
           {/* Fecha */}
           <div>
-            <label
-              htmlFor="fecha"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
+            <label htmlFor="fecha" className="form-label">
               Fecha
             </label>
             <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -111,17 +100,14 @@ export default function ActividadForm({
 
           {/* Tipo de Actividad */}
           <div>
-            <label
-              htmlFor="tipo_actividad"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
+            <label htmlFor="tipo_actividad" className="form-label">
               Tipo de Actividad
             </label>
             <select
               value={tipo_actividad}
               onChange={(e) => setTipoActividad(e.target.value)}
               required
-              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+              className="form-input"
             >
               <option value="">Seleccione un tipo de actividad</option>
               {Object.entries(ACTIVIDADES).map(([key, value]) => (
@@ -134,10 +120,7 @@ export default function ActividadForm({
 
           {/* Estado */}
           <div>
-            <label
-              htmlFor="estado"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
+            <label htmlFor="estado" className="form-label">
               Estado
             </label>
             <select
@@ -145,7 +128,7 @@ export default function ActividadForm({
               value={estado}
               onChange={(e) => setEstado(e.target.value)}
               required
-              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+              className="form-input"
             >
               <option value="">Seleccione un estado de la actividad</option>
               {Object.entries(ACTIVIDADES_ESTADOS).map(([key, value]) => (
@@ -158,64 +141,52 @@ export default function ActividadForm({
 
           {/* Observaciones */}
           <div>
-            <label
-              htmlFor="observaciones"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
+            <label htmlFor="observaciones" className="form-label">
               Observaciones
             </label>
             <input
               type="text"
               id="observaciones"
-              name="observaciones"
               value={observaciones}
               onChange={(e) => setObservaciones(e.target.value)}
-              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+              className="form-input"
             />
           </div>
 
-          {/* Evidencia enlace */}
+          {/* Evidencia Enlace */}
           <div>
-            <label
-              htmlFor="evidencia_enlace"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              Evidencia enlace
+            <label htmlFor="evidencia_enlace" className="form-label">
+              Evidencia Enlace
             </label>
             <input
               type="text"
               id="evidencia_enlace"
-              name="evidencia_enlace"
               value={evidencia_enlace}
               onChange={(e) => setEvidenciaEnlace(e.target.value)}
-              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+              className="form-input"
             />
           </div>
 
-          {/* Evidencia imagen */}
+          {/* Evidencia Imagen */}
           <div>
-            <label
-              htmlFor="evidencia_imagen"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              Evidencia imagen
+            <label htmlFor="evidencia_imagen" className="form-label">
+              Evidencia Imagen
             </label>
             <input
               type="file"
               id="evidencia_imagen"
-              name="evidencia_imagen"
               accept="image/*"
               onChange={(e) =>
                 setEvidenciaImagen(e.target.files ? e.target.files[0] : null)
               }
-              className="mt-1 block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+              className="form-input"
             />
             {evidencia_imagenUrl && (
               <a
+                href={evidencia_imagenUrl}
                 target="_blank"
                 rel="noreferrer"
-                href={evidencia_imagenUrl}
-                className="hover:underline text-blue-500"
+                className="text-blue-500 hover:underline"
               >
                 <Eye size={20} />
               </a>
@@ -224,65 +195,59 @@ export default function ActividadForm({
 
           {/* PDF */}
           <div>
-            <label
-              htmlFor="pdf"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
+            <label htmlFor="pdf" className="form-label">
               PDF
             </label>
             <input
               type="file"
               id="pdf"
-              name="pdf"
               accept="application/pdf"
               onChange={(e) =>
                 setPdf(e.target.files ? e.target.files[0] : null)
               }
-              className="mt-1 block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+              className="form-input"
             />
             {pdfUrl && (
               <a
-                target="_blank"
                 href={pdfUrl}
-                className="hover:underline text-blue-500"
+                target="_blank"
+                rel="noreferrer"
+                className="text-blue-500 hover:underline"
               >
                 <Eye size={20} />
               </a>
             )}
           </div>
 
-          {/* Descripción */}
-          <div className="md:col-span-2">
-            <label
-              htmlFor="descripcion"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
+          {/* Descripción - ocupa las 3 columnas */}
+          <div className="md:col-span-3">
+            <label htmlFor="descripcion" className="form-label">
               Descripción
             </label>
             <textarea
               id="descripcion"
-              name="descripcion"
               value={descripcion}
               onChange={(e) => setDescripcion(e.target.value)}
               required
-              className="input-primary w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-indigo-500 focus:border-indigo-500"
+              className="form-input"
               rows={4}
             />
           </div>
         </div>
 
+        {/* Botones */}
         <div className="mt-6 flex justify-end gap-4">
           <button
             type="button"
             onClick={handleCancel}
-            className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
+            className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={loading}
-            className="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors"
+            className="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition"
           >
             {loading ? "Guardando..." : "Guardar"}
           </button>

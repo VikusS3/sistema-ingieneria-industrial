@@ -42,8 +42,8 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Registrar/Editar Sílabo"
-            className="max-w-[75rem]"
+            title="Registrar/Editar Actividad"
+            className="max-w-[80rem]"
           >
             <ActividadForm
               actividadId={silabusId}
