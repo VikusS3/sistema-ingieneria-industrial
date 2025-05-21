@@ -66,8 +66,6 @@ class ActividadesController extends Controller
                 'fecha_actividad' => 'required|date',
                 'tipo_actividad' => 'required|in:Entrega de documento,Atención al público,Gestión administrativa,Otro',
                 'estado' => 'required|in:pendiente,completada,observada',
-                'evidencia_pdf' => 'nullable|mimes:pdf|max:5120',
-                'evidencia_imagen' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120',
                 'evidencia_enlace' => 'nullable|url',
                 'responsable_supervision' => 'nullable|string|max:255',
                 'observaciones' => 'nullable|string',
@@ -115,7 +113,8 @@ class ActividadesController extends Controller
      Funcion para registrar sin pdf ni imagen
     */
 
-    public function storeWithoutPdfOrImage(Request $request) {
+    public function storeWithoutPdfOrImage(Request $request)
+    {
         try {
             $request->validate([
                 'nombre_empleado' => 'required|string|max:255',
