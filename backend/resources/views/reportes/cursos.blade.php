@@ -80,9 +80,10 @@
                 <tr>
                     <th>Programa</th>
                     <th>Ciclo</th>
-                    <th>Sección</th>
                     <th>Nombre del Curso</th>
-                    <th>Delegado</th>
+                    <th>Sección</th>
+                    <th>Docente</th>
+                    <th>Link Meet</th>
                 </tr>
             </thead>
             <tbody>
@@ -90,9 +91,11 @@
                     <tr>
                         <td>{{ $curso->programa->codigo ?? 'n/a' }}</td>
                         <td>{{ $curso->ciclo }}</td>
-                        <td>{{ $curso->seccion }}</td>
                         <td>{{ $curso->nombre }}</td>
-                        <td>{{ $curso->delegado->nombre ?? 'n/a' }}</td>
+                        <td>{{ $curso->seccion }}</td>
+                        <td>{{ $curso->horarios->first()->docente->nombre . ' ' . $curso->horarios->first()->docente->apellido ?? 'n/a' }}
+                        </td>
+                        <td>{{ $curso->horarios->first()->link_meet ?? 'n/a' }}</td>
                     </tr>
                 @endforeach
             </tbody>

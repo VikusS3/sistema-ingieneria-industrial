@@ -198,7 +198,15 @@ class ReporteController extends Controller
         }
 
         // Obtén los cursos relacionados con el programa
-        $reporte = Curso::with('programa', 'delegado')
+        $reporte = Curso::with([
+            'programa',
+            'delegado',
+            'horarios' => function ($query) {
+                $query->select('id_horario', 'id_curso', 'link_meet', 'id_docente')
+                    ->with('docente')
+                    ->limit(1);
+            }
+        ])
             ->where('id_programa', $programa->id_programa)
             ->get();
 

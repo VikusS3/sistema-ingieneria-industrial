@@ -32,4 +32,9 @@ class Curso extends Model
     {
         return $this->belongsTo(Delegado::class, 'id_delegado', 'id_delegado');
     }
+
+    public function horarios()
+    {
+        return $this->hasMany(Horario::class, 'id_curso', 'id_curso');
+    }
 }
