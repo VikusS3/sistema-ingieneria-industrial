@@ -6,7 +6,7 @@
     <title>Ficha de Matrícula</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Arial', sans-serif;
             font-size: 12px;
             color: #34495e;
             margin: 0;
@@ -64,6 +64,11 @@
             background-color: #ecf0f1;
         }
 
+        .total-row td {
+            font-weight: bold;
+            background-color: #dfe6e9;
+        }
+
         footer {
             position: fixed;
             bottom: 0;
@@ -83,7 +88,7 @@
     @include('reportes.encabezado')
 
     <header class="header-d">
-        <h1>Ficha de Matrícula</h1>
+        <h1>Ficha de Cursos</h1>
     </header>
 
     <div class="container">
@@ -91,8 +96,21 @@
             <p><strong>Nombre del Alumno:</strong> {{ $alumno['ape_paterno'] }} {{ $alumno['ape_materno'] }},
                 {{ $alumno['nom_alumno'] }}</p>
             <p><strong>Código:</strong> {{ $alumno['cod_alumno'] }}</p>
-            <p><strong>Correo:</strong> {{ $alumno['correo'] || 'No disponible' }}</p>
-            <p><strong>Maestría:</strong> {{ $alumno['cod_maestria'] }}</p>
+            <p><strong>Correo:</strong> {{ $alumno['correo'] ?? 'No disponible' }}</p>
+            <p><strong>Programa:</strong>
+                @php
+                    $programas = [
+                        'MII' => 'Maestría en Ingeniería Industrial',
+                        'MDE' => 'Maestría en Dirección de Empresas',
+                        'MSCM' => 'Maestría en Supply Chain Management',
+                        'MPRLA' => 'Maestría en Prevención de Riesgos Laborales y Ambientales',
+                        'DII' => 'Doctorado en Ingeniería Industrial',
+                        'DGE' => 'Doctorado en Gerencia de Empresas',
+                        'MPM' => 'Maestría en Project Management',
+                    ];
+                @endphp
+                {{ $programas[$alumno['cod_maestria']] ?? $alumno['cod_maestria'] }}
+            </p>
             <p><strong>Semestre:</strong> {{ $alumno['cod_semestre'] }}</p>
             <p><strong>Año de Ingreso:</strong> {{ $alumno['anio_ingreso'] }}</p>
         </div>
@@ -107,21 +125,33 @@
                     <th>Créditos</th>
                     <th>Ciclo</th>
                     <th>Sección</th>
-
                 </tr>
             </thead>
             <tbody>
+                @php
+                    $totalCreditos = 0;
+                    function seccionLetra($num)
+                    {
+                        return chr(64 + intval($num));
+                    }
+                @endphp
                 @foreach ($cursos as $index => $curso)
+                    @php
+                        $totalCreditos += $curso['num_creditaje'];
+                    @endphp
                     <tr>
                         <td>{{ $index + 1 }}</td>
                         <td>{{ trim($curso['cod_asignatura']) }}</td>
                         <td>{{ $curso['des_asignatura'] }}</td>
                         <td>{{ $curso['num_creditaje'] }}</td>
                         <td>{{ $curso['num_ciclo_ano_asig'] }}</td>
-                        <td>{{ $curso['cod_seccion'] }}</td>
-
+                        <td>{{ seccionLetra($curso['cod_seccion']) }}</td>
                     </tr>
                 @endforeach
+                <tr class="total-row">
+                    <td colspan="3">Total de Créditos</td>
+                    <td colspan="3">{{ $totalCreditos }}</td>
+                </tr>
             </tbody>
         </table>
     </div>

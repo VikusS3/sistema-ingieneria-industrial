@@ -317,7 +317,7 @@ class AlumnosMatController extends Controller
             'anio_ingreso' => $primero->anio_ingreso,
             'cod_maestria' => $primero->cod_maestria,
             'cod_semestre' => $primero->cod_semestre,
-            'correo' => trim($primero->coe_alumno), // <- aquí usando trim
+            'correo' => trim($primero->coe_alumno) ?: 'No registrado', // <- aquí usando trim
         ];
 
 
