@@ -203,15 +203,15 @@
 
 [x] Mostrar el porcentaje de seguimiento en base a sus registros de clase osea mostrar hasta que clase corresponde su porcentaje
 
-[] Reporte de los cursos de un alumno
+[x] Reporte de los cursos de un alumno
 
 [] Verificar si es 2 que sea B y no D en tema del reporte de alumnos por cursos
 
-[] Verificar cuando es nulo el pdf y la imagen osea que sea opcional al momento de subir la actividad
+[x] Verificar cuando es nulo el pdf y la imagen osea que sea opcional al momento de subir la actividad
 
 [x] Cuando le das a cancelar se debe quitar el modal en las vacantes
 
-[] Mejorar el diseño del formulario de la actividad
+[x] Mejorar el diseño del formulario de la actividad
 
 [x] Verificar las estadisticas de Matriculados, especificamente la de semestres
 
@@ -223,9 +223,9 @@
 
 [] Agrandar las estadisticas de sustentaciones -> Agrandar los graficos pequeños para mejorar la estetica
 
-[] Ver si se puede poner el docente en el reporte de cursos
+[x] Ver si se puede poner el docente en el reporte de cursos
 
-[] Tratar de poner el link del meet en el reporte de cursos
+[x] Tratar de poner el link del meet en el reporte de cursos
 
 [x] Arreglar el buscador de docentes del horario
 
