@@ -110,6 +110,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'reporte-mesa/{mes}/{año}' => 'getSolicitudesMesaDeAyudaMesyAñoPdf',
         'reporte-mesa-ft/ficha-tecnica/{id}' => 'getSolicitudFichaTecnicaPdf',
         'reporte/alumnos-inscritos-pdf' => 'obtenerAlumnosInscritosPdf',
+        'reporte/alumnos-inscritos-carreras-pdf/{semestre}' => 'obtenerAlumnosInscritosCarrerasPdf',
         'reporte/alumnos-inscritos/{semestre}' => 'obtenerAlumnosInscritosPdfPorSemestre',
         'reporte/alumnos-programa-inscritos-semestre-pdf/{semestre}' => 'obtenerAlumnosInscritosPorProgramaSemestrePdf',
         'reporte/alumnos-inscritos-data-semestre/{semestre}' => 'obtenerDatosAlumnosInscritosPdf',

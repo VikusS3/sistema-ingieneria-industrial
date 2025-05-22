@@ -479,10 +479,6 @@ class ReporteController extends Controller
         return $pdf->download("reporte-alumnos-{$semestre}.pdf");
     }
 
-
-    /* ==================================================================================================== 
-    */
-
     public function obtenerAlumnosInscritosPdfPorSemestre($semestre)
     {
         $alumnos = AlumnosInscritos::where('semestre', $semestre)->get();
@@ -503,11 +499,173 @@ class ReporteController extends Controller
         return $pdf->download("reporte-alumnos-{$semestre}.pdf");
     }
 
+    /*
+        Funcion para normalizar el nombre de la carrera
+    */
+    public function obtenerAlumnosInscritosCarrerasPdf($semestre)
+    {
+        $alumnos = AlumnosInscritos::where('semestre', $semestre)->get();
+
+        // Primero recolectamos todas las variantes
+        $variantesCarreras = [];
+        foreach ($alumnos as $alumno) {
+            $bachiller = trim($alumno->bachiller);
+            if (!empty($bachiller)) {
+                $variantesCarreras[] = $bachiller;
+            }
+        }
+
+        // Agrupamos las variantes similares
+        $gruposCarreras = $this->agruparCarrerasSimilares(array_unique($variantesCarreras));
+
+        // Contamos alumnos por grupo normalizado
+        $conteoCarreras = [];
+        foreach ($alumnos as $alumno) {
+            $bachiller = trim($alumno->bachiller);
+            if (empty($bachiller)) {
+                $grupo = 'NO ESPECIFICADO';
+            } else {
+                $grupo = $this->encontrarGrupoCarrera($bachiller, $gruposCarreras);
+            }
+
+            if (!isset($conteoCarreras[$grupo])) {
+                $conteoCarreras[$grupo] = [
+                    'count' => 0,
+                    'variantes' => []
+                ];
+            }
+
+            $conteoCarreras[$grupo]['count']++;
+            $conteoCarreras[$grupo]['porcentaje'] = round(($conteoCarreras[$grupo]['count'] / $alumnos->count()) * 100, 2);
+
+            if (!in_array($bachiller, $conteoCarreras[$grupo]['variantes'])) {
+                $conteoCarreras[$grupo]['variantes'][] = $bachiller;
+            }
+        }
+
+        // Ordenar por cantidad descendente
+        uasort($conteoCarreras, function ($a, $b) {
+            return $b['count'] <=> $a['count'];
+        });
 
 
-    /*Fin de reportes de evaluacon docente y mesa de partes */
 
-    /* ==================================================================================================== */
+        $data = [
+            'title' => 'Reporte de alumnos inscritos por carreras',
+            'date' => now()->setTimezone('America/Lima')->format('d-m-Y'),
+            'semestre' => $semestre,
+            'conteoCarreras' => $conteoCarreras,
+            'totalAlumnos' => $alumnos->count()
+        ];
+
+        //return response()->json($data);
+        $pdf = PDF::loadView('reportes.alumnosInscritosCarreras', $data);
+        return $pdf->download("reporte-alumnos-{$semestre}.pdf");
+    }
+
+    protected function agruparCarrerasSimilares($carreras)
+    {
+        $grupos = [];
+
+        // Palabras clave para identificar grupos
+        $palabrasClave = [
+            'ADMINISTRACION DE EMPRESAS' => 'Administración de Empresas',
+            'ADMINISTRACION DE NEGOCIOS' => 'Administración de Negocios',
+            'ADMINISTRACION' => 'Administración',
+            'INGENIERIA INDUSTRIAL' => 'Ingeniería Industrial',
+            'DERECHO' => 'Derecho',
+            'CONTABILIDAD' => 'Contabilidad',
+            'MEDICINA' => 'Medicina',
+            'QUIMICA' => 'Química',
+            'SISTEMAS' => 'Sistemas',
+            'SISTEMAS DE INFORMACION' => 'Sistemas',
+            'POLITICA' => 'Política',
+            'POLITICA PUBLICA' => 'Política',
+            'INGENIERIA ELECTRONICA' => 'Electrónica',
+            'INGENIERIA ELECTRICA' => 'Ingeniería Eléctrica',
+            'INGENIERIA AMBIENTAL' => 'Ingeniería Ambiental',
+            'INGENIERIO AMBIENTAL' => 'Ingeniería Ambiental',
+            'INGENIERIA AMBIENTAL Y FORESTAL' => 'Ingeniería Ambiental',
+            'INGENIERIA AMBIENTAL Y SUSTENTABLE' => 'Ingeniería Ambiental',
+            'MINAS' => 'Minas',
+            'MINAS Y METALURGIA' => 'Minas',
+            'MINAS Y METALURGIA' => 'Minas',
+            // Agrega más según tus necesidades
+        ];
+
+        foreach ($carreras as $carrera) {
+            $encontrado = false;
+            $carreraUpper = mb_strtoupper($carrera);
+
+            foreach ($palabrasClave as $clave => $nombreNormalizado) {
+                if (str_contains($carreraUpper, $clave)) {
+                    $grupos[$nombreNormalizado][] = $carrera;
+                    $encontrado = true;
+                    break;
+                }
+            }
+
+            if (!$encontrado) {
+                // Para carreras sin palabra clave identificada
+                if (preg_match('/BACHILLER(?:ATO)?(?: EN)?(?: DE)?\s*(.*)/i', $carrera, $matches)) {
+                    $carreraNormalizada = trim($matches[1]);
+                    if (!empty($carreraNormalizada)) {
+                        $grupos[ucfirst(mb_strtolower($carreraNormalizada))][] = $carrera;
+                    } else {
+                        $grupos['BACHILLER (SIN ESPECIALIDAD)'][] = $carrera;
+                    }
+                } else {
+                    $grupos[$carrera][] = $carrera; // Grupo único
+                }
+            }
+        }
+
+        return $grupos;
+    }
+
+    protected function normalizarTextoCarrera($texto)
+    {
+        $texto = mb_strtoupper($texto);
+        $texto = preg_replace('/[^A-Z ]/', '', $texto); // Eliminar caracteres especiales
+        $texto = preg_replace('/\b(GRADO ACADEMICO|BACHILLER(?: EN)?|TITULO PROFESIONAL EN)\b/', '', $texto);
+        $texto = preg_replace('/\s+/', ' ', $texto); // Espacios múltiples
+        return trim($texto);
+    }
+
+
+    protected function encontrarGrupoCarrera($carrera, $grupos)
+    {
+        $carreraNorm = $this->normalizarTextoCarrera($carrera);
+
+        // Buscar coincidencia exacta
+        foreach ($grupos as $grupo => $variantes) {
+            foreach ($variantes as $variante) {
+                if ($this->normalizarTextoCarrera($variante) === $carreraNorm) {
+                    return $grupo;
+                }
+            }
+        }
+
+        // Si no hay coincidencia exacta, buscar la más parecida
+        $mejorSimilitud = 0;
+        $mejorGrupo = $carrera;
+        foreach ($grupos as $grupo => $variantes) {
+            foreach ($variantes as $variante) {
+                similar_text($this->normalizarTextoCarrera($variante), $carreraNorm, $porcentaje);
+                if ($porcentaje > $mejorSimilitud) {
+                    $mejorSimilitud = $porcentaje;
+                    $mejorGrupo = $grupo;
+                }
+            }
+        }
+
+        return $mejorGrupo;
+    }
+
+    /*Fin de reportes de alumnos inscritos */
+
+    /* ==================================================================================================== 
+    */
 
     /*Inicio de reportes  de la tabla evidencias */
     public function mostrarEvidenciaPdf($actividadId)

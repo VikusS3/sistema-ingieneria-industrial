@@ -11,6 +11,7 @@ export default function DownloadButton() {
     handlePreviewPostulantesSemestre,
     handlePreviewPostulantesSemestreVacantes,
     handlePreviewPostulantesDatosSemestre,
+    handlePreviewPostulantesCarreras,
   } = useReportePostulantes();
   const { semestres } = useSemestre();
 
@@ -85,6 +86,29 @@ export default function DownloadButton() {
               }))}
               onChange={(option) =>
                 handlePreviewPostulantesSemestreVacantes(option?.label || "")
+              }
+              isClearable
+              placeholder="Seleccione un semestre..."
+              className="w-full z-10"
+              classNamePrefix="select"
+            />
+          </div>
+
+          <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <span className="text-indigo-600 text-2xl mb-4">🎯</span>
+            <h3 className="text-xl font-semibold text-gray-800 mb-2 text-center">
+              Reporte por Semestre y Vacantes
+            </h3>
+            <p className="text-gray-600 text-sm text-center mb-4">
+              Consulta los postulantes con vacantes disponibles.
+            </p>
+            <Select
+              options={semestres.map((semestre) => ({
+                value: semestre.id_semestre,
+                label: semestre.nombre,
+              }))}
+              onChange={(option) =>
+                handlePreviewPostulantesCarreras(option?.label || "")
               }
               isClearable
               placeholder="Seleccione un semestre..."
