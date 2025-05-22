@@ -128,7 +128,8 @@
             </tr>
             <tr>
                 <th>Clases Dictadas</th>
-                <td>{{ $reporte['clases_dictadas'] }} (se evaluaron de {{ count($reporte['detalle_clases']) }} clases)</td>
+                <td>{{ $reporte['clases_dictadas'] }} (se evaluaron de {{ count($reporte['detalle_clases']) }} clases)
+                </td>
             </tr>
             <tr>
                 <th>Porcentaje de Cumplimiento</th>
@@ -144,6 +145,7 @@
                     <th>Asistencia</th>
                     <th>Silabus</th>
                     <th>Grabación</th>
+                    <th>Observaciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -159,6 +161,7 @@
                         <td class="check {{ $clase['clase_grabada'] ? 'check-yes' : 'check-no' }}">
                             {{ $clase['clase_grabada'] ? 'Si' : 'No' }}
                         </td>
+                        <td>{{ $clase['observaciones'] }}</td>
                     </tr>
                 @endforeach
             </tbody>

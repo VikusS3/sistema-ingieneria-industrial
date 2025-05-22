@@ -525,6 +525,7 @@ class ReporteController extends Controller
 
     /*Fin del reporte de la tabla evidencias */
 
+    /*Inicio de reportes de seguimiento */
 
     public function reporteCumplimientoPorSeguimiento($id_seguimiento)
     {
@@ -548,8 +549,8 @@ class ReporteController extends Controller
             $asistencia = !empty($clase['asistencia']);
             $material = !empty($clase['material_subido']);
             $grabacion = !empty($clase['clase_grabada']);
-
-            $criterios = [$asistencia, $material, $grabacion];
+            $observaciones = !empty(trim($clase['observaciones'] ?? ''));
+            $criterios = [$asistencia, $material, $grabacion, $observaciones];
             $cumplidos += count(array_filter($criterios));
 
             if (in_array(true, $criterios, true)) {
@@ -561,10 +562,11 @@ class ReporteController extends Controller
                 'asistencia' => $asistencia,
                 'material_subido' => $material,
                 'clase_grabada' => $grabacion,
+                'observaciones' => $clase['observaciones'] ?? '',
             ];
         }
 
-        $totalCriterios = $clasesDictadas * 3;
+        $totalCriterios = $clasesDictadas * 4;
         $porcentajeCumplimiento = $totalCriterios > 0
             ? ($cumplidos / $totalCriterios) * 100
             : 0;
