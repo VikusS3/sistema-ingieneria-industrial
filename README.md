@@ -205,7 +205,7 @@
 
 [x] Reporte de los cursos de un alumno
 
-[] Verificar si es 2 que sea B y no D en tema del reporte de alumnos por cursos
+[x] Verificar si es 2 que sea B y no D en tema del reporte de alumnos por cursos
 
 [x] Verificar cuando es nulo el pdf y la imagen osea que sea opcional al momento de subir la actividad
 
@@ -217,11 +217,9 @@
 
 [x] Verificar el reporte de horarios
 
-[] Especificar las sustetatciones osea en Reportes
-
 [x] Mostrar el apellido del docente en los selects que faltan
 
-[] Agrandar las estadisticas de sustentaciones -> Agrandar los graficos pequeños para mejorar la estetica
+[x] Agrandar las estadisticas de sustentaciones -> Agrandar los graficos pequeños para mejorar la estetica
 
 [x] Ver si se puede poner el docente en el reporte de cursos
 
@@ -229,4 +227,6 @@
 
 [x] Arreglar el buscador de docentes del horario
 
-[] Reporte para saber de que carrera son los postulantes
+[x] Reporte para saber de que carrera son los postulantes
+
+[x] Especificar las sustetatciones osea en Reportes
