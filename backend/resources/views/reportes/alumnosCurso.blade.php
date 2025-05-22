@@ -59,7 +59,8 @@
             margin-top: 10px;
         }
 
-        th, td {
+        th,
+        td {
             border: 1px solid #bdc3c7;
             padding: 5px;
             font-size: 10px;
@@ -119,33 +120,42 @@
                 @switch($filtros['cod_maestria'])
                     @case('MDE')
                         Maestría en Dirección de Empresas
-                        @break
+                    @break
+
                     @case('MII')
                         Maestría en Ingeniería Industrial
-                        @break
+                    @break
+
                     @case('MPRLA')
                         Maestría en Prevención de Riesgos Laborales y Ambientales
-                        @break
+                    @break
+
                     @case('MSCM')
                         Maestría en Supply Chain Management
-                        @break
+                    @break
+
                     @case('MPM')
                         Maestría en Project Management
-                        @break
+                    @break
+
                     @case('DII')
                         Doctorado en Ingeniería Industrial
-                        @break
+                    @break
+
                     @case('DGE')
                         Doctorado en Gerencia de Empresas
-                        @break
+                    @break
+
                     @default
                         {{ $filtros['cod_maestria'] }}
                 @endswitch
             </p>
-            <p><strong>Semestre:</strong> {{ substr($filtros['cod_semestre'], 0, 4) . '-' . substr($filtros['cod_semestre'], 4, 1) }}</p>
-            <p><strong>Ciclo:</strong> 
+            <p><strong>Semestre:</strong>
+                {{ substr($filtros['cod_semestre'], 0, 4) . '-' . substr($filtros['cod_semestre'], 4, 1) }}</p>
+            <p><strong>Ciclo:</strong>
                 {{ $filtros['num_ciclo_ano_asig'] }}
-                - {{ $filtros['cod_seccion']  == '1' ? 'A' : ($filtros['num_ciclo_ano_asig'] == '2' ? 'B' : ($filtros['num_ciclo_ano_asig'] == '3' ? 'C' : 'D')) }}
+                -
+                {{ $filtros['cod_seccion'] == '1' ? 'A' : ($filtros['cod_seccion'] == '2' ? 'B' : ($filtros['cod_seccion'] == '3' ? 'C' : 'D')) }}
             </p>
             <p><strong>Nombre de la Asignatura:</strong> {{ $nombre_asignatura }}</p>
         </div>
@@ -161,12 +171,12 @@
             </thead>
             <tbody>
                 @foreach ($alumnos as $index => $alumno)
-                <tr>
-                    <td>{{ $index + 1 }}</td>
-                    <td>{{ $alumno->cod_alumno }}</td>
-                    <td>{{ $alumno->ape_paterno }} {{ $alumno->ape_materno }}, {{ $alumno->nom_alumno }}</td>
-                    <td></td>
-                </tr>
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>{{ $alumno->cod_alumno }}</td>
+                        <td>{{ $alumno->ape_paterno }} {{ $alumno->ape_materno }}, {{ $alumno->nom_alumno }}</td>
+                        <td></td>
+                    </tr>
                 @endforeach
             </tbody>
         </table>
