@@ -25,7 +25,7 @@ export default function Page() {
         <BackButton title="Volver a Silabus" href="/paginas/silabus" />
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-7xl mx-auto">
         <BentoBox title="Silabus Por Semestre" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
             <AreaChart className="w-4 h-4 text-cyan-500" />

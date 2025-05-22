@@ -116,7 +116,7 @@ export default function SustentacionesParticipacionesChart() {
     },
   };
   return (
-    <div className="h-48">
+    <div className="h-full">
       {chartData ? (
         <Bar data={chartData} options={barOptions} />
       ) : (
