@@ -95,12 +95,12 @@ export default function DownloadButton() {
           </div>
 
           <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition">
-            <span className="text-indigo-600 text-2xl mb-4">🎯</span>
+            <span className="text-indigo-600 text-2xl mb-4">📊</span>
             <h3 className="text-xl font-semibold text-gray-800 mb-2 text-center">
-              Reporte por Semestre y Vacantes
+              Reporte por Carreras
             </h3>
             <p className="text-gray-600 text-sm text-center mb-4">
-              Consulta los postulantes con vacantes disponibles.
+              Consulta los postulantes agrupados por carreras.
             </p>
             <Select
               options={semestres.map((semestre) => ({
