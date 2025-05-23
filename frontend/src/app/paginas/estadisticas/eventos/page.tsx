@@ -27,7 +27,7 @@ export default function Page() {
         <BackButton title="Volver a Eventos" href="/paginas/eventos" />
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6 max-w-7xl mx-auto">
         <BentoBox title="Eventos por Tipo" className="h-[300px] ">
           <div className="flex items-center gap-2 mb-2">
             <PieChart className="w-4 h-4 text-yellow-500" />
