@@ -22,7 +22,7 @@ export default function Page() {
   } = useModal(setShouldFetch);
 
   const handleEstadisticPage = () => {
-    navigateTo("./estadisticas/mesaAyuda");
+    navigateTo("./estadisticas/mesaDeAyuda/");
   };
 
   return (
