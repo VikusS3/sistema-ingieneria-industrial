@@ -783,6 +783,11 @@ class ReporteController extends Controller
                     $cumplidos++;
                     $tieneAlMenosUnCriterio = true;
                 }
+                //considerar el cuador de observaciones
+                if (!empty($clase['observaciones'])) {
+                    $cumplidos++;
+                    $tieneAlMenosUnCriterio = true;
+                }
 
                 if ($tieneAlMenosUnCriterio) {
                     $clasesDictadas++;
@@ -790,7 +795,7 @@ class ReporteController extends Controller
             }
 
             // Si no hay clases dictadas, el porcentaje es 0
-            $totalCriteriosPosibles = $clasesDictadas * 3;
+            $totalCriteriosPosibles = $clasesDictadas * 4;
             $porcentajeCumplimiento = $totalCriteriosPosibles > 0
                 ? ($cumplidos / $totalCriteriosPosibles) * 100
                 : 0;
@@ -884,6 +889,11 @@ class ReporteController extends Controller
                     $cumplidos++;
                     $tieneAlMenosUnCriterio = true;
                 }
+                //considerar el cuador de observaciones
+                if (!empty($clase['observaciones'])) {
+                    $cumplidos++;
+                    $tieneAlMenosUnCriterio = true;
+                }
 
                 if ($tieneAlMenosUnCriterio) {
                     $clasesDictadas++;
@@ -891,7 +901,7 @@ class ReporteController extends Controller
             }
 
             // Si no hay clases dictadas, el porcentaje es 0
-            $totalCriteriosPosibles = $clasesDictadas * 3;
+            $totalCriteriosPosibles = $clasesDictadas * 4;
             $porcentajeCumplimiento = $totalCriteriosPosibles > 0
                 ? ($cumplidos / $totalCriteriosPosibles) * 100
                 : 0;
