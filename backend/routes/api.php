@@ -72,8 +72,9 @@ Route::middleware('auth:sanctum')->group(function () {
     }
 
     //Rutas de Backup
-    Route::get('backup/generate', [BackupController::class, 'generate']);
+    Route::post('backup/generate', [BackupController::class, 'generate']);
     Route::get('backup/list', [BackupController::class, 'list']);
+    Route::get('/backup/download/{filename}', [BackupController::class, 'download'])->name('api.backup.download');
 
     $AlumnosMatriculadosRoutes = [
         'alumnos-mat-ciclos' => [AlumnosMatController::class, 'obtenerTodosLosCiclos'],
