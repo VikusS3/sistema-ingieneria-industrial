@@ -6,6 +6,7 @@ use App\Http\Controllers\AlumnosMatController;
 use App\Http\Controllers\AlumnosMatriculadosController;
 use App\Http\Controllers\AulaController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BackupController;
 use App\Http\Controllers\CursoController;
 use App\Http\Controllers\DelegadoController;
 use App\Http\Controllers\DocenteController;
@@ -70,6 +71,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource($uri, $controller);
     }
 
+    //Rutas de Backup
+    Route::get('backup/generate', [BackupController::class, 'generate']);
+    Route::get('backup/list', [BackupController::class, 'list']);
 
     $AlumnosMatriculadosRoutes = [
         'alumnos-mat-ciclos' => [AlumnosMatController::class, 'obtenerTodosLosCiclos'],
