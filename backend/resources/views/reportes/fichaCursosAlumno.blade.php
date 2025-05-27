@@ -34,6 +34,7 @@
 
         .info p {
             margin: 5px 0;
+            font-size: 12px;
         }
 
         h2 {
