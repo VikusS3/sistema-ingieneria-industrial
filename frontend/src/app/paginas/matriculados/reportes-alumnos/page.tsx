@@ -130,6 +130,7 @@ export default function Page() {
                 isLoading={isLoading}
                 isClearable
                 classNamePrefix="select"
+                className="z-10"
               />
             </div>
           </div>
