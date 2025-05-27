@@ -9,6 +9,7 @@ import {
   PersonStanding,
   Calendar,
   BookOpenCheck,
+  BookAIcon,
 } from "lucide-react";
 
 export const reporteOptions = [
@@ -48,8 +49,13 @@ export const reporteOptions = [
   },
   {
     icon: BookOpenCheck,
-    label: "Matriculados",
+    label: "Ficha de Alumnos Cursos",
     href: "/paginas/matriculados/reportes",
+  },
+  {
+    icon: BookAIcon,
+    label: "Matriculados",
+    href: "/paginas/matriculados/reportes-alumnos",
   },
 ];
 

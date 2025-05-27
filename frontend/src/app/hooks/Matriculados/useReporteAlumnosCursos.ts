@@ -4,11 +4,11 @@ import { downloadPDF, fetchPDFPreview } from "@/src/app/lib/axiosConfig";
 import dynamic from "next/dynamic";
 
 interface Filters {
-  cod_maestria: string;
-  cod_seccion: string;
-  cod_semestre: string;
-  num_ciclo_ano_asig: string;
-  cod_asignatura: string;
+  cod_maestria?: string;
+  cod_seccion?: string;
+  cod_semestre?: string;
+  num_ciclo_ano_asig?: string;
+  cod_asignatura?: string;
   cod_alumno?: string;
 }
 
@@ -41,6 +41,25 @@ export const useReporteAlumnosCurso = (filters: Filters | null = null) => {
     }
   };
 
+  const handleDownloadAlumnosPorProgramaYCiclo = () => {
+    downloadPDF(
+      `alumnos-mat-alumnos-por-programa-y-ciclo-pdf?cod_maestria=${filters?.cod_maestria}&num_ciclo_ano_asig=${filters?.num_ciclo_ano_asig}`,
+      `reporte-alumnos-por-programa-y-ciclo-${filters?.cod_maestria}-${filters?.num_ciclo_ano_asig}.pdf`
+    );
+  };
+
+  const handlePreviewAlumnosPorProgramaYCiclo = async () => {
+    const result = await fetchPDFPreview(
+      `alumnos-mat-alumnos-por-programa-y-ciclo-pdf?cod_maestria=${filters?.cod_maestria}&num_ciclo_ano_asig=${filters?.num_ciclo_ano_asig}`
+    );
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
+    }
+  };
+
   const handleDownloadFichaAlumnoCursos = (cod_alumno: string) => {
     downloadPDF(
       `alumnos-cursos-pdf?cod_alumno=${cod_alumno}`,
@@ -64,6 +83,8 @@ export const useReporteAlumnosCurso = (filters: Filters | null = null) => {
     pdfUrl,
     handleDownload,
     handlePreview,
+    handleDownloadAlumnosPorProgramaYCiclo,
+    handlePreviewAlumnosPorProgramaYCiclo,
     handleDownloadFichaAlumnoCursos,
     handlePreviewFichaAlumnoCursos,
     setPdfUrl,

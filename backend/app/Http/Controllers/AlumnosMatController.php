@@ -341,6 +341,28 @@ class AlumnosMatController extends Controller
         return $pdf->download("reporte-ficha-cursos-alumno-{$codAlumno}.pdf");
     }
 
+    public function obtenerAlumnosPorProgramaCicloPdf(Request $request)
+    {
+        $validated = $request->validate([
+            'cod_maestria' => 'required|exists:alumnos_mat,cod_maestria',
+            'num_ciclo_ano_asig' => 'required|exists:alumnos_mat,num_ciclo_ano_asig',
+        ]);
+
+        $alumnos = AlumnosMat::selectRaw('DISTINCT cod_alumno, ape_paterno, ape_materno, nom_alumno, anio_ingreso, cod_maestria, num_ciclo_ano_asig')
+            ->where('cod_maestria', $validated['cod_maestria'])
+            ->where('num_ciclo_ano_asig', $validated['num_ciclo_ano_asig'])
+            ->orderBy('ape_paterno')
+            ->get();
+
+        //return response()->json($alumnos);
+        $pdf = PDF::loadView('reportes.alumnosPorProgramaCiclo', [
+            'alumnos' => $alumnos,
+            'filtros' => $validated,
+        ]);
+
+        return $pdf->download("reporte-alumnos-por-programa-y-ciclo.pdf");
+    }
+
     /*
         Funciones para las estadisticas
     */

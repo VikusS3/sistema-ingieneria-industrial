@@ -26,20 +26,9 @@ export default function Page() {
   const [selectedAsignatura, setSelectedAsignatura] =
     useState<SelectOption | null>(null);
 
-  const [selectedAlumno, setSelectedAlumno] = useState<SelectOption | null>(
-    null
-  );
-
   // Obtener los datos de los filtros con base en la maestría y ciclo seleccionados
-  const {
-    maestrias,
-    ciclos,
-    semestres,
-    secciones,
-    asignaturas,
-    alumnosDatos,
-    isLoading,
-  } = useReporteMatriculados(selectedMaestria?.value, selectedCiclo?.value);
+  const { maestrias, ciclos, semestres, secciones, asignaturas, isLoading } =
+    useReporteMatriculados(selectedMaestria?.value, selectedCiclo?.value);
 
   // Configurar los filtros a enviar al backend
   const filters = {
@@ -57,8 +46,6 @@ export default function Page() {
     pdfUrl,
     PdfViewerComponent,
     setPdfUrl,
-    handleDownloadFichaAlumnoCursos,
-    handlePreviewFichaAlumnoCursos,
   } = useReporteAlumnosCurso(filters);
 
   useEffect(() => {
@@ -69,7 +56,6 @@ export default function Page() {
     selectedSemestre,
     selectedSeccion,
     selectedAsignatura,
-    selectedAlumno,
     setPdfUrl,
   ]);
 
@@ -125,12 +111,6 @@ export default function Page() {
                 onChange: setSelectedAsignatura,
                 isDisabled: !selectedMaestria || !selectedCiclo,
               },
-              {
-                label: "Ficha de curso por alumno",
-                value: selectedAlumno,
-                options: alumnosDatos,
-                onChange: setSelectedAlumno,
-              },
             ].map(({ label, value, options, onChange, isDisabled }, i) => (
               <div key={i}>
                 <label className="block text-sm font-semibold text-gray-700 mb-1">
@@ -160,15 +140,11 @@ export default function Page() {
           <button
             className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white text-lg font-medium rounded-full shadow hover:bg-blue-700 transition"
             onClick={() => {
-              if (selectedAlumno) {
-                handlePreviewFichaAlumnoCursos(selectedAlumno.value);
-              } else {
-                handlePreview();
-              }
+              handlePreview();
             }}
           >
             <Eye className="w-5 h-5" />
-            {selectedAlumno ? "Ver Ficha del Alumno" : "Ver Reporte"}
+            Ver Reporte
           </button>
 
           <button
@@ -180,16 +156,12 @@ export default function Page() {
            }`}
             onClick={() => {
               if (!pdfUrl) return;
-              if (selectedAlumno) {
-                handleDownloadFichaAlumnoCursos(selectedAlumno.value);
-              } else {
-                handleDownload();
-              }
+              handleDownload();
             }}
             disabled={!pdfUrl}
           >
             <DownloadIcon className="w-5 h-5" />
-            {selectedAlumno ? "Descargar Ficha" : "Descargar PDF"}
+            Descargar PDF
           </button>
         </section>
 
