@@ -87,6 +87,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'alumnos-mat-nombre-completo' => [AlumnosMatController::class, 'obtenerAlumnosNombreCompleto'],
         'alumnos-cursos-pdf' => [AlumnosMatController::class, 'obtenerCursosAlumnoPdf'],
         'alumnos-mat-alumnos-por-programa-y-ciclo-pdf' => [AlumnosMatController::class, 'obtenerAlumnosPorProgramaCicloPdf'],
+        'alumnos-mat-alumnos-por-programa-y-cursos-pdf' => [AlumnosMatController::class, 'obtenerAlumnosPorProgramaySusCursosPdf'],
     ];
 
     foreach ($AlumnosMatriculadosRoutes as $uri => $action) {

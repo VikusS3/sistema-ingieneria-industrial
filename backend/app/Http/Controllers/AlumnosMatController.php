@@ -363,6 +363,59 @@ class AlumnosMatController extends Controller
         return $pdf->download("reporte-alumnos-por-programa-y-ciclo.pdf");
     }
 
+    public function obtenerAlumnosPorProgramaySusCursosPdf(Request $request)
+    {
+        $validated = $request->validate([
+            'cod_maestria' => 'required|exists:alumnos_mat,cod_maestria',
+        ]);
+
+        // Obtener todos los registros de AlumnosMat para la maestría
+        // Esto nos dará cada fila de matriculación, que incluye el alumno y el curso
+        $matriculas = AlumnosMat::where('cod_maestria', $validated['cod_maestria'])
+            ->orderBy('ape_paterno')
+            ->orderBy('ape_materno')
+            ->orderBy('nom_alumno')
+            ->orderBy('num_ciclo_ano_asig') // Opcional: ordenar los cursos por ciclo
+            ->get();
+
+        // Estructurar los datos para el reporte
+        $alumnosConCursos = [];
+        foreach ($matriculas as $matricula) {
+            $codAlumno = $matricula->cod_alumno;
+
+            // Si el alumno no ha sido agregado, inicializamos su entrada
+            if (!isset($alumnosConCursos[$codAlumno])) {
+                $alumnosConCursos[$codAlumno] = [
+                    'cod_alumno' => $matricula->cod_alumno,
+                    'nombre_completo' => $matricula->ape_paterno . ' ' . $matricula->ape_materno . ', ' . $matricula->nom_alumno,
+                    'anio_ingreso' => $matricula->anio_ingreso,
+                    'cod_maestria' => $matricula->cod_maestria,
+                    'cursos' => [], // Aquí almacenaremos los cursos de este alumno
+                ];
+            }
+
+            // Agregar el curso a la lista de cursos del alumno
+            $alumnosConCursos[$codAlumno]['cursos'][] = [
+                'cod_asignatura' => $matricula->cod_asignatura,
+                'des_asignatura' => $matricula->des_asignatura,
+                'num_ciclo_ano_asig' => $matricula->num_ciclo_ano_asig,
+                'num_creditaje' => $matricula->num_creditaje,
+                'cod_seccion' => $matricula->cod_seccion,
+            ];
+        }
+
+        // Convertir el array asociativo a un array indexado si lo prefieres para la vista
+        $alumnos = array_values($alumnosConCursos);
+
+        $pdf = PDF::loadView('reportes.alumnosPorProgramaCicloCursos', [
+            'alumnos' => $alumnos,
+            'filtros' => $validated,
+        ]);
+
+        return $pdf->download("reporte-alumnos-por-programa-y-cursos.pdf");
+        //return response()->json($alumnos);
+    }
+
     /*
         Funciones para las estadisticas
     */

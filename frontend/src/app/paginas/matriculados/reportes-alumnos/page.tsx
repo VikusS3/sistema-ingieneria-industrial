@@ -22,6 +22,10 @@ export default function Page() {
     null
   );
 
+  const [selectPrograma, setSelectPrograma] = useState<SelectOption | null>(
+    null
+  );
+
   // Obtener los datos de los filtros con base en la maestría y ciclo seleccionados
   const { maestrias, ciclos, alumnosDatos, isLoading } = useReporteMatriculados(
     selectedMaestria?.value,
@@ -41,13 +45,21 @@ export default function Page() {
     setPdfUrl,
     handlePreviewAlumnosPorProgramaYCiclo,
     handleDownloadAlumnosPorProgramaYCiclo,
+    handleDownloadAlumnosPorProgramaYCursos,
+    handlePreviewAlumnosPorProgramaYCursos,
     handleDownloadFichaAlumnoCursos,
     handlePreviewFichaAlumnoCursos,
   } = useReporteAlumnosCurso(filters);
 
   useEffect(() => {
     setPdfUrl(null);
-  }, [selectedMaestria, selectedCiclo, selectedAlumno, setPdfUrl]);
+  }, [
+    selectedMaestria,
+    selectedCiclo,
+    selectedAlumno,
+    selectPrograma,
+    setPdfUrl,
+  ]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 p-6 text-black">
@@ -110,11 +122,12 @@ export default function Page() {
         </section>
 
         {/* Ficha del alumno */}
-        <section className="bg-gray-50 border border-gray-200 p-6 rounded-2xl shadow-inner space-y-4">
-          <h3 className="text-lg font-semibold text-gray-700 mb-2">
-            Ficha del alumno (opcional)
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="flex flex-col lg:flex-row justify-between items-stretch gap-6">
+          {/* Ficha del alumno */}
+          <section className="flex-1 bg-gray-50 border border-gray-200 p-6 rounded-2xl shadow-inner space-y-4">
+            <h3 className="text-lg font-semibold text-gray-700 mb-2">
+              Ficha del alumno (opcional)
+            </h3>
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-1">
                 Ficha de curso por alumno
@@ -130,11 +143,37 @@ export default function Page() {
                 isLoading={isLoading}
                 isClearable
                 classNamePrefix="select"
-                className="z-10"
               />
             </div>
-          </div>
-        </section>
+          </section>
+
+          {/* Ficha por programa y cursos */}
+          <section className="flex-1 bg-gray-50 border border-gray-200 p-6 rounded-2xl shadow-inner space-y-4">
+            <h3 className="text-lg font-semibold text-gray-700 mb-2">
+              Ficha de alumnos por programa y cursos (opcional)
+            </h3>
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-1">
+                Programa
+              </label>
+              <Select
+                value={selectPrograma}
+                options={maestrias?.map((item) => ({
+                  ...item,
+                  value: String(item.value),
+                }))}
+                onChange={(v: any) => {
+                  setSelectPrograma(v);
+                  setSelectedAlumno(null);
+                }}
+                placeholder="Selecciona programa"
+                isLoading={isLoading}
+                isClearable
+                classNamePrefix="select"
+              />
+            </div>
+          </section>
+        </div>
 
         {/* Botones */}
         <section className="flex flex-col sm:flex-row justify-center items-center gap-6">
@@ -143,6 +182,8 @@ export default function Page() {
             onClick={() => {
               if (selectedAlumno) {
                 handlePreviewFichaAlumnoCursos(selectedAlumno.value);
+              } else if (selectPrograma) {
+                handlePreviewAlumnosPorProgramaYCursos(selectPrograma.value);
               } else {
                 handlePreviewAlumnosPorProgramaYCiclo();
               }
@@ -162,6 +203,8 @@ export default function Page() {
               if (!pdfUrl) return;
               if (selectedAlumno) {
                 handleDownloadFichaAlumnoCursos(selectedAlumno.value);
+              } else if (selectPrograma) {
+                handleDownloadAlumnosPorProgramaYCursos(selectPrograma.value);
               } else {
                 handleDownloadAlumnosPorProgramaYCiclo();
               }

@@ -79,6 +79,27 @@ export const useReporteAlumnosCurso = (filters: Filters | null = null) => {
     }
   };
 
+  const handleDownloadAlumnosPorProgramaYCursos = (cod_maestria: string) => {
+    downloadPDF(
+      `alumnos-mat-alumnos-por-programa-y-cursos-pdf?cod_maestria=${cod_maestria}`,
+      `reporte-alumnos-por-programa-y-cursos-${cod_maestria}.pdf`
+    );
+  };
+
+  const handlePreviewAlumnosPorProgramaYCursos = async (
+    cod_maestria: string
+  ) => {
+    const result = await fetchPDFPreview(
+      `alumnos-mat-alumnos-por-programa-y-cursos-pdf?cod_maestria=${cod_maestria}`
+    );
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
+    }
+  };
+
   return {
     pdfUrl,
     handleDownload,
@@ -87,6 +108,8 @@ export const useReporteAlumnosCurso = (filters: Filters | null = null) => {
     handlePreviewAlumnosPorProgramaYCiclo,
     handleDownloadFichaAlumnoCursos,
     handlePreviewFichaAlumnoCursos,
+    handleDownloadAlumnosPorProgramaYCursos,
+    handlePreviewAlumnosPorProgramaYCursos,
     setPdfUrl,
     PdfViewerComponent,
   };
