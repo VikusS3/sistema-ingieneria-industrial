@@ -200,10 +200,11 @@ class AlumnosMatController extends Controller
             'num_ciclo_ano_asig' => 'required|integer'
         ]);
 
-        $asignaturas = AlumnosMat::where('cod_maestria', $request->cod_maestria)
+        $asignaturas = DB::table('alumnos_mat')
+            ->where('cod_maestria', $request->cod_maestria)
             ->where('num_ciclo_ano_asig', $request->num_ciclo_ano_asig)
-            ->select('cod_asignatura', 'des_asignatura')
-            ->distinct()
+            ->select('des_asignatura', DB::raw('MIN(cod_asignatura) as cod_asignatura'))
+            ->groupBy('des_asignatura')
             ->orderBy('des_asignatura')
             ->get()
             ->map(fn($asig) => [
