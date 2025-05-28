@@ -22,7 +22,7 @@ class DocenteReporteController extends Controller
         $data = [
             'title' => 'Reporte de docentes',
             'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
-            'docentes' => Docente::all()
+            'docentes' => Docente::orderBy('nombre', 'asc')->get()
         ];
 
         $pdf = PDF::loadView('reportes.docentes', $data);
@@ -33,7 +33,7 @@ class DocenteReporteController extends Controller
 
     public function obtenerDocentesActivos()
     {
-        $reporte = Docente::where('estado', false)->get();
+        $reporte = Docente::where('estado', false)->orderBy('nombre', 'asc')->get();
         if ($reporte->isEmpty()) {
             return response()->json(['message' => 'No se encontraron docentes activos'], 404);
         }
@@ -43,7 +43,7 @@ class DocenteReporteController extends Controller
 
     public function obtenerDocentesInactivos()
     {
-        $reporte = Docente::where('estado', true)->get();
+        $reporte = Docente::where('estado', true)->orderBy('nombre', 'asc')->get();
         if ($reporte->isEmpty()) {
             return response()->json(['message' => 'No se encontraron docentes inactivos'], 404);
         }
@@ -53,7 +53,7 @@ class DocenteReporteController extends Controller
 
     public function obtenerDocentesPorGrado($grado)
     {
-        $reporte = Docente::where('grado_academico', $grado)->get();
+        $reporte = Docente::where('grado_academico', $grado)->orderBy('nombre', 'asc')->get();
         if ($reporte->isEmpty()) {
             return response()->json(['message' => 'No se encontraron docentes con el grado indicado'], 404);
         }
@@ -72,7 +72,7 @@ class DocenteReporteController extends Controller
 
     public function obtenerDocentesPorContratoPdf($contrato)
     {
-        $reporte = Docente::where('contrato', $contrato)->get();
+        $reporte = Docente::where('contrato', $contrato)->orderBy('nombre', 'asc')->get();
         if ($reporte->isEmpty()) {
             return response()->json(['message' => 'No se encontraron docentes con el contrato indicado'], 404);
         }
