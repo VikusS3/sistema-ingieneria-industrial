@@ -118,10 +118,14 @@ export default function Page() {
                 </label>
                 <Select
                   value={value}
-                  options={options?.map((item) => ({
-                    ...item,
-                    value: String(item.value),
-                  }))}
+                  options={
+                    Array.isArray(options)
+                      ? options?.map((item) => ({
+                          ...item,
+                          value: String(item.value),
+                        }))
+                      : []
+                  }
                   onChange={onChange}
                   placeholder={`Selecciona ${label.toLowerCase()}`}
                   isLoading={isLoading}
