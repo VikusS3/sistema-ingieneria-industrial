@@ -99,17 +99,17 @@ export default function Page() {
                 onChange: setSelectedSemestre,
               },
               {
-                label: "Sección",
-                value: selectedSeccion,
-                options: secciones,
-                onChange: setSelectedSeccion,
-              },
-              {
                 label: "Asignatura",
                 value: selectedAsignatura,
                 options: asignaturas,
                 onChange: setSelectedAsignatura,
                 isDisabled: !selectedMaestria || !selectedCiclo,
+              },
+              {
+                label: "Sección",
+                value: selectedSeccion,
+                options: secciones,
+                onChange: setSelectedSeccion,
               },
             ].map(({ label, value, options, onChange, isDisabled }, i) => (
               <div key={i}>
