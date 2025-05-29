@@ -352,7 +352,7 @@ class ReporteController extends Controller
 
     public function obtenerAlumnosInscritosPdf()
     {
-        $alumnos = AlumnosInscritos::all();
+        $alumnos = AlumnosInscritos::orderBy('apellido_paterno', 'asc')->get();
         if ($alumnos->isEmpty()) {
             return response()->json(['message' => 'No se encontraron alumnos inscritos'], 404);
         }
@@ -376,7 +376,7 @@ class ReporteController extends Controller
 
         $alumnos = AlumnosInscritos::select('programa', 'nombres', 'apellido_paterno', 'apellido_materno', 'bachiller', 'universidad_bachiller', 'cargo_actual')
             ->where('semestre', $semestre)
-            ->orderBy('semestre')
+            ->orderBy('nombres', 'asc')
             ->get();
 
         if ($alumnos->isEmpty()) {
@@ -432,6 +432,7 @@ class ReporteController extends Controller
             ->selectRaw('TRIM(BOTH " -" FROM a.programa) as programa, COUNT(*) as total_postulantes')
             ->where('a.semestre', $semestre)
             ->groupBy('programa')
+            ->orderBy('apellido_paterno', 'asc')
             ->get();
 
         $totalVacantes = 0;
@@ -481,7 +482,7 @@ class ReporteController extends Controller
 
     public function obtenerAlumnosInscritosPdfPorSemestre($semestre)
     {
-        $alumnos = AlumnosInscritos::where('semestre', $semestre)->get();
+        $alumnos = AlumnosInscritos::where('semestre', $semestre)->orderBy('apellido_paterno', 'asc')->get();
 
 
         $cantidad = $alumnos->count();
