@@ -10,7 +10,7 @@ class SustentacionesReporteController extends Controller
 {
     public function obtenerReporteSustentaciones()
     {
-        $reporte = Sustentaciones::with('jurado_presidente', 'jurado_examinador_1', 'jurado_examinador_2', 'asesor')->get();
+        $reporte = Sustentaciones::with('jurado_presidente', 'jurado_examinador_1', 'jurado_examinador_2', 'asesor')->orderBy('nombre_sustentador', 'asc')->get();
         if ($reporte->isEmpty()) {
             return response()->json(['message' => 'No se encontraron sustentaciones'], 404);
         }
@@ -19,7 +19,7 @@ class SustentacionesReporteController extends Controller
 
     public function obtenerReporteSustentacionesPdf()
     {
-        $sustentaciones = Sustentaciones::all();
+        $sustentaciones = Sustentaciones::orderBy('nombre_sustentador', 'asc')->get();
         foreach ($sustentaciones as $sustentacion) {
             $sustentacion->jurado_presidente = $sustentacion->jurado_presidente()->first();
             $sustentacion->jurado_examinador_1 = $sustentacion->jurado_examinador_1()->first();
@@ -43,7 +43,7 @@ class SustentacionesReporteController extends Controller
 
     public function obtenerSustentacionesPendientesPdf()
     {
-        $reporte = Sustentaciones::where('estado', 'Pendiente')->get();
+        $reporte = Sustentaciones::where('estado', 'Pendiente')->orderBy('nombre_sustentador', 'asc')->get();
         // if ($reporte->isEmpty()) {
         //     return response()->json(['message' => 'No se encontraron sustentaciones aprobadas'], 404);
         // }
@@ -68,7 +68,7 @@ class SustentacionesReporteController extends Controller
 
     public function obtenerSustentacionesFinalizadasPdf()
     {
-        $reporte = Sustentaciones::where('estado', 'Finalizado')->get();
+        $reporte = Sustentaciones::where('estado', 'Finalizado')->orderBy('nombre_sustentador', 'asc')->get();
         // if ($reporte->isEmpty()) {
         //     return response()->json(['message' => 'No se encontraron sustentaciones finalizadas'], 404);
         // }
