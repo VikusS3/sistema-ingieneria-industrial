@@ -137,7 +137,7 @@
     [x] Cambiar el reporte de asistencia del docente
 
 
-    [] PERFIL DEL ALUMNO:
+    [] PERFIL DEL ALUMNO (NO SE SI LO HICE):
         [] subir el archivo
         [] asociarlo con los cursos que tiene la base de datos
         [] que vea su control de asistencia
