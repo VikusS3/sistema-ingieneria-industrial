@@ -128,7 +128,7 @@ class ReporteController extends Controller
     /*Reportes para los delegados */
     public function obtenerReporteDelegados()
     {
-        $reporte = Delegado::all();
+        $reporte = Delegado::orderBy('nombre', 'asc')->get();
         if ($reporte->isEmpty()) {
             return response()->json(['message' => 'No se encontraron delegados'], 404);
         }
@@ -137,7 +137,7 @@ class ReporteController extends Controller
 
     public function obtenerReporteDelegadosActivosPdf()
     {
-        $delegados = Delegado::where('estado', 'activo')->get();
+        $delegados = Delegado::where('estado', 'activo')->orderBy('nombre', 'asc')->get();
         $data = [
             'title' => 'Reporte de delegados activos',
             'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
@@ -154,7 +154,7 @@ class ReporteController extends Controller
 
     public function obtenerReporteDelegadosPorSemestre($semestre)
     {
-        $delegados = Delegado::where('semestre', $semestre)->get();
+        $delegados = Delegado::where('semestre', $semestre)->orderBy('nombre', 'asc')->get();
         if ($delegados->isEmpty()) {
             return response()->json(['message' => 'No se encontraron delegados para el semestre indicado'], 404);
         }
