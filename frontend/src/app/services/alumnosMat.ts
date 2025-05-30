@@ -9,6 +9,7 @@ import {
   TotalAlumnosMatAnioIngreso,
   TotalAlumnosMatFechaMatriculacion,
   TotalAlumnosMatMaestriaCiclo,
+  AlumnosPorPlan,
 } from "../types/AlumnosMat";
 import { handleError } from "../utils/errorHandler";
 
@@ -137,6 +138,22 @@ export const totalAlumnosMatriculadosCreditos = async (
 ): Promise<any> => {
   try {
     const response = await api.get(`alumnos-mat-distribucion-creditos`, {
+      params: {
+        cod_semestre: codSemestre,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const totalAlumnosMatriculadosPorPlan = async (
+  codSemestre?: string
+): Promise<AlumnosPorPlan[]> => {
+  try {
+    const response = await api.get(`alumnos-mat-cantidad-alumnos-por-plan`, {
       params: {
         cod_semestre: codSemestre,
       },

@@ -569,12 +569,6 @@ class AlumnosMatController extends Controller
         return response()->json($totalPorMaestriaPorCiclo);
     }
 
-    /*
-        Distribución de créditos:
-
-        Gráfico de caja (boxplot) para mostrar la distribución de num_creditaje por especialidad o semestre.
-    */
-
     public function distribucionCreditos(Request $request)
     {
         $query = AlumnosMat::query();
@@ -589,5 +583,20 @@ class AlumnosMatController extends Controller
             ->pluck('num_creditaje', 'cod_maestria');
 
         return response()->json($creditos);
+    }
+
+    public function cantidadDeAlumnosPorCodigoDePlan(Request $request)
+    {
+        $query = AlumnosMat::query();
+
+        if ($request->has('cod_semestre')) {
+            $query->where('cod_semestre', $request->cod_semestre);
+        }
+
+        $alumnos = $query->select('cod_plan', DB::raw('COUNT(DISTINCT cod_alumno) as total'))
+            ->groupBy('cod_plan')
+            ->get();
+
+        return response()->json($alumnos);
     }
 }

@@ -76,9 +76,7 @@ export interface AlumnosMatDatos {
   value: number;
 }
 
-export interface TotalAlumnosMatCreditos {
-  MDE: number;
-  MII: number;
-  MPRLA: number;
-  MSCM: number;
+export interface AlumnosPorPlan {
+  cod_plan: string;
+  total: number;
 }
