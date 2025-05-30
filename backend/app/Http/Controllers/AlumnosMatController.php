@@ -433,7 +433,7 @@ class AlumnosMatController extends Controller
             DB::raw('COUNT(DISTINCT cod_alumno) as total')
         )
             ->groupBy('cod_maestria', 'cod_asignatura', 'des_asignatura', 'num_ciclo_ano_asig')
-            ->orderBy('num_ciclo_ano_asig', 'asc')
+            //->orderBy('num_ciclo_ano_asig', 'asc')
             // Primero muestra el 0, luego los demás en orden ascendente
             ->get();
 
