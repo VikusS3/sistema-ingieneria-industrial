@@ -45,11 +45,12 @@ export default function Page() {
               label: semestre.nombre,
             }))}
             onChange={(selectedOption) =>
-              setSemestre(selectedOption?.value as string)
+              setSemestre(selectedOption?.value as string | null)
             }
             placeholder="Seleccione un semestre"
             isClearable
             className="w-full sm:w-96"
+            value={semestre ? { value: semestre, label: semestre } : undefined}
           />
         </div>
 
