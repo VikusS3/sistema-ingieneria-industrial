@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import api from "../lib/axiosConfig";
 import {
   AlumnosMat,
@@ -120,6 +121,22 @@ export const TotalAlumnosMatMaestriaPorCiclo = async (
 ): Promise<TotalAlumnosMatMaestriaCiclo[]> => {
   try {
     const response = await api.get(`/estadistica/matriculados-maestria-ciclo`, {
+      params: {
+        cod_semestre: codSemestre,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};
+
+export const totalAlumnosMatriculadosCreditos = async (
+  codSemestre?: string
+): Promise<any> => {
+  try {
+    const response = await api.get(`alumnos-mat-distribucion-creditos`, {
       params: {
         cod_semestre: codSemestre,
       },

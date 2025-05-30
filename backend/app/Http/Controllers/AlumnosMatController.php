@@ -417,6 +417,34 @@ class AlumnosMatController extends Controller
         //return response()->json($alumnos);
     }
 
+    public function totalAlumnosMatPorEspecialidadPdf(Request $request)
+    {
+        $query = AlumnosMat::query();
+
+        if ($request->filled('cod_semestre')) {
+            $query->where('cod_semestre', $request->cod_semestre);
+        }
+
+        $totales = $query->select(
+            'cod_maestria',
+            'cod_asignatura',
+            'des_asignatura',
+            'num_ciclo_ano_asig',
+            DB::raw('COUNT(DISTINCT cod_alumno) as total')
+        )
+            ->groupBy('cod_maestria', 'cod_asignatura', 'des_asignatura', 'num_ciclo_ano_asig')
+            ->orderBy('num_ciclo_ano_asig', 'asc')
+            // Primero muestra el 0, luego los demás en orden ascendente
+            ->get();
+
+        //return response()->json($totales);
+        $pdf = PDF::loadView('reportes.totalAlumnosMatPorEspecialidad', [
+            'totales' => $totales,
+            'filtros' => $request->all(),
+        ]);
+
+        return $pdf->download("reporte-total-alumnos-por-especialidad.pdf");
+    }
     /*
         Funciones para las estadisticas
     */
@@ -539,5 +567,27 @@ class AlumnosMatController extends Controller
             ->get();
 
         return response()->json($totalPorMaestriaPorCiclo);
+    }
+
+    /*
+        Distribución de créditos:
+
+        Gráfico de caja (boxplot) para mostrar la distribución de num_creditaje por especialidad o semestre.
+    */
+
+    public function distribucionCreditos(Request $request)
+    {
+        $query = AlumnosMat::query();
+
+        if ($request->has('cod_semestre')) {
+            $query->where('cod_semestre', $request->cod_semestre);
+        }
+
+        $creditos = $query->select('num_creditaje', 'cod_maestria')
+            ->whereNotNull('num_creditaje')
+            ->get()
+            ->pluck('num_creditaje', 'cod_maestria');
+
+        return response()->json($creditos);
     }
 }

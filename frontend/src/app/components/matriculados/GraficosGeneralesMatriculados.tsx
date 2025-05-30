@@ -6,6 +6,7 @@ import MatriculadosProgramaChart from "../../paginas/estadisticas/matriculados/M
 import MatriculadosCicloChart from "../../paginas/estadisticas/matriculados/MatriculadosInscritosChart";
 import MatriculadosPorAnioIngreso from "../../paginas/estadisticas/matriculados/MatriculadosPorSemestre";
 import { MatriculadosPorMaestriaCiclo } from "../../paginas/estadisticas/matriculados/MatriculadosPorMaestriaCiclo";
+import MatriculadosDistribucionCreditos from "../../paginas/estadisticas/matriculados/MatriculadosDistribucionCreditos";
 
 export default function GraficosGeneralesMatriculados() {
   return (
@@ -42,6 +43,18 @@ export default function GraficosGeneralesMatriculados() {
             <span className="text-sm text-gray-600">Por Ciclo</span>
           </div>
           <MatriculadosCicloChart />
+        </BentoBox>
+        <BentoBox
+          title="Distribución de Creditaje Promedio"
+          className="h-[300px] "
+        >
+          <div className="flex items-center gap-2 mb-2">
+            <PieChart className="w-4 h-4 text-purple-500" />
+            <span className="text-sm text-gray-600">
+              Distribución de Creditaje Promedio
+            </span>
+          </div>
+          <MatriculadosDistribucionCreditos />
         </BentoBox>
       </div>
     </>

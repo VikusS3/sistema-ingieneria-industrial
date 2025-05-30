@@ -75,3 +75,10 @@ export interface AlumnosMatDatos {
   label: string;
   value: number;
 }
+
+export interface TotalAlumnosMatCreditos {
+  MDE: number;
+  MII: number;
+  MPRLA: number;
+  MSCM: number;
+}
