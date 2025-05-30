@@ -88,14 +88,24 @@
             </thead>
             <tbody>
                 @foreach ($cursos as $curso)
+                    @php
+                        $horario = $curso->horarios->first();
+                    @endphp
                     <tr>
                         <td>{{ $curso->programa->codigo ?? 'n/a' }}</td>
                         <td>{{ $curso->ciclo }}</td>
                         <td>{{ $curso->nombre }}</td>
                         <td>{{ $curso->seccion }}</td>
-                        <td>{{ $curso->horarios->first()->docente->nombre . ' ' . $curso->horarios->first()->docente->apellido ?? 'n/a' }}
+                        <td>
+                            @if ($horario && $horario->docente)
+                                {{ $horario->docente->nombre }} {{ $horario->docente->apellido }}
+                            @else
+                                n/a
+                            @endif
                         </td>
-                        <td>{{ $curso->horarios->first()->link_meet ?? 'n/a' }}</td>
+                        <td>
+                            {{ $horario->link_meet ?? 'n/a' }}
+                        </td>
                     </tr>
                 @endforeach
             </tbody>
