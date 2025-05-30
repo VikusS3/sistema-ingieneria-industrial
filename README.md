@@ -162,7 +162,7 @@
     [x] Ver que reportes se puede obtener de los registros
     [x] Ver en el reporte ver los registros de cada clase de lo que marco o lo que falto
     [x]Ver reporte general del seguimiento en un solo reporte con su cumpliento
-    [] Añadir un filtro para el reporte del seguimiento docente? (no se si lo hice :v)
+    [x] Añadir un filtro para el reporte del seguimiento docente? (no se si lo hice :v)
     [] Poder editar el registro por si se confundio en algun dato (ni de broma lo hago asi esta bien 🎉)
 
 ## Ordernar tablade asistencia docente
