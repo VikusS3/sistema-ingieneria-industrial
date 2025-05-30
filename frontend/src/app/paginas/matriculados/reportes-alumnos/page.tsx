@@ -6,6 +6,7 @@ import Select from "react-select";
 import { useEffect, useState } from "react";
 import { useReporteMatriculados } from "@/src/app/hooks/Matriculados/useReporteMatriculados";
 import { useReporteAlumnosCurso } from "@/src/app/hooks/Matriculados/useReporteAlumnosCursos";
+import { useSemestre } from "@/src/app/hooks/Semestre/useSemestre";
 
 type SelectOption = {
   value: string;
@@ -23,6 +24,10 @@ export default function Page() {
   );
 
   const [selectPrograma, setSelectPrograma] = useState<SelectOption | null>(
+    null
+  );
+
+  const [selectSemestre, setSelectSemestre] = useState<SelectOption | null>(
     null
   );
 
@@ -49,7 +54,11 @@ export default function Page() {
     handlePreviewAlumnosPorProgramaYCursos,
     handleDownloadFichaAlumnoCursos,
     handlePreviewFichaAlumnoCursos,
+    handleDownloadTotalAlumnosMatPorEspecialidad,
+    handlePreviewTotalAlumnosMatPorEspecialidad,
   } = useReporteAlumnosCurso(filters);
+
+  const { semestres } = useSemestre();
 
   useEffect(() => {
     setPdfUrl(null);
@@ -58,6 +67,7 @@ export default function Page() {
     selectedCiclo,
     selectedAlumno,
     selectPrograma,
+    selectSemestre,
     setPdfUrl,
   ]);
 
@@ -173,6 +183,33 @@ export default function Page() {
               />
             </div>
           </section>
+
+          {/* Ficha por programa y cursos */}
+          <section className="flex-1 bg-gray-50 border border-gray-200 p-6 rounded-2xl shadow-inner space-y-4">
+            <h3 className="text-lg font-semibold text-gray-700 mb-2">
+              Ficha cantidad de alumnos por especialidad (opcional)
+            </h3>
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-1">
+                Semestre
+              </label>
+              <Select
+                value={selectSemestre}
+                options={semestres?.map((item) => ({
+                  ...item,
+                  value: String(item.nombre),
+                }))}
+                onChange={(v: any) => {
+                  setSelectSemestre(v);
+                  setSelectedAlumno(null);
+                }}
+                placeholder="Selecciona semestre"
+                isLoading={isLoading}
+                isClearable
+                classNamePrefix="select"
+              />
+            </div>
+          </section>
         </div>
 
         {/* Botones */}
@@ -184,6 +221,10 @@ export default function Page() {
                 handlePreviewFichaAlumnoCursos(selectedAlumno.value);
               } else if (selectPrograma) {
                 handlePreviewAlumnosPorProgramaYCursos(selectPrograma.value);
+              } else if (selectSemestre) {
+                handlePreviewTotalAlumnosMatPorEspecialidad(
+                  selectSemestre.label
+                );
               } else {
                 handlePreviewAlumnosPorProgramaYCiclo();
               }
@@ -205,6 +246,10 @@ export default function Page() {
                 handleDownloadFichaAlumnoCursos(selectedAlumno.value);
               } else if (selectPrograma) {
                 handleDownloadAlumnosPorProgramaYCursos(selectPrograma.value);
+              } else if (selectSemestre) {
+                handleDownloadTotalAlumnosMatPorEspecialidad(
+                  selectSemestre.label
+                );
               } else {
                 handleDownloadAlumnosPorProgramaYCiclo();
               }

@@ -100,6 +100,29 @@ export const useReporteAlumnosCurso = (filters: Filters | null = null) => {
     }
   };
 
+  const handleDownloadTotalAlumnosMatPorEspecialidad = (
+    cod_semestre: string
+  ) => {
+    downloadPDF(
+      `alumnos-mat-total-alumnos-por-especialidad-pdf?cod_semestre=${cod_semestre}`,
+      `reporte-total-alumnos-por-especialidad-${cod_semestre}.pdf`
+    );
+  };
+
+  const handlePreviewTotalAlumnosMatPorEspecialidad = async (
+    cod_semestre: string
+  ) => {
+    const result = await fetchPDFPreview(
+      `alumnos-mat-total-alumnos-por-especialidad-pdf?cod_semestre=${cod_semestre}`
+    );
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
+    }
+  };
+
   return {
     pdfUrl,
     handleDownload,
@@ -110,6 +133,8 @@ export const useReporteAlumnosCurso = (filters: Filters | null = null) => {
     handlePreviewFichaAlumnoCursos,
     handleDownloadAlumnosPorProgramaYCursos,
     handlePreviewAlumnosPorProgramaYCursos,
+    handleDownloadTotalAlumnosMatPorEspecialidad,
+    handlePreviewTotalAlumnosMatPorEspecialidad,
     setPdfUrl,
     PdfViewerComponent,
   };
