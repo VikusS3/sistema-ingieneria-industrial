@@ -15,10 +15,7 @@ export default function Page() {
 
           {/* Lista de aulas */}
           <div className="flex flex-col gap-4">
-            <SustentacionListUser
-              shouldRefresh={false} // Prop para refrescar la lista
-              onSustentacionChange={() => {}} // Prop para actualizar la lista
-            />
+            <SustentacionListUser />
           </div>
         </div>
       </div>
