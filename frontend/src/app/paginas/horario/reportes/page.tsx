@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Eye,
   DownloadIcon,
@@ -21,6 +21,7 @@ export default function DownloadButton() {
     handleDownloadDocenteHorario,
     handlePreviewAsistenciaDocente,
     handlePreviewDocenteHorario,
+    setPdfUrl,
     pdfUrl,
   } = useReportesHorario();
   const [id_docente, setIdDocente] = useState<number | null>(null);
@@ -35,6 +36,10 @@ export default function DownloadButton() {
     value: docente.id_docente,
     label: `${docente.nombre} ${docente.apellido}`,
   }));
+
+  useEffect(() => {
+    setPdfUrl(null);
+  }, [setPdfUrl, id_docente, id_docente_asistencia]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-300 p-8 text-black">

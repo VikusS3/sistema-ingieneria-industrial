@@ -43,6 +43,7 @@ export const useReportesHorario = () => {
 
   return {
     pdfUrl,
+    setPdfUrl,
     handleDownloadDocenteHorario,
     handlePreviewDocenteHorario,
     handleDownloadAsistenciaDocente,
