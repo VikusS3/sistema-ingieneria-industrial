@@ -103,5 +103,6 @@ export default function useReporteEventos() {
     handlePreviewByMonthYear,
     filtersChanged,
     handleFiltersChange,
+    setPdfUrl,
   };
 }

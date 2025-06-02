@@ -3,6 +3,7 @@ import { Eye, DownloadIcon, FileTextIcon, CalendarIcon } from "lucide-react";
 import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackToDashboardReporte";
 import { months } from "@/src/app/constants/days";
 import useReporteEventos from "@/src/app/hooks/Eventos/useReporteEventos";
+import { useEffect } from "react";
 export default function DownloadButton() {
   const {
     PdfViewerComponent,
@@ -10,6 +11,7 @@ export default function DownloadButton() {
     handlePreview,
     handlePreviewByMonthYear,
     pdfUrl,
+    setPdfUrl,
     selectedMonth,
     selectedYear,
     setSelectedMonth,
@@ -18,6 +20,10 @@ export default function DownloadButton() {
 
   const currentYear = new Date().getFullYear();
   const years = Array.from({ length: 10 }, (_, i) => currentYear - i); // Últimos 10 años
+
+  useEffect(() => {
+    setPdfUrl(null);
+  }, [setPdfUrl, selectedMonth, selectedYear]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-100 via-gray-200 to-gray-300 p-10 text-gray-800">
