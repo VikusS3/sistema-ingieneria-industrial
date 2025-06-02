@@ -91,7 +91,7 @@ export default function Page() {
             {/* Programa */}
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-1">
-                Programa
+                Programas
               </label>
               <Select
                 value={selectedMaestria}
