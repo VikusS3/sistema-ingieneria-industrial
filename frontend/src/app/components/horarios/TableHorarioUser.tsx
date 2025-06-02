@@ -23,7 +23,7 @@ export const TableHorarioUser: React.FC<HorarioTableUserProps> = ({
     hora_inicio: horario.hora_inicio,
     hora_fin: horario.hora_fin,
     dia: horario.dia,
-    id_aula: horario.aula.nombre,
+    id_aula: horario.aula?.nombre || "No asignada",
     id_curso: horario.curso.nombre,
     id_docente: horario.docente.nombre,
     id_semestre: horario.semestre.nombre,
