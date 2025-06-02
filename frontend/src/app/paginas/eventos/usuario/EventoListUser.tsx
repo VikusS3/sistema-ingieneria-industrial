@@ -5,24 +5,15 @@ import { TableEventosUser } from "@/src/app/components/eventos/TableEventosUser"
 import SearchBar from "@/src/app/components/ui/SearchBar";
 import SkeletonEventos from "@/src/app/components/skeletons/SkeletonEventos";
 import { searchFieldEventos } from "@/src/app/constants/searchFields";
-import { useEventosForUser } from "@/src/app/hooks/Eventos/useEventos";
+import { useEventos } from "@/src/app/hooks/Eventos/useEventos";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
 import { RefreshCcw } from "lucide-react";
-import { useState } from "react";
 
-interface EventoListProps {
-  shouldRefresh: boolean;
-  onEventoChange?: (id?: number) => void;
-  isModalOpen?: boolean;
-}
-export default function EventoListUser({ shouldRefresh }: EventoListProps) {
-  const [refreshKey, setRefreshKey] = useState(0);
-  const { eventosForUser, loading } = useEventosForUser(
-    shouldRefresh || refreshKey > 0
-  );
+export default function EventoListUser() {
+  const { eventos, loading, refetchEventos } = useEventos();
 
   const { setSearchField, setQuery, filteredData } = useFilter(
-    eventosForUser,
+    eventos,
     "nombre"
   );
 
@@ -30,7 +21,7 @@ export default function EventoListUser({ shouldRefresh }: EventoListProps) {
     return <SkeletonEventos />;
   }
   const handleRefresh = () => {
-    setRefreshKey((prev) => prev + 1);
+    refetchEventos();
   };
 
   return (
@@ -58,12 +49,7 @@ export default function EventoListUser({ shouldRefresh }: EventoListProps) {
         </button>
       </div>
 
-      <TableEventosUser
-        eventos={filteredData}
-        // currentPage={currentPage}
-        // handlePageChange={handlePageChange}
-        // totalPages={totalPages}
-      />
+      <TableEventosUser eventos={filteredData} />
     </div>
   );
 }

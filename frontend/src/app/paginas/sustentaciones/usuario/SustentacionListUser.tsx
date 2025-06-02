@@ -3,38 +3,25 @@ import { TableSustentacionesUser } from "@/src/app/components/sustentaciones/Tab
 import SearchBar from "@/src/app/components/ui/SearchBar";
 import SkeletonSustentaciones from "@/src/app/components/skeletons/SkeletonSustentaciones";
 import { searchFieldsSustentaciones } from "@/src/app/constants/searchFields";
-import { useSustentacionesForUser } from "@/src/app/hooks/Sustentaciones/useSustentaciones";
+import { useSustentaciones } from "@/src/app/hooks/Sustentaciones/useSustentaciones";
 import useFilter from "@/src/app/hooks/Filtros/useFilter";
-import { useState } from "react";
 import { RefreshCcw } from "lucide-react";
 
-interface SustentacionListProps {
-  shouldRefresh: boolean;
-  onSustentacionChange: (id?: number) => void;
-  isModalOpen?: boolean;
-}
-
-export default function SustentacionListUser({
-  shouldRefresh,
-
-  isModalOpen,
-}: SustentacionListProps) {
-  const [refreshKey, setRefreshKey] = useState(0);
-  const { sustentacionesForUser, loading } = useSustentacionesForUser(
-    refreshKey > 0 || shouldRefresh
-  );
+export default function SustentacionListUser() {
+  const { sustentaciones, loading, refetchSustentaciones } =
+    useSustentaciones();
 
   const { setSearchField, setQuery, filteredData } = useFilter(
-    sustentacionesForUser,
+    sustentaciones,
     "nombre"
   );
 
-  if (loading && !isModalOpen) {
+  if (loading) {
     return <SkeletonSustentaciones />;
   }
 
   const handleRefresh = () => {
-    setRefreshKey((prev) => prev + 1);
+    refetchSustentaciones();
   };
 
   return (
