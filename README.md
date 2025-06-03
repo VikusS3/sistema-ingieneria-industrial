@@ -136,14 +136,6 @@
     [x] Hacer el reporte de la marcacion por docentes y por cada docente
     [x] Cambiar el reporte de asistencia del docente
 
-
-    [] PERFIL DEL ALUMNO (NO SE SI LO HICE):
-        [] subir el archivo
-        [] asociarlo con los cursos que tiene la base de datos
-        [] que vea su control de asistencia
-        [] asociar los alumnos de ese curso
-        [] permitir marcar la asistencia del alumno
-
 ## Sobre las estadisticas
 
     [x] Reporte de nombre,ap.materno, ap.paterno, bachiller, universidad de bachiller, año bachiller
@@ -230,3 +222,12 @@
 [x] Reporte para saber de que carrera son los postulantes
 
 [x] Especificar las sustetatciones osea en Reportes
+
+# ANALIZAR POSIBLE IMPLEMENTACION DE CARGAR LA LISTA DE ALUMNOS POR SU CURSO
+
+        [] DATOS DEL ALUMNO (SI LO HICE ✔ ):
+        [x] subir el archivo
+        [] asociarlo con los cursos que tiene la base de datos, para que el docente vea esos datos (alumnos)
+        [] elaborar la plantilla para el registro de notas
+        [] que vea su control de asistencia
+        [] permitir marcar la asistencia del alumno
