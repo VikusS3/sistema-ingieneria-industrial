@@ -1,5 +1,6 @@
 "use client";
 import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackToDashboardReporte";
+import ContainerSelect from "@/src/app/components/postulantes/ContainerSelect";
 import useReportePostulantes from "@/src/app/hooks/Postulantes/useReportePostulantes";
 import { useSemestre } from "@/src/app/hooks/Semestre/useSemestre";
 import Select from "react-select";
@@ -25,14 +26,11 @@ export default function DownloadButton() {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition">
-            <span className="text-indigo-600 text-2xl mb-4">📊</span>
-            <h3 className="text-xl font-semibold text-gray-800 mb-2 text-center">
-              Reporte por Semestre
-            </h3>
-            <p className="text-gray-600 text-sm text-center mb-4">
-              Consulta los postulantes según el semestre seleccionado.
-            </p>
+          <ContainerSelect
+            title="Reporte por Semestre"
+            description="Consulta los postulantes según el semestre seleccionado."
+            icon="📊"
+          >
             <Select
               options={semestres.map((semestre) => ({
                 value: semestre.id_semestre,
@@ -46,16 +44,13 @@ export default function DownloadButton() {
               className="w-full z-10"
               classNamePrefix="select"
             />
-          </div>
+          </ContainerSelect>
 
-          <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition">
-            <span className="text-indigo-600 text-2xl mb-4">📑</span>
-            <h3 className="text-xl font-semibold text-gray-800 mb-2 text-center">
-              Datos Postulantes
-            </h3>
-            <p className="text-gray-600 text-sm text-center mb-4">
-              Visualiza la información general de los postulantes.
-            </p>
+          <ContainerSelect
+            title="Datos Postulantes"
+            description="Visualiza la información general de los postulantes."
+            icon="📑"
+          >
             <Select
               options={semestres.map((semestre) => ({
                 value: semestre.id_semestre,
@@ -69,39 +64,12 @@ export default function DownloadButton() {
               className="w-full z-10"
               classNamePrefix="select"
             />
-          </div>
-
-          <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition">
-            <span className="text-indigo-600 text-2xl mb-4">🎯</span>
-            <h3 className="text-xl font-semibold text-gray-800 mb-2 text-center">
-              Reporte por Semestre y Vacantes
-            </h3>
-            <p className="text-gray-600 text-sm text-center mb-4">
-              Consulta los postulantes con vacantes disponibles.
-            </p>
-            <Select
-              options={semestres.map((semestre) => ({
-                value: semestre.id_semestre,
-                label: semestre.nombre,
-              }))}
-              onChange={(option) =>
-                handlePreviewPostulantesSemestreVacantes(option?.label || "")
-              }
-              isClearable
-              placeholder="Seleccione un semestre..."
-              className="w-full z-10"
-              classNamePrefix="select"
-            />
-          </div>
-
-          <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition">
-            <span className="text-indigo-600 text-2xl mb-4">📊</span>
-            <h3 className="text-xl font-semibold text-gray-800 mb-2 text-center">
-              Reporte por Carreras
-            </h3>
-            <p className="text-gray-600 text-sm text-center mb-4">
-              Consulta los postulantes agrupados por carreras.
-            </p>
+          </ContainerSelect>
+          <ContainerSelect
+            title="Reporte por Carreras"
+            description="Consulta los postulantes agrupados por carreras."
+            icon="📊"
+          >
             <Select
               options={semestres.map((semestre) => ({
                 value: semestre.id_semestre,
@@ -115,7 +83,27 @@ export default function DownloadButton() {
               className="w-full z-10"
               classNamePrefix="select"
             />
-          </div>
+          </ContainerSelect>
+
+          <ContainerSelect
+            title="Reporte por Semestre y Vacantes"
+            description="Consulta los postulantes con vacantes disponibles."
+            icon="🎯"
+          >
+            <Select
+              options={semestres.map((semestre) => ({
+                value: semestre.id_semestre,
+                label: semestre.nombre,
+              }))}
+              onChange={(option) =>
+                handlePreviewPostulantesSemestreVacantes(option?.label || "")
+              }
+              isClearable
+              placeholder="Seleccione un semestre..."
+              className="w-full z-10"
+              classNamePrefix="select"
+            />
+          </ContainerSelect>
         </div>
 
         {pdfUrl && (
