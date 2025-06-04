@@ -17,6 +17,7 @@ use App\Http\Controllers\EventoController;
 use App\Http\Controllers\FormularioController;
 use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\MesaDeAyudaController;
+use App\Http\Controllers\NotasController;
 use App\Http\Controllers\PreguntaController;
 use App\Http\Controllers\ProgramaController;
 use App\Http\Controllers\RegistroHorarioController;
@@ -66,6 +67,15 @@ Route::middleware('auth:sanctum')->group(function () {
         'alumnos-matriculados' => AlumnosMatriculadosController::class,
         'alumnos-mat' => AlumnosMatController::class,
     ];
+
+    Route::prefix('notas')->group(function () {
+        Route::get('/{id_horario}', [NotasController::class, 'index']); // listar por curso
+        Route::post('/', [NotasController::class, 'store']);
+        Route::put('/{id}', [NotasController::class, 'update']);
+        Route::get('/detalle/{id}', [NotasController::class, 'show']); // opcional
+        Route::delete('/{id}', [NotasController::class, 'destroy']); // opcional
+    });
+
 
     foreach ($resources as $uri => $controller) {
         Route::apiResource($uri, $controller);
@@ -268,6 +278,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Rutas de funciones personalizadas
     Route::get('/docentes/{id_docente}/cursos', [DocenteController::class, 'cursos']);
+    Route::get('/docentes/{id}/alumnos', [DocenteController::class, 'alumnosPorHorario']);
     Route::get('/docentes/{id_docente}/horarios', [DocenteController::class, 'getRegistroHorarios']);
     Route::put('/horarios/{id}/update', [HorarioController::class, 'update']);
     Route::put('/registro-horarios/{id_horario}/{semana}', [RegistroHorarioController::class, 'updateJustificacionPorIdYSemana']);

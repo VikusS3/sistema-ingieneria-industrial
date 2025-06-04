@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\AlumnosMat;
 use App\Models\Docente;
+use App\Models\Horario;
 use App\Models\RegistroHorario;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
@@ -28,7 +30,6 @@ class DocenteController extends Controller
         }
     }
 
-
     public function getDocentesForUser()
     {
         try {
@@ -42,7 +43,6 @@ class DocenteController extends Controller
         }
     }
 
-
     public function cursos($id_usuario)
     {
         try {
@@ -54,10 +54,10 @@ class DocenteController extends Controller
                         'id_horario' => $horario->id_horario,
                         'curso' => [
                             'id_curso' => $horario->curso->id_curso,
-                            'nombre' => $horario->curso->nombre,
+                            'nombre' => $horario->curso->nombre ?? 'Curso no encontrado',
                         ],
-                        'aula' => $horario->aula->nombre,
-                        'semestre' => $horario->semestre->nombre,
+                        'aula' => $horario->aula->nombre ?? 'Aula no encontrada',
+                        'semestre' => $horario->semestre->nombre ?? 'Semestre no encontrado',
                         'dia' => $horario->dia,
                         'hora_inicio' => $horario->hora_inicio,
                         'hora_fin' => $horario->hora_fin,
@@ -322,5 +322,39 @@ class DocenteController extends Controller
             'docente' => $docente->nombre . ' ' . $docente->apellido, // Concatenar nombre y apellido del docente
             'registros' => $registros,
         ]);
+    }
+
+    public function alumnosPorHorario($id_horario)
+    {
+        try {
+            $horario = Horario::with('curso')->findOrFail($id_horario);
+            $curso = $horario->curso;
+
+            if (!$curso) {
+                return response()->json(['error' => 'Curso no encontrado'], 404);
+            }
+
+            $seccion = match ($curso->seccion) {
+                'A' => 1,
+                'B' => 2,
+                'C' => 3,
+                'D' => 4,
+                default => 0,
+            };
+
+            $alumnos = AlumnosMat::where('des_asignatura', $curso->nombre)
+                ->where('cod_seccion', $seccion)
+                ->where('num_ciclo_ano_asig', $curso->ciclo)
+                ->get();
+
+            return response()->json([
+                'curso' => $curso->nombre,
+                'seccion' => $seccion,
+                'ciclo' => $curso->ciclo,
+                'alumnos' => $alumnos
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error al obtener los alumnos del curso', 'details' => $e->getMessage()], 500);
+        }
     }
 }

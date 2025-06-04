@@ -1,0 +1,114 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Notas;
+use Illuminate\Http\Request;
+
+class NotasController extends Controller
+{
+    // 1. Listar notas de un curso
+    public function index($id_horario)
+    {
+        $notas = Notas::where('id_horario', $id_horario)->get();
+        return response()->json($notas);
+    }
+
+    // 2. Registrar nota de un alumno
+    public function store(Request $request)
+    {
+        $request->validate([
+            'cod_alumno' => 'required|string',
+            'id_horario' => 'required|integer|exists:horarios,id_horario',
+            'nota1' => 'nullable|numeric',
+            'nota2' => 'nullable|numeric',
+            'nota3' => 'nullable|numeric',
+        ]);
+
+        $promedio = $this->calcularPromedio($request->nota1, $request->nota2, $request->nota3);
+
+        $nota = Notas::create([
+            'cod_alumno' => $request->cod_alumno,
+            'id_horario' => $request->id_horario,
+            'nota1' => $request->nota1,
+            'nota2' => $request->nota2,
+            'nota3' => $request->nota3,
+            'promedio' => $promedio,
+            'promedio_letras' => $this->numeroALetras(round($promedio)),
+        ]);
+
+        return response()->json($nota, 201);
+    }
+
+    // 3. Actualizar nota
+    public function update(Request $request, $id)
+    {
+        $nota = Notas::findOrFail($id);
+
+        $request->validate([
+            'nota1' => 'nullable|numeric',
+            'nota2' => 'nullable|numeric',
+            'nota3' => 'nullable|numeric',
+        ]);
+
+        $nota->update([
+            'nota1' => $request->nota1,
+            'nota2' => $request->nota2,
+            'nota3' => $request->nota3,
+            'promedio' => $this->calcularPromedio($request->nota1, $request->nota2, $request->nota3),
+            'promedio_letras' => $this->numeroALetras(round($this->calcularPromedio($request->nota1, $request->nota2, $request->nota3))),
+        ]);
+
+        return response()->json($nota);
+    }
+
+    // 4. Ver detalle (opcional)
+    public function show($id)
+    {
+        $nota = Notas::findOrFail($id);
+        return response()->json($nota);
+    }
+
+    // 5. Eliminar nota (opcional)
+    public function destroy($id)
+    {
+        $nota = Notas::findOrFail($id);
+        $nota->delete();
+        return response()->json(['message' => 'Nota eliminada correctamente']);
+    }
+
+    // ======== Funciones auxiliares ========
+    private function calcularPromedio($n1, $n2, $n3)
+    {
+        $notas = array_filter([$n1, $n2, $n3], fn($n) => $n !== null);
+        return count($notas) ? array_sum($notas) / count($notas) : null;
+    }
+
+    private function numeroALetras($numero)
+    {
+        $map = [
+            0 => 'cero',
+            1 => 'uno',
+            2 => 'dos',
+            3 => 'tres',
+            4 => 'cuatro',
+            5 => 'cinco',
+            6 => 'seis',
+            7 => 'siete',
+            8 => 'ocho',
+            9 => 'nueve',
+            10 => 'diez',
+            11 => 'once',
+            12 => 'doce',
+            13 => 'trece',
+            14 => 'catorce',
+            15 => 'quince',
+            16 => 'dieciséis',
+            17 => 'diecisiete',
+            18 => 'dieciocho',
+            19 => 'diecinueve',
+            20 => 'veinte',
+        ];
+        return $map[$numero] ?? (string) $numero;
+    }
+}
