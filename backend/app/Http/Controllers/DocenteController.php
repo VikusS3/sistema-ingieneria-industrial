@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AlumnosMat;
 use App\Models\Docente;
 use App\Models\Horario;
+use App\Models\Notas;
 use App\Models\RegistroHorario;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
@@ -347,14 +348,35 @@ class DocenteController extends Controller
                 ->where('num_ciclo_ano_asig', $curso->ciclo)
                 ->get();
 
+            // Obtener todas las notas de ese horario
+            $notas = Notas::where('id_horario', $id_horario)->get()->keyBy('cod_alumno');
+
+            // Unir los datos
+            $alumnosConNotas = $alumnos->map(function ($alumno) use ($notas) {
+                $nota = $notas[$alumno->cod_alumno] ?? null;
+
+                return [
+                    ...$alumno->toArray(),
+                    'id' => $nota->id ?? null,
+                    'nota1' => $nota->nota1 ?? null,
+                    'nota2' => $nota->nota2 ?? null,
+                    'nota3' => $nota->nota3 ?? null,
+                    'promedio' => $nota->promedio ?? null,
+                    'promedio_letras' => $nota->promedio_letras ?? null,
+                ];
+            });
+
             return response()->json([
                 'curso' => $curso->nombre,
                 'seccion' => $seccion,
                 'ciclo' => $curso->ciclo,
-                'alumnos' => $alumnos
+                'alumnos' => $alumnosConNotas,
             ]);
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Error al obtener los alumnos del curso', 'details' => $e->getMessage()], 500);
+            return response()->json([
+                'error' => 'Error al obtener los alumnos del curso',
+                'details' => $e->getMessage(),
+            ], 500);
         }
     }
 }
