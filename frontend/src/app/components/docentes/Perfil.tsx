@@ -243,26 +243,30 @@ export default function Perfil({
                           Finalizar Clase
                         </button>
 
-                        <button
-                          onClick={() =>
-                            handleNavigattionHistorial(
-                              curso.curso.id_curso.toString()
-                            )
-                          }
-                          className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold bg-blue-600 hover:bg-blue-700 text-white transition"
-                          aria-label="Ver historial"
-                        >
-                          📘 Historial
-                        </button>
-                        <button
-                          onClick={() =>
-                            handleNavigattionNotas(curso.id_horario.toString())
-                          }
-                          className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold bg-blue-600 hover:bg-blue-700 text-white transition"
-                          aria-label="Ver notas"
-                        >
-                          📊 Notas
-                        </button>
+                        <div className="flex flex-row space-x-4 w-full sm:w-auto sm:items-end">
+                          <button
+                            onClick={() =>
+                              handleNavigattionHistorial(
+                                curso.curso.id_curso.toString()
+                              )
+                            }
+                            className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold bg-blue-600 hover:bg-blue-700 text-white transition"
+                            aria-label="Ver historial"
+                          >
+                            📘 Historial
+                          </button>
+                          <button
+                            onClick={() =>
+                              handleNavigattionNotas(
+                                curso.id_horario.toString()
+                              )
+                            }
+                            className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold bg-blue-600 hover:bg-blue-700 text-white transition"
+                            aria-label="Ver notas"
+                          >
+                            📊 Notas Finales
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </li>
