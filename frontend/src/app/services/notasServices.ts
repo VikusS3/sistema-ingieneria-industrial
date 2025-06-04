@@ -11,7 +11,7 @@ export const getAlumnosConNotas = async (
     `/docentes/${id_horario}/alumnos`
   );
   let notasData;
-  console.log("AlumnosData", alumnosData);
+
   try {
     const response = await api.get(`/notas/${id_horario}`);
     notasData = response.data;

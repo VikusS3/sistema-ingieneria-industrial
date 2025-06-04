@@ -21,3 +21,12 @@ export const NUMEROS_EN_LETRAS: Record<number, string> = {
   19: "diecinueve",
   20: "veinte",
 };
+
+export const convertirANumeroEnLetras = (num: number): string => {
+  return NUMEROS_EN_LETRAS[num] ?? "desconocido";
+};
+export const calcularPromedio = (nota1 = 0, nota2 = 0, nota3 = 0) => {
+  const promedio = Math.round((nota1 + nota2 + nota3) / 3);
+  const letras = convertirANumeroEnLetras(promedio);
+  return { promedio, promedio_letras: letras };
+};
