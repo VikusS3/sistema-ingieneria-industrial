@@ -225,9 +225,11 @@
 
 # ANALIZAR POSIBLE IMPLEMENTACION DE CARGAR LA LISTA DE ALUMNOS POR SU CURSO
 
-        [] DATOS DEL ALUMNO (SI LO HICE ✔ ):
+        [x] DATOS DEL ALUMNO (SI LO HICE ✔ ):
         [x] subir el archivo
-        [] asociarlo con los cursos que tiene la base de datos, para que el docente vea esos datos (alumnos)
-        [] elaborar la plantilla para el registro de notas
+        [x] asociarlo con los cursos que tiene la base de datos, para que el docente vea esos datos (alumnos)
+        [x] elaborar la plantilla para el registro de notas
+        [x] hacer que conserve los datos de las notas
+        [] ver que cuando se actulize y salga y vuela a entra se vea el cambio
         [] que vea su control de asistencia
         [] permitir marcar la asistencia del alumno

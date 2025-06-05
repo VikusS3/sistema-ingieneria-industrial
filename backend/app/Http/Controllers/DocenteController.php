@@ -379,4 +379,72 @@ class DocenteController extends Controller
             ], 500);
         }
     }
+
+    public function getAlumnosAndNotasByHorario($id_horario)
+    {
+        try {
+            // 1. Cargar el horario y el curso relacionado
+            $horario = Horario::with('curso')->findOrFail($id_horario);
+            $curso = $horario->curso;
+
+            if (!$curso) {
+                return response()->json(['error' => 'Curso no encontrado para este horario'], 404);
+            }
+
+            // 2. Determinar la sección numérica
+            $seccion = match ($curso->seccion) {
+                'A' => 1,
+                'B' => 2,
+                'C' => 3,
+                'D' => 4,
+                default => 0,
+            };
+
+            $alumnos = AlumnosMat::where('des_asignatura', $curso->nombre)
+                ->where('cod_seccion', $seccion)
+                ->where('num_ciclo_ano_asig', $curso->ciclo)
+                ->get();
+
+            $notasExistentes = Notas::where('id_horario', $id_horario)
+                ->get()
+                ->keyBy('cod_alumno');
+
+            $alumnosConNotas = $alumnos->map(function ($alumno) use ($notasExistentes) {
+                $nota = $notasExistentes->get($alumno->cod_alumno);
+
+                return [
+                    'cod_alumno'        => $alumno->cod_alumno,
+                    'ape_paterno'       => $alumno->ape_paterno,
+                    'ape_materno'       => $alumno->ape_materno,
+                    'nom_alumno'        => $alumno->nom_alumno,
+                    // Puedes incluir otros campos de AlumnosMat si son relevantes para el frontend
+                    // Por ejemplo, el nombre completo:
+                    'nombre_completo'   => "{$alumno->ape_paterno} {$alumno->ape_materno}, {$alumno->nom_alumno}",
+
+                    // Datos de la nota, si existen
+                    'id'                => $nota ? $nota->id : null,
+                    'nota1'             => $nota ? (int) $nota->nota1 : null,
+                    'nota2'             => $nota ? (int) $nota->nota2 : null,
+                    'nota3'             => $nota ? (int) $nota->nota3 : null,
+                    'promedio'          => $nota ? (float) $nota->promedio : null,
+                    'promedio_letras'   => $nota ? $nota->promedio_letras : null,
+                ];
+            });
+
+            return response()->json([
+                'curso'     => $curso->nombre,
+                'ciclo'     => $curso->ciclo,
+                'seccion'   => $curso->seccion,
+                'alumnos'   => $alumnosConNotas,
+            ]);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['error' => 'Horario no encontrado.', 'details' => $e->getMessage()], 404);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error'     => 'Error al obtener los alumnos y sus notas.',
+                'details'   => $e->getMessage(),
+                'trace'     => $e->getTraceAsString() // Solo en desarrollo para depuración
+            ], 500);
+        }
+    }
 }

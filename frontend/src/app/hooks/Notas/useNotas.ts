@@ -5,6 +5,10 @@ import {
   actualizarNota,
 } from "@/src/app/services/notasServices";
 import { Notas } from "@/src/app/types/Notas";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
+
+const MySwal = withReactContent(Swal);
 
 // Obtener alumnos + notas por horario
 export const useAlumnosConNotas = (id_horario: string) => {
@@ -25,6 +29,12 @@ export const useRegistrarNota = () => {
     mutationFn: registrarNota,
     onSuccess: (_, variables) => {
       // variables es el objeto Notas enviado
+      MySwal.fire({
+        icon: "success",
+        title: "Nota registrada exitosamente",
+        showConfirmButton: false,
+        timer: 1500,
+      });
       queryClient.invalidateQueries({
         queryKey: ["alumnosConNotas", variables.id_horario],
       });
@@ -40,6 +50,12 @@ export const useActualizarNota = () => {
     mutationFn: ({ id, nota }: { id: number; nota: Notas }) =>
       actualizarNota(id, nota),
     onSuccess: (_, variables) => {
+      MySwal.fire({
+        icon: "success",
+        title: "Nota actualizada exitosamente",
+        showConfirmButton: false,
+        timer: 1500,
+      });
       queryClient.invalidateQueries({
         queryKey: ["alumnosConNotas", variables.nota.id_horario],
       });

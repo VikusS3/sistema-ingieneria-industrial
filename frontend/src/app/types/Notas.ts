@@ -1,5 +1,5 @@
 export interface Notas {
-  id: number;
+  id?: number;
   cod_alumno: string;
   id_horario: number;
   nota1: number;
@@ -51,7 +51,7 @@ export interface AlumnoExtendido {
   ape_paterno: string;
   ape_materno: string;
   nom_alumno: string;
-  id?: number;
+  id: number;
   nota1?: number;
   nota2?: number;
   nota3?: number;

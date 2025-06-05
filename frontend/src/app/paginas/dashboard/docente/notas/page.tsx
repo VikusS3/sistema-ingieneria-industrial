@@ -1,7 +1,8 @@
+/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   useAlumnosConNotas,
   useRegistrarNota,
@@ -28,12 +29,22 @@ const Page = () => {
     {}
   );
 
-  if (isLoading) return <SkeletonNotas />;
+  useEffect(() => {
+    if (data?.alumnos) {
+      const nuevasEdiciones: Record<number, AlumnoExtendido> = {};
+      data.alumnos.forEach((alumno) => {
+        nuevasEdiciones[alumno.cod_alumno] = {
+          ...alumno,
+          id_horario: Number(idHorario),
+        };
+      });
+      setEdiciones(nuevasEdiciones);
+    }
+  }, [data?.alumnos, idHorario]);
 
+  if (isLoading) return <SkeletonNotas />;
   if (error)
     return <div className="text-red-500">Error al cargar los datos.</div>;
-
-  // ✅ Mostrar mensaje solo si NO hay alumnos
   if (!data?.alumnos?.length)
     return <div className="text-yellow-500">No hay alumnos registrados.</div>;
 
@@ -42,41 +53,48 @@ const Page = () => {
     campo: keyof Notas,
     valor: string
   ) => {
+    const valorNumerico = valor === "" ? null : Number(valor);
+
     setEdiciones((prev) => {
-      const original =
+      const alumnoOriginal =
         prev[cod_alumno] ??
-        data.alumnos.find((a) => a.cod_alumno === cod_alumno)!;
-      const nuevaNota = {
-        ...original,
-        [campo]: Number(valor),
-      } as AlumnoExtendido;
+        data.alumnos.find((a) => a.cod_alumno === cod_alumno);
 
-      const { promedio, promedio_letras } = calcularPromedio(
-        nuevaNota.nota1 ?? 0,
-        nuevaNota.nota2 ?? 0,
-        nuevaNota.nota3 ?? 0
-      );
+      if (!alumnoOriginal) return prev;
 
+      const nuevaNota: AlumnoExtendido = {
+        ...alumnoOriginal,
+        [campo]: valorNumerico,
+      };
+
+      const n1 = nuevaNota.nota1 ?? 0;
+      const n2 = nuevaNota.nota2 ?? 0;
+      const n3 = nuevaNota.nota3 ?? 0;
+
+      const { promedio, promedio_letras } = calcularPromedio(n1, n2, n3);
       nuevaNota.promedio = promedio;
       nuevaNota.promedio_letras = promedio_letras;
 
-      return { ...prev, [cod_alumno]: nuevaNota };
+      return {
+        ...prev,
+        [cod_alumno]: nuevaNota,
+      };
     });
   };
 
   const handleGuardar = (alumno: AlumnoExtendido) => {
     const nota: Notas = {
-      id: Number(alumno.id) ?? 0, // id de la nota, no del alumno
+      ...(alumno.id && { id: alumno.id }),
       cod_alumno: String(alumno.cod_alumno),
       id_horario: Number(idHorario),
-      nota1: Number(alumno.nota1) ?? 0,
-      nota2: Number(alumno.nota2) ?? 0,
-      nota3: Number(alumno.nota3) ?? 0,
-      promedio: Number(alumno.promedio) ?? 0,
+      nota1: alumno.nota1 ?? 0,
+      nota2: alumno.nota2 ?? 0,
+      nota3: alumno.nota3 ?? 0,
+      promedio: alumno.promedio ?? 0,
       promedio_letras: alumno.promedio_letras ?? "",
     };
 
-    const onSuccess = () => {
+    const onSuccess = (response: Notas) => {
       queryClient.setQueryData(
         ["alumnosConNotas", idHorario],
         (oldData: any) => {
@@ -84,37 +102,47 @@ const Page = () => {
           return {
             ...oldData,
             alumnos: oldData.alumnos.map((a: AlumnoExtendido) =>
-              a.cod_alumno === Number(alumno.cod_alumno)
-                ? { ...alumno, id: nota.id } // asigna el nuevo id si se creó
+              a.cod_alumno === Number(response.cod_alumno)
+                ? {
+                    ...a,
+                    ...response,
+                  }
                 : a
             ),
           };
         }
       );
+
+      // ✅ actualizar también el estado local con el ID
+      setEdiciones((prev) => {
+        const alumnoEditado = prev[Number(response.cod_alumno)];
+        if (!alumnoEditado) return prev;
+
+        return {
+          ...prev,
+          [Number(response.cod_alumno)]: {
+            ...alumnoEditado,
+            id: response.id, // importante!
+          },
+        };
+      });
     };
 
-    if (nota.id && nota.id > 0) {
-      actualizarNota.mutate({ id: nota.id, nota }, { onSuccess });
-    } else {
-      registrarNota.mutate(nota, { onSuccess });
-    }
+    alumno.id
+      ? actualizarNota.mutate({ id: alumno.id, nota }, { onSuccess })
+      : registrarNota.mutate(nota, { onSuccess });
   };
 
+  const seccionLetra = (seccion: number) =>
+    ["", "A", "B", "C", "D"][seccion] || `#${seccion}`;
+
   return (
-    <div className="bg-zinc-100 rounded-lg shadow-xl p-6">
+    <div className="p-6">
       <div className="flex justify-between items-center mb-6">
         <div>
           <h2 className="text-2xl font-bold text-zinc-800">
-            {data?.curso} - Ciclo {data?.ciclo} - Secci&oacute;n{" "}
-            {data?.seccion === 1
-              ? "A"
-              : data?.seccion === 2
-              ? "B"
-              : data?.seccion === 3
-              ? "C"
-              : data?.seccion === 4
-              ? "D"
-              : data?.seccion}
+            {data?.curso} - Ciclo {data?.ciclo} - Sección{" "}
+            {seccionLetra(data?.seccion)}
           </h2>
           <p className="text-gray-400 mt-1">Gestión de calificaciones</p>
         </div>
@@ -127,7 +155,7 @@ const Page = () => {
 
       <div className="overflow-x-auto rounded-lg border border-gray-700 bg-zinc-200 shadow">
         <NotasTable
-          notas={data?.alumnos as AlumnoExtendido[]}
+          notas={data.alumnos as AlumnoExtendido[]}
           ediciones={ediciones}
           handleInputChange={handleInputChange}
           handleGuardar={handleGuardar}
