@@ -295,6 +295,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('actividades-without-pdf-or-image', [ActividadesController::class, 'storeWithoutPdfOrImage']);
     Route::put('seguimiento-docente/{id}/clase/{numero_clase}', [SeguimientoDocenteController::class, 'updateClase']);
     Route::get('marcacion/historial/{id_curso}/{id_docente}', [RegistroHorarioController::class, 'obtenerMarcacionesCompletas']);
+
+    //Rutas excel
+    Route::get('/exportar/notas/{id_horario}', [NotasController::class, 'exportarNotasHorarioExcel']);
 });
 
 //Rutas de la API para el login

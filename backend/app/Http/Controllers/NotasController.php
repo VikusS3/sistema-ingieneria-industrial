@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\NotasExport;
+use App\Models\AlumnosMat;
+use App\Models\Horario;
 use App\Models\Notas;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 
 class NotasController extends Controller
 {
@@ -110,5 +114,72 @@ class NotasController extends Controller
             20 => 'veinte',
         ];
         return $map[$numero] ?? (string) $numero;
+    }
+
+    public function obtenerAlumnosConNotasPorHorario(int $id_horario)
+    {
+        $horario = Horario::with('curso')->findOrFail($id_horario);
+        $curso = $horario->curso;
+
+        if (!$curso) {
+            throw new \Exception('Curso no encontrado para este horario');
+        }
+
+        $seccion = match ($curso->seccion) {
+            'A' => 1,
+            'B' => 2,
+            'C' => 3,
+            'D' => 4,
+            default => 0,
+        };
+
+        $alumnos = AlumnosMat::where('des_asignatura', $curso->nombre)
+            ->where('cod_seccion', $seccion)
+            ->where('num_ciclo_ano_asig', $curso->ciclo)
+            ->get();
+
+        $notasExistentes = Notas::where('id_horario', $id_horario)
+            ->get()
+            ->keyBy('cod_alumno');
+
+        $alumnosConNotas = $alumnos->map(function ($alumno) use ($notasExistentes) {
+            $nota = $notasExistentes->get($alumno->cod_alumno);
+
+            return [
+                'cod_alumno'        => $alumno->cod_alumno,
+                'ape_paterno'       => $alumno->ape_paterno,
+                'ape_materno'       => $alumno->ape_materno,
+                'nom_alumno'        => $alumno->nom_alumno,
+                'nombre_completo'   => "{$alumno->ape_paterno} {$alumno->ape_materno}, {$alumno->nom_alumno}",
+                'id'                => $nota ? $nota->id : null,
+                'nota1'             => $nota ? (int) $nota->nota1 : null,
+                'nota2'             => $nota ? (int) $nota->nota2 : null,
+                'nota3'             => $nota ? (int) $nota->nota3 : null,
+                'promedio'          => $nota ? (float) $nota->promedio : null,
+                'promedio_letras'   => $nota ? $nota->promedio_letras : null,
+            ];
+        });
+
+        return [
+            'curso'   => $curso->nombre,
+            'ciclo'   => $curso->ciclo,
+            'seccion' => $curso->seccion,
+            'alumnos' => $alumnosConNotas,
+        ];
+    }
+
+
+    public function exportarNotasHorarioExcel($id_horario)
+    {
+        try {
+            $data = $this->obtenerAlumnosConNotasPorHorario($id_horario);
+
+            return Excel::download(new NotasExport($data), "notas_horario_{$id_horario}.xlsx");
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'Error al exportar las notas',
+                'details' => $e->getMessage()
+            ], 500);
+        }
     }
 }

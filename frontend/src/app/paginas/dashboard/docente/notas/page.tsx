@@ -15,6 +15,7 @@ import { BackButton } from "@/src/app/components/Buttons/BackButton";
 import { useQueryClient } from "@tanstack/react-query";
 import { NotasTable } from "@/src/app/components/notas/NotasTable";
 import { SkeletonNotas } from "@/src/app/components/skeletons/SkeletonNotas";
+import DownloadExcel from "@/src/app/components/notas/DownloadExcel";
 
 const Page = () => {
   const searchParams = useSearchParams();
@@ -146,6 +147,7 @@ const Page = () => {
           </h2>
           <p className="text-gray-400 mt-1">Gestión de calificaciones</p>
         </div>
+        <DownloadExcel idHorario={Number(idHorario)} />
         <BackButton
           href="/paginas/dashboard/docente"
           title="Volver al panel"
