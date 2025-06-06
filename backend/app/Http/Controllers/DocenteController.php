@@ -427,7 +427,7 @@ class DocenteController extends Controller
                     'nota2'             => $nota ? (int) $nota->nota2 : null,
                     'nota3'             => $nota ? (int) $nota->nota3 : null,
                     'promedio'          => $nota ? (float) $nota->promedio : null,
-                    'promedio_letras'   => $nota ? $nota->promedio_letras : null,
+                    'promedio_letras'   => $nota ? strtoupper($nota->promedio_letras) : null,
                 ];
             });
 

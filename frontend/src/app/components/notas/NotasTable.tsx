@@ -71,6 +71,7 @@ export const NotasTable = ({
                 >
                   <input
                     type="number"
+                    name={campo}
                     min={0}
                     max={20}
                     className={`w-16 bg-[#1e2a36] border ${
@@ -110,7 +111,7 @@ export const NotasTable = ({
                 </span>
               </td>
 
-              <td className="px-6 py-4 whitespace-nowrap text-center text-gray-200">
+              <td className="px-6 py-4 whitespace-nowrap text-center text-gray-200 uppercase">
                 {editado.promedio_letras ?? "-"}
               </td>
 

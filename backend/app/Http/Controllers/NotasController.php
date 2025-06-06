@@ -118,7 +118,7 @@ class NotasController extends Controller
 
     public function obtenerAlumnosConNotasPorHorario(int $id_horario)
     {
-        $horario = Horario::with('curso')->findOrFail($id_horario);
+        $horario = Horario::with('curso', 'docente')->findOrFail($id_horario);
         $curso = $horario->curso;
 
         if (!$curso) {
@@ -156,17 +156,23 @@ class NotasController extends Controller
                 'nota2'             => $nota ? (int) $nota->nota2 : null,
                 'nota3'             => $nota ? (int) $nota->nota3 : null,
                 'promedio'          => $nota ? (float) $nota->promedio : null,
-                'promedio_letras'   => $nota ? $nota->promedio_letras : null,
+                'promedio_letras'   => $nota ? strtoupper($nota->promedio_letras) : null,
             ];
         });
 
         return [
-            'curso'   => $curso->nombre,
-            'ciclo'   => $curso->ciclo,
-            'seccion' => $curso->seccion,
-            'alumnos' => $alumnosConNotas,
+            'curso'    => $curso->nombre,
+            'programa' => $curso->programa->nombre,
+            'ciclo'    => $curso->ciclo,
+            'seccion'  => $curso->seccion,
+            'alumnos'  => $alumnosConNotas,
+            'docente'  => $horario->docente->nombre . ' ' . $horario->docente->apellido,
+            'dia'      => $horario->dia,
+            'inicio'   => $horario->hora_inicio,
+            'fin'      => $horario->hora_fin,
         ];
     }
+
 
 
     public function exportarNotasHorarioExcel($id_horario)

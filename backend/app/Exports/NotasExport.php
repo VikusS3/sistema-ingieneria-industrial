@@ -21,6 +21,11 @@ class NotasExport implements FromView
             'ciclo' => $this->data['ciclo'],
             'seccion' => $this->data['seccion'],
             'alumnos' => $this->data['alumnos'],
+            'docente' => $this->data['docente'],
+            'dia' => $this->data['dia'],
+            'inicio' => $this->data['inicio'],
+            'fin' => $this->data['fin'],
+            'programa' => $this->data['programa'],
         ]);
     }
 }

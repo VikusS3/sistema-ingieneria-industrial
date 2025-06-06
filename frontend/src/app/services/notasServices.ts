@@ -62,12 +62,10 @@ export const getAlumnosConNotas = async (
 
 export const registrarNota = async (nota: Notas) => {
   const { data } = await api.post("/notas", nota);
-  console.log("data", data);
   return data;
 };
 
 export const actualizarNota = async (id: number, nota: Notas) => {
   const { data } = await api.put(`/notas/${id}`, nota);
-  console.log("data actualizarNota", data);
   return data;
 };
