@@ -99,9 +99,11 @@ export const NotasTable = ({
                   className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                     !editado.promedio
                       ? "bg-gray-600 text-gray-300"
-                      : editado.promedio >= 14
-                      ? "bg-green-800 text-green-100"
-                      : editado.promedio >= 10
+                      : editado.promedio >= 13
+                      ? editado.promedio === 13
+                        ? "bg-red-800 text-red-100"
+                        : "bg-green-800 text-green-100"
+                      : editado.promedio >= 13
                       ? "bg-yellow-700 text-yellow-100"
                       : "bg-red-800 text-red-100"
                   }`}
