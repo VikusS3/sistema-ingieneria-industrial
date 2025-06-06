@@ -1,29 +1,29 @@
 export const NUMEROS_EN_LETRAS: Record<number, string> = {
-  0: "cero",
-  1: "uno",
-  2: "dos",
-  3: "tres",
-  4: "cuatro",
-  5: "cinco",
-  6: "seis",
-  7: "siete",
-  8: "ocho",
-  9: "nueve",
-  10: "diez",
-  11: "once",
-  12: "doce",
-  13: "trece",
-  14: "catorce",
-  15: "quince",
-  16: "dieciséis",
-  17: "diecisiete",
-  18: "dieciocho",
-  19: "diecinueve",
-  20: "veinte",
+  0: "CERO",
+  1: "UNO",
+  2: "DOS",
+  3: "TRES",
+  4: "CUATRO",
+  5: "CINCO",
+  6: "SEIS",
+  7: "SIETE",
+  8: "OCHO",
+  9: "NUEVE",
+  10: "DIEZ",
+  11: "ONCE",
+  12: "DOCE",
+  13: "TRECE",
+  14: "CATORCE",
+  15: "QUINCE",
+  16: "DIECISEIS",
+  17: "DIECISIETE",
+  18: "DIECIOCHO",
+  19: "DIECINUEVE",
+  20: "VEINTI",
 };
 
 export const convertirANumeroEnLetras = (num: number): string => {
-  return NUMEROS_EN_LETRAS[num] ?? "desconocido";
+  return NUMEROS_EN_LETRAS[num] ?? "DESCONOCIDO";
 };
 export const calcularPromedio = (nota1 = 0, nota2 = 0, nota3 = 0) => {
   const promedio = Math.round((nota1 + nota2 + nota3) / 3);
