@@ -141,24 +141,30 @@ const Page = () => {
     ["", "A", "B", "C", "D"][seccion] || `#${seccion}`;
 
   return (
-    <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
+    <div className="p-8  max-w-7xl mx-auto">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-8">
         <div>
-          <h2 className="text-2xl font-bold text-zinc-800">
-            {data?.curso} - Ciclo {data?.ciclo} - Sección{" "}
-            {seccionLetra(data?.seccion)}
+          <h2 className="text-3xl font-semibold text-gray-800 leading-tight">
+            {data?.curso}{" "}
+            <span className="text-blue-600">
+              | Ciclo {data?.ciclo} - Sección {seccionLetra(data?.seccion)}
+            </span>
           </h2>
-          <p className="text-gray-400 mt-1">Gestión de calificaciones</p>
+          <p className="text-gray-500 mt-2 text-sm">
+            Gestión de calificaciones
+          </p>
         </div>
-        <DownloadExcel idHorario={Number(idHorario)} />
-        <BackButton
-          href="/paginas/dashboard/docente"
-          title="Volver al panel"
-          className="inline-flex items-center bg-gradient-to-r from-blue-500 to-blue-600 text-white font-medium rounded-lg px-5 py-2.5 hover:from-blue-600 hover:to-blue-700 transition-all shadow-md hover:shadow-lg"
-        />
+        <div className="flex flex-col sm:flex-row gap-3">
+          <DownloadExcel idHorario={Number(idHorario)} />
+          <BackButton
+            href="/paginas/dashboard/docente"
+            title="Volver al panel"
+            className="inline-flex items-center justify-center bg-blue-600 text-white font-medium rounded-md px-5 py-2.5 hover:bg-blue-700 transition-all shadow hover:shadow-md"
+          />
+        </div>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-gray-700 bg-zinc-200 shadow">
+      <div className="overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 shadow-sm">
         <NotasTable
           notas={data.alumnos as AlumnoExtendido[]}
           ediciones={ediciones}
