@@ -4,6 +4,7 @@ use App\Http\Controllers\ActividadesController;
 use App\Http\Controllers\AlumnosInscritosController;
 use App\Http\Controllers\AlumnosMatController;
 use App\Http\Controllers\AlumnosMatriculadosController;
+use App\Http\Controllers\AsistenciaController;
 use App\Http\Controllers\AulaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BackupController;
@@ -74,6 +75,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/{id}', [NotasController::class, 'update']);
         Route::get('/detalle/{id}', [NotasController::class, 'show']); // opcional
         Route::delete('/{id}', [NotasController::class, 'destroy']); // opcional
+    });
+
+    Route::prefix('asistencia')->group(function () {
+        Route::get('/{id_horario}', [AsistenciaController::class, 'index']);
+        Route::post('/', [AsistenciaController::class, 'store']);
+        Route::put('/{id_horario}', [AsistenciaController::class, 'update']);
+        Route::get('/horario/{id_horario}/alumnos', [AsistenciaController::class, 'getAlumnosAndAsistenciasByHorario']);
     });
 
 

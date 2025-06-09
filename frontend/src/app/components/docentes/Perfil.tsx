@@ -73,6 +73,12 @@ export default function Perfil({
     navigateTo(`/paginas/dashboard/docente/notas/?id_horario=${id_horario}`);
   };
 
+  const handleNavigattionAsistencia = (id_horario: string) => {
+    navigateTo(
+      `/paginas/dashboard/docente/asistencia/?id_horario=${id_horario}`
+    );
+  };
+
   return (
     <div className="max-w-5xl mx-auto p-6 sm:p-10 bg-white rounded-3xl shadow-xl space-y-8">
       <h2 className="text-5xl font-extrabold text-center text-indigo-700">
@@ -265,6 +271,17 @@ export default function Perfil({
                             aria-label="Ver notas"
                           >
                             📊 Notas Finales
+                          </button>
+                          <button
+                            onClick={() =>
+                              handleNavigattionAsistencia(
+                                curso.id_horario.toString()
+                              )
+                            }
+                            className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold bg-blue-600 hover:bg-blue-700 text-white transition"
+                            aria-label="Ver notas"
+                          >
+                            📊 Asistencia
                           </button>
                         </div>
                       </div>
