@@ -27,7 +27,7 @@ const Page = () => {
           return {
             semana: i + 1,
             asistio:
-              found?.asistio === 1 ? true : found?.asistio === 0 ? false : null,
+              found?.asistio === true ? 1 : found?.asistio === false ? 0 : null,
             observacion: found?.observacion ?? null,
           };
         }),
