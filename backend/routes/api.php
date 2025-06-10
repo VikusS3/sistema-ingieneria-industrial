@@ -77,12 +77,12 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/{id}', [NotasController::class, 'destroy']); // opcional
     });
 
-    Route::prefix('asistencia')->group(function () {
-        Route::get('/{id_horario}', [AsistenciaController::class, 'index']);
-        Route::post('/', [AsistenciaController::class, 'store']);
-        Route::put('/{id_horario}', [AsistenciaController::class, 'update']);
+    Route::prefix('asistencias')->group(function () {
         Route::get('/horario/{id_horario}/alumnos', [AsistenciaController::class, 'getAlumnosAndAsistenciasByHorario']);
+        Route::post('/', [AsistenciaController::class, 'guardarAsistencias']);
+        Route::put('/horario/{id_horario}', [AsistenciaController::class, 'guardarAsistencias']);
     });
+
 
 
     foreach ($resources as $uri => $controller) {

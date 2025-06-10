@@ -1,13 +1,19 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import api from "../lib/axiosConfig";
 import { handleError } from "../utils/errorHandler";
-import { AlumnosAsistencia, Alumno, Asistencia } from "../types/Asistensia";
+import {
+  AlumnosAsistenciaResponse,
+  AlumnoAPI,
+  AsistenciasPayload,
+} from "../types/Asistensia";
 
 export const getAlumnosConAsistencia = async (
   id_horario: string
-): Promise<AlumnosAsistencia & { alumnos: Alumno[] }> => {
+): Promise<AlumnosAsistenciaResponse & { alumnos: AlumnoAPI[] }> => {
   try {
-    const response = await api.get(`/asistencia/horario/${id_horario}/alumnos`);
+    const response = await api.get(
+      `/asistencias/horario/${id_horario}/alumnos`
+    );
     return response.data;
   } catch (error: any) {
     handleError(error);
@@ -21,9 +27,9 @@ export const getAlumnosConAsistencia = async (
   }
 };
 
-export const registrarAsistencia = async (asistencia: Asistencia) => {
+export const registrarAsistencia = async (asistencia: AsistenciasPayload) => {
   try {
-    const { data } = await api.post("/asistencia", asistencia);
+    const { data } = await api.post("/asistencias", asistencia);
     return data;
   } catch (error: any) {
     console.error("Error al registrar la asistencia:", error);
@@ -33,10 +39,10 @@ export const registrarAsistencia = async (asistencia: Asistencia) => {
 
 export const actualizarAsistencia = async (
   id: number,
-  asistencia: Asistencia
+  asistencia: AsistenciasPayload
 ) => {
   try {
-    const { data } = await api.put(`/asistencia/${id}`, asistencia);
+    const { data } = await api.put(`/asistencias/horario/${id}`, asistencia);
     return data;
   } catch (error: any) {
     console.error("Error al actualizar la asistencia:", error);

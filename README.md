@@ -230,6 +230,8 @@
         [x] asociarlo con los cursos que tiene la base de datos, para que el docente vea esos datos (alumnos)
         [x] elaborar la plantilla para el registro de notas
         [x] hacer que conserve los datos de las notas
-        [] ver que cuando se actulize y salga y vuela a entra se vea el cambio
-        [] que vea su control de asistencia
-        [] permitir marcar la asistencia del alumno
+        [x] que vea su control de asistencia
+        [x] permitir marcar la asistencia del alumno
+        [x] ver que cuando se actulize y salga y vuela a entra se vea el cambio
+        [] cuando vuelva a entrar a la asistencia se vea el registro actualizado y que no se borre los chech del registro
+        [] añadir un modal para la justificacion

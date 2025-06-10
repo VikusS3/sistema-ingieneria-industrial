@@ -16,10 +16,10 @@ class AsistenciaController extends Controller
         return response()->json($asistencias);
     }
 
-    public function store(Request $request)
+    public function guardarAsistencias(Request $request, $id_horario = null)
     {
         $data = $request->validate([
-            'id_horario' => 'required|exists:horarios,id_horario', // <-- corregido aquí
+            'id_horario' => $id_horario ? 'nullable' : 'required|exists:horarios,id_horario',
             'semana' => 'required|integer|min:1|max:16',
             'asistencias' => 'required|array',
             'asistencias.*.cod_alumno' => 'required|string',
@@ -27,10 +27,12 @@ class AsistenciaController extends Controller
             'asistencias.*.observacion' => 'nullable|string',
         ]);
 
+        $horarioId = $id_horario ?? $data['id_horario'];
+
         foreach ($data['asistencias'] as $registro) {
             Asistencia::updateOrCreate(
                 [
-                    'id_horario' => $data['id_horario'],
+                    'id_horario' => $horarioId,
                     'cod_alumno' => $registro['cod_alumno'],
                     'semana' => $data['semana'],
                 ],
@@ -41,35 +43,7 @@ class AsistenciaController extends Controller
             );
         }
 
-        return response()->json($data, 201);
-    }
-
-
-    public function update(Request $request, $id_horario)
-    {
-        $data = $request->validate([
-            'semana' => 'required|integer|min:1|max:16',
-            'asistencias' => 'required|array',
-            'asistencias.*.cod_alumno' => 'required|string',
-            'asistencias.*.asistio' => 'required|boolean',
-            'asistencias.*.observacion' => 'nullable|string',
-        ]);
-
-        foreach ($data['asistencias'] as $registro) {
-            Asistencia::updateOrCreate(
-                [
-                    'id_horario' => $id_horario,
-                    'cod_alumno' => $registro['cod_alumno'],
-                    'semana' => $data['semana'],
-                ],
-                [
-                    'asistio' => $registro['asistio'],
-                    'observacion' => $registro['observacion'] ?? null,
-                ]
-            );
-        }
-
-        return response()->json($data, 201);
+        return response()->json(['message' => 'Asistencias guardadas correctamente'], 201);
     }
 
     public function getAlumnosAndAsistenciasByHorario($id_horario)
