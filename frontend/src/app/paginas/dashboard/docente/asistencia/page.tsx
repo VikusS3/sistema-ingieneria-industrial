@@ -17,6 +17,7 @@ import {
   AsistenciasPayload,
 } from "@/src/app/types/Asistensia";
 import { estados } from "@/src/app/constants/asistencia";
+import { ModalObservacion } from "@/src/app/components/asistenciaAlumnos/ModalObservacion";
 
 const Page = () => {
   const searchParams = useSearchParams();
@@ -55,6 +56,24 @@ const Page = () => {
       isInitialized.current = true;
     }
   }, [data]);
+
+  const [modalData, setModalData] = useState<{
+    alumnoIndex: number;
+    semanaIndex: number;
+    observacion: string;
+  } | null>(null);
+
+  const handleSaveObservacion = () => {
+    if (modalData) {
+      const { alumnoIndex, semanaIndex, observacion } = modalData;
+      setAsistencias((prev) => {
+        const copia = [...prev];
+        copia[alumnoIndex].asistencias[semanaIndex].observacion = observacion;
+        return copia;
+      });
+      setModalData(null); // Cierra el modal
+    }
+  };
 
   const handleGuardarAsistencias = () => {
     const asistenciasSemana = asistencias
@@ -136,7 +155,7 @@ const Page = () => {
       </div>
 
       {/*
-  Seccion de guia de como usar la asistencia    
+          Seccion de guia de como usar la asistencia    
       */}
       <div className="bg-white rounded-lg shadow-sm p-4 mb-4">
         <h3 className="text-lg font-semibold mb-2">
@@ -270,11 +289,38 @@ const Page = () => {
                     return (
                       <td
                         key={semanaIdx}
-                        className={`px-2 py-1 text-center rounded select-none cursor-pointer transition-all duration-150 ease-in-out ${color}`}
+                        className={`group px-4 py-2 text-center select-none cursor-pointer rounded relative ${color}`}
                         title={observacion ?? "Sin observación"}
                         onClick={() => toggleAsistencia(idx, semanaIdx)}
                       >
                         {asistio === true ? "✓" : asistio === false ? "✗" : "—"}
+
+                        <div className="absolute top-1 right-1">
+                          <button
+                            className={`
+        opacity-0 group-hover:opacity-100 transition-opacity duration-200 
+        text-xs p-1 rounded-full
+        ${observacion ? "text-blue-600" : "text-gray-400 hover:text-blue-500"}
+        bg-white shadow hover:shadow-md
+      `}
+                            onClick={(e) => {
+                              e.stopPropagation(); // Evita cambiar asistencia al hacer clic en el botón
+                              setModalData({
+                                alumnoIndex: idx,
+                                semanaIndex: semanaIdx,
+                                observacion: observacion ?? "",
+                              });
+                            }}
+                            title={
+                              observacion
+                                ? "Editar observación"
+                                : "Agregar observación"
+                            }
+                            aria-label="Agregar o editar observación"
+                          >
+                            📝
+                          </button>
+                        </div>
                       </td>
                     );
                   }
@@ -283,6 +329,17 @@ const Page = () => {
             ))}
           </tbody>
         </table>
+        <ModalObservacion
+          isOpen={modalData !== null}
+          observacion={modalData?.observacion ?? ""}
+          onChange={(value) =>
+            setModalData((prev) =>
+              prev ? { ...prev, observacion: value } : prev
+            )
+          }
+          onClose={() => setModalData(null)}
+          onSave={handleSaveObservacion}
+        />
       </div>
     </div>
   );
