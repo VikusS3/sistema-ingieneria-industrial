@@ -233,5 +233,7 @@
         [x] que vea su control de asistencia
         [x] permitir marcar la asistencia del alumno
         [x] ver que cuando se actulize y salga y vuela a entra se vea el cambio
+        [] cambiar el diseño del reporte de excel de las notas
+        [] mejorar el diseño de la tabla de asistencia para el tema de las observaciones
         [] cuando vuelva a entrar a la asistencia se vea el registro actualizado y que no se borre los chech del registro
         [] añadir un modal para la justificacion
