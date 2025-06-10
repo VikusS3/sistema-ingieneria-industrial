@@ -16,8 +16,7 @@ import {
   AsistenciaItemUI,
   AsistenciasPayload,
 } from "@/src/app/types/Asistensia";
-
-const estados = [null, true, false]; // —, ✓, ✗
+import { estados } from "@/src/app/constants/asistencia";
 
 const Page = () => {
   const searchParams = useSearchParams();
@@ -33,11 +32,7 @@ const Page = () => {
   const isInitialized = useRef(false);
 
   useEffect(() => {
-    if (
-      Array.isArray(data?.alumnos) &&
-      data.alumnos.length > 0 &&
-      !isInitialized.current
-    ) {
+    if (Array.isArray(data?.alumnos) && data.alumnos.length > 0) {
       const alumnosConAsistencias = data.alumnos.map((alumno: any) => ({
         ...alumno,
         asistencias: [...Array(16)].map((_, i) => {
@@ -58,48 +53,6 @@ const Page = () => {
       }));
       setAsistencias(alumnosConAsistencias);
       isInitialized.current = true;
-    }
-  }, [data]);
-
-  useEffect(() => {
-    if (data?.alumnos?.length && isInitialized.current) {
-      setAsistencias((prevAsistencias) => {
-        return prevAsistencias.map((prevAlumno) => {
-          const updatedAlumno = data.alumnos.find(
-            (dAlumno: any) =>
-              String(dAlumno.cod_alumno) === String(prevAlumno.cod_alumno)
-          );
-
-          if (updatedAlumno) {
-            const mergedAsistencias = prevAlumno.asistencias.map(
-              (prevAsistenciaSemana: any) => {
-                const updatedAsistenciaSemana = updatedAlumno.asistencias.find(
-                  (dAsistencia: AsistenciaItemUI) =>
-                    dAsistencia.semana === prevAsistenciaSemana.semana
-                );
-                if (updatedAsistenciaSemana) {
-                  return {
-                    ...prevAsistenciaSemana,
-                    asistio:
-                      updatedAsistenciaSemana.asistio === true
-                        ? true
-                        : updatedAsistenciaSemana.asistio === false
-                        ? false
-                        : null,
-                    observacion: updatedAsistenciaSemana.observacion ?? null,
-                  };
-                }
-                return prevAsistenciaSemana; // Si no hay una actualización, mantener el estado local
-              }
-            );
-            return {
-              ...prevAlumno,
-              asistencias: mergedAsistencias,
-            };
-          }
-          return prevAlumno;
-        });
-      });
     }
   }, [data]);
 
@@ -202,7 +155,7 @@ const Page = () => {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={2}
-                d="M12 6V4m0 2a2 2 0 110-4h-1.5a2 2 0 01-1.415 2.214V6m0 0a2 2 0 00-2 2v2a2 2 0 002 2h1.5a2 2 0 002-2V8m0 0a2 2 0 00-2-2h-1.5a2 2 0 01-1.415 1.914V8m0 0a2 2 0 002 2v2a2 2 0 002-2h1.5a2 2 0 002 2v-2m-4 0a2 2 0 00-2 2V8m0 0a2 2 0 002-2h-1.5a2 2 0 01-1.415-1.914V12a2 2 0 011.415-2.214"
+                d="M12 6V4m0 2a2 2 0 110-4h-1.5a2 2 0 01-1.415 2.214V6m0 0a2 2 0 00-2 2v2a2 2 0 002 2h1.5a2 2 0 002-2V8m0 0a2 2 0 00-2-2h-1.5a2 2 0 01-1.415-1.914V8m0 0a2 2 0 002 2v2a2 2 0 002-2h1.5a2 2 0 002 2v-2m-4 0a2 2 0 00-2 2V8m0 0a2 2 0 002-2h-1.5a2 2 0 01-1.415-1.914V12a2 2 0 011.415-2.214"
               />
             </svg>
             Seleccionar la semana que deseas marcar la asistencia
