@@ -7,9 +7,9 @@ import { ModalObservacion } from "@/src/app/components/asistenciaAlumnos/ModalOb
 import { PencilLine } from "lucide-react";
 import { useAttendance } from "@/src/app/hooks/Asistencia/useAttendance";
 import { AsistenciaItemUI } from "@/src/app/types/Asistensia";
-import { useModalAsistencia } from "@/src/app/hooks/Asistencia/useModalAsistencia";
 import { WhitoutAlumnos } from "@/src/app/components/asistenciaAlumnos/WhitoutAlumnos";
 import { ErrorAlumnos } from "@/src/app/components/asistenciaAlumnos/ErrorAlumnos";
+import { useState } from "react";
 
 const Page = () => {
   const searchParams = useSearchParams();
@@ -25,10 +25,26 @@ const Page = () => {
     toggleAsistencia,
     handleGuardarAsistencias,
     isSaving,
+    setAsistencias,
   } = useAttendance(idHorario);
 
-  const { modalData, setModalData, handleSaveObservacion } =
-    useModalAsistencia(idHorario);
+  const [modalData, setModalData] = useState<{
+    alumnoIndex: number;
+    semanaIndex: number;
+    observacion: string;
+  } | null>(null);
+
+  const handleSaveObservacion = () => {
+    if (modalData) {
+      const { alumnoIndex, semanaIndex, observacion } = modalData;
+      setAsistencias((prev) => {
+        const copia = [...prev];
+        copia[alumnoIndex].asistencias[semanaIndex].observacion = observacion;
+        return copia;
+      });
+      setModalData(null); // Cierra el modal
+    }
+  };
 
   if (isLoading) return <SkeletonNotas />;
   if (error) return <ErrorAlumnos />;
