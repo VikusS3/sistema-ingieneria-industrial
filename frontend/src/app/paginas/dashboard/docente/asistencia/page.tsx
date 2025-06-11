@@ -2,133 +2,37 @@
 "use client";
 import { useSearchParams } from "next/navigation";
 import { BackButton } from "@/src/app/components/Buttons/BackButton";
-import {
-  useAlumnosConAsistencia,
-  useGuardarAsistencia,
-} from "@/src/app/hooks/Asistencia/useAsistencias";
 import { SkeletonNotas } from "@/src/app/components/skeletons/SkeletonNotas";
-import { useState, useEffect, useRef } from "react";
-
-import Swal from "sweetalert2";
-
-import {
-  AlumnoConAsistenciasUI,
-  AsistenciaItemUI,
-  AsistenciasPayload,
-} from "@/src/app/types/Asistensia";
-import { estados } from "@/src/app/constants/asistencia";
 import { ModalObservacion } from "@/src/app/components/asistenciaAlumnos/ModalObservacion";
+import { PencilLine } from "lucide-react";
+import { useAttendance } from "@/src/app/hooks/Asistencia/useAttendance";
+import { AsistenciaItemUI } from "@/src/app/types/Asistensia";
+import { useModalAsistencia } from "@/src/app/hooks/Asistencia/useModalAsistencia";
+import { WhitoutAlumnos } from "@/src/app/components/asistenciaAlumnos/WhitoutAlumnos";
+import { ErrorAlumnos } from "@/src/app/components/asistenciaAlumnos/ErrorAlumnos";
 
 const Page = () => {
   const searchParams = useSearchParams();
   const idHorario = searchParams.get("id_horario") ?? "";
 
-  //aca se llama a la api para obtener los alumnos con sus asistencias el useAlumnosConAsistencia es un hook personalizado que llama a la api
-  const { data, isLoading, error } = useAlumnosConAsistencia(idHorario);
-  const { mutate: guardarAsistencia, isPending: isSaving } =
-    useGuardarAsistencia(idHorario);
+  const {
+    data,
+    isLoading,
+    error,
+    asistencias,
+    semanaActual,
+    setSemanaActual,
+    toggleAsistencia,
+    handleGuardarAsistencias,
+    isSaving,
+  } = useAttendance(idHorario);
 
-  const [asistencias, setAsistencias] = useState<AlumnoConAsistenciasUI[]>([]);
-  const [semanaActual, setSemanaActual] = useState<number>(1);
-
-  const isInitialized = useRef(false);
-
-  useEffect(() => {
-    if (Array.isArray(data?.alumnos) && data.alumnos.length > 0) {
-      const alumnosConAsistencias = data.alumnos.map((alumno: any) => ({
-        ...alumno,
-        asistencias: [...Array(16)].map((_, i) => {
-          const found = alumno.asistencias.find(
-            (a: AsistenciaItemUI) => a.semana === i + 1
-          );
-          return {
-            semana: i + 1,
-            asistio:
-              found?.asistio === 1 ? true : found?.asistio === 0 ? false : null,
-            observacion: found?.observacion ?? null,
-          };
-        }),
-      }));
-      setAsistencias(alumnosConAsistencias);
-      isInitialized.current = true;
-    }
-  }, [data]);
-
-  const [modalData, setModalData] = useState<{
-    alumnoIndex: number;
-    semanaIndex: number;
-    observacion: string;
-  } | null>(null);
-
-  const handleSaveObservacion = () => {
-    if (modalData) {
-      const { alumnoIndex, semanaIndex, observacion } = modalData;
-      setAsistencias((prev) => {
-        const copia = [...prev];
-        copia[alumnoIndex].asistencias[semanaIndex].observacion = observacion;
-        return copia;
-      });
-      setModalData(null); // Cierra el modal
-    }
-  };
-
-  const handleGuardarAsistencias = () => {
-    const asistenciasSemana = asistencias
-      .map((alumno) => {
-        const asistenciaSemana = alumno.asistencias.find(
-          (a: AsistenciaItemUI) => a.semana === semanaActual
-        );
-        return {
-          cod_alumno: String(alumno.cod_alumno),
-          // Asegúrate de enviar null si el estado es null (sin marcar)
-          asistio: asistenciaSemana?.asistio,
-          observacion: asistenciaSemana?.observacion ?? null,
-        };
-      })
-      .filter((a) => a.asistio !== undefined && a.asistio !== null); // Solo envía los que tienen un estado definido
-
-    if (asistenciasSemana.length === 0) {
-      Swal.fire({
-        icon: "warning",
-        title: "No hay asistencias marcadas para esta semana",
-      });
-      return;
-    }
-
-    const payload: AsistenciasPayload = {
-      id_horario: parseInt(idHorario),
-      semana: semanaActual,
-      asistencias: asistenciasSemana.map((a) => ({
-        cod_alumno: a.cod_alumno,
-        asistio: a.asistio === undefined ? null : a.asistio,
-        observacion: a.observacion ?? null,
-      })),
-    };
-
-    guardarAsistencia(payload);
-  };
-
-  const toggleAsistencia = (alumnoIndex: number, semanaIndex: number) => {
-    setAsistencias((prev) => {
-      const copia = [...prev];
-      const actual = copia[alumnoIndex].asistencias[semanaIndex];
-      const estadoActual = actual.asistio; // Esto será null, true o false
-      // Encuentra el índice del estado actual en `estados` y avanza al siguiente
-      const nuevoEstadoIndex =
-        (estados.indexOf(estadoActual) + 1) % estados.length;
-      const nuevoEstado = estados[nuevoEstadoIndex];
-
-      actual.asistio = nuevoEstado;
-      return copia;
-    });
-  };
+  const { modalData, setModalData, handleSaveObservacion } =
+    useModalAsistencia(idHorario);
 
   if (isLoading) return <SkeletonNotas />;
-  if (error)
-    return <div className="text-red-500">Error al cargar los datos.</div>;
-  if (!data?.alumnos?.length && !isLoading)
-    // Asegúrate de que no haya alumnos y no esté cargando
-    return <div className="text-yellow-500">No hay alumnos registrados.</div>;
+  if (error) return <ErrorAlumnos />;
+  if (!data?.alumnos?.length && !isLoading) return <WhitoutAlumnos />;
 
   return (
     <div className="p-6 sm:p-8 max-w-7xl mx-auto">
@@ -160,14 +64,17 @@ const Page = () => {
         </h3>
         <ul className="list-disc list-inside space-y-2">
           <li className="flex items-start">
+            <span className="mr-2">1.</span>
             Seleccionar la semana que deseas marcar la asistencia
           </li>
           <li className="flex items-start">
+            <span className="mr-2">2.</span>
             Para marcar asistencia, ausencia o justificado, solo debes hacer
             clic en el icono correspondiente (un click para marcar ausencia y
             dos clicks para marcar asistencia)
           </li>
           <li className="flex items-start">
+            <span className="mr-2">3.</span>
             Al finalizar, presiona el boton &quot;Guardar asistencia&quot;
           </li>
         </ul>
@@ -260,13 +167,17 @@ const Page = () => {
                         <div className="absolute top-1 right-1">
                           <button
                             className={`
-        opacity-0 group-hover:opacity-100 transition-opacity duration-200 
-        text-xs p-1 rounded-full
-        ${observacion ? "text-blue-600" : "text-gray-400 hover:text-blue-500"}
-        bg-white shadow hover:shadow-md
-      `}
+      transition-opacity duration-200
+      text-xs p-1 rounded-full
+      ${
+        observacion
+          ? "text-blue-600 opacity-100"
+          : "text-gray-400 opacity-0 group-hover:opacity-100"
+      }
+      bg-white shadow hover:shadow-md
+    `}
                             onClick={(e) => {
-                              e.stopPropagation(); // Evita cambiar asistencia al hacer clic en el botón
+                              e.stopPropagation();
                               setModalData({
                                 alumnoIndex: idx,
                                 semanaIndex: semanaIdx,
@@ -280,7 +191,7 @@ const Page = () => {
                             }
                             aria-label="Agregar o editar observación"
                           >
-                            📝
+                            <PencilLine size={12} />
                           </button>
                         </div>
                       </td>
