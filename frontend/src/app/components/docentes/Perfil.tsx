@@ -80,7 +80,7 @@ export default function Perfil({
   };
 
   return (
-    <div className="max-w-5xl mx-auto p-6 sm:p-10 bg-white rounded-3xl shadow-xl space-y-8">
+    <div className="max-w-6xl mx-auto p-8 sm:p-12 bg-white rounded-3xl shadow-2xl space-y-10">
       <h2 className="text-5xl font-extrabold text-center text-indigo-700">
         {currentTime ?? "Cargando..."}
       </h2>
@@ -91,21 +91,20 @@ export default function Perfil({
         </div>
       ) : (
         <>
-          <div className="text-center space-y-3">
+          <div className="text-center space-y-4">
             <h3 className="text-2xl sm:text-3xl font-semibold text-gray-800">
               Bienvenido, <span className="text-indigo-600">{docente}</span>
             </h3>
-
             <button
               onClick={() => refetchCursos()}
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2.5 rounded-full shadow transition"
+              className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-6 py-2.5 rounded-full shadow transition"
             >
               🔄 Actualizar Lista
             </button>
           </div>
 
           {cursos.length > 0 ? (
-            <ul className="space-y-6">
+            <ul className="space-y-8">
               {cursosOrdenados.map((curso, index) => {
                 const puedeIniciar =
                   esDiaCorrecto(curso.dia) &&
@@ -118,20 +117,23 @@ export default function Perfil({
                     ? "bg-yellow-100 text-yellow-800"
                     : curso.estado === HorarioEstados.FINALIZADO
                     ? "bg-green-100 text-green-800"
-                    : "bg-gray-200 text-gray-700";
+                    : "bg-gray-100 text-gray-600";
+
+                const cursoMarcado =
+                  cursosMarcados[curso.id_horario.toString()];
 
                 return (
                   <li
                     key={index}
                     className="bg-gray-50 border border-gray-200 rounded-2xl p-6 shadow-md hover:shadow-lg transition"
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
-                      <div className="flex-1">
-                        <h4 className="text-2xl font-bold text-indigo-700 text-center sm:text-left mb-3">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-8">
+                      <div className="flex-1 space-y-3">
+                        <h4 className="text-2xl font-bold text-indigo-700 text-center sm:text-left">
                           {curso.curso.nombre}
                         </h4>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm sm:text-base text-gray-700 mb-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700">
                           <p>
                             <strong>Día:</strong> {curso.dia}
                           </p>
@@ -149,9 +151,9 @@ export default function Perfil({
                             {curso.hora_fin}
                           </p>
                           <p>
-                            <strong>Estado:</strong>{" "}
+                            <strong>Estado:</strong>
                             <span
-                              className={`inline-block px-3 py-1 rounded-full font-medium text-sm ${estadoColor}`}
+                              className={`ml-2 inline-block px-3 py-1 rounded-full font-medium text-sm ${estadoColor}`}
                             >
                               {curso.estado === HorarioEstados.EN_CURSO
                                 ? "Clase en curso"
@@ -161,103 +163,91 @@ export default function Perfil({
                             </span>
                           </p>
                         </div>
-                        {/* Información de marcación si existe */}
-                        {cursosMarcados[curso.id_horario.toString()] && (
-                          <div className="text-sm text-gray-600 mt-2 space-y-1">
-                            {cursosMarcados[curso.id_horario.toString()]
-                              .horaInicio && (
+
+                        {cursoMarcado && (
+                          <div className="text-sm text-gray-600 mt-3 space-y-1">
+                            {cursoMarcado.horaInicio && (
                               <p>
                                 🕒 <strong>Inicio registrado:</strong>{" "}
-                                {
-                                  cursosMarcados[curso.id_horario.toString()]
-                                    .horaInicio
-                                }
+                                {cursoMarcado.horaInicio}
                               </p>
                             )}
-                            {cursosMarcados[curso.id_horario.toString()]
-                              .horaFin && (
+                            {cursoMarcado.horaFin && (
                               <p>
                                 ✅ <strong>Fin registrado:</strong>{" "}
-                                {
-                                  cursosMarcados[curso.id_horario.toString()]
-                                    .horaFin
-                                }
+                                {cursoMarcado.horaFin}
                               </p>
                             )}
                           </div>
                         )}
                       </div>
 
-                      <div className="flex flex-col space-y-4 w-full sm:w-auto sm:items-end">
-                        <button
-                          onClick={() =>
-                            confirmarMarcacion(
-                              curso.id_horario.toString(),
-                              HorarioEstados.EN_CURSO,
-                              new Date().toLocaleTimeString("es-PE", {
-                                hour: "2-digit",
-                                minute: "2-digit",
-                                second: "2-digit",
-                              })
-                            )
-                          }
-                          className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-white transition ${
-                            puedeIniciar &&
-                            !esCursoMarcado(curso.id_horario.toString())
-                              ? "bg-yellow-500 hover:bg-yellow-600"
-                              : "bg-gray-300 text-gray-600 cursor-not-allowed"
-                          }`}
-                          disabled={
-                            !puedeIniciar ||
-                            esCursoMarcado(curso.id_horario.toString()) ||
-                            marcacionLoading
-                          }
-                          aria-label="Iniciar clase"
-                        >
-                          <Clock size={18} />
-                          Iniciar Clase
-                        </button>
+                      <div className="flex flex-col sm:items-end space-y-3">
+                        <div className="flex gap-3 flex-wrap sm:flex-nowrap">
+                          <button
+                            onClick={() =>
+                              confirmarMarcacion(
+                                curso.id_horario.toString(),
+                                HorarioEstados.EN_CURSO,
+                                new Date().toLocaleTimeString("es-PE", {
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                  second: "2-digit",
+                                })
+                              )
+                            }
+                            disabled={
+                              !puedeIniciar ||
+                              esCursoMarcado(curso.id_horario.toString()) ||
+                              marcacionLoading
+                            }
+                            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition text-white ${
+                              puedeIniciar &&
+                              !esCursoMarcado(curso.id_horario.toString())
+                                ? "bg-yellow-500 hover:bg-yellow-600"
+                                : "bg-gray-300 text-gray-600 cursor-not-allowed"
+                            }`}
+                          >
+                            <Clock size={18} /> Iniciar Clase
+                          </button>
 
-                        <button
-                          onClick={() =>
-                            confirmarMarcacion(
-                              curso.id_horario.toString(),
-                              HorarioEstados.FINALIZADO,
-                              new Date().toLocaleTimeString("es-PE", {
-                                hour: "2-digit",
-                                minute: "2-digit",
-                                second: "2-digit",
-                              })
-                            )
-                          }
-                          className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-white transition ${
-                            puedeFinalizar &&
-                            esCursoMarcado(curso.id_horario.toString()) &&
-                            cursosMarcados[curso.id_horario.toString()]
-                              .estado === HorarioEstados.EN_CURSO
-                              ? "bg-green-600 hover:bg-green-700"
-                              : "bg-gray-300 text-gray-600 cursor-not-allowed"
-                          }`}
-                          disabled={
-                            !puedeFinalizar ||
-                            !esCursoMarcado(curso.id_horario.toString()) ||
-                            marcacionLoading
-                          }
-                          aria-label="Finalizar clase"
-                        >
-                          <CheckCircle size={18} />
-                          Finalizar Clase
-                        </button>
+                          <button
+                            onClick={() =>
+                              confirmarMarcacion(
+                                curso.id_horario.toString(),
+                                HorarioEstados.FINALIZADO,
+                                new Date().toLocaleTimeString("es-PE", {
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                  second: "2-digit",
+                                })
+                              )
+                            }
+                            disabled={
+                              !puedeFinalizar ||
+                              !esCursoMarcado(curso.id_horario.toString()) ||
+                              marcacionLoading
+                            }
+                            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition text-white ${
+                              puedeFinalizar &&
+                              esCursoMarcado(curso.id_horario.toString()) &&
+                              cursoMarcado.estado === HorarioEstados.EN_CURSO
+                                ? "bg-green-600 hover:bg-green-700"
+                                : "bg-gray-300 text-gray-600 cursor-not-allowed"
+                            }`}
+                          >
+                            <CheckCircle size={18} /> Finalizar Clase
+                          </button>
+                        </div>
 
-                        <div className="flex flex-row space-x-4 w-full sm:w-auto sm:items-end">
+                        <div className="flex flex-wrap gap-3 mt-2">
                           <button
                             onClick={() =>
                               handleNavigattionHistorial(
                                 curso.curso.id_curso.toString()
                               )
                             }
-                            className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold bg-blue-600 hover:bg-blue-700 text-white transition"
-                            aria-label="Ver historial"
+                            className="px-4 py-2 rounded-lg font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
                           >
                             📘 Historial
                           </button>
@@ -267,8 +257,7 @@ export default function Perfil({
                                 curso.id_horario.toString()
                               )
                             }
-                            className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold bg-blue-600 hover:bg-blue-700 text-white transition"
-                            aria-label="Ver notas"
+                            className="px-4 py-2 rounded-lg font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
                           >
                             📊 Notas Finales
                           </button>
@@ -278,10 +267,9 @@ export default function Perfil({
                                 curso.id_horario.toString()
                               )
                             }
-                            className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold bg-blue-600 hover:bg-blue-700 text-white transition"
-                            aria-label="Ver notas"
+                            className="px-4 py-2 rounded-lg font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
                           >
-                            📊 Asistencia
+                            📋 Asistencia
                           </button>
                         </div>
                       </div>
