@@ -26,7 +26,7 @@ export const useGuardarAsistencia = (id_horario: string) => {
 
   return useMutation({
     mutationFn: registrarAsistencia,
-    onSuccess: (data: any, variables: AsistenciasPayload) => {
+    onSuccess: (_data, variables: AsistenciasPayload) => {
       MySwal.fire({
         icon: "success",
         title: "Asistencia guardada",
@@ -39,40 +39,35 @@ export const useGuardarAsistencia = (id_horario: string) => {
         (oldData: any) => {
           if (!oldData) return oldData;
 
-          const newAlumnos = oldData.alumnos.map((alumno: any) => {
-            const asistenciaGuardada = variables.asistencias.find(
-              (item) => String(item.cod_alumno) === String(alumno.cod_alumno)
+          const nuevosAlumnos = oldData.alumnos.map((alumno: any) => {
+            const asistenciaNueva = variables.asistencias.find(
+              (a) => a.cod_alumno === alumno.cod_alumno
             );
 
-            if (asistenciaGuardada) {
-              const updatedAsistencias = alumno.asistencias.map((item: any) => {
-                if (item.semana === variables.semana) {
-                  return {
-                    ...item,
-                    asistio: asistenciaGuardada.asistio,
-                    observacion: asistenciaGuardada.observacion,
-                  };
-                }
-                return item;
-              });
-              return {
-                ...alumno,
-                asistencias: updatedAsistencias,
-              };
-            }
-            return alumno;
+            if (!asistenciaNueva) return alumno;
+
+            const nuevasAsistencias = alumno.asistencias.map((a: any) =>
+              a.semana === variables.semana
+                ? {
+                    ...a,
+                    asistio: asistenciaNueva.asistio,
+                    observacion: asistenciaNueva.observacion,
+                  }
+                : a
+            );
+
+            return {
+              ...alumno,
+              asistencias: nuevasAsistencias,
+            };
           });
 
           return {
             ...oldData,
-            alumnos: newAlumnos,
+            alumnos: nuevosAlumnos,
           };
         }
       );
-
-      // queryClient.invalidateQueries({
-      //   queryKey: ["alumnosConAsistencia", id_horario],
-      // });
     },
     onError: (error: any) => {
       MySwal.fire({

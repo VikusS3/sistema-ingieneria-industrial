@@ -23,6 +23,7 @@ const Page = () => {
   const searchParams = useSearchParams();
   const idHorario = searchParams.get("id_horario") ?? "";
 
+  //aca se llama a la api para obtener los alumnos con sus asistencias el useAlumnosConAsistencia es un hook personalizado que llama a la api
   const { data, isLoading, error } = useAlumnosConAsistencia(idHorario);
   const { mutate: guardarAsistencia, isPending: isSaving } =
     useGuardarAsistencia(idHorario);
@@ -43,11 +44,7 @@ const Page = () => {
           return {
             semana: i + 1,
             asistio:
-              found?.asistio === true
-                ? true
-                : found?.asistio === false
-                ? false
-                : null,
+              found?.asistio === 1 ? true : found?.asistio === 0 ? false : null,
             observacion: found?.observacion ?? null,
           };
         }),
@@ -163,56 +160,14 @@ const Page = () => {
         </h3>
         <ul className="list-disc list-inside space-y-2">
           <li className="flex items-start">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6 mr-2 text-primary"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 6V4m0 2a2 2 0 110-4h-1.5a2 2 0 01-1.415 2.214V6m0 0a2 2 0 00-2 2v2a2 2 0 002 2h1.5a2 2 0 002-2V8m0 0a2 2 0 00-2-2h-1.5a2 2 0 01-1.415-1.914V8m0 0a2 2 0 002 2v2a2 2 0 002-2h1.5a2 2 0 002 2v-2m-4 0a2 2 0 00-2 2V8m0 0a2 2 0 002-2h-1.5a2 2 0 01-1.415-1.914V12a2 2 0 011.415-2.214"
-              />
-            </svg>
             Seleccionar la semana que deseas marcar la asistencia
           </li>
           <li className="flex items-start">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6 mr-2 text-primary"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2m-5 0a2 2 0 01-2 2v1m-1-1H9m2 0h6M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 01-2 2v14a2 2 0 002 2z"
-              />
-            </svg>
             Para marcar asistencia, ausencia o justificado, solo debes hacer
             clic en el icono correspondiente (un click para marcar ausencia y
             dos clicks para marcar asistencia)
           </li>
           <li className="flex items-start">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6 mr-2 text-primary"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
             Al finalizar, presiona el boton &quot;Guardar asistencia&quot;
           </li>
         </ul>
@@ -289,7 +244,14 @@ const Page = () => {
                     return (
                       <td
                         key={semanaIdx}
-                        className={`group px-4 py-2 text-center select-none cursor-pointer rounded relative ${color}`}
+                        className={`group px-4 py-2 text-center select-none cursor-pointer rounded relative
+                        ${color}
+                        ${
+                          semanaIdx + 1 === semanaActual
+                            ? "ring-2 ring-primary ring-offset-1"
+                            : ""
+                        }
+                      `}
                         title={observacion ?? "Sin observación"}
                         onClick={() => toggleAsistencia(idx, semanaIdx)}
                       >
