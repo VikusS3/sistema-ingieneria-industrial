@@ -55,7 +55,7 @@ export default function Asistencia() {
             description="Selecciona un horario para obtener el reporte completo del curso."
             icon="📄"
           >
-            <div className="w-full flex flex-col gap-4">
+            <div className="w-full flex flex-col gap-4 z-20">
               <Select
                 options={horarioOptions}
                 onChange={(option) => {
