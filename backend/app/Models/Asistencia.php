@@ -20,4 +20,9 @@ class Asistencia extends Model
     {
         return $this->belongsTo(Horario::class, 'id_horario');
     }
+
+    public function alumno()
+    {
+        return $this->belongsTo(AlumnosMat::class, 'cod_alumno', 'cod_alumno');
+    }
 }

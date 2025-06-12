@@ -7,6 +7,7 @@ use App\Models\AlumnosMat;
 use Illuminate\Http\Request;
 use App\Models\Asistencia;
 use App\Models\Horario;
+use Barryvdh\DomPDF\Facade\Pdf as PDF;
 
 class AsistenciaController extends Controller
 {
@@ -124,5 +125,69 @@ class AsistenciaController extends Controller
                 'trace' => $e->getTraceAsString() // Comenta esto en producción
             ], 500);
         }
+    }
+
+    /*Funciones para los reportes */
+    public function asistenciaConNombres($id_horario)
+    {
+        $horario = Horario::with('curso', 'docente')->findOrFail($id_horario);
+
+        $asistencias = Asistencia::with('alumno')
+            ->where('id_horario', $id_horario)
+            ->get()
+            ->groupBy('cod_alumno');
+
+        $resumen = [];
+
+        foreach ($asistencias as $cod_alumno => $registros) {
+            $alumno = $registros->first()->alumno;
+            $total = $registros->count();
+            $asistio = $registros->where('asistio', true)->count();
+
+            $resumen[] = [
+                'cod_alumno' => $cod_alumno,
+                'nombre' => $alumno ? "{$alumno->ape_paterno} {$alumno->ape_materno}, {$alumno->nom_alumno}" : 'No encontrado',
+                'asistencias' => $asistio,
+                'total_sesiones' => $total,
+                'porcentaje' => $total > 0 ? round(($asistio / $total) * 100, 2) : 0,
+            ];
+        }
+
+        //return response()->json($resumen);
+        $pdf = PDF::loadView('reportes.asistencia', [
+            'resumen' => $resumen,
+            'curso' => $horario->curso->nombre,
+            'docente' => $horario->docente->apellido . ', ' . $horario->docente->nombre,
+        ]);
+
+        return $pdf->download('reporte-asistencia.pdf');
+    }
+
+    public function asistenciaPorSemanaConNombres($id_horario, $semana)
+    {
+        $horario = Horario::with('curso', 'docente')->findOrFail($id_horario);
+
+        $asistencias = Asistencia::with('alumno')
+            ->where('id_horario', $id_horario)
+            ->where('semana', $semana)
+            ->get();
+
+        $reporte = $asistencias->map(function ($registro) {
+            $alumno = $registro->alumno;
+            return [
+                'cod_alumno' => $registro->cod_alumno,
+                'nombre' => $alumno ? "{$alumno->ape_paterno} {$alumno->ape_materno}, {$alumno->nom_alumno}" : 'No encontrado',
+                'asistio' => $registro->asistio,
+                'observacion' => $registro->observacion,
+            ];
+        });
+
+        $pdf = PDF::loadView('reportes.asistencia-semana', [
+            'reporte' => $reporte,
+            'curso' => $horario->curso->nombre,
+            'docente' => $horario->docente->apellido . ', ' . $horario->docente->nombre,
+        ]);
+
+        return $pdf->download('reporte-asistencia-semana.pdf');
     }
 }

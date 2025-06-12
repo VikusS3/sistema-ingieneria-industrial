@@ -81,6 +81,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/horario/{id_horario}/alumnos', [AsistenciaController::class, 'getAlumnosAndAsistenciasByHorario']);
         Route::post('/', [AsistenciaController::class, 'guardarAsistencias']);
         Route::put('/horario/{id_horario}', [AsistenciaController::class, 'guardarAsistencias']);
+        Route::get('reporte/horario/{id_horario}/asistencia-con-nombres', [AsistenciaController::class, 'asistenciaConNombres']);
+        Route::get('reporte/horario/{id_horario}/asistencia-con-nombres/{semana}', [AsistenciaController::class, 'asistenciaPorSemanaConNombres']);
     });
 
 

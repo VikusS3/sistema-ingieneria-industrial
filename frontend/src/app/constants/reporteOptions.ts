@@ -57,6 +57,11 @@ export const reporteOptions = [
     label: "Matriculados",
     href: "/paginas/matriculados/reportes-alumnos",
   },
+  {
+    icon: BookOpenCheck,
+    label: "Asistencia",
+    href: "/paginas/asistencia/reportes",
+  }
 ];
 
 export const reporteButtons = [
