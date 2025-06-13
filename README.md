@@ -235,5 +235,8 @@
         [x] ver que cuando se actulize y salga y vuela a entra se vea el cambio
         [x] cambiar el diseño del reporte de excel de las notas
         [x] cuando vuelva a entrar a la asistencia se vea el registro actualizado y que no se borre los chech del registro
-        [] mejorar el diseño de la tabla de asistencia para el tema de las observaciones
+        [x] mejorar el diseño de la tabla de asistencia para el tema de las observaciones
         [x] añadir un modal para la justificacion
+        [] 13 es desaprobado cambiar el color de la fila de las notas
+        [] considerar agregar un boton de guardar todas las notas
+        [] que los inputs no acepten valores mayores a 20
