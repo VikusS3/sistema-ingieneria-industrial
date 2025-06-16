@@ -62,3 +62,10 @@ export interface CursosTableProps {
 export interface CursosTableUserProps {
   cursos: Curso[];
 }
+
+export type CursoMarcado = {
+  estado: string;
+  horaInicio?: string;
+  horaFin?: string;
+  fechaMarcacion: string; // ISO string (ej: "2023-10-25T12:00:00Z")
+};
