@@ -239,4 +239,4 @@
         [x] añadir un modal para la justificacion
         [x] 13 es desaprobado cambiar el color de la fila de las notas
         [x] que los inputs no acepten valores mayores a 20
-        [] considerar agregar un boton de guardar todas las notas
+        [x] considerar agregar un boton de guardar todas las notas
