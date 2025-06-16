@@ -247,7 +247,7 @@ export default function Perfil({
                                 curso.curso.id_curso.toString()
                               )
                             }
-                            className="px-4 py-2 rounded-lg font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+                            className="px-4 py-2 rounded-lg font-semibold bg-green-600 hover:bg-green-700 text-white transition"
                           >
                             📘 Historial
                           </button>
@@ -257,7 +257,7 @@ export default function Perfil({
                                 curso.id_horario.toString()
                               )
                             }
-                            className="px-4 py-2 rounded-lg font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+                            className="px-4 py-2 rounded-lg font-semibold bg-yellow-600 hover:bg-yellow-700 text-white transition"
                           >
                             📊 Notas Finales
                           </button>
@@ -267,7 +267,7 @@ export default function Perfil({
                                 curso.id_horario.toString()
                               )
                             }
-                            className="px-4 py-2 rounded-lg font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+                            className="px-4 py-2 rounded-lg font-semibold bg-blue-600 hover:bg-blue-700 text-white transition"
                           >
                             📋 Asistencia
                           </button>
