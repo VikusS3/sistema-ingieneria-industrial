@@ -6,6 +6,7 @@ import useFilter from "../../hooks/Filtros/useFilter";
 import { useActividad } from "../../hooks/Actividad/useActividad";
 import { ActividadListProps } from "../../types/Actividad";
 import useReporteActividad from "../../hooks/Actividad/useReporteActividad";
+import { Loading } from "../../components/ui/Loading";
 
 export default function ActividadList({
   onActividadChange,
@@ -18,7 +19,7 @@ export default function ActividadList({
     "nombre_empleado"
   );
   if (loading && !isModalOpen) {
-    return <div>Cargando...</div>;
+    return <Loading size="lg" message="Cargando actividades..." />;
   }
 
   return (
