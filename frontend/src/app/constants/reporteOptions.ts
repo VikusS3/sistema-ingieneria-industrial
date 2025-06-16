@@ -10,6 +10,8 @@ import {
   Calendar,
   BookOpenCheck,
   BookAIcon,
+  Coffee,
+  NotebookPen,
 } from "lucide-react";
 
 export const reporteOptions = [
@@ -43,7 +45,7 @@ export const reporteOptions = [
     href: "/paginas/horario/reportes",
   },
   {
-    icon: BookOpenCheck,
+    icon: Coffee,
     label: "Seguimiento Docente",
     href: "/paginas/seguimientoDocente/reportes",
   },
@@ -58,10 +60,10 @@ export const reporteOptions = [
     href: "/paginas/matriculados/reportes-alumnos",
   },
   {
-    icon: BookOpenCheck,
+    icon: NotebookPen,
     label: "Asistencia",
     href: "/paginas/asistencia/reportes",
-  }
+  },
 ];
 
 export const reporteButtons = [
