@@ -31,7 +31,7 @@ export default function Asistencia() {
 
   const horarioOptions = horarios.map((horario) => ({
     value: horario.id_horario,
-    label: `${horario.curso.nombre} - ${horario.curso.seccion} - ${horario.curso.ciclo} - ${horario.curso.programa.nombre}`,
+    label: `${horario.curso.nombre} - ${horario.curso.seccion} - Ciclo: ${horario.curso.ciclo} - Programa: ${horario.curso.programa.nombre}`,
   }));
 
   const semanasOptions = Array.from({ length: 16 }, (_, i) => ({
@@ -61,7 +61,6 @@ export default function Asistencia() {
                 onChange={(option) => {
                   if (option?.value) {
                     setIdHorario(option.value);
-                    handlePreview(option.value);
                   } else {
                     setIdHorario(null);
                   }
@@ -73,12 +72,20 @@ export default function Asistencia() {
               />
 
               {idHorario && (
-                <button
-                  onClick={() => handleDownload(idHorario)}
-                  className="bg-blue-700 text-white py-2 px-4 rounded-lg hover:bg-blue-800 transition-all"
-                >
-                  Descargar Reporte General
-                </button>
+                <div className="mt-4 flex gap-4 justify-center">
+                  <button
+                    onClick={() => handlePreview(idHorario)}
+                    className="bg-green-700 text-white py-2 px-4 rounded-lg hover:bg-green-800 transition-all"
+                  >
+                    Ver Reporte General
+                  </button>
+                  <button
+                    onClick={() => handleDownload(idHorario)}
+                    className="bg-blue-700 text-white py-2 px-4 rounded-lg hover:bg-blue-800 transition-all"
+                  >
+                    Descargar Reporte General
+                  </button>
+                </div>
               )}
             </div>
           </ContainerSelect>
@@ -95,13 +102,11 @@ export default function Asistencia() {
                 onChange={(option) => {
                   const val = option?.value ?? null;
                   setIdHorarioSemana(val);
-                  if (val && semana) {
-                    handlePreviewSemana(val, semana);
-                  }
                 }}
                 isClearable
                 placeholder="Seleccione un horario..."
                 classNamePrefix="select"
+                className="z-20 w-full"
               />
 
               <Select
@@ -109,18 +114,22 @@ export default function Asistencia() {
                 onChange={(option) => {
                   const sem = option?.value ?? null;
                   setSemana(sem);
-                  if (idHorarioSemana && sem) {
-                    handlePreviewSemana(idHorarioSemana, sem);
-                  }
                 }}
                 isClearable
                 placeholder="Seleccione una semana..."
                 classNamePrefix="select"
+                className="z-10 w-full"
               />
             </div>
 
             {idHorarioSemana && semana && (
-              <div className="mt-4">
+              <div className="mt-4 flex gap-4 justify-center">
+                <button
+                  onClick={() => handlePreviewSemana(idHorarioSemana, semana)}
+                  className="bg-blue-700 text-white py-2 px-4 rounded-lg hover:bg-blue-800 transition-all"
+                >
+                  Ver Reporte de Semana
+                </button>
                 <button
                   onClick={() => handleDownloadSemana(idHorarioSemana, semana)}
                   className="bg-green-700 text-white py-2 px-4 rounded-lg hover:bg-green-800 transition-all"
