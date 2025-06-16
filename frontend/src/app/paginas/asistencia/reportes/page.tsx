@@ -4,6 +4,7 @@ import ContainerSelect from "@/src/app/components/postulantes/ContainerSelect";
 import PDFViewerComponent from "@/src/app/components/ui/PdfViewerComponent";
 import useReporteAsistencia from "@/src/app/hooks/Asistencia/useReporteAsistencia";
 import { useHorarios } from "@/src/app/hooks/Horario/useHorario";
+import { DownloadIcon, Eye } from "lucide-react";
 import { useEffect, useState } from "react";
 import Select from "react-select";
 
@@ -75,15 +76,16 @@ export default function Asistencia() {
                 <div className="mt-4 flex gap-4 justify-center">
                   <button
                     onClick={() => handlePreview(idHorario)}
-                    className="bg-green-700 text-white py-2 px-4 rounded-lg hover:bg-green-800 transition-all"
+                    className="bg-green-700 text-white flex items-center gap-2 px-6 py-3 rounded-lg hover:bg-green-800 transition-all"
                   >
-                    Ver Reporte General
+                    <Eye className="w-5 h-5" /> Ver Reporte General
                   </button>
                   <button
                     onClick={() => handleDownload(idHorario)}
-                    className="bg-blue-700 text-white py-2 px-4 rounded-lg hover:bg-blue-800 transition-all"
+                    className="bg-blue-700 text-white flex items-center gap-2 px-6 py-3 rounded-lg hover:bg-blue-800 transition-all"
                   >
-                    Descargar Reporte General
+                    <DownloadIcon className="w-5 h-5" /> Descargar Reporte
+                    General
                   </button>
                 </div>
               )}
@@ -126,15 +128,16 @@ export default function Asistencia() {
               <div className="mt-4 flex gap-4 justify-center">
                 <button
                   onClick={() => handlePreviewSemana(idHorarioSemana, semana)}
-                  className="bg-blue-700 text-white py-2 px-4 rounded-lg hover:bg-blue-800 transition-all"
+                  className="bg-blue-700 text-white flex items-center gap-2 px-6 py-3 rounded-lg hover:bg-blue-800 transition-all"
                 >
-                  Ver Reporte de Semana
+                  <Eye className="w-5 h-5" /> Ver Reporte de Semana
                 </button>
                 <button
                   onClick={() => handleDownloadSemana(idHorarioSemana, semana)}
-                  className="bg-green-700 text-white py-2 px-4 rounded-lg hover:bg-green-800 transition-all"
+                  className="bg-green-700 text-white flex items-center gap-2 px-6 py-3 rounded-lg hover:bg-green-800 transition-all"
                 >
-                  Descargar Reporte de Semana
+                  <DownloadIcon className="w-5 h-5" /> Descargar Reporte de
+                  Semana
                 </button>
               </div>
             )}
