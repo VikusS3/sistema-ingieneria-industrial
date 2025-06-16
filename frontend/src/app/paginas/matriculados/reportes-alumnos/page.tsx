@@ -231,7 +231,13 @@ export default function Page() {
             }}
           >
             <Eye className="w-5 h-5" />
-            {selectedAlumno ? "Ver Ficha del Alumno" : "Ver Reporte"}
+            {selectedAlumno
+              ? "Ver Ficha del Alumno"
+              : selectPrograma
+              ? "Ver Ficha por Programa"
+              : selectSemestre
+              ? "Ver Ficha por Semestre"
+              : "Ver Reporte"}
           </button>
 
           <button
@@ -257,7 +263,13 @@ export default function Page() {
             disabled={!pdfUrl}
           >
             <DownloadIcon className="w-5 h-5" />
-            {selectedAlumno ? "Descargar Ficha" : "Descargar PDF"}
+            {selectedAlumno
+              ? "Descargar Ficha del Alumno"
+              : selectPrograma
+              ? "Descargar Ficha por Programa"
+              : selectSemestre
+              ? "Descargar Ficha por Semestre"
+              : "Descargar PDF"}
           </button>
         </section>
 
