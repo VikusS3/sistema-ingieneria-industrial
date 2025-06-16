@@ -66,6 +66,57 @@ class NotasController extends Controller
         return response()->json($nota);
     }
 
+    // 4. Guardar notas por lote
+    public function guardarLote(Request $request)
+    {
+        $notas = $request->all(); // Array de notas
+        $exitosas = 0;
+        $fallidas = 0;
+
+        $notasGuardadas = [];
+
+        foreach ($notas as $notaData) {
+            try {
+                $promedio = $this->calcularPromedio($notaData['nota1'], $notaData['nota2'], $notaData['nota3']);
+                $promedio_letras = $this->numeroALetras(round($promedio));
+
+                if (isset($notaData['id'])) {
+                    $nota = Notas::findOrFail($notaData['id']);
+                    $nota->update([
+                        'nota1' => $notaData['nota1'],
+                        'nota2' => $notaData['nota2'],
+                        'nota3' => $notaData['nota3'],
+                        'promedio' => $promedio,
+                        'promedio_letras' => $promedio_letras,
+                    ]);
+                } else {
+                    $nota = Notas::create([
+                        'cod_alumno' => $notaData['cod_alumno'],
+                        'id_horario' => $notaData['id_horario'],
+                        'nota1' => $notaData['nota1'],
+                        'nota2' => $notaData['nota2'],
+                        'nota3' => $notaData['nota3'],
+                        'promedio' => $promedio,
+                        'promedio_letras' => $promedio_letras,
+                    ]);
+                }
+
+                $notasGuardadas[] = $nota;
+                $exitosas++;
+            } catch (\Throwable $e) {
+                $fallidas++;
+            }
+        }
+
+        return response()->json([
+            'notas' => $notasGuardadas,
+            'exitosas' => $exitosas,
+            'fallidas' => $fallidas,
+        ], 201);
+    }
+
+
+
     // 4. Ver detalle (opcional)
     public function show($id)
     {

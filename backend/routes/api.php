@@ -73,6 +73,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/{id_horario}', [NotasController::class, 'index']); // listar por curso
         Route::post('/', [NotasController::class, 'store']);
         Route::put('/{id}', [NotasController::class, 'update']);
+        Route::post('/lote', [NotasController::class, 'guardarLote']);
         Route::get('/detalle/{id}', [NotasController::class, 'show']); // opcional
         Route::delete('/{id}', [NotasController::class, 'destroy']); // opcional
     });

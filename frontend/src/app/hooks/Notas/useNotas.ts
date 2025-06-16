@@ -3,12 +3,10 @@ import {
   getAlumnosConNotas,
   registrarNota,
   actualizarNota,
+  guardarNotasPorLote,
 } from "@/src/app/services/notasServices";
 import { Notas } from "@/src/app/types/Notas";
 import Swal from "sweetalert2";
-import withReactContent from "sweetalert2-react-content";
-
-const MySwal = withReactContent(Swal);
 
 // Obtener alumnos + notas por horario
 export const useAlumnosConNotas = (id_horario: string) => {
@@ -28,8 +26,7 @@ export const useRegistrarNota = () => {
   return useMutation({
     mutationFn: registrarNota,
     onSuccess: (_, variables) => {
-      // variables es el objeto Notas enviado
-      MySwal.fire({
+      Swal.fire({
         icon: "success",
         title: "Nota registrada exitosamente",
         showConfirmButton: false,
@@ -37,6 +34,14 @@ export const useRegistrarNota = () => {
       });
       queryClient.invalidateQueries({
         queryKey: ["alumnosConNotas", variables.id_horario],
+      });
+    },
+    onError: () => {
+      Swal.fire({
+        icon: "error",
+        title: "Error al registrar la nota",
+        showConfirmButton: false,
+        timer: 1500,
       });
     },
   });
@@ -50,7 +55,7 @@ export const useActualizarNota = () => {
     mutationFn: ({ id, nota }: { id: number; nota: Notas }) =>
       actualizarNota(id, nota),
     onSuccess: (_, variables) => {
-      MySwal.fire({
+      Swal.fire({
         icon: "success",
         title: "Nota actualizada exitosamente",
         showConfirmButton: false,
@@ -58,6 +63,46 @@ export const useActualizarNota = () => {
       });
       queryClient.invalidateQueries({
         queryKey: ["alumnosConNotas", variables.nota.id_horario],
+      });
+    },
+    onError: () => {
+      Swal.fire({
+        icon: "error",
+        title: "Error al actualizar la nota",
+        showConfirmButton: false,
+        timer: 1500,
+      });
+    },
+  });
+};
+
+//Registrar por lote
+export const useRegistrarNotasPorLote = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: guardarNotasPorLote,
+    onSuccess: (_, variables: Notas[]) => {
+      const id_horario = variables[0]?.id_horario;
+      if (id_horario) {
+        queryClient.invalidateQueries({
+          queryKey: ["alumnosConNotas", id_horario],
+        });
+      }
+
+      Swal.fire({
+        icon: "success",
+        title: "Notas registradas exitosamente",
+        showConfirmButton: false,
+        timer: 1500,
+      });
+    },
+    onError: () => {
+      Swal.fire({
+        icon: "error",
+        title: "Error al registrar las notas",
+        showConfirmButton: false,
+        timer: 1500,
       });
     },
   });

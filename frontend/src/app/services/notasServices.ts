@@ -4,46 +4,6 @@ import { Alumno, Notas, AlumnosConNotas } from "@/src/app/types/Notas"; // si ap
 
 type AlumnoExtendido = Alumno & Partial<Notas>; // para incluir notas opcionales
 
-// export const getAlumnosConNotas = async (
-//   id_horario: string
-// ): Promise<AlumnosConNotas & { alumnos: AlumnoExtendido[] }> => {
-//   const { data: alumnosData } = await api.get(
-//     `/docentes/${id_horario}/alumnos-notas`
-//   );
-//   let notasData;
-
-//   try {
-//     const response = await api.get(`/notas/${id_horario}`);
-//     notasData = response.data; // notasData es un array
-//   } catch (error: any) {
-//     notasData = []; // aquí igual un array vacío
-//     console.warn("No se encontraron notas para este horario.", error);
-//   }
-
-//   const notasMap = new Map<string, Notas>(
-//     (notasData || []).map((n: Notas) => [n.cod_alumno, n])
-//   );
-
-//   const alumnosConNotas = alumnosData.alumnos.map((alumno: Alumno) => {
-//     const nota = notasMap.get(String(alumno.cod_alumno));
-//     return {
-//       ...alumno,
-//       id: nota?.id,
-//       nota1: nota?.nota1 ?? undefined,
-//       nota2: nota?.nota2 ?? undefined,
-//       nota3: nota?.nota3 ?? undefined,
-//       promedio: nota?.promedio ?? undefined,
-//       promedio_letras: nota?.promedio_letras ?? undefined,
-//     };
-//   });
-
-//   return {
-//     curso: alumnosData.curso,
-//     ciclo: alumnosData.ciclo,
-//     seccion: alumnosData.seccion,
-//     alumnos: alumnosConNotas,
-//   };
-// };
 export const getAlumnosConNotas = async (
   id_horario: string
 ): Promise<AlumnosConNotas & { alumnos: AlumnoExtendido[] }> => {
@@ -85,6 +45,16 @@ export const actualizarNota = async (id: number, nota: Notas) => {
     return data;
   } catch (error: any) {
     console.error("Error al actualizar la nota:", error);
+    throw error;
+  }
+};
+
+export const guardarNotasPorLote = async (notas: Notas[]) => {
+  try {
+    const { data } = await api.post("/notas/lote", notas);
+    return data;
+  } catch (error: any) {
+    console.error("Error al guardar notas por lote:", error);
     throw error;
   }
 };

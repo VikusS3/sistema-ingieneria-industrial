@@ -74,6 +74,7 @@ export const NotasTable = ({
                     name={campo}
                     min={0}
                     max={20}
+                    step={1}
                     className={`w-16 bg-[#1e2a36] border ${
                       Number(editado[campo as keyof Notas]) > 20 ||
                       Number(editado[campo as keyof Notas]) < 0
@@ -86,13 +87,15 @@ export const NotasTable = ({
                         ? ""
                         : Number(editado[campo as keyof Notas])
                     }
-                    onChange={(e) =>
+                    onChange={(e) => {
+                      const valor = Number(e.target.value);
+                      if (valor < 0 || valor > 20) return;
                       handleInputChange(
                         Number(alumno.cod_alumno),
                         campo as keyof Notas,
                         e.target.value
-                      )
-                    }
+                      );
+                    }}
                   />
                 </td>
               ))}
@@ -102,7 +105,7 @@ export const NotasTable = ({
                   className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                     !editado.promedio
                       ? "bg-gray-600 text-gray-300"
-                      : editado.promedio >= 13
+                      : editado.promedio >= 14
                       ? "bg-green-700 text-green-100"
                       : "bg-red-700 text-red-100"
                   }`}

@@ -15,10 +15,6 @@ const Page = () => {
   const searchParams = useSearchParams();
   const idHorario = searchParams.get("id_horario") ?? "";
 
-  // const { data, isLoading, error } = useAlumnosConNotas(idHorario);
-  // const registrarNota = useRegistrarNota();
-  // const actualizarNota = useActualizarNota();
-  // const queryClient = useQueryClient();
   const {
     data,
     error,
@@ -26,23 +22,23 @@ const Page = () => {
     handleInputChange,
     handleGuardar,
     ediciones,
+    handleGuardarTodo,
     setEdiciones,
   } = useNotasForm(idHorario);
 
-  // const [ediciones, setEdiciones] = useState<Record<string, AlumnoExtendido>>(
-  //   {}
-  // );
-
   useEffect(() => {
     if (data?.alumnos) {
-      const nuevasEdiciones: Record<number, AlumnoExtendido> = {};
-      data.alumnos.forEach((alumno) => {
-        nuevasEdiciones[alumno.cod_alumno] = {
-          ...alumno,
-          id_horario: Number(idHorario),
-        };
+      setEdiciones((prev) => {
+        const nuevasEdiciones: Record<number, AlumnoExtendido> = {};
+        data.alumnos.forEach((alumno) => {
+          nuevasEdiciones[alumno.cod_alumno] = {
+            ...(prev[alumno.cod_alumno] ?? {}), // First spread existing data
+            ...alumno, // Then spread alumno data (overwrites previous if exists)
+            id_horario: Number(idHorario), // Finally, ensure id_horario is set from idHorario
+          };
+        });
+        return nuevasEdiciones;
       });
-      setEdiciones(nuevasEdiciones);
     }
   }, [data?.alumnos, idHorario, setEdiciones]);
 
@@ -51,91 +47,6 @@ const Page = () => {
     return <div className="text-red-500">Error al cargar los datos.</div>;
   if (!data?.alumnos?.length)
     return <div className="text-yellow-500">No hay alumnos registrados.</div>;
-
-  // const handleInputChange = (
-  //   cod_alumno: number,
-  //   campo: keyof Notas,
-  //   valor: string
-  // ) => {
-  //   const valorNumerico = valor === "" ? null : Number(valor);
-
-  //   setEdiciones((prev) => {
-  //     const alumnoOriginal =
-  //       prev[cod_alumno] ??
-  //       data.alumnos.find((a) => a.cod_alumno === cod_alumno);
-
-  //     if (!alumnoOriginal) return prev;
-
-  //     const nuevaNota: AlumnoExtendido = {
-  //       ...alumnoOriginal,
-  //       [campo]: valorNumerico,
-  //     };
-
-  //     const n1 = nuevaNota.nota1 ?? 0;
-  //     const n2 = nuevaNota.nota2 ?? 0;
-  //     const n3 = nuevaNota.nota3 ?? 0;
-
-  //     const { promedio, promedio_letras } = calcularPromedio(n1, n2, n3);
-  //     nuevaNota.promedio = promedio;
-  //     nuevaNota.promedio_letras = promedio_letras;
-
-  //     return {
-  //       ...prev,
-  //       [cod_alumno]: nuevaNota,
-  //     };
-  //   });
-  // };
-
-  // const handleGuardar = (alumno: AlumnoExtendido) => {
-  //   const nota: Notas = {
-  //     ...(alumno.id && { id: alumno.id }),
-  //     cod_alumno: String(alumno.cod_alumno),
-  //     id_horario: Number(idHorario),
-  //     nota1: alumno.nota1 ?? 0,
-  //     nota2: alumno.nota2 ?? 0,
-  //     nota3: alumno.nota3 ?? 0,
-  //     promedio: alumno.promedio ?? 0,
-  //     promedio_letras: alumno.promedio_letras ?? "",
-  //   };
-
-  //   const onSuccess = (response: Notas) => {
-  //     queryClient.setQueryData(
-  //       ["alumnosConNotas", idHorario],
-  //       (oldData: any) => {
-  //         if (!oldData) return oldData;
-  //         return {
-  //           ...oldData,
-  //           alumnos: oldData.alumnos.map((a: AlumnoExtendido) =>
-  //             a.cod_alumno === Number(response.cod_alumno)
-  //               ? {
-  //                   ...a,
-  //                   ...response,
-  //                 }
-  //               : a
-  //           ),
-  //         };
-  //       }
-  //     );
-
-  //     // ✅ actualizar también el estado local con el ID
-  //     setEdiciones((prev) => {
-  //       const alumnoEditado = prev[Number(response.cod_alumno)];
-  //       if (!alumnoEditado) return prev;
-
-  //       return {
-  //         ...prev,
-  //         [Number(response.cod_alumno)]: {
-  //           ...alumnoEditado,
-  //           id: response.id, // importante!
-  //         },
-  //       };
-  //     });
-  //   };
-
-  //   alumno.id
-  //     ? actualizarNota.mutate({ id: alumno.id, nota }, { onSuccess })
-  //     : registrarNota.mutate(nota, { onSuccess });
-  // };
 
   const seccionLetra = (seccion: number) =>
     ["", "A", "B", "C", "D"][seccion] || `#${seccion}`;
@@ -171,6 +82,14 @@ const Page = () => {
           handleInputChange={handleInputChange}
           handleGuardar={handleGuardar}
         />
+      </div>
+      <div className="flex justify-end mt-4">
+        <button
+          onClick={handleGuardarTodo}
+          className="bg-green-700 hover:bg-green-800 text-white font-semibold px-6 py-2 rounded shadow transition-all"
+        >
+          Guardar notas
+        </button>
       </div>
     </div>
   );

@@ -237,6 +237,6 @@
         [x] cuando vuelva a entrar a la asistencia se vea el registro actualizado y que no se borre los chech del registro
         [x] mejorar el diseño de la tabla de asistencia para el tema de las observaciones
         [x] añadir un modal para la justificacion
-        [] 13 es desaprobado cambiar el color de la fila de las notas
+        [x] 13 es desaprobado cambiar el color de la fila de las notas
+        [x] que los inputs no acepten valores mayores a 20
         [] considerar agregar un boton de guardar todas las notas
-        [] que los inputs no acepten valores mayores a 20
