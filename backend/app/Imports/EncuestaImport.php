@@ -10,27 +10,34 @@ use Carbon\Carbon;
 
 class EncuestaImport implements ToCollection
 {
+    protected $formularioId;
+
+    public function __construct($formularioId)
+    {
+        $this->formularioId = $formularioId;
+    }
+
     public function collection(Collection $rows)
     {
         // Elimina la fila de encabezado
         $rows->shift();
 
-        $valorFecha = $rows[0][0] ?? null;
-
-        if (is_numeric($valorFecha)) {
-            $marcaTemporal = Date::excelToDateTimeObject($valorFecha)->format('Y-m-d H:i:s');
-        } else {
-            try {
-                $marcaTemporal = Carbon::parse($valorFecha)->format('Y-m-d H:i:s');
-            } catch (\Exception $e) {
-                $marcaTemporal = null;
-            }
-        }
-
-
         foreach ($rows as $fila) {
+            // Convertir marca temporal
+            $valorFecha = $fila[0] ?? null;
+            $marcaTemporal = null;
 
-            //combinar los valores de las columas duplicadas:
+            if (is_numeric($valorFecha)) {
+                $marcaTemporal = Date::excelToDateTimeObject($valorFecha)->format('Y-m-d H:i:s');
+            } else {
+                try {
+                    $marcaTemporal = Carbon::parse($valorFecha)->format('Y-m-d H:i:s');
+                } catch (\Exception $e) {
+                    $marcaTemporal = null;
+                }
+            }
+
+            // Combinar ciclo (buscar el primero no vacío entre columna 2 y 8)
             $ciclo = null;
             for ($i = 2; $i <= 8; $i++) {
                 if (!empty($fila[$i])) {
@@ -39,6 +46,7 @@ class EncuestaImport implements ToCollection
                 }
             }
 
+            // Combinar curso/docente (entre columnas 9 y 36)
             $cursoDocente = null;
             for ($i = 9; $i <= 36; $i++) {
                 if (!empty($fila[$i])) {
@@ -48,6 +56,7 @@ class EncuestaImport implements ToCollection
             }
 
             Encuesta::create([
+                'formulario_id' => $this->formularioId, // Aquí se asocia
                 'marca_temporal' => $marcaTemporal,
                 'programa' => $fila[1] ?? null,
                 'ciclo' => $ciclo,

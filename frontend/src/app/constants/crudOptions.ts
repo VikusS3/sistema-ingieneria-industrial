@@ -55,7 +55,7 @@ export const crudOperations = [
     label: "Calendario de Eventos",
     href: "/paginas/calendarioEventos",
   },
-  { icon: BookCopy, label: "Encuestas", href: "/paginas/evaluacion-encuesta" },
+  { icon: BookCopy, label: "Encuestas", href: "/paginas/encuestas" },
   { icon: ClipboardMinus, label: "Reportes", href: "/paginas/reportes" },
   {
     icon: HelpCircleIcon,
@@ -108,7 +108,7 @@ export const visualOptions = [
   {
     icon: BookCopy,
     label: "Encuestas",
-    href: "/paginas/evaluacion-encuesta/usuario",
+    href: "/paginas/encuestas/usuario",
   },
   {
     icon: PencilRuler,

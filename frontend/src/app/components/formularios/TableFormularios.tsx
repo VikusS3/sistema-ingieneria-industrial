@@ -18,14 +18,15 @@ const FormularioTable: React.FC<FormularioTableProps> = ({
   onFormularioChange,
 }) => {
   const { navigateTo } = useNavigateTo();
-  const handleNavigateToPreguntas = (formularioId: number) => {
-    navigateTo(`/paginas/encuestas/formularioPreguntas/?id=${formularioId}`);
-  };
+
   const handleNavigateToEstadisticas = (formularioId: number) => {
     navigateTo(`/paginas/encuestas/estadisticas/?id=${formularioId}`);
   };
   const handleNavigateToDesempenoDocente = (formularioId: number) => {
     navigateTo(`/paginas/encuestas/estadisticas-desempeno/?id=${formularioId}`);
+  };
+  const handleNavigateToRespuestas = (formularioId: number) => {
+    navigateTo(`/paginas/encuestas/respuestas-encuesta/?id=${formularioId}`);
   };
   const columns: GridColDef[] = [
     createColumn("nombre", "NOMBRE", 300),
@@ -35,7 +36,7 @@ const FormularioTable: React.FC<FormularioTableProps> = ({
     createColumn("acciones", "ACCIONES", 280, (params) => (
       <div className="flex space-x-2 justify-center items-center">
         <button
-          onClick={() => handleNavigateToPreguntas(params.row.id)}
+          onClick={() => handleNavigateToRespuestas(params.row.id)}
           className="bg-green-500 text-white px-3 py-2 rounded hover:bg-green-600"
           title="Agregar Preguntas"
         >

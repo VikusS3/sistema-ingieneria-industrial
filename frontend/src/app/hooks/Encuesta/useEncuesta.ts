@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { uploadExcel } from "@/src/app/lib/axiosConfig";
-import { fetchEncuestas } from "@/src/app/services/encuestaService";
+import { fetchEncuestaFormulario } from "@/src/app/services/encuestaService";
 import { Encuesta } from "@/src/app/types/Encuesta";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
@@ -21,7 +21,8 @@ export const handleSubmit = async (
   e: React.FormEvent<HTMLFormElement>,
   file: File | null,
   refetch: () => void,
-  setLoading: React.Dispatch<React.SetStateAction<boolean>>
+  setLoading: React.Dispatch<React.SetStateAction<boolean>>,
+  formularioId: number
 ) => {
   e.preventDefault();
 
@@ -37,7 +38,8 @@ export const handleSubmit = async (
     setLoading(true);
     const formData = new FormData();
     formData.append("file", file);
-    const response = await uploadExcel("importar/encuestas", formData);
+    formData.append("formulario_id", formularioId.toString());
+    const response = await uploadExcel(`importar/encuestas`, formData);
 
     if (response.status === 200) {
       MySwal.fire({
@@ -62,7 +64,7 @@ export const handleSubmit = async (
   }
 };
 
-export const useEncuestas = () => {
+export const useEncuestas = (formularioId: number) => {
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const {
@@ -70,8 +72,9 @@ export const useEncuestas = () => {
     isLoading: queryLoading,
     refetch,
   } = useQuery<Encuesta[]>({
-    queryKey: ["encuestas"],
-    queryFn: fetchEncuestas,
+    queryKey: ["encuestas", formularioId],
+    queryFn: () => fetchEncuestaFormulario(formularioId),
+    enabled: !!formularioId,
   });
 
   const refetchEncuestas = async () => {
@@ -86,7 +89,7 @@ export const useEncuestas = () => {
     handleFileChange: (e: React.ChangeEvent<HTMLInputElement>) =>
       handleFileChange(e, setFile),
     handleSubmit: (e: React.FormEvent<HTMLFormElement>) =>
-      handleSubmit(e, file, refetchEncuestas, setLoading),
+      handleSubmit(e, file, refetchEncuestas, setLoading, formularioId),
     setFile,
     file,
     refetchEncuestas,

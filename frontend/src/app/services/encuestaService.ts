@@ -11,3 +11,17 @@ export const fetchEncuestas = async (): Promise<Encuesta[]> => {
     return [];
   }
 };
+
+export const fetchEncuestaFormulario = async (
+  formularioId: number
+): Promise<Encuesta[]> => {
+  try {
+    const response = await api.get(
+      `/encuestas/listar-por-formulario?formulario_id=${formularioId}`
+    );
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};

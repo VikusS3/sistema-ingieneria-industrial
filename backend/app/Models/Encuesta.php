@@ -29,5 +29,11 @@ class Encuesta extends Model
         'tramites',
         'respuesta',
         'sugerencia',
+        'formulario_id',
     ];
+
+    public function formulario()
+    {
+        return $this->belongsTo(Formulario::class);
+    }
 }
