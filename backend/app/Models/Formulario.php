@@ -18,4 +18,9 @@ class Formulario extends Model
     {
         return $this->hasMany(Respuesta::class, 'formulario_id');
     }
+
+    public function excelUploads()
+    {
+        return $this->hasMany(FormularioExcelUpload::class, 'formulario_id');
+    }
 }
