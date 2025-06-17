@@ -240,3 +240,10 @@
         [x] 13 es desaprobado cambiar el color de la fila de las notas
         [x] que los inputs no acepten valores mayores a 20
         [x] considerar agregar un boton de guardar todas las notas
+
+## TEMA DE LA ENCUESTA
+
+[x] Subir el archivo
+[x] Mostrar los datos del excel subido
+[] crear una tabla para las encuestas o usar la de formularios que ya tengo
+[] Agrupar de 4 que son las respuestas (docente,curso, area academica)
