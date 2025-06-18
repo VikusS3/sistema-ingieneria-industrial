@@ -1,9 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useEstadisticaForm } from "@/src/app/hooks/Formularios/useEstadisticaForm";
 import { BackButton } from "@/src/app/components/Buttons/BackButton";
-import { Loading } from "@/src/app/components/ui/Loading";
 import { Clipboard } from "lucide-react";
 import { useEvaluacionDocente } from "@/src/app/hooks/Formularios/useEvaluacionDocente";
 import Select from "react-select";
@@ -32,10 +30,6 @@ const Page = () => {
 
     query,
   } = useEvaluacionDocente();
-
-  const { loading } = useEstadisticaForm(formularioId);
-
-  if (loading) return <Loading message="Cargando Estadísticas" />;
 
   return (
     <div className="min-h-screen max-w-6xl mx-auto bg-gray-50 p-6 sm:p-10">
