@@ -60,7 +60,7 @@ export default function EncuestasPage() {
         {encuestasLoading ? (
           <p className="text-center py-8">Cargando encuestas...</p>
         ) : (
-          <EncuestaList encuestas={encuestas} />
+          <EncuestaList encuestas={encuestas || []} />
         )}
       </div>
 
