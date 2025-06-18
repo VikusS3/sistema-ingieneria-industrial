@@ -8,6 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 
 const MySwal = withReactContent(Swal);
 
+// 👇 Maneja el cambio de archivo
 const handleFileChange = (
   e: React.ChangeEvent<HTMLInputElement>,
   setFile: React.Dispatch<React.SetStateAction<File | null>>
@@ -17,6 +18,7 @@ const handleFileChange = (
   }
 };
 
+// 👇 Maneja la subida del archivo Excel
 export const handleSubmit = async (
   e: React.FormEvent<HTMLFormElement>,
   file: File | null,
@@ -34,48 +36,53 @@ export const handleSubmit = async (
     return;
   }
 
-  if (file) {
-    setLoading(true);
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("formulario_id", formularioId.toString());
-    const response = await uploadExcel(`importar/encuestas`, formData);
+  setLoading(true);
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("formulario_id", formularioId.toString());
 
-    if (response.status === 200) {
+  const response = await uploadExcel(`importar/encuestas`, formData);
+
+  if (response.status === 200) {
+    MySwal.fire({
+      title: "Archivo subido correctamente",
+      icon: "success",
+    });
+    refetch();
+  } else {
+    if ("message" in response) {
       MySwal.fire({
-        title: "Archivo subido correctamente",
-        icon: "success",
+        title:
+          "El archivo es muy grande, se subió una parte. Por favor, vuelva a intentarlo con el resto.",
+        icon: "warning",
+        text: response.message,
       });
-      refetch();
+      console.error(response.message);
     } else {
-      if ("message" in response) {
-        MySwal.fire({
-          title:
-            "El archivo es muy grande, se subió una parte. Por favor, vuelva a intentarlo con el resto.",
-          icon: "warning",
-          text: response.message,
-        });
-        console.error(response.message);
-      } else {
-        alert("Error al subir el archivo");
-      }
+      alert("Error al subir el archivo");
     }
-    setLoading(false);
   }
+
+  setLoading(false);
 };
 
+// ✅ Hook personalizado
 export const useEncuestas = (formularioId: number) => {
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
+
   const {
-    data: encuestas = [],
+    data,
     isLoading: queryLoading,
     refetch,
-  } = useQuery<Encuesta[]>({
+  } = useQuery({
     queryKey: ["encuestas", formularioId],
     queryFn: () => fetchEncuestaFormulario(formularioId),
     enabled: !!formularioId,
   });
+
+  // ✅ Validación defensiva: asegurar que `encuestas` sea un array
+  const encuestas: Encuesta[] = Array.isArray(data) ? data : [];
 
   const refetchEncuestas = async () => {
     try {
