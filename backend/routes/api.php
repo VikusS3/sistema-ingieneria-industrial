@@ -276,6 +276,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/importar/alumnos-mat', [AlumnosMatController::class, 'importar']);
     Route::post('/importar/encuestas', [EncuestaController::class, 'importar']);
     Route::get('/encuestas/listar-por-formulario', [EncuestaController::class, 'listarPorFormulario']);
+    Route::get('/encuestas/evaluacion-docente/{formularioId}', [EncuestaController::class, 'obtenerEvaluacionDocenteDesdeExcel']);
+    Route::get('/encuestas/evaluacion-docente-individual/{formularioId}/{docente}', [EncuestaController::class, 'obtenerEvaluacionDocenteDesdeExcelIndividual']);
+    Route::get('/encuestas/evaluacion-mesa/{formularioId}', [EncuestaController::class, 'obtenerEvaluacionMesaDesdeExcel']);
+    Route::get('/encuestas/listar-docentes', [EncuestaController::class, 'obtenerCursosDocentes']);
+
 
     $userRoutes = [
         'delegado/list-delegados' => [DelegadoController::class, 'getDelegadosForUser'],

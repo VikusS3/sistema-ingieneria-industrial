@@ -25,3 +25,13 @@ export const fetchEncuestaFormulario = async (
     return [];
   }
 };
+
+export const fetchDocentesEncuesta = async (): Promise<string[]> => {
+  try {
+    const response = await api.get(`/encuestas/listar-docentes`);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};

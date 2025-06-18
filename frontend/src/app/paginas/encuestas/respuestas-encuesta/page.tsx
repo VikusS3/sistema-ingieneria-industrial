@@ -4,6 +4,7 @@ import { useEncuestas } from "@/src/app/hooks/Encuesta/useEncuesta";
 import EncuestaList from "@/src/app/components/encuesta/EncuestaList";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { BackButton } from "@/src/app/components/Buttons/BackButton";
 
 export default function EncuestasPage() {
   const searchParams = useSearchParams();
@@ -36,6 +37,7 @@ export default function EncuestasPage() {
         Formulario ID: {formularioId}
       </p>
 
+      <BackButton title="Volver a Encuestas" href="/paginas/encuestas" />
       <form
         onSubmit={handleSubmit}
         className="mb-6 flex items-center gap-4 flex-wrap"
