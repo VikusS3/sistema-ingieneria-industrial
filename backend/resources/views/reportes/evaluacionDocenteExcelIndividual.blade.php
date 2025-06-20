@@ -198,9 +198,11 @@
             </tr>
 
             <tr style="font-weight: bold; background-color: #e0e0e0;">
-                <td colspan="4">Promedio Total</td>
-                <td>{{ $estadistica['resultado_final']['porcentaje_general'] }}</td>
-                <td>{{ $estadistica['resultado_final']['calificacion_vigesimal_general'] }}</td>
+                <td colspan="4" style="font-weight: bold; background-color: #ffc107;">PROMEDIO TOTAL</td>
+                <td style="font-weight: bold; background-color: #ffc107;">
+                    {{ $estadistica['resultado_final']['porcentaje_general'] }}</td>
+                <td style="font-weight: bold; background-color: #ffc107;">
+                    {{ $estadistica['resultado_final']['calificacion_vigesimal_general'] }}</td>
             </tr>
 
             <tr>
