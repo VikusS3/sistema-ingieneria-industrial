@@ -27,7 +27,6 @@ const Page = () => {
     handlePreviewMesaEvaluacion,
     handleDownloadIndividual,
     handlePreviewIndividual,
-
     query,
   } = useEvaluacionDocente();
 
