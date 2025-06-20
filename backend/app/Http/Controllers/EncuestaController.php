@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Imports\EncuestaImport;
+use App\Models\AlumnosMat;
 use App\Models\Encuesta;
+use App\Models\Formulario;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -81,42 +83,27 @@ class EncuestaController extends Controller
 
     public function obtenerEvaluacionDocenteDesdeExcel($formularioId)
     {
-        $camposEvaluacion = ['motivacion', 'claridad', 'metodos', 'actitud']; // 4 preguntas
-        $camposCurso = ['objetivos', 'material', 'expectativas', 'novedad'];   // 4 preguntas
+        $camposEvaluacion = ['motivacion', 'claridad', 'metodos', 'actitud'];
+        $camposCurso = ['objetivos', 'material', 'expectativas', 'novedad'];
 
-        // Obtener encuestas del formulario
+        $formulario = Formulario::find($formularioId);
+        if (!$formulario) {
+            return response()->json(['message' => 'Formulario no encontrado.'], 404);
+        }
+
+        // Extraer semestre desde el nombre del formulario
+        preg_match('/(\d{4})[-\s]?(I|II)/i', $formulario->nombre, $coincidencias);
+        $semestreExtraido = $coincidencias ? "{$coincidencias[1]}-{$coincidencias[2]}" : 'N/A';
+
         $encuestas = Encuesta::where('formulario_id', $formularioId)->get();
 
         if ($encuestas->isEmpty()) {
             return response()->json(['message' => 'No hay encuestas registradas para este formulario.'], 404);
         }
 
-        // Agrupar por docente
-        $estadisticas = $encuestas->groupBy('curso_docente')->map(function ($grupo, $docente) use ($camposEvaluacion, $camposCurso) {
-            $calcular = function ($campos) use ($grupo) {
-                $total = 0;
-                $resultados = [];
-
-                foreach ($campos as $campo) {
-                    $valores = $grupo->pluck($campo)->filter(fn($v) => is_numeric($v));
-                    $promedio = $valores->avg() ?? 0;
-                    $total += $promedio;
-
-                    $resultados[] = [
-                        'pregunta' => ucfirst($campo),
-                        'total_respuestas' => $valores->count(),
-                        'maximo' => 5,
-                        'obtenido' => round($promedio, 2),
-                        'porcentaje' => round(($promedio * 100) / 5, 2) . '%',
-                        'calificacion_vigesimal' => round(($promedio * 20) / 5, 2),
-                    ];
-                }
-
-                return [$resultados, $total];
-            };
-
-            [$evaluacionStats, $sumaEvaluacion] = $calcular($camposEvaluacion);
-            [$cursoStats, $sumaCurso] = $calcular($camposCurso);
+        $estadisticas = $encuestas->groupBy('curso_docente')->map(function ($grupo, $docenteKey) use ($camposEvaluacion, $camposCurso) {
+            [$evaluacionStats, $sumaEvaluacion] = $this->calcularEstadisticas($grupo, $camposEvaluacion);
+            [$cursoStats, $sumaCurso] = $this->calcularEstadisticas($grupo, $camposCurso);
 
             $totalMaximosEvaluacion = count($camposEvaluacion) * 5;
             $totalMaximosCurso = count($camposCurso) * 5;
@@ -127,7 +114,7 @@ class EncuestaController extends Controller
             $vigesimalCurso = round(($sumaCurso * 20) / $totalMaximosCurso, 2);
 
             return [
-                'docente' => $docente,
+                'docente' => $docenteKey,
                 'total_respuestas' => $grupo->count(),
                 'estadisticas_evaluacion' => $evaluacionStats,
                 'resultado_final_evaluacion' => [
@@ -156,55 +143,63 @@ class EncuestaController extends Controller
 
         $data = [
             'title' => 'Reporte de Evaluación Docente',
-            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
+            'date' => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'estadisticas' => $estadisticas,
+            'semestre' => $semestreExtraido,
         ];
 
         $pdf = Pdf::loadView('reportes.evaluacionDocenteExcel', $data);
         return $pdf->download("reporte-evaluacion-docente-{$formularioId}.pdf");
     }
 
+
+
     public function obtenerEvaluacionDocenteDesdeExcelIndividual($formularioId, $docente)
     {
-        $camposEvaluacion = ['motivacion', 'claridad', 'metodos', 'actitud']; // 4 preguntas
-        $camposCurso = ['objetivos', 'material', 'expectativas', 'novedad'];   // 4 preguntas
+        $camposEvaluacion = ['motivacion', 'claridad', 'metodos', 'actitud'];
+        $camposCurso = ['objetivos', 'material', 'expectativas', 'novedad'];
 
-        // Obtener encuestas del formulario
-        $encuestas = Encuesta::where('formulario_id', $formularioId)->get();
+        // Obtener formulario para extraer semestre del nombre
+        $formulario = Formulario::find($formularioId);
+
+        if (!$formulario) {
+            return response()->json(['message' => 'No se encontró el formulario con el ID proporcionado.'], 404);
+        }
+
+        $nombreFormulario = $formulario?->nombre ?? '';
+        preg_match('/(\d{4})[-\s]?(I|II)/i', $nombreFormulario, $coincidencias);
+        $semestreExtraido = $coincidencias ? "{$coincidencias[1]}-{$coincidencias[2]}" : 'N/A';
+
+        // Obtener encuestas
+        $encuestas = Encuesta::where('formulario_id', $formularioId)
+            ->where('curso_docente', $docente)
+            ->get();
 
         if ($encuestas->isEmpty()) {
             return response()->json(['message' => 'No hay encuestas registradas para este formulario.'], 404);
         }
 
-        // Filtrar por docente
-        $encuestas = $encuestas->where('curso_docente', $docente);
+        $programa = $encuestas->pluck('programa')->first();
 
-        // Agrupar por docente
-        $estadisticas = $encuestas->groupBy('curso_docente')->map(function ($grupo, $docente) use ($camposEvaluacion, $camposCurso) {
-            $calcular = function ($campos) use ($grupo) {
-                $total = 0;
-                $resultados = [];
+        $maestriasMap = [
+            'MAESTRÍA EN DIRECCIÓN DE EMPRESAS' => 'MDE',
+            'MAESTRÍA EN PREVENCIÓN DE RIESGOS LABORALES Y AMBIENTALES' => 'MPRLA',
+            'MAESTRÍA EN INGENIERÍA INDUSTRIAL' => 'MII',
+            'MAESTRÍA EN SUPPLY CHAIN MANAGEMENT' => 'MSCM',
+            'MAESTRÍA EN PROJECT MANAGEMENT' => 'MPM',
+            'DOCTORADO EN INGENIERÍA INDUSTRIAL' => 'DII',
+            'DOCTORADO EN GERENCIA DE EMPRESAS' => 'DGE',
+        ];
 
-                foreach ($campos as $campo) {
-                    $valores = $grupo->pluck($campo)->filter(fn($v) => is_numeric($v));
-                    $promedio = $valores->avg() ?? 0;
-                    $total += $promedio;
+        $codigoMaestria = $maestriasMap[$programa] ?? null;
 
-                    $resultados[] = [
-                        'pregunta' => ucfirst($campo),
-                        'total_respuestas' => $valores->count(),
-                        'maximo' => 5,
-                        'obtenido' => round($promedio, 2),
-                        'porcentaje' => round(($promedio * 100) / 5, 2) . '%',
-                        'calificacion_vigesimal' => round(($promedio * 20) / 5, 2),
-                    ];
-                }
+        $extraerCursoYSeccion = [$this, 'extraerCursoYSeccion'];
 
-                return [$resultados, $total];
-            };
 
-            [$evaluacionStats, $sumaEvaluacion] = $calcular($camposEvaluacion);
-            [$cursoStats, $sumaCurso] = $calcular($camposCurso);
+        // Agrupar por curso_docente
+        $estadisticas = $encuestas->groupBy('curso_docente')->map(function ($grupo, $docenteKey) use ($camposEvaluacion, $camposCurso, $codigoMaestria, $extraerCursoYSeccion) {
+            [$evaluacionStats, $sumaEvaluacion] = $this->calcularEstadisticas($grupo, $camposEvaluacion);
+            [$cursoStats, $sumaCurso] = $this->calcularEstadisticas($grupo, $camposCurso);
 
             $totalMaximosEvaluacion = count($camposEvaluacion) * 5;
             $totalMaximosCurso = count($camposCurso) * 5;
@@ -214,9 +209,27 @@ class EncuestaController extends Controller
             $porcentajeCurso = round(($sumaCurso * 100) / $totalMaximosCurso, 2);
             $vigesimalCurso = round(($sumaCurso * 20) / $totalMaximosCurso, 2);
 
+            // Extraer nombre del curso
+            [$cursoNombre, $seccion] = $extraerCursoYSeccion($docenteKey);
+
+
+            // Buscar alumnos matriculados para ese curso y cod_maestria
+            $alumnosMatriculados = $codigoMaestria
+                ? AlumnosMat::where('des_asignatura', $cursoNombre)
+                ->where('cod_maestria', $codigoMaestria)
+                ->when($seccion !== null, fn($q) => $q->where('cod_seccion', $seccion))
+                ->count()
+                : 0;
+
+
+            $totalEncuestados = $grupo->count();
+
             return [
-                'docente' => $docente,
-                'total_respuestas' => $grupo->count(),
+                'docente' => $docenteKey,
+                'total_respuestas' => $totalEncuestados,
+                'porcentaje_encuestados' => $alumnosMatriculados > 0
+                    ? round(($totalEncuestados * 100) / $alumnosMatriculados, 2) . '%'
+                    : 'N/D',
                 'estadisticas_evaluacion' => $evaluacionStats,
                 'resultado_final_evaluacion' => [
                     'total_maximos' => $totalMaximosEvaluacion,
@@ -244,13 +257,15 @@ class EncuestaController extends Controller
 
         $data = [
             'title' => 'Reporte de Evaluación Docente',
-            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
+            'date' => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'estadisticas' => $estadisticas,
+            'semestre' => $semestreExtraido, // <-- se pasa a la vista Blade
         ];
 
         $pdf = Pdf::loadView('reportes.evaluacionDocenteExcelIndividual', $data);
         return $pdf->download("reporte-evaluacion-docente-individual-{$formularioId}.pdf");
     }
+
 
     public function obtenerEvaluacionMesaDesdeExcel($formularioId)
     {
@@ -305,5 +320,52 @@ class EncuestaController extends Controller
         // Generar el PDF
         $pdf = Pdf::loadView('reportes.evaluacionMesaDePartes', $data);
         return $pdf->download("reporte-evaluacion-mesa-de-partes-{$formularioId}.pdf");
+    }
+
+    private function calcularEstadisticas($grupo, array $campos): array
+    {
+        $total = 0;
+        $resultados = [];
+
+        foreach ($campos as $campo) {
+            $valores = $grupo->pluck($campo)->filter(fn($v) => is_numeric($v));
+            $promedio = $valores->avg() ?? 0;
+            $total += $promedio;
+
+            $resultados[] = [
+                'pregunta' => ucfirst($campo),
+                'total_respuestas' => $valores->count(),
+                'maximo' => 5,
+                'obtenido' => round($promedio, 2),
+                'porcentaje' => round(($promedio * 100) / 5, 2) . '%',
+                'calificacion_vigesimal' => round(($promedio * 20) / 5, 2),
+            ];
+        }
+
+        return [$resultados, $total];
+    }
+
+    private function extraerCursoYSeccion(string $docenteKey): array
+    {
+        $lastDash = strrpos($docenteKey, ' - ');
+        $cursoConGrupo = $lastDash !== false ? substr($docenteKey, 0, $lastDash) : $docenteKey;
+
+        // Detectar grupo (ej. "GRUPO A - CURSO...")
+        $seccion = null;
+        $cursoLimpio = $cursoConGrupo;
+
+        if (preg_match('/^GRUPO\s+([A-Z])\s*-\s*(.+)$/i', $cursoConGrupo, $match)) {
+            $letraGrupo = strtoupper($match[1]);
+            $cursoLimpio = trim($match[2]);
+            $seccion = match ($letraGrupo) {
+                'A' => 1,
+                'B' => 2,
+                'C' => 3,
+                'D' => 4,
+                default => null
+            };
+        }
+
+        return [$cursoLimpio, $seccion];
     }
 }
