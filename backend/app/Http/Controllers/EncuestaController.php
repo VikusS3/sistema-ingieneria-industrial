@@ -183,7 +183,7 @@ class EncuestaController extends Controller
 
         $maestriasMap = [
             'MAESTRÍA EN DIRECCIÓN DE EMPRESAS' => 'MDE',
-            'MAESTRÍA EN PREVENCIÓN DE RIESGOS LABORALES Y AMBIENTALES' => 'MPRLA',
+            'MAESTRÍA EN PREVENCION DE RIESGOS LABORALES Y AMBIENTALES' => 'MPRLA',
             'MAESTRÍA EN INGENIERÍA INDUSTRIAL' => 'MII',
             'MAESTRÍA EN SUPPLY CHAIN MANAGEMENT' => 'MSCM',
             'MAESTRÍA EN PROJECT MANAGEMENT' => 'MPM',
@@ -213,14 +213,26 @@ class EncuestaController extends Controller
             [$cursoNombre, $seccion] = $extraerCursoYSeccion($docenteKey);
 
 
-            // Buscar alumnos matriculados para ese curso y cod_maestria
-            $alumnosMatriculados = $codigoMaestria
-                ? AlumnosMat::where('des_asignatura', $cursoNombre)
-                ->where('cod_maestria', $codigoMaestria)
-                ->when($seccion !== null, fn($q) => $q->where('cod_seccion', $seccion))
-                ->count()
-                : 0;
+            $alumnosMatriculados = 0;
 
+            if ($codigoMaestria) {
+                $alumnos = AlumnosMat::where('cod_maestria', $codigoMaestria)
+                    ->when($seccion !== null, fn($q) => $q->where('cod_seccion', $seccion))
+                    ->get();
+
+                $cursoNormalizado = $this->normalizarTexto($cursoNombre);
+
+                foreach ($alumnos as $alumno) {
+                    $asignaturaNormalizada = $this->normalizarTexto($alumno->des_asignatura);
+
+                    // Comprobamos si hay una similitud razonable
+                    similar_text($cursoNormalizado, $asignaturaNormalizada, $percent);
+
+                    if ($percent >= 80) { // puedes ajustar el porcentaje según lo estricto que quieras
+                        $alumnosMatriculados++;
+                    }
+                }
+            }
 
             $totalEncuestados = $grupo->count();
 
@@ -259,9 +271,10 @@ class EncuestaController extends Controller
             'title' => 'Reporte de Evaluación Docente',
             'date' => now()->setTimezone('America/Lima')->format('d-m-Y'),
             'estadisticas' => $estadisticas,
-            'semestre' => $semestreExtraido, // <-- se pasa a la vista Blade
+            'semestre' => $semestreExtraido,
         ];
 
+        //return response()->json($data);
         $pdf = Pdf::loadView('reportes.evaluacionDocenteExcelIndividual', $data);
         return $pdf->download("reporte-evaluacion-docente-individual-{$formularioId}.pdf");
     }
@@ -367,5 +380,21 @@ class EncuestaController extends Controller
         }
 
         return [$cursoLimpio, $seccion];
+    }
+
+    private function normalizarTexto($texto)
+    {
+        $texto = mb_strtoupper($texto, 'UTF-8');
+        $texto = strtr($texto, [
+            'Á' => 'A',
+            'É' => 'E',
+            'Í' => 'I',
+            'Ó' => 'O',
+            'Ú' => 'U',
+            'Ñ' => 'N',
+        ]);
+        $texto = preg_replace('/[^\w\s]/u', '', $texto); // quitar signos de puntuación
+        $texto = preg_replace('/\s+/', ' ', $texto); // reemplazar múltiples espacios
+        return trim($texto);
     }
 }

@@ -122,7 +122,7 @@ const Page = () => {
             }
             className="bg-blue-600 text-white px-4 py-3 rounded-lg shadow hover:bg-blue-700 transition-all"
           >
-            Ver Reporte Mesa de Partes
+            Ver Reporte Unidad de Posgrado
           </button>
           <button
             onClick={() =>
@@ -130,7 +130,7 @@ const Page = () => {
             }
             className="bg-green-600 text-white px-4 py-3 rounded-lg shadow hover:bg-green-700 transition-all"
           >
-            Descargar Reporte Mesa de Partes
+            Descargar Reporte Unidad de Posgrado
           </button>
         </div>
       </section>

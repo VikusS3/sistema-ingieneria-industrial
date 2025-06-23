@@ -211,7 +211,7 @@
             @if (!empty($sugerencias))
                 @foreach ($sugerencias as $comentario)
                     <tr>
-                        <td colspan="6" style="text-align: left;">• {{ $comentario }}</td>
+                        <td colspan="6" style="text-align: left;">• {{ strtoupper($comentario) }}</td>
                     </tr>
                 @endforeach
             @else

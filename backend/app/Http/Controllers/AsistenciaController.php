@@ -59,7 +59,7 @@ class AsistenciaController extends Controller
             }
 
             // 2. Determinar la sección numérica
-            $seccion = match ($curso->seccion) {
+            $seccion = match (mb_strtoupper($curso->seccion)) {
                 'A' => 1,
                 'B' => 2,
                 'C' => 3,
@@ -68,9 +68,9 @@ class AsistenciaController extends Controller
             };
 
             // 3. Obtener alumnos matriculados en el curso
-            $alumnos = AlumnosMat::where('des_asignatura', $curso->nombre)
-                ->where('cod_seccion', $seccion)
+            $alumnos = AlumnosMat::where('cod_seccion', $seccion)
                 ->where('num_ciclo_ano_asig', $curso->ciclo)
+                ->whereRaw("UPPER(des_asignatura) LIKE UPPER(?)", ['%' . $curso->nombre . '%'])
                 ->get();
 
             // 4. Obtener todas las asistencias del horario
