@@ -152,8 +152,6 @@ class EncuestaController extends Controller
         return $pdf->download("reporte-evaluacion-docente-{$formularioId}.pdf");
     }
 
-
-
     public function obtenerEvaluacionDocenteDesdeExcelIndividual($formularioId, $docente)
     {
         $camposEvaluacion = ['motivacion', 'claridad', 'metodos', 'actitud'];
@@ -279,7 +277,6 @@ class EncuestaController extends Controller
         return $pdf->download("reporte-evaluacion-docente-individual-{$formularioId}.pdf");
     }
 
-
     public function obtenerEvaluacionMesaDesdeExcel($formularioId)
     {
         // Campos de evaluación para Mesa de Partes
@@ -396,5 +393,131 @@ class EncuestaController extends Controller
         $texto = preg_replace('/[^\w\s]/u', '', $texto); // quitar signos de puntuación
         $texto = preg_replace('/\s+/', ' ', $texto); // reemplazar múltiples espacios
         return trim($texto);
+    }
+
+
+    /*
+        Funciones para las estadisticas
+    */
+
+    public function estadisticasGenerales($formularioId)
+    {
+        $encuestas = Encuesta::where('formulario_id', $formularioId)->get();
+
+        if ($encuestas->isEmpty()) {
+            return response()->json(['message' => 'No hay datos disponibles para este formulario.'], 404);
+        }
+
+        $campos = [
+            'motivacion',
+            'claridad',
+            'metodos',
+            'actitud',
+            'objetivos',
+            'material',
+            'expectativas',
+            'novedad',
+            'soporte',
+            'comunicacion',
+            'tramites',
+            'respuesta',
+        ];
+
+        // Promedios generales
+        $promedios = [];
+        foreach ($campos as $campo) {
+            $promedios[$campo] = round($encuestas->pluck($campo)->avg(), 2);
+        }
+
+        // Índice de satisfacción
+        $indiceSatisfaccion = round(array_sum($promedios) / count($campos), 2);
+
+        // Distribución por pregunta
+        $distribucion = [];
+        foreach ($campos as $campo) {
+            $distribucion[$campo] = DB::table('encuestas')
+                ->where('formulario_id', $formularioId)
+                ->select($campo, DB::raw('count(*) as total'))
+                ->groupBy($campo)
+                ->orderBy($campo)
+                ->pluck('total', $campo);
+        }
+
+        // Total estimado de encuestados (dividido entre 4 como mencionaste)
+        $totalEncuestas = $encuestas->count();
+        $totalEstudiantes = $totalEncuestas > 0 ? ceil($totalEncuestas / 4) : 0;
+
+        // Resultado final
+        return response()->json([
+            'promedios' => $promedios,
+            'indice_satisfaccion' => $indiceSatisfaccion,
+            'distribucion' => $distribucion,
+            'total_encuestas' => $totalEncuestas,
+            'total_estudiantes_estimado' => $totalEstudiantes,
+        ]);
+    }
+
+    public function estadisticasPorProgramaGeneral($formularioId)
+    {
+        $camposDocente = [
+            'motivacion',
+            'claridad',
+            'metodos',
+            'actitud',
+        ];
+
+        $camposCurso = [
+            'objetivos',
+            'material',
+            'expectativas',
+            'novedad',
+        ];
+
+        $camposUnidad = [
+            'soporte',
+            'comunicacion',
+            'tramites',
+            'respuesta',
+        ];
+
+        $estadisticas = Encuesta::where('formulario_id', $formularioId)
+            ->select('programa', ...array_map(function ($campo) {
+                return DB::raw("AVG($campo) as $campo");
+            }, [...$camposDocente, ...$camposCurso, ...$camposUnidad]))
+            ->groupBy('programa')
+            ->get();
+
+        $datos = $estadisticas->map(function ($item) use ($camposDocente, $camposCurso, $camposUnidad, $formularioId) {
+
+            $promedioGeneralDocente = collect($camposDocente)->map(fn($campo) => $item->$campo)->avg();
+            $promedioGeneralCurso = collect($camposCurso)->map(fn($campo) => $item->$campo)->avg();
+            $promedioGeneralUnidad = collect($camposUnidad)->map(fn($campo) => $item->$campo)->avg();
+
+            // ✅ Calcular porcentaje por ciclo dentro de ese programa
+            $totalPorPrograma = Encuesta::where('formulario_id', $formularioId)
+                ->where('programa', $item->programa)
+                ->count();
+
+            $ciclos = Encuesta::where('formulario_id', $formularioId)
+                ->where('programa', $item->programa)
+                ->select('ciclo', DB::raw('count(*) as total'))
+                ->groupBy('ciclo')
+                ->pluck('total', 'ciclo');
+
+            $porcentajePorCiclo = $ciclos->map(fn($total) => round(($total / $totalPorPrograma) * 100, 2));
+
+            return [
+                'programa' => $item->programa,
+                'promedios_docente' => collect($camposDocente)->mapWithKeys(fn($campo) => [$campo => round($item->$campo, 2)]),
+                'promedios_curso' => collect($camposCurso)->mapWithKeys(fn($campo) => [$campo => round($item->$campo, 2)]),
+                'promedios_unidad' => collect($camposUnidad)->mapWithKeys(fn($campo) => [$campo => round($item->$campo, 2)]),
+                'satisfaccion_docente' => round($promedioGeneralDocente, 2),
+                'satisfaccion_curso' => round($promedioGeneralCurso, 2),
+                'satisfaccion_unidad' => round($promedioGeneralUnidad, 2),
+                'porcentaje_por_ciclo' => $porcentajePorCiclo,
+            ];
+        });
+
+        return response()->json($datos);
     }
 }

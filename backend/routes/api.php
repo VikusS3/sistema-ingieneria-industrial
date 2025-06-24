@@ -268,6 +268,14 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get($uri, $action);
     }
 
+    $estadisticasEncuestasRoutes = [
+        'estadistica/encuestas/estadisticas-generales/{formularioId}' => [EncuestaController::class, 'estadisticasGenerales'],
+        'estadistica/encuestas/estadisticas-por-programa/{formularioId}' => [EncuestaController::class, 'estadisticasPorProgramaGeneral'],
+    ];
+
+    foreach ($estadisticasEncuestasRoutes as $uri => $action) {
+        Route::get($uri, $action);
+    }
 
     //Rutas para la importación de datos
     Route::post('/test/importar', [TestController::class, 'importar']);

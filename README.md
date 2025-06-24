@@ -248,3 +248,5 @@
 [x] crear una tabla para las encuestas o usar la de formularios que ya tengo
 [] Agrupar de 4 que son las respuestas (docente,curso, area academica)
 [x] Los comentarios de los alumnos ponerlso en mayusculas
+[] Tratar de cambiar las preguntas que vienen de la base de datos osea las de la encuesta
+ejm: motivacion, soporte, etc ==> ha preguntas mas completas

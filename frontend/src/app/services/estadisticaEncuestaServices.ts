@@ -1,34 +1,34 @@
 import api from "@/src/app/lib/axiosConfig";
 import { handleError } from "@/src/app/utils/errorHandler";
 import {
-  EstadisticasEncuestaResponse,
-  EstadisticaDesempenoDocente,
-} from "@/src/app/types";
+  EstadisticasGenerales,
+  EstadisticasPorPrograma,
+} from "../types/EncuestaEstadisticas";
 
-export const obtenerEstadisticasEncuesta = async (
-  formularioid: number
-): Promise<EstadisticasEncuestaResponse> => {
-  try {
-    const response = await api.get(`/estadistica-encuestas/${formularioid}`);
-    return response.data;
-  } catch (error) {
-    console.error(error);
-    handleError(error);
-    throw error; // Ensure the error is propagated
-  }
-};
-
-export const obtenerEstadisticaDesempenoDocente = async (
-  formularioid: number
-): Promise<EstadisticaDesempenoDocente> => {
+export const fetchEstadisticasGenerales = async (
+  formularioId: number
+): Promise<EstadisticasGenerales> => {
   try {
     const response = await api.get(
-      `/respuestas/formulario-desempeno/${formularioid}`
+      `/estadistica/encuestas/estadisticas-generales/${formularioId}`
     );
     return response.data;
   } catch (error) {
-    console.error(error);
     handleError(error);
-    throw error; // Ensure the error is propagated
+    throw error;
+  }
+};
+
+export const getEstadisticasPorProgramaGeneral = async (
+  formularioId: number
+): Promise<EstadisticasPorPrograma[]> => {
+  try {
+    const response = await api.get(
+      `estadistica/encuestas/estadisticas-por-programa/${formularioId}`
+    );
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    throw error;
   }
 };
