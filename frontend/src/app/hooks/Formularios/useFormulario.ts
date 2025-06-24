@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   fetchFormularios,
   deleteFormulario,
@@ -10,6 +10,7 @@ import {
 import { Formulario } from "@/src/app/types/Formulario";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
+import { useQuery } from "@tanstack/react-query";
 import withReactContent from "sweetalert2-react-content";
 
 export const useFormularios = (
@@ -18,28 +19,20 @@ export const useFormularios = (
   onFormularioChange?: (id?: number) => void,
   onSubmitSuccess?: () => void
 ) => {
-  const [formularios, setFormularios] = useState<Formulario[]>([]);
   const [nombre, setNombre] = useState("");
   const [descripcion, setDescripcion] = useState("");
   const [creado_por, setCreadoPor] = useState("");
   const [estado, setEstado] = useState(0);
-  const [loading, setLoading] = useState(true);
 
-  const loadFormularios = useCallback(async () => {
-    try {
-      const formulariosData = await fetchFormularios();
-      setFormularios(formulariosData);
-    } catch (error) {
-      console.error(error);
-      toast.error("No se pudieron cargar los formularios");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const query = useQuery<Formulario[]>({
+    queryKey: ["formularios"],
+    queryFn: fetchFormularios,
+    staleTime: 1000 * 60 * 5,
+    refetchOnWindowFocus: false,
+  });
 
   useEffect(() => {
     if (formularioId) {
-      setLoading(true);
       const fetchDetails = async () => {
         try {
           if (formularioId) {
@@ -59,8 +52,6 @@ export const useFormularios = (
           toast.error(
             error.message || "Error al cargar los detalles del formulario"
           );
-        } finally {
-          setLoading(false);
         }
       };
       if (formularioId) fetchDetails();
@@ -74,7 +65,6 @@ export const useFormularios = (
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
     try {
       if (formularioId) {
         await updateFormulario(
@@ -84,9 +74,11 @@ export const useFormularios = (
           creado_por,
           estado
         );
+        query.refetch();
         toast.success("Formulario actualizado correctamente");
       } else {
         await createFormulario(nombre, descripcion, creado_por, estado);
+        query.refetch();
         toast.success("Formulario creado correctamente");
       }
       if (onSubmitSuccess) onSubmitSuccess();
@@ -100,8 +92,6 @@ export const useFormularios = (
       toast.error(
         error.message || "Error al cargar los detalles del formulario"
       );
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -122,11 +112,7 @@ export const useFormularios = (
       if (result.isConfirmed) {
         try {
           await deleteFormulario(id);
-          setFormularios((prev) =>
-            prev.map((formulario) =>
-              formulario.id === id ? { ...formulario, estado: 0 } : formulario
-            )
-          );
+          query.refetch();
           toast.warning("Formulario inactivado correctamente");
         } catch (error) {
           console.error(error);
@@ -136,13 +122,13 @@ export const useFormularios = (
     });
   };
 
-  useEffect(() => {
-    loadFormularios();
-  }, [loadFormularios, shouldRefresh]);
-
   return {
-    formularios,
-    loading,
+    formularios: query.data || [],
+    loading: query.isLoading,
+    error: query.error,
+    refetchFormularios: query.refetch,
+    isFetching: query.isFetching,
+    isError: query.isError,
     handleDelete,
     nombre,
     setNombre,
