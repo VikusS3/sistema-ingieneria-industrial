@@ -80,7 +80,7 @@
         </tr>
         <tr>
             <td colspan="6">
-                <h3>RESULTADOS - ENCUESTA DE SATISFACCION - SEMESTRE ACADEMICO {{ $semestre ?? '2024-2' }}</h3>
+                <h3>RESULTADOS - ENCUESTA DE SATISFACCION - SEMESTRE ACADEMICO {{ $semestre ?? '202X-X' }}</h3>
             </td>
         </tr>
 

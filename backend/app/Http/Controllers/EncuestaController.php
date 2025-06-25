@@ -138,6 +138,7 @@ class EncuestaController extends Controller
                 ],
                 'sugerencias' => $grupo->pluck('sugerencia')->filter()->unique()->values(),
                 'maestrias' => $grupo->pluck('programa')->filter()->unique()->values(),
+                'ciclo' => $grupo->pluck('ciclo')->first(),
             ];
         });
 
@@ -148,6 +149,7 @@ class EncuestaController extends Controller
             'semestre' => $semestreExtraido,
         ];
 
+        //return response()->json($data);
         $pdf = Pdf::loadView('reportes.evaluacionDocenteExcel', $data);
         return $pdf->download("reporte-evaluacion-docente-{$formularioId}.pdf");
     }
@@ -282,12 +284,21 @@ class EncuestaController extends Controller
         // Campos de evaluación para Mesa de Partes
         $camposMesaDePartes = ['soporte', 'comunicacion', 'tramites', 'respuesta'];
 
-        // Obtener encuestas del formulario
+        $formulario = Formulario::find($formularioId);
+
+        if (!$formulario) {
+            return response()->json(['message' => 'No se encontró el formulario con el ID proporcionado.'], 404);
+        }
+
         $encuestas = Encuesta::where('formulario_id', $formularioId)->get();
 
         if ($encuestas->isEmpty()) {
             return response()->json(['message' => 'No hay encuestas registradas para este formulario.'], 404);
         }
+
+        $nombreFormulario = $formulario?->nombre ?? '';
+        preg_match('/(\d{4})[-\s]?(I|II)/i', $nombreFormulario, $coincidencias);
+        $semestreExtraido = $coincidencias ? "{$coincidencias[1]}-{$coincidencias[2]}" : 'N/A';
 
         $totalObtenidos = 0;
 
@@ -312,7 +323,6 @@ class EncuestaController extends Controller
         $porcentajeGeneral = round(($totalObtenidos * 100) / $totalMaximos, 2);
         $calificacionVigesimalGeneral = round(($totalObtenidos * 20) / $totalMaximos, 2);
 
-        // Preparar datos para el reporte
         $data = [
             'title' => 'Reporte de Evaluación Mesa de Partes',
             'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
@@ -325,9 +335,9 @@ class EncuestaController extends Controller
                     'calificacion_vigesimal_general' => $calificacionVigesimalGeneral,
                 ],
             ],
+            'semestre' => $semestreExtraido,
         ];
 
-        // Generar el PDF
         $pdf = Pdf::loadView('reportes.evaluacionMesaDePartes', $data);
         return $pdf->download("reporte-evaluacion-mesa-de-partes-{$formularioId}.pdf");
     }

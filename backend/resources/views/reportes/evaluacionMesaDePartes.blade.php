@@ -6,135 +6,139 @@
     <title>{{ $title }}</title>
     <style>
         body {
-            font-family: Arial, Helvetica, sans-serif, serif;
-            margin: 0;
-            padding: 20px;
+            font-family: "Lucida Sans Unicode", "Lucida Grande", sans-serif;
             font-size: 12px;
-            line-height: 1.5;
+            color: #333;
         }
 
-        .container {
-            width: 80%;
-            margin: 0 auto;
-            padding: 20px;
-            border: 1px solid #ddd;
-            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .header h1 {
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-
-        .header p {
-            font-size: 14px;
-            color: #555;
-        }
-
-        .table {
+        table {
             width: 100%;
-            border-spacing: 0;
-            margin-bottom: 20px;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 11px;
         }
 
-        .table th,
-        .table td {
-            border: 1px solid #000;
-            padding: 10px;
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 4px 6px;
             text-align: center;
         }
 
-        .table th {
+        th {
             background-color: #f2f2f2;
+            font-weight: bold;
         }
 
-        .table tr:nth-child(even) {
-            background-color: #f9f9f9;
+        .section-header {
+            background-color: #dcdcdc;
+            font-weight: bold;
+            text-align: left;
+            padding: 6px;
+            border: 1px solid #999;
+            font-size: 12px;
+        }
+
+        .no-data {
+            font-style: italic;
+            color: #666;
+            text-align: center;
+        }
+
+        h2,
+        h3 {
+            margin: 4px 0;
+            text-align: center;
         }
 
         .footer {
             text-align: center;
-            font-size: 12px;
+            font-size: 11px;
             margin-top: 30px;
             padding-top: 15px;
-            border-top: 1px solid #ddd;
+            border-top: 1px solid #999;
+        }
+
+        .spacer {
+            height: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: auto;
+            float: left;
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>{{ $title }}</h1>
-        </div>
+    <table>
+        <tr>
+            <td colspan="6">
+                <img src="{{ public_path('images/logoReporteUPG.jpg') }}" alt="Logo Universidad" class="logo">
+                <h2><span style="color: red;">INFORME RESULTADOS</span> DE ENCUESTA</h2>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="6">
+                <h3>RESULTADOS - ENCUESTA DE SATISFACCION - SEMESTRE ACADÉMICO {{ $semestre ?? '202X-X' }}</h3>
+            </td>
+        </tr>
 
+        {{-- Cabecera de preguntas --}}
+        <tr>
+            <th colspan="2">Pregunta</th>
+            <th>Máximo</th>
+            <th>Obtenido</th>
+            <th>Porcentaje</th>
+            <th>Calificación Vigesimal</th>
+        </tr>
+
+        {{-- Detalle de evaluación --}}
         @if (isset($estadisticas['estadisticas_evaluacion']) && count($estadisticas['estadisticas_evaluacion']) > 0)
-            <h3>Estadísticas de Evaluación</h3>
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>Pregunta</th>
-                        <th>Máximo</th>
-                        <th>Obtenido</th>
-                        <th>Porcentaje</th>
-                        <th>Calificación Vigesimal</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($estadisticas['estadisticas_evaluacion'] as $estadistica)
-                        <tr>
-                            <td>{{ $estadistica['pregunta'] ?? 'N/A' }}</td>
-                            <td>{{ $estadistica['maximo'] ?? 'N/A' }}</td>
-                            <td>{{ $estadistica['obtenido'] ?? 'N/A' }}</td>
-                            <td>{{ $estadistica['porcentaje'] ?? 'N/A' }}</td>
-                            <td>{{ $estadistica['calificacion_vigesimal'] ?? 'N/A' }}</td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
+            @foreach ($estadisticas['estadisticas_evaluacion'] as $estadistica)
+                <tr>
+                    <td colspan="2" style="text-align: left;">{{ $estadistica['pregunta'] ?? 'N/A' }}</td>
+                    <td>{{ $estadistica['maximo'] ?? 'N/A' }}</td>
+                    <td>{{ $estadistica['obtenido'] ?? 'N/A' }}</td>
+                    <td>{{ $estadistica['porcentaje'] ?? 'N/A' }}</td>
+                    <td>{{ $estadistica['calificacion_vigesimal'] ?? 'N/A' }}</td>
+                </tr>
+            @endforeach
         @else
-            <p><strong>No hay datos disponibles para la evaluación.</strong></p>
+            <tr>
+                <td colspan="6" class="no-data"><strong>No hay datos disponibles para la evaluación.</strong></td>
+            </tr>
         @endif
 
+        {{-- Resultados finales formateados como filas comunes --}}
         @isset($estadisticas['resultado_final_evaluacion'])
-            <h3>Resultado Final de Evaluación</h3>
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>Total Máximos</th>
-                        <th>Total Obtenidos</th>
-                        <th>Porcentaje General</th>
-                        <th>Calificación Vigesimal General</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>{{ $estadisticas['resultado_final_evaluacion']['total_maximos'] ?? 'N/A' }}</td>
-                        <td>{{ $estadisticas['resultado_final_evaluacion']['total_obtenidos'] ?? 'N/A' }}</td>
-                        <td>{{ $estadisticas['resultado_final_evaluacion']['porcentaje_general'] ?? 'N/A' }}</td>
-                        <td>{{ $estadisticas['resultado_final_evaluacion']['calificacion_vigesimal_general'] ?? 'N/A' }}
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            <tr style="font-weight: bold; background-color: #f9f9f9;">
+                <td colspan="2">Porcentaje General</td>
+                <td colspan="1">
+                    {{ $estadisticas['resultado_final_evaluacion']['total_maximos'] ?? 'N/A' }}
+                </td>
+                <td colspan="1">
+                    {{ $estadisticas['resultado_final_evaluacion']['total_obtenidos'] ?? 'N/A' }}
+                </td>
+                <td colspan="1">
+                    {{ $estadisticas['resultado_final_evaluacion']['porcentaje_general'] ?? 'N/A' }}
+                </td>
+                <td colspan="1" style="font-weight: bold; background-color: #f9f9f9; color: red;">
+                    {{ $estadisticas['resultado_final_evaluacion']['calificacion_vigesimal_general'] ?? 'N/A' }}
+                </td>
+            </tr>
         @endisset
-    </div>
+    </table>
+
+    <div class="spacer"></div>
 
     <div class="footer">
         <p>Reporte generado automáticamente por el sistema.</p>
-        <div>
-            <p>
-                <span class="inline">Fecha de Reporte: {{ $date }}</span>
-                -
-                <span class="inline">Hora de Generación:
-                    {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
-            </p>
-        </div>
+        <p>
+            Fecha de Reporte: {{ $date }} -
+            Hora de Generación: {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}
+        </p>
     </div>
 </body>
 
