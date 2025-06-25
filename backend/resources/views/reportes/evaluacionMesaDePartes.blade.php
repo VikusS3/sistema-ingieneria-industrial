@@ -76,7 +76,7 @@
         <tr>
             <td colspan="6">
                 <img src="{{ public_path('images/logoReporteUPG.jpg') }}" alt="Logo Universidad" class="logo">
-                <h2><span style="color: red;">INFORME RESULTADOS</span> DE ENCUESTA</h2>
+                <h2><span style="color: red;">INFORME RESULTADOS</span> DE ENCUESTA UNIDAD DE POSGRADO</h2>
             </td>
         </tr>
         <tr>
