@@ -342,6 +342,140 @@ class EncuestaController extends Controller
         return $pdf->download("reporte-evaluacion-mesa-de-partes-{$formularioId}.pdf");
     }
 
+    public function generarReporteGeneralCursos($formularioId)
+    {
+        $formulario = Formulario::find($formularioId);
+
+        if (!$formulario) {
+            return response()->json(['message' => 'Formulario no encontrado.'], 404);
+        }
+
+        $nombreFormulario = $formulario->nombre ?? '';
+        preg_match('/(\d{4})[-\s]?(I|II)/i', $nombreFormulario, $coincidencias);
+        $semestreExtraido = $coincidencias ? "{$coincidencias[1]}-{$coincidencias[2]}" : 'N/A';
+
+        $encuestas = Encuesta::where('formulario_id', $formularioId)->get();
+        if ($encuestas->isEmpty()) {
+            return response()->json(['message' => 'No hay encuestas registradas.'], 404);
+        }
+
+        $maestriasMap = [
+            'MAESTRÍA EN DIRECCIÓN DE EMPRESAS' => 'MDE',
+            'MAESTRÍA EN PREVENCION DE RIESGOS LABORALES Y AMBIENTALES' => 'MPRLA',
+            'MAESTRÍA EN INGENIERÍA INDUSTRIAL' => 'MII',
+            'MAESTRÍA EN SUPPLY CHAIN MANAGEMENT' => 'MSCM',
+            'MAESTRÍA EN PROJECT MANAGEMENT' => 'MPM',
+            'DOCTORADO EN INGENIERÍA INDUSTRIAL' => 'DII',
+            'DOCTORADO EN GERENCIA DE EMPRESAS' => 'DGE',
+        ];
+
+        $resultados = [];
+
+        $agrupados = $encuestas->groupBy('curso_docente');
+        foreach ($agrupados as $cursoDocente => $grupo) {
+            // Extraer curso y sección
+            $lastDash = strrpos($cursoDocente, ' - ');
+            $cursoNombre = $lastDash !== false ? substr($cursoDocente, 0, $lastDash) : $cursoDocente;
+            $cursoNombre = preg_replace('/GRUPO\s+[AB1234]\s*-\s*/i', '', $cursoNombre); // eliminar "GRUPO A - ..."
+            $docente = $lastDash !== false ? substr($cursoDocente, $lastDash + 3) : 'Desconocido';
+
+            $programa = $grupo->pluck('programa')->first();
+            $codMaestria = $maestriasMap[$programa] ?? null;
+
+            $seccion = 1;
+            if (stripos($cursoDocente, 'GRUPO A') !== false) $seccion = 1;
+            elseif (stripos($cursoDocente, 'GRUPO B') !== false) $seccion = 2;
+            elseif (stripos($cursoDocente, 'GRUPO C') !== false) $seccion = 3;
+            elseif (stripos($cursoDocente, 'GRUPO D') !== false) $seccion = 4;
+            elseif (stripos($cursoDocente, 'GRUPO 1') !== false) $seccion = 1;
+            elseif (stripos($cursoDocente, 'GRUPO 2') !== false) $seccion = 2;
+            elseif (stripos($cursoDocente, 'GRUPO 3') !== false) $seccion = 3;
+            elseif (stripos($cursoDocente, 'GRUPO 4') !== false) $seccion = 4;
+
+            $cicloOriginal = $grupo->pluck('ciclo')->first();
+
+            // Limpiar el ciclo
+            $cicloMap = [
+                'CICLO VI' => 6,
+                'CICLO V'  => 5,
+                'CICLO IV' => 4,
+                'CICLO III' => 3,
+                'CICLO II' => 2,
+                'CICLO I'  => 1,
+            ];
+
+            // Convertir a mayúsculas para comparación uniforme
+            $cicloOriginal = strtoupper(trim($grupo->pluck('ciclo')->first() ?? ''));
+
+            // Buscar valor
+            $ciclo = collect($cicloMap)->first(function ($num, $label) use ($cicloOriginal) {
+                return str_contains($cicloOriginal, $label);
+            });
+
+            // Si no coincide, poner null (para luego manejar como caso especial)
+            $ciclo = $ciclo ?? null;
+
+            // Buscar alumnos matriculados para ese curso
+            $alumnosMatriculados = 0;
+            if ($codMaestria) {
+                $alumnos = AlumnosMat::where('cod_maestria', $codMaestria)
+                    ->when($seccion !== null, fn($q) => $q->where('cod_seccion', $seccion))
+                    ->when(
+                        $ciclo !== null,
+                        fn($q) =>
+                        $q->where(function ($query) use ($ciclo) {
+                            if ($ciclo == 1) {
+                                $query->whereIn('num_ciclo_ano_asig', [0, 1]); // tratar 0 como 1
+                            } else {
+                                $query->where('num_ciclo_ano_asig', $ciclo);
+                            }
+                        })
+                    )
+                    ->get();
+
+                $cursoNormalizado = $this->normalizarTexto($cursoNombre);
+                foreach ($alumnos as $alumno) {
+                    $asignaturaNormalizada = $this->normalizarTexto($alumno->des_asignatura);
+                    similar_text($cursoNormalizado, $asignaturaNormalizada, $percent);
+                    if ($percent >= 80) {
+                        $alumnosMatriculados++;
+                    }
+                }
+            }
+
+            // Cantidad de respuestas y porcentaje
+            $respuestas = $grupo->count(); // cada encuesta puede ser una respuesta
+            $respuestasMax = $alumnosMatriculados * 4; // máximo 4 respuestas por alumno
+
+            $porcentajeRespondidas = $respuestasMax > 0
+                ? round(($respuestas * 100) / $respuestasMax, 2)
+                : 0;
+
+            $porcentajeFaltantes = 100 - $porcentajeRespondidas;
+
+            $resultados[] = [
+                'curso' => $cursoNombre,
+                'docente' => $docente,
+                'respuestas' => $respuestas,
+                'matriculados' => $alumnosMatriculados,
+                'porcentaje_respondidas' => $porcentajeRespondidas . '%',
+                'porcentaje_faltantes' => $porcentajeFaltantes . '%',
+                'ciclo' => $ciclo,
+                'programa' => $programa,
+                'seccion' => $seccion,
+            ];
+        }
+
+        $pdf = Pdf::loadView('reportes.evaluacionCurso', [
+            'semestre' => $semestreExtraido,
+            'reporte' => $resultados,
+        ]);
+
+        return $pdf->download("reporte-evaluacion-curso-{$formularioId}.pdf");
+    }
+
+
+
     private function calcularEstadisticas($grupo, array $campos): array
     {
         $total = 0;
@@ -391,17 +525,13 @@ class EncuestaController extends Controller
 
     private function normalizarTexto($texto)
     {
-        $texto = mb_strtoupper($texto, 'UTF-8');
-        $texto = strtr($texto, [
-            'Á' => 'A',
-            'É' => 'E',
-            'Í' => 'I',
-            'Ó' => 'O',
-            'Ú' => 'U',
-            'Ñ' => 'N',
-        ]);
-        $texto = preg_replace('/[^\w\s]/u', '', $texto); // quitar signos de puntuación
-        $texto = preg_replace('/\s+/', ' ', $texto); // reemplazar múltiples espacios
+        // Convert to uppercase and normalize accents using iconv
+        $texto = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', mb_strtoupper($texto, 'UTF-8'));
+
+        // Remove special characters and extra spaces
+        $texto = preg_replace('/[^A-Z0-9 ]/u', '', $texto);
+        $texto = preg_replace('/\s+/', ' ', $texto);
+
         return trim($texto);
     }
 

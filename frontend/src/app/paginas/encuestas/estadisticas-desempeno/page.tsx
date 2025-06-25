@@ -27,6 +27,8 @@ const Page = () => {
     handlePreviewMesaEvaluacion,
     handleDownloadIndividual,
     handlePreviewIndividual,
+    handleDownloadCurso,
+    handlePreviewCurso,
     query,
   } = useEvaluacionDocente();
 
@@ -99,38 +101,58 @@ const Page = () => {
       </section>
 
       {/* Acciones Generales */}
-      <section className="mb-10 bg-white p-6 rounded-xl shadow border">
-        <h2 className="text-xl font-semibold text-gray-700 mb-6">
-          Reportes Generales
+      <section className="mb-12 bg-white p-8 rounded-2xl shadow-md border border-gray-200">
+        <h2 className="text-2xl font-bold text-gray-800 mb-8 flex items-center gap-2">
+          📊 Reportes Generales
         </h2>
-        <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-4">
+
+        {/* Fila 1: Reporte Desempeño Docente y Unidad de Posgrado */}
+        <div className="grid sm:grid-cols-2 md:grid-cols-2 gap-6 mb-8">
           <button
             onClick={() => handlePreview(formularioId?.toString() ?? "")}
-            className="bg-blue-600 text-white px-4 py-3 rounded-lg shadow hover:bg-blue-700 transition-all"
+            className="bg-blue-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-all"
           >
-            Ver Reporte Desempeño Docente
+            📄 Ver Reporte Desempeño Docente
           </button>
           <button
             onClick={() => handleDownload(formularioId?.toString() ?? "")}
-            className="bg-green-600 text-white px-4 py-3 rounded-lg shadow hover:bg-green-700 transition-all"
+            className="bg-green-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all"
           >
-            Descargar Reporte Desempeño Docente
+            🔽 Descargar Reporte Desempeño Docente
           </button>
+        </div>
+        <div className="grid sm:grid-cols-2 md:grid-cols-2 gap-6 mb-8">
           <button
             onClick={() =>
               handlePreviewMesaEvaluacion(formularioId?.toString() ?? "")
             }
-            className="bg-blue-600 text-white px-4 py-3 rounded-lg shadow hover:bg-blue-700 transition-all"
+            className="bg-blue-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-all"
           >
-            Ver Reporte Unidad de Posgrado
+            📄 Ver Reporte Unidad de Posgrado
           </button>
           <button
             onClick={() =>
               handleDownloadMesaEvaluacion(formularioId?.toString() ?? "")
             }
-            className="bg-green-600 text-white px-4 py-3 rounded-lg shadow hover:bg-green-700 transition-all"
+            className="bg-green-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all"
           >
-            Descargar Reporte Unidad de Posgrado
+            🔽 Descargar Reporte Unidad de Posgrado
+          </button>
+        </div>
+
+        {/* Fila 2: Reporte General de Encuestas */}
+        <div className="grid sm:grid-cols-2 md:grid-cols-2 gap-6">
+          <button
+            onClick={() => handlePreviewCurso(formularioId?.toString() ?? "")}
+            className="bg-blue-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-all"
+          >
+            📄 Ver Reporte General de Encuestas
+          </button>
+          <button
+            onClick={() => handleDownloadCurso(formularioId?.toString() ?? "")}
+            className="bg-green-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all"
+          >
+            🔽 Descargar Reporte General de Encuestas
           </button>
         </div>
       </section>

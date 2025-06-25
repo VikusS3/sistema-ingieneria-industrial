@@ -71,6 +71,25 @@ export const useEvaluacionDocente = () => {
     }
   };
 
+  const handleDownloadCurso = (formularioId: string) => {
+    downloadPDF(
+      `encuestas/evaluacion-cursos/${formularioId}`,
+      "reporte-evaluacion-curso.pdf"
+    );
+  };
+
+  const handlePreviewCurso = async (formularioId: string) => {
+    const result = await fetchPDFPreview(
+      `encuestas/evaluacion-cursos/${formularioId}`
+    );
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
+    }
+  };
+
   const query = useQuery<string[]>({
     queryKey: ["docentes-encuesta"],
     queryFn: fetchDocentesEncuesta,
@@ -88,6 +107,8 @@ export const useEvaluacionDocente = () => {
     handlePreviewIndividual,
     handleDownloadMesaEvaluacion,
     handlePreviewMesaEvaluacion,
+    handleDownloadCurso,
+    handlePreviewCurso,
     query,
   };
 };
