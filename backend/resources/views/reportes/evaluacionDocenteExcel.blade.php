@@ -130,7 +130,7 @@
                 </tr>
             @endforeach
             <tr style="font-weight: bold; background-color: #f9f9f9;">
-                <td colspan="3">Resultado final evaluación docente</td>
+                <td colspan="4">Resultado final evaluación docente</td>
                 <td>{{ $estadistica['resultado_final_evaluacion']['porcentaje_general'] }}</td>
                 <td>{{ $estadistica['resultado_final_evaluacion']['calificacion_vigesimal_general'] }}</td>
             </tr>
@@ -156,14 +156,14 @@
                 </tr>
             @endforeach
             <tr style="font-weight: bold; background-color: #f9f9f9;">
-                <td colspan="3">Resultado final evaluación curso</td>
+                <td colspan="4">Resultado final evaluación curso</td>
                 <td>{{ $estadistica['resultado_final_curso']['porcentaje_general'] }}</td>
                 <td>{{ $estadistica['resultado_final_curso']['calificacion_vigesimal_general'] }}</td>
             </tr>
 
             {{-- Resultados Globales --}}
             <tr style="font-weight: bold; background-color: #ffc107;">
-                <td colspan="3">RESULTADO GLOBAL</td>
+                <td colspan="4">RESULTADO GLOBAL</td>
                 <td>{{ $estadistica['resultado_final']['porcentaje_general'] }}</td>
                 <td>{{ $estadistica['resultado_final']['calificacion_vigesimal_general'] }}</td>
             </tr>
