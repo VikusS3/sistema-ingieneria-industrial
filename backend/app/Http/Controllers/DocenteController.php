@@ -56,6 +56,8 @@ class DocenteController extends Controller
                         'curso' => [
                             'id_curso' => $horario->curso->id_curso,
                             'nombre' => $horario->curso->nombre ?? 'Curso no encontrado',
+                            'seccion' => $horario->curso->seccion ?? 'Sección no encontrada',
+                            'ciclo' => $horario->curso->ciclo ?? 'Ciclo no encontrado',
                         ],
                         'aula' => $horario->aula->nombre ?? 'Aula no encontrada',
                         'semestre' => $horario->semestre->nombre ?? 'Semestre no encontrado',
