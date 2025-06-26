@@ -112,7 +112,7 @@
                 </tr>
                 <tr>
                     <td class="label">Porcentaje respondidas:</td>
-                    <td class="value">{{ $item['porcentaje_respondidas'] }}%</td>
+                    <td class="value">{{ $item['porcentaje_respondidas'] }}</td>
                 </tr>
                 <tr>
                     <td class="label">Porcentaje faltantes:</td>
