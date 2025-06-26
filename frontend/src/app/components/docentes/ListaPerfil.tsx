@@ -66,7 +66,8 @@ export const ListaPerfil = ({
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-8">
               <div className="flex-1 space-y-3">
                 <h4 className="text-2xl font-bold text-indigo-700 text-center sm:text-left">
-                  {curso.curso.nombre}
+                  {curso.curso.nombre} - {curso.curso.seccion} -{" "}
+                  {curso.curso.ciclo}
                 </h4>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700">
