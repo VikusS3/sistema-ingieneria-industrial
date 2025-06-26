@@ -94,7 +94,7 @@
                 </tr>
                 <tr>
                     <td class="label">Sección:</td>
-                    <td class="value">{{ $item['seccion'] }}</td>
+                    <td class="value">{{ $item['seccion'] ?? 1 }}</td>
                 </tr>
             </table>
 

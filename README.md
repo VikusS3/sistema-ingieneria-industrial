@@ -250,3 +250,7 @@
 [x] Los comentarios de los alumnos ponerlso en mayusculas
 [] Tratar de cambiar las preguntas que vienen de la base de datos osea las de la encuesta
 ejm: motivacion, soporte, etc ==> ha preguntas mas completas
+
+## CURSOS CON FALLAS EN ASISTENCIA:
+
+Técnicas de Comunicación, información y negociación
