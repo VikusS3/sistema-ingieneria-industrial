@@ -146,13 +146,13 @@ const Page = () => {
             onClick={() => handlePreviewCurso(formularioId?.toString() ?? "")}
             className="bg-blue-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-all"
           >
-            📄 Ver Reporte General de Encuestas
+            📄 Ver Reporte General de Encuestas Cursos
           </button>
           <button
             onClick={() => handleDownloadCurso(formularioId?.toString() ?? "")}
             className="bg-green-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all"
           >
-            🔽 Descargar Reporte General de Encuestas
+            🔽 Descargar Reporte General de Encuestas Cursos
           </button>
         </div>
       </section>
