@@ -388,13 +388,26 @@ class DocenteController extends Controller
             // 1. Cargar el horario y el curso relacionado
             $horario = Horario::with('curso')->findOrFail($id_horario);
             $curso = $horario->curso;
+            $programa = $horario->curso->programa->codigo;
 
             if (!$curso) {
                 return response()->json(['error' => 'Curso no encontrado para este horario'], 404);
             }
 
-            // 2. Determinar la sección numérica
-            $seccion = match ($curso->seccion) {
+            $nombreCursoNormalizado = $this->normalizarTexto($curso->nombre);
+
+            $esSelectivo = AlumnosMat::where('cod_grupo', 'GE')
+                ->where('cod_maestria', $programa)
+                ->whereRaw("UPPER(des_asignatura) LIKE UPPER(?)", ["%$nombreCursoNormalizado%"])
+                ->exists();
+
+            $queryAlumnos = AlumnosMat::query()
+                ->where('cod_maestria', $programa)
+                ->whereRaw("UPPER(des_asignatura) LIKE UPPER(?)", ["%$nombreCursoNormalizado%"]);
+
+            $letraSeccion = trim(strtoupper($curso->seccion));
+
+            $seccion = match ($letraSeccion) {
                 'A' => 1,
                 'B' => 2,
                 'C' => 3,
@@ -402,10 +415,21 @@ class DocenteController extends Controller
                 default => 0,
             };
 
-            $alumnos = AlumnosMat::where('des_asignatura', $curso->nombre)
-                ->where('cod_seccion', $seccion)
-                ->where('num_ciclo_ano_asig', $curso->ciclo)
-                ->get();
+            if ($esSelectivo) {
+
+                $queryAlumnos
+                    ->where('cod_grupo', 'GE')
+                    ->where('cod_seccion', $seccion);
+            } else {
+
+                $queryAlumnos
+                    ->where('cod_seccion', $seccion)
+                    ->where('num_ciclo_ano_asig', $curso->ciclo);
+            };
+
+            $alumnos = $queryAlumnos->get();
+
+            $cantidadAlumnos = $alumnos->count();
 
             $notasExistentes = Notas::where('id_horario', $id_horario)
                 ->get()
@@ -438,6 +462,7 @@ class DocenteController extends Controller
                 'ciclo'     => $curso->ciclo,
                 'seccion'   => $curso->seccion,
                 'alumnos'   => $alumnosConNotas,
+                'cantidadAlumnos' => $cantidadAlumnos,
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['error' => 'Horario no encontrado.', 'details' => $e->getMessage()], 404);
@@ -445,8 +470,20 @@ class DocenteController extends Controller
             return response()->json([
                 'error'     => 'Error al obtener los alumnos y sus notas.',
                 'details'   => $e->getMessage(),
-                'trace'     => $e->getTraceAsString() // Solo en desarrollo para depuración
+                //'trace'     => $e->getTraceAsString() // Solo en desarrollo para depuración
             ], 500);
         }
+    }
+
+    private function normalizarTexto($texto)
+    {
+        // Convert to uppercase and normalize accents using iconv
+        $texto = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', mb_strtoupper($texto, 'UTF-8'));
+
+        // Remove special characters and extra spaces
+        $texto = preg_replace('/[^A-Z0-9 ]/u', '', $texto);
+        $texto = preg_replace('/\s+/', ' ', $texto);
+
+        return trim($texto);
     }
 }
