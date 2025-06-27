@@ -21,7 +21,7 @@ class ReporteGeneralCursoExport implements FromArray, WithHeadings
             return [
                 $fila['programa'],
                 $fila['curso'],
-                $fila['seccion'],
+                $fila['seccion'] ?? 1,
                 $fila['ciclo'],
                 $fila['docente'],
                 $fila['matriculados'],
