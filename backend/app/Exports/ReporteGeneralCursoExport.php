@@ -28,9 +28,9 @@ class ReporteGeneralCursoExport implements FromArray, WithHeadings
                 $fila['respuestas'],
                 $fila['porcentaje_respondidas'],
                 $fila['porcentaje_faltantes'],
-                $fila['es_selectivo'] ? 'Sí' : 'No',
+                //$fila['es_selectivo'] ? 'Sí' : 'No',
             ];
-        }, $this->reporte);
+        }, collect($this->reporte)->sortByDesc('programa')->toArray());
     }
 
     public function headings(): array
@@ -45,7 +45,7 @@ class ReporteGeneralCursoExport implements FromArray, WithHeadings
             'Respuestas',
             'Porcentaje Respondidas',
             'Porcentaje Faltantes',
-            '¿Es Selectivo?',
+            //'¿Es Selectivo?',
         ];
     }
 }
