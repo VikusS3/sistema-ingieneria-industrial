@@ -1,5 +1,9 @@
 import { useState } from "react";
-import { downloadPDF, fetchPDFPreview } from "@/src/app/lib/axiosConfig";
+import {
+  downloadExcelReporte,
+  downloadPDF,
+  fetchPDFPreview,
+} from "@/src/app/lib/axiosConfig";
 import dynamic from "next/dynamic";
 import { fetchDocentesEncuesta } from "@/src/app/services/encuestaService";
 import { useQuery } from "@tanstack/react-query";
@@ -90,6 +94,13 @@ export const useEvaluacionDocente = () => {
     }
   };
 
+  const handleDownloadCursoExcel = (formularioId: string) => {
+    downloadExcelReporte(
+      `reportes/cursos/excel/${formularioId}`,
+      "reporte-evaluacion-curso.xlsx"
+    );
+  };
+
   const query = useQuery<string[]>({
     queryKey: ["docentes-encuesta"],
     queryFn: fetchDocentesEncuesta,
@@ -109,6 +120,7 @@ export const useEvaluacionDocente = () => {
     handlePreviewMesaEvaluacion,
     handleDownloadCurso,
     handlePreviewCurso,
+    handleDownloadCursoExcel,
     query,
   };
 };

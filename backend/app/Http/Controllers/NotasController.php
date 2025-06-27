@@ -115,8 +115,6 @@ class NotasController extends Controller
         ], 201);
     }
 
-
-
     // 4. Ver detalle (opcional)
     public function show($id)
     {

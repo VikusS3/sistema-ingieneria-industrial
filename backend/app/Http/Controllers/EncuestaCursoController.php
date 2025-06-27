@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\ReporteGeneralCursoExport;
 use Illuminate\Http\Request;
 use App\Models\AlumnosMat;
 use App\Models\Encuesta;
@@ -10,6 +11,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Maatwebsite\Excel\Facades\Excel;
 
 class EncuestaCursoController extends Controller
 {
@@ -307,5 +309,34 @@ class EncuestaCursoController extends Controller
         // Reemplaza múltiples espacios por uno solo
         $texto = preg_replace('/\s+/', ' ', $texto);
         return trim($texto);
+    }
+
+
+    public function exportarReporteGeneralCursosExcel(int $formularioId)
+    {
+        $formulario = Formulario::find($formularioId);
+
+        if (!$formulario) {
+            return response()->json(['message' => 'Formulario no encontrado.'], 404);
+        }
+
+        $semestreExtraido = $this->obtenerSemestre($formulario->nombre);
+
+        $encuestas = Encuesta::where('formulario_id', $formularioId)->get();
+
+        if ($encuestas->isEmpty()) {
+            return response()->json(['message' => 'No hay encuestas registradas.'], 404);
+        }
+
+        $agrupados = $encuestas->groupBy('curso_docente');
+        $resultados = [];
+
+        foreach ($agrupados as $cursoDocenteKey => $grupo) {
+            $resultados[] = $this->procesarGrupoDeEncuestas($cursoDocenteKey, $grupo);
+        }
+
+        $nombreArchivo = "reporte-general-cursos-{$formularioId}.xlsx";
+
+        return Excel::download(new ReporteGeneralCursoExport($resultados), $nombreArchivo);
     }
 }

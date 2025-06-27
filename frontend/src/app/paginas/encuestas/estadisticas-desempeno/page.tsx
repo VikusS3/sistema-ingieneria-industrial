@@ -29,6 +29,7 @@ const Page = () => {
     handlePreviewIndividual,
     handleDownloadCurso,
     handlePreviewCurso,
+    handleDownloadCursoExcel,
     query,
   } = useEvaluacionDocente();
 
@@ -141,7 +142,7 @@ const Page = () => {
         </div>
 
         {/* Fila 2: Reporte General de Encuestas */}
-        <div className="grid sm:grid-cols-2 md:grid-cols-2 gap-6">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
           <button
             onClick={() => handlePreviewCurso(formularioId?.toString() ?? "")}
             className="bg-blue-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-all"
@@ -153,6 +154,14 @@ const Page = () => {
             className="bg-green-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all"
           >
             🔽 Descargar Reporte General de Encuestas Cursos
+          </button>
+          <button
+            onClick={() =>
+              handleDownloadCursoExcel(formularioId?.toString() ?? "")
+            }
+            className="bg-orange-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all"
+          >
+            🔽 Descargar Excel Reporte General de Encuestas Cursos
           </button>
         </div>
       </section>

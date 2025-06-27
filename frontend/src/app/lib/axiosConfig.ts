@@ -193,4 +193,32 @@ export const downloadExcel = async (url: string) => {
   }
 };
 
+export const downloadExcelReporte = async (
+  url: string,
+  filename = "reporte.xlsx"
+) => {
+  try {
+    const token = getToken();
+    const response = await api.get(
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/${url}`,
+      {
+        responseType: "blob",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    // Crear URL para el archivo
+    const urlBlob = window.URL.createObjectURL(new Blob([response.data]));
+    const link = document.createElement("a");
+    link.href = urlBlob;
+    link.setAttribute("download", filename); // Nombre del archivo
+    document.body.appendChild(link);
+    link.click();
+  } catch (error) {
+    console.error("Error al descargar el archivo:", error);
+  }
+};
+
 export default api;
