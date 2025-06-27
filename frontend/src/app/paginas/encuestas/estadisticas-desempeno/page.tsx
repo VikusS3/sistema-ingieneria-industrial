@@ -159,7 +159,7 @@ const Page = () => {
             onClick={() =>
               handleDownloadCursoExcel(formularioId?.toString() ?? "")
             }
-            className="bg-orange-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all"
+            className="bg-orange-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-orange-700 transition-all"
           >
             🔽 Descargar Excel Reporte General de Encuestas Cursos
           </button>
