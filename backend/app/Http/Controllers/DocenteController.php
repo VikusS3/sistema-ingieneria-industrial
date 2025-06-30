@@ -403,7 +403,7 @@ class DocenteController extends Controller
 
             $queryAlumnos = AlumnosMat::query()
                 ->where('cod_maestria', $programa)
-                ->whereRaw("UPPER(des_asignatura) LIKE UPPER(?)", ["%$nombreCursoNormalizado%"]);
+                ->whereNotNull('des_asignatura'); // prevención
 
             $letraSeccion = trim(strtoupper($curso->seccion));
 
@@ -429,33 +429,39 @@ class DocenteController extends Controller
 
             $alumnos = $queryAlumnos->get();
 
-            $cantidadAlumnos = $alumnos->count();
+            $alumnosFiltrados = $alumnos->filter(function ($alumno) use ($nombreCursoNormalizado) {
+                $asignaturaNormalizada = $this->normalizarTexto($alumno->des_asignatura);
+                similar_text($nombreCursoNormalizado, $asignaturaNormalizada, $percent);
+                return $percent >= 80;
+            });
+
+            $cantidadAlumnos = $alumnosFiltrados->count();
 
             $notasExistentes = Notas::where('id_horario', $id_horario)
                 ->get()
                 ->keyBy('cod_alumno');
 
-            $alumnosConNotas = $alumnos->map(function ($alumno) use ($notasExistentes) {
-                $nota = $notasExistentes->get($alumno->cod_alumno);
+            $alumnosConNotas = $alumnosFiltrados
+                ->map(function ($alumno) use ($notasExistentes) {
+                    $nota = $notasExistentes->get($alumno->cod_alumno);
 
-                return [
-                    'cod_alumno'        => $alumno->cod_alumno,
-                    'ape_paterno'       => $alumno->ape_paterno,
-                    'ape_materno'       => $alumno->ape_materno,
-                    'nom_alumno'        => $alumno->nom_alumno,
-                    // Puedes incluir otros campos de AlumnosMat si son relevantes para el frontend
-                    // Por ejemplo, el nombre completo:
-                    'nombre_completo'   => "{$alumno->ape_paterno} {$alumno->ape_materno}, {$alumno->nom_alumno}",
+                    return [
+                        'cod_alumno'        => $alumno->cod_alumno,
+                        'ape_paterno'       => $alumno->ape_paterno,
+                        'ape_materno'       => $alumno->ape_materno,
+                        'nom_alumno'        => $alumno->nom_alumno,
+                        'nombre_completo'   => "{$alumno->ape_paterno} {$alumno->ape_materno}, {$alumno->nom_alumno}",
 
-                    // Datos de la nota, si existen
-                    'id'                => $nota ? $nota->id : null,
-                    'nota1'             => $nota ? (int) $nota->nota1 : null,
-                    'nota2'             => $nota ? (int) $nota->nota2 : null,
-                    'nota3'             => $nota ? (int) $nota->nota3 : null,
-                    'promedio'          => $nota ? (float) $nota->promedio : null,
-                    'promedio_letras'   => $nota ? strtoupper($nota->promedio_letras) : null,
-                ];
-            });
+                        'id'                => $nota?->id,
+                        'nota1'             => $nota?->nota1 !== null ? (int) $nota->nota1 : null,
+                        'nota2'             => $nota?->nota2 !== null ? (int) $nota->nota2 : null,
+                        'nota3'             => $nota?->nota3 !== null ? (int) $nota->nota3 : null,
+                        'promedio'          => $nota?->promedio !== null ? (float) $nota->promedio : null,
+                        'promedio_letras'   => $nota?->promedio_letras !== null ? strtoupper($nota->promedio_letras) : null,
+                    ];
+                })
+                ->values(); // ← esto normaliza el array
+
 
             return response()->json([
                 'curso'     => $curso->nombre,
@@ -463,6 +469,7 @@ class DocenteController extends Controller
                 'seccion'   => $curso->seccion,
                 'alumnos'   => $alumnosConNotas,
                 'cantidadAlumnos' => $cantidadAlumnos,
+                'programa' => $horario->curso->programa->codigo,
             ]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             return response()->json(['error' => 'Horario no encontrado.', 'details' => $e->getMessage()], 404);
