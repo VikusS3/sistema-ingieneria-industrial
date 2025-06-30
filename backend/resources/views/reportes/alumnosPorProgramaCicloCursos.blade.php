@@ -139,7 +139,7 @@
                         {{ $filtros['cod_maestria'] }}
                 @endswitch
             </p>
-            <p><strong>Fecha del Reporte:</strong> {{ \Carbon\Carbon::now()->format('d/m/Y H:i') }}</p>
+            <p><strong>Fecha del Reporte:</strong> {{ \Carbon\Carbon::now('America/Lima')->format('d/m/Y H:i') }}</p>
         </div>
 
         @forelse($alumnos as $alumno)
