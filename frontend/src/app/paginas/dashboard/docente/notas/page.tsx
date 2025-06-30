@@ -10,6 +10,7 @@ import { NotasTable } from "@/src/app/components/notas/NotasTable";
 import { SkeletonNotas } from "@/src/app/components/skeletons/SkeletonNotas";
 import DownloadExcel from "@/src/app/components/notas/DownloadExcel";
 import { useNotasForm } from "@/src/app/hooks/Notas/useNotasForm";
+import SinAlumnos from "@/src/app/components/notas/SinAlumnos";
 
 const Page = () => {
   const searchParams = useSearchParams();
@@ -45,8 +46,7 @@ const Page = () => {
   if (isLoading) return <SkeletonNotas />;
   if (error)
     return <div className="text-red-500">Error al cargar los datos.</div>;
-  if (!data?.alumnos?.length)
-    return <div className="text-yellow-500">No hay alumnos registrados.</div>;
+  if (!data?.alumnos?.length) return <SinAlumnos />;
 
   const seccionLetra = (seccion: number) =>
     ["", "A", "B", "C", "D"][seccion] || `#${seccion}`;
