@@ -427,17 +427,15 @@ class AlumnosMatController extends Controller
 
         $totales = $query->select(
             'cod_maestria',
-            'cod_asignatura',
             'des_asignatura',
             'num_ciclo_ano_asig',
             DB::raw('COUNT(DISTINCT cod_alumno) as total')
         )
-            ->groupBy('cod_maestria', 'cod_asignatura', 'des_asignatura', 'num_ciclo_ano_asig')
+            ->groupBy('cod_maestria', 'des_asignatura', 'num_ciclo_ano_asig')
             //->orderBy('num_ciclo_ano_asig', 'asc')
             // Primero muestra el 0, luego los demás en orden ascendente
             ->get();
 
-        //return response()->json($totales);
         $pdf = PDF::loadView('reportes.totalAlumnosMatPorEspecialidad', [
             'totales' => $totales,
             'filtros' => $request->all(),
