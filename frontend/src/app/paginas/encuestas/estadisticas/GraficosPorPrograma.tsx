@@ -58,7 +58,7 @@ export default function GraficosPorPrograma({
               <h3 className="text-lg font-semibold text-gray-700 mb-3">
                 📘 Evaluación al Docente
               </h3>
-              <div className="h-64  ">
+              <div className="h-64 w-full ">
                 <Bar
                   data={{
                     labels: Object.keys(programa.promedios_docente),
@@ -85,7 +85,7 @@ export default function GraficosPorPrograma({
               <h3 className="text-lg font-semibold text-gray-700 mb-3">
                 📗 Evaluación del Curso
               </h3>
-              <div className="h-64">
+              <div className="h-64 w-full">
                 <Bar
                   data={{
                     labels: Object.keys(programa.promedios_curso),
@@ -112,7 +112,7 @@ export default function GraficosPorPrograma({
               <h3 className="text-lg font-semibold text-gray-700 mb-3">
                 🏫 Evaluación de la Unidad Académica
               </h3>
-              <div className="h-64">
+              <div className="h-64 w-full">
                 <Bar
                   data={{
                     labels: Object.keys(programa.promedios_unidad),
@@ -139,7 +139,7 @@ export default function GraficosPorPrograma({
               <h3 className="text-lg font-semibold text-gray-700 mb-3">
                 📊 Porcentaje por Ciclo
               </h3>
-              <div className="h-64 ">
+              <div className="h-64">
                 <Pie
                   data={{
                     labels: Object.keys(programa.porcentaje_por_ciclo),
