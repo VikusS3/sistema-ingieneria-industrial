@@ -429,9 +429,10 @@ class AlumnosMatController extends Controller
             'cod_maestria',
             'des_asignatura',
             'num_ciclo_ano_asig',
+            'cod_seccion',
             DB::raw('COUNT(DISTINCT cod_alumno) as total')
         )
-            ->groupBy('cod_maestria', 'des_asignatura', 'num_ciclo_ano_asig')
+            ->groupBy('cod_maestria', 'des_asignatura', 'num_ciclo_ano_asig', 'cod_seccion')
             //->orderBy('num_ciclo_ano_asig', 'asc')
             // Primero muestra el 0, luego los demás en orden ascendente
             ->get();
@@ -442,6 +443,7 @@ class AlumnosMatController extends Controller
         ]);
 
         return $pdf->download("reporte-total-alumnos-por-especialidad.pdf");
+        //return response()->json($totales);
     }
     /*
         Funciones para las estadisticas

@@ -80,7 +80,7 @@
             @if (!empty($filtros['cod_semestre']))
                 <p><strong>Semestre:</strong> {{ $filtros['cod_semestre'] }}</p>
             @endif
-            <p><strong>Fecha de generación:</strong> {{ date('d/m/Y') }}</p>
+            <p><strong>Fecha de generación:</strong> {{ \Carbon\Carbon::now('America/Lima')->format('d/m/Y H:i') }}</p>
         </div>
 
         <table>
@@ -88,7 +88,7 @@
                 <tr>
                     <th>#</th>
                     <th>Código Maestría</th>
-                   
+
                     <th>Asignatura</th>
                     <th>Ciclo</th>
                     <th>Total de Alumnos</th>
@@ -99,7 +99,7 @@
                     <tr>
                         <td>{{ $index + 1 }}</td>
                         <td>{{ $item->cod_maestria }}</td>
-                        <td style="text-align: left;">{{ $item->des_asignatura }}</td>
+                        <td style="text-align: left;">{{ $item->des_asignatura }} - {{ ['A', 'B', 'C', 'D'][$item->cod_seccion - 1] }}</td>
                         <td>{{ $item->num_ciclo_ano_asig }}</td>
                         <td>{{ $item->total }}</td>
                     </tr>
