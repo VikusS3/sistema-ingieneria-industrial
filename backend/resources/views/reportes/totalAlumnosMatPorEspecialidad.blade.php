@@ -88,7 +88,7 @@
                 <tr>
                     <th>#</th>
                     <th>Código Maestría</th>
-                    <th>Código Asignatura</th>
+                   
                     <th>Asignatura</th>
                     <th>Ciclo</th>
                     <th>Total de Alumnos</th>
@@ -99,7 +99,6 @@
                     <tr>
                         <td>{{ $index + 1 }}</td>
                         <td>{{ $item->cod_maestria }}</td>
-                        <td>{{ $item->cod_asignatura }}</td>
                         <td style="text-align: left;">{{ $item->des_asignatura }}</td>
                         <td>{{ $item->num_ciclo_ano_asig }}</td>
                         <td>{{ $item->total }}</td>
