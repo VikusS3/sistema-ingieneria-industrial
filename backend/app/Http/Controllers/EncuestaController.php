@@ -349,13 +349,13 @@ class EncuestaController extends Controller
 
         // Define custom questions
         $preguntas = [
-            // Teacher Evaluation Questions
+            // Preguntas de Evaluación Docente
             'motivacion' => '¿Motiva el interés de por el curso?',
             'claridad' => '¿Transmite con claridad los contenidos del curso?',
             'metodos' => '¿Utiliza métodos de enseñanza adecuados para la modalidad presencial?',
             'actitud' => '¿Mantiene una actitud profesional y respetuosa hacia los estudiantes?',
 
-            // Course Evaluation Questions
+            // Preguntas de Evaluación del Curso
             'objetivos' => '¿El contenido del curso ha cumplido con los objetivos propuestos?',
             'material' => '¿El material didáctico (virtual/físico) ha sido útil para su aprendizaje o desempeño laboral?',
             'expectativas' => '¿El curso ha satisfecho sus expectativas de aprendizaje?',
