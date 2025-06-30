@@ -347,13 +347,28 @@ class EncuestaController extends Controller
         $total = 0;
         $resultados = [];
 
+        // Define custom questions
+        $preguntas = [
+            // Teacher Evaluation Questions
+            'motivacion' => '¿Motiva el interés de por el curso?',
+            'claridad' => '¿Transmite con claridad los contenidos del curso?',
+            'metodos' => '¿Utiliza métodos de enseñanza adecuados para la modalidad presencial?',
+            'actitud' => '¿Mantiene una actitud profesional y respetuosa hacia los estudiantes?',
+
+            // Course Evaluation Questions
+            'objetivos' => '¿El contenido del curso ha cumplido con los objetivos propuestos?',
+            'material' => '¿El material didáctico (virtual/físico) ha sido útil para su aprendizaje o desempeño laboral?',
+            'expectativas' => '¿El curso ha satisfecho sus expectativas de aprendizaje?',
+            'novedad' => '¿El curso le proporcionó información nueva y relevante?',
+        ];
+
         foreach ($campos as $campo) {
             $valores = $grupo->pluck($campo)->filter(fn($v) => is_numeric($v));
             $promedio = $valores->avg() ?? 0;
             $total += $promedio;
 
             $resultados[] = [
-                'pregunta' => ucfirst($campo),
+                'pregunta' => $preguntas[$campo] ?? ucfirst($campo), // Use custom text if available
                 'total_respuestas' => $valores->count(),
                 'maximo' => 5,
                 'obtenido' => round($promedio, 2),
