@@ -7,6 +7,7 @@ use App\Imports\EncuestaImport;
 use App\Models\AlumnosMat;
 use App\Models\Encuesta;
 use App\Models\Formulario;
+use App\Data\EncuestaPreguntas;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -347,20 +348,8 @@ class EncuestaController extends Controller
         $total = 0;
         $resultados = [];
 
-        // Define custom questions
-        $preguntas = [
-            // Preguntas de Evaluación Docente
-            'motivacion' => '¿Motiva el interés de por el curso?',
-            'claridad' => '¿Transmite con claridad los contenidos del curso?',
-            'metodos' => '¿Utiliza métodos de enseñanza adecuados para la modalidad presencial?',
-            'actitud' => '¿Mantiene una actitud profesional y respetuosa hacia los estudiantes?',
-
-            // Preguntas de Evaluación del Curso
-            'objetivos' => '¿El contenido del curso ha cumplido con los objetivos propuestos?',
-            'material' => '¿El material didáctico (virtual/físico) ha sido útil para su aprendizaje o desempeño laboral?',
-            'expectativas' => '¿El curso ha satisfecho sus expectativas de aprendizaje?',
-            'novedad' => '¿El curso le proporcionó información nueva y relevante?',
-        ];
+        // Obtener las preguntas
+        $preguntas = EncuestaPreguntas::getPreguntas();
 
         foreach ($campos as $campo) {
             $valores = $grupo->pluck($campo)->filter(fn($v) => is_numeric($v));
@@ -368,7 +357,7 @@ class EncuestaController extends Controller
             $total += $promedio;
 
             $resultados[] = [
-                'pregunta' => $preguntas[$campo] ?? ucfirst($campo), // Use custom text if available
+                'pregunta' => $preguntas[$campo] ?? ucfirst($campo),
                 'total_respuestas' => $valores->count(),
                 'maximo' => 5,
                 'obtenido' => round($promedio, 2),
