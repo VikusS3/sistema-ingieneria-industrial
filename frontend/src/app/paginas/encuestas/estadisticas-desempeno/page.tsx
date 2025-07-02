@@ -40,7 +40,7 @@ const Page = () => {
         <div className="flex items-center gap-4 mb-4 md:mb-0">
           <Clipboard className="w-10 h-10 text-indigo-600" />
           <h1 className="text-3xl font-bold text-gray-800">
-            Reportes de Encuesta
+            Reportes de la Encuesta de Satisfacción
           </h1>
         </div>
         <BackButton title="Volver a Encuestas" href="/paginas/encuestas" />
