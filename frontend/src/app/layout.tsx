@@ -16,7 +16,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Sistema de Gestión de Facultad de Ingeniería Industrial",
+  title: "Sistema de Gestión de la Facultad de Ingeniería Industrial",
   description: "Sistema de gestión de la Facultad de Ingeniería Industrial",
   creator: "Facultad de Ingeniería Industrial",
   publisher: "Facultad de Ingeniería Industrial",
