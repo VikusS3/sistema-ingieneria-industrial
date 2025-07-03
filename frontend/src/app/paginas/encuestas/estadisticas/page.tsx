@@ -115,6 +115,30 @@ export default function DashboardGeneral() {
       </div>
 
       <div className="grid gap-6 grid-cols-1 md:grid-cols-2">
+        <div className="bg-white rounded-2xl shadow-md p-6 md:col-span-2 border-l-4 border-teal-500">
+          <h2 className="text-xl font-semibold text-gray-800 mb-4">
+            Resumen de Participación
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-gray-700">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center text-xl">
+                📄
+              </div>
+              <p className="text-base">
+                Encuestas recibidas: <strong>{data?.total_encuestas}</strong>
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl">
+                🎓
+              </div>
+              <p className="text-base">
+                Estudiantes estimados:{" "}
+                <strong>{data?.total_estudiantes_estimado}</strong>
+              </p>
+            </div>
+          </div>
+        </div>
         {/* Promedios Generales */}
         <div className="bg-white rounded-2xl shadow-md p-6 flex flex-col gap-4 border-l-4 border-teal-500">
           <div className="flex items-center justify-between">
@@ -145,30 +169,6 @@ export default function DashboardGeneral() {
         </div>
 
         {/* Totales de encuestas */}
-        <div className="bg-white rounded-2xl shadow-md p-6 md:col-span-2 border-l-4 border-teal-500">
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">
-            Resumen de Participación
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-gray-700">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center text-xl">
-                📄
-              </div>
-              <p className="text-base">
-                Encuestas recibidas: <strong>{data?.total_encuestas}</strong>
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl">
-                🎓
-              </div>
-              <p className="text-base">
-                Estudiantes estimados:{" "}
-                <strong>{data?.total_estudiantes_estimado}</strong>
-              </p>
-            </div>
-          </div>
-        </div>
 
         {/* Distribución de respuestas */}
         <div className="bg-white rounded-2xl shadow-md p-6 md:col-span-2 border-l-4 border-teal-500">
