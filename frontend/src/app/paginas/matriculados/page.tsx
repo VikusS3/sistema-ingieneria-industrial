@@ -81,6 +81,7 @@ const Page: React.FC = () => {
                   type="file"
                   id="file"
                   name="file"
+                  accept=".xlsx, .xls"
                   onChange={handleFileChange}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-600 hover:file:bg-indigo-100"
                   required

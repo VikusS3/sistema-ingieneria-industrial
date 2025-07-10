@@ -24,7 +24,7 @@ class EncuestaCursoController extends Controller
         'MAESTRÍA EN PREVENCION DE RIESGOS LABORALES Y AMBIENTALES' => 'MPRLA',
         'MAESTRÍA EN INGENIERÍA INDUSTRIAL' => 'MII',
         'MAESTRÍA EN SUPPLY CHAIN MANAGEMENT' => 'MSCM',
-        'MAESTRÍA EN PROJECT MANAGEMENT' => 'MPM',
+        'MAESTRIA EN PROJECT MANAGEMENT' => 'MPM', //le quite la tilde a la I
         'DOCTORADO EN INGENIERÍA INDUSTRIAL' => 'DII',
         'DOCTORADO EN GERENCIA DE EMPRESAS' => 'DGE',
     ];
