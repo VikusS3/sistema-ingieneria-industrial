@@ -337,6 +337,7 @@ class EncuestaCursoController extends Controller
 
         $nombreArchivo = "reporte-general-cursos-{$formularioId}.xlsx";
 
+        //return response()->json($resultados);
         return Excel::download(new ReporteGeneralCursoExport($resultados), $nombreArchivo);
     }
 }
