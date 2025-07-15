@@ -291,6 +291,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/encuestas/listar-docentes', [EncuestaController::class, 'obtenerCursosDocentes']);
     Route::get('/encuestas/evaluacion-cursos/{formularioId}', [EncuestaCursoController::class, 'generarReporteGeneralCursos']);
     Route::get('/reportes/cursos/excel/{formularioId}', [EncuestaCursoController::class, 'exportarReporteGeneralCursosExcel']);
+    Route::get('/reportes/docentes/excel/{formularioId}', [EncuestaCursoController::class, 'exportarReporteGeneralDocentesExcel']);
 
 
 

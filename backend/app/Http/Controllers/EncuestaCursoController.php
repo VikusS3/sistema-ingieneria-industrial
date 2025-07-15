@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\EvaluacionDocenteExport;
 use App\Exports\ReporteGeneralCursoExport;
 use Illuminate\Http\Request;
 use App\Models\AlumnosMat;
@@ -311,6 +312,25 @@ class EncuestaCursoController extends Controller
         return trim($texto);
     }
 
+    /**
+     * Calcula estadísticas de un conjunto de encuestas para un campo específico.
+     *
+     * @param Collection $grupo
+     * @param array $campos
+     * @return array
+     */
+    private function calcularEstadisticas(Collection $grupo, array $campos): array
+    {
+        $suma = 0;
+        $stats = [];
+
+        foreach ($campos as $campo) {
+            $stats[$campo] = $grupo->avg($campo);
+            $suma += $stats[$campo];
+        }
+
+        return [$stats, $suma];
+    }
 
     public function exportarReporteGeneralCursosExcel(int $formularioId)
     {
@@ -339,5 +359,63 @@ class EncuestaCursoController extends Controller
 
         //return response()->json($resultados);
         return Excel::download(new ReporteGeneralCursoExport($resultados), $nombreArchivo);
+    }
+
+    //reporte para sabe Programa, curso, sección, ciclo, docente, nota final(porcentaje) menos de 75% en rojo EXCEL Ordenar por aprobados
+    public function exportarReporteGeneralDocentesExcel(int $formularioId)
+    {
+        $formulario = Formulario::find($formularioId);
+
+        if (!$formulario) {
+            return response()->json(['message' => 'Formulario no encontrado.'], 404);
+        }
+
+        $semestreExtraido = $this->obtenerSemestre($formulario->nombre);
+
+        $encuestas = Encuesta::where('formulario_id', $formularioId)->get();
+
+        if ($encuestas->isEmpty()) {
+            return response()->json(['message' => 'No hay encuestas registradas.'], 404);
+        }
+
+        $agrupados = $encuestas->groupBy('curso_docente');
+        $resultados = [];
+
+        foreach ($agrupados as $cursoDocenteKey => $grupo) {
+            $procesado = $this->procesarGrupoDeEncuestas($cursoDocenteKey, $grupo);
+
+            // Calcular las estadísticas usando los mismos campos que en obtenerEvaluacionDocenteDesdeExcelIndividual
+            $camposEvaluacion = ['motivacion', 'claridad', 'metodos', 'actitud'];
+            $camposCurso = ['objetivos', 'material', 'expectativas', 'novedad'];
+
+            [$evaluacionStats, $sumaEvaluacion] = $this->calcularEstadisticas($grupo, $camposEvaluacion);
+            [$cursoStats, $sumaCurso] = $this->calcularEstadisticas($grupo, $camposCurso);
+
+            $totalMaximosEvaluacion = count($camposEvaluacion) * 5;
+            $totalMaximosCurso = count($camposCurso) * 5;
+
+            $porcentajeEval = round(($sumaEvaluacion * 100) / $totalMaximosEvaluacion, 2);
+            $porcentajeCurso = round(($sumaCurso * 100) / $totalMaximosCurso, 2);
+
+            // Calcular la nota final como el promedio de los porcentajes de evaluación y curso
+            $nota_final = round(($porcentajeEval + $porcentajeCurso) / 2, 2);
+
+            $resultados[] = [
+                'programa' => $procesado['programa'] ?? '',
+                'curso' => $procesado['curso'] ?? '',
+                'seccion' => $procesado['seccion'] ?? '',
+                'ciclo' => $procesado['ciclo'] ?? $semestreExtraido,
+                'docente' => $procesado['docente'] ?? '',
+                'nota_final' => $nota_final
+            ];
+        }
+
+        // Ordenar por nota final de mayor a menor
+        usort($resultados, function ($a, $b) {
+            return $b['nota_final'] <=> $a['nota_final'];
+        });
+
+        $nombreArchivo = "reporte-general-docentes-{$formularioId}.xlsx";
+        return Excel::download(new EvaluacionDocenteExport($resultados), $nombreArchivo);
     }
 }

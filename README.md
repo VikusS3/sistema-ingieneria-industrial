@@ -254,3 +254,7 @@ ejm: motivacion, soporte, etc ==> ha preguntas mas completas
 ## CURSOS CON FALLAS EN ASISTENCIA:
 
 Técnicas de Comunicación, información y negociación
+
+# nuevo reporte
+
+-Programa, curso, sección, ciclo, docente, nota final(porcentaje) menos de 75% en rojo EXCEL Ordenar por aprobados

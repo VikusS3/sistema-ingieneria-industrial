@@ -101,6 +101,13 @@ export const useEvaluacionDocente = () => {
     );
   };
 
+  const handleDownloadDocenteExcel = (formularioId: string) => {
+    downloadExcelReporte(
+      `reportes/docentes/excel/${formularioId}`,
+      "reporte-evaluacion-docente.xlsx"
+    );
+  };
+
   const query = useQuery<string[]>({
     queryKey: ["docentes-encuesta"],
     queryFn: fetchDocentesEncuesta,
@@ -121,6 +128,7 @@ export const useEvaluacionDocente = () => {
     handleDownloadCurso,
     handlePreviewCurso,
     handleDownloadCursoExcel,
+    handleDownloadDocenteExcel,
     query,
   };
 };
