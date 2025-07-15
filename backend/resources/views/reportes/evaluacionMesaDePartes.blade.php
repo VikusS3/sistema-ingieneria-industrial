@@ -124,7 +124,7 @@
                 <td colspan="1">
                     {{ $estadisticas['resultado_final_evaluacion']['porcentaje_general'] ?? 'N/A' }}
                 </td>
-                <td colspan="1" style="font-weight: bold; background-color: #f9f9f9; color: red;">
+                <td colspan="1" style="font-weight: bold; background-color: #edfa32; color: #030108; ">
                     {{ $estadisticas['resultado_final_evaluacion']['calificacion_vigesimal_general'] ?? 'N/A' }}
                 </td>
             </tr>
