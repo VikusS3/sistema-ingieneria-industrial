@@ -185,7 +185,7 @@ const Page = () => {
               className="flex items-center justify-center gap-2 bg-orange-600 text-white px-4 py-3 rounded-lg shadow-md hover:bg-orange-700 transition-all"
             >
               <Download className="w-4 h-4" />
-              <span>Excel Cursos</span>
+              <span>Excel Encuestas cursos</span>
             </button>
 
             <button
@@ -195,7 +195,7 @@ const Page = () => {
               className="flex items-center justify-center gap-2 bg-purple-600 text-white px-4 py-3 rounded-lg shadow-md hover:bg-purple-700 transition-all"
             >
               <Download className="w-4 h-4" />
-              <span>Excel Docentes</span>
+              <span>Excel Encuestas docentes</span>
             </button>
           </div>
         </div>
