@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { BackButton } from "@/src/app/components/Buttons/BackButton";
-import { Clipboard } from "lucide-react";
+import { BarChart2, Clipboard, Download, Eye, FileText } from "lucide-react";
 import { useEvaluacionDocente } from "@/src/app/hooks/Formularios/useEvaluacionDocente";
 import Select from "react-select";
 
@@ -66,113 +66,138 @@ const Page = () => {
             className="z-10 col-span-2 md:col-span-2"
           />
 
-          <button
-            disabled={!docenteSeleccionado}
-            onClick={() =>
-              handlePreviewIndividual(
-                formularioId?.toString() ?? "",
-                docenteSeleccionado!
-              )
-            }
-            className={`px-4 py-2 rounded-lg text-white font-medium transition-all duration-300 ${
-              docenteSeleccionado
-                ? "bg-blue-600 hover:bg-blue-700"
-                : "bg-gray-300 cursor-not-allowed"
-            }`}
-          >
-            Ver Reporte Individual
-          </button>
+          <div className="flex gap-2 col-span-2 bor">
+            <button
+              disabled={!docenteSeleccionado}
+              onClick={() =>
+                handlePreviewIndividual(
+                  formularioId?.toString() ?? "",
+                  docenteSeleccionado!
+                )
+              }
+              className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
+                docenteSeleccionado
+                  ? "bg-blue-600 hover:bg-blue-700 text-white"
+                  : "bg-gray-100 text-gray-400 cursor-not-allowed"
+              }`}
+            >
+              <Eye className="w-4 h-4" />
+              Vista Previa
+            </button>
 
-          <button
-            disabled={!docenteSeleccionado}
-            onClick={() =>
-              handleDownloadIndividual(
-                formularioId?.toString() ?? "",
-                docenteSeleccionado!
-              )
-            }
-            className={`px-4 py-2 rounded-lg text-white font-medium transition-all duration-300 ${
-              docenteSeleccionado
-                ? "bg-green-600 hover:bg-green-700"
-                : "bg-gray-300 cursor-not-allowed"
-            }`}
-          >
-            Descargar Reporte Individual
-          </button>
+            <button
+              disabled={!docenteSeleccionado}
+              onClick={() =>
+                handleDownloadIndividual(
+                  formularioId?.toString() ?? "",
+                  docenteSeleccionado!
+                )
+              }
+              className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
+                docenteSeleccionado
+                  ? "bg-green-600 hover:bg-green-700 text-white"
+                  : "bg-gray-100 text-gray-400 cursor-not-allowed"
+              }`}
+            >
+              <Download className="w-4 h-4" />
+              Descargar
+            </button>
+          </div>
         </div>
       </section>
 
       {/* Acciones Generales */}
       <section className="mb-12 bg-white p-8 rounded-2xl shadow-md border border-gray-200">
         <h2 className="text-2xl font-bold text-gray-800 mb-8 flex items-center gap-2">
-          📊 Reportes Generales
+          <BarChart2 className="w-6 h-6" />
+          Reportes Generales
         </h2>
 
-        {/* Fila 1: Reporte Desempeño Docente y Unidad de Posgrado */}
-        <div className="grid sm:grid-cols-2 md:grid-cols-2 gap-6 mb-8">
-          <button
-            onClick={() => handlePreview(formularioId?.toString() ?? "")}
-            className="bg-blue-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-all"
-          >
-            📄 Ver Reporte Desempeño Docente
-          </button>
-          <button
-            onClick={() => handleDownload(formularioId?.toString() ?? "")}
-            className="bg-green-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all"
-          >
-            🔽 Descargar Reporte Desempeño Docente
-          </button>
-        </div>
-        <div className="grid sm:grid-cols-2 md:grid-cols-2 gap-6 mb-8">
-          <button
-            onClick={() =>
-              handlePreviewMesaEvaluacion(formularioId?.toString() ?? "")
-            }
-            className="bg-blue-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-all"
-          >
-            📄 Ver Reporte Unidad de Posgrado
-          </button>
-          <button
-            onClick={() =>
-              handleDownloadMesaEvaluacion(formularioId?.toString() ?? "")
-            }
-            className="bg-green-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all"
-          >
-            🔽 Descargar Reporte Unidad de Posgrado
-          </button>
-        </div>
+        <div className="space-y-6">
+          {/* Grupo 1 */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="flex gap-2 border border-gray-200 rounded-2xl p-2">
+              <button
+                onClick={() => handlePreview(formularioId?.toString() ?? "")}
+                className="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white px-4 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-all"
+              >
+                <FileText className="w-4 h-4" />
+                Desempeño Docente
+              </button>
+              <button
+                onClick={() => handleDownload(formularioId?.toString() ?? "")}
+                className="w-12 flex items-center justify-center bg-green-600 text-white px-2 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all"
+                title="Descargar Reporte"
+              >
+                <Download className="w-4 h-4" />
+              </button>
+            </div>
 
-        {/* Fila 2: Reporte General de Encuestas */}
-        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
-          <button
-            onClick={() => handlePreviewCurso(formularioId?.toString() ?? "")}
-            className="bg-blue-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-all"
-          >
-            📄 Ver Reporte General de Encuestas Cursos
-          </button>
-          <button
-            onClick={() => handleDownloadCurso(formularioId?.toString() ?? "")}
-            className="bg-green-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all"
-          >
-            🔽 Descargar Reporte General de Encuestas Cursos
-          </button>
-          <button
-            onClick={() =>
-              handleDownloadCursoExcel(formularioId?.toString() ?? "")
-            }
-            className="bg-orange-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-orange-700 transition-all"
-          >
-            🔽 Descargar Excel Reporte General de Encuestas Cursos
-          </button>
+            <div className="flex gap-2 border border-gray-200 rounded-2xl p-2">
+              <button
+                onClick={() =>
+                  handlePreviewMesaEvaluacion(formularioId?.toString() ?? "")
+                }
+                className="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white px-4 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-all"
+              >
+                <FileText className="w-4 h-4" />
+                Unidad de Posgrado
+              </button>
+              <button
+                onClick={() =>
+                  handleDownloadMesaEvaluacion(formularioId?.toString() ?? "")
+                }
+                className="w-12 flex items-center justify-center bg-green-600 text-white px-2 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all"
+                title="Descargar Reporte"
+              >
+                <Download className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
 
-          <button
-            onClick={() =>
-              handleDownloadDocenteExcel(formularioId?.toString() ?? "")
-            }
-            className="bg-orange-600 text-white px-5 py-3 rounded-lg shadow-md hover:bg-orange-700 transition-all"
-          >
-            🔽 Descargar Excel Reporte General de Encuestas Docentes
-          </button>
+          {/* Grupo 2 */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="flex gap-2 border border-gray-200 rounded-2xl p-2">
+              <button
+                onClick={() =>
+                  handlePreviewCurso(formularioId?.toString() ?? "")
+                }
+                className="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white px-4 py-3 rounded-lg shadow-md hover:bg-blue-700 transition-all"
+              >
+                <FileText className="w-4 h-4" />
+                Encuestas Cursos
+              </button>
+              <button
+                onClick={() =>
+                  handleDownloadCurso(formularioId?.toString() ?? "")
+                }
+                className="w-12 flex items-center justify-center bg-green-600 text-white px-2 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all"
+                title="Descargar Reporte"
+              >
+                <Download className="w-4 h-4" />
+              </button>
+            </div>
+
+            <button
+              onClick={() =>
+                handleDownloadCursoExcel(formularioId?.toString() ?? "")
+              }
+              className="flex items-center justify-center gap-2 bg-orange-600 text-white px-4 py-3 rounded-lg shadow-md hover:bg-orange-700 transition-all"
+            >
+              <Download className="w-4 h-4" />
+              <span>Excel Cursos</span>
+            </button>
+
+            <button
+              onClick={() =>
+                handleDownloadDocenteExcel(formularioId?.toString() ?? "")
+              }
+              className="flex items-center justify-center gap-2 bg-purple-600 text-white px-4 py-3 rounded-lg shadow-md hover:bg-purple-700 transition-all"
+            >
+              <Download className="w-4 h-4" />
+              <span>Excel Docentes</span>
+            </button>
+          </div>
         </div>
       </section>
 
