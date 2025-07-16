@@ -253,7 +253,7 @@ ejm: motivacion, soporte, etc ==> ha preguntas mas completas
 
 ## CURSOS CON FALLAS EN ASISTENCIA:
 
-Técnicas de Comunicación, información y negociación
+[x] Técnicas de Comunicación, información y negociación
 
 # nuevo reporte
 
