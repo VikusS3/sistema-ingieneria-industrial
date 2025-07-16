@@ -149,7 +149,6 @@ class AsistenciaController extends Controller
 
             $nombreCursoNormalizado = $this->normalizarTexto($curso->nombre);
 
-            // ¿Hay alumnos con cod_grupo = GE para este curso?
             $esSelectivo = AlumnosMat::where('cod_grupo', 'GE')
                 ->where('cod_maestria', $programa)
                 ->whereRaw("UPPER(des_asignatura) LIKE UPPER(?)", ["%$nombreCursoNormalizado%"])
@@ -157,36 +156,23 @@ class AsistenciaController extends Controller
 
             $queryAlumnos = AlumnosMat::query()
                 ->where('cod_maestria', $programa)
-                ->whereRaw("UPPER(des_asignatura) LIKE UPPER(?)", ["%$nombreCursoNormalizado%"]);
+                ->whereNotNull('des_asignatura');
+
+            $letraSeccion = trim(strtoupper($curso->seccion));
+
+            $seccion = match ($letraSeccion) {
+                'A' => 1,
+                'B' => 2,
+                'C' => 3,
+                'D' => 4,
+                default => 0,
+            };
 
             if ($esSelectivo) {
-
-                $letraSeccion = trim(strtoupper($curso->seccion));
-
-                $seccion = match ($letraSeccion) {
-                    'A' => 1,
-                    'B' => 2,
-                    'C' => 3,
-                    'D' => 4,
-                    default => 0,
-                };
-
                 $queryAlumnos
                     ->where('cod_grupo', 'GE')
                     ->where('cod_seccion', $seccion);
             } else {
-                // Si no es selectivo, filtrar normalmente por ciclo y sección
-                $letraSeccion = trim(strtoupper($curso->seccion));
-
-                $seccion = match ($letraSeccion) {
-                    'A' => 1,
-                    'B' => 2,
-                    'C' => 3,
-                    'D' => 4,
-                    default => 0,
-                };
-
-
                 $queryAlumnos
                     ->where('cod_seccion', $seccion)
                     ->where('num_ciclo_ano_asig', $curso->ciclo);
@@ -194,7 +180,14 @@ class AsistenciaController extends Controller
 
             $alumnos = $queryAlumnos->get();
 
-            $cantidadAlumnos = $alumnos->count();
+            // 🔍 Filtro adicional por similitud en el nombre del curso
+            $alumnosFiltrados = $alumnos->filter(function ($alumno) use ($nombreCursoNormalizado) {
+                $asignaturaNormalizada = $this->normalizarTexto($alumno->des_asignatura);
+                similar_text($nombreCursoNormalizado, $asignaturaNormalizada, $percent);
+                return $percent >= 80;
+            });
+
+            $cantidadAlumnos = $alumnosFiltrados->count();
 
             $asistencias = Asistencia::where('id_horario', $id_horario)->get();
 
@@ -206,7 +199,7 @@ class AsistenciaController extends Controller
                 ];
             }
 
-            $alumnosConAsistencias = $alumnos->map(function ($alumno) use ($asistenciasAgrupadas) {
+            $alumnosConAsistencias = $alumnosFiltrados->map(function ($alumno) use ($asistenciasAgrupadas) {
                 $asistenciasPorSemana = [];
 
                 for ($semana = 1; $semana <= 16; $semana++) {
@@ -227,13 +220,13 @@ class AsistenciaController extends Controller
                     'nom_alumno' => $alumno->nom_alumno,
                     'asistencias' => $asistenciasPorSemana,
                 ];
-            });
+            })->values(); // ← normaliza el array (evita claves no secuenciales)
 
             return response()->json([
                 'curso'      => $curso->nombre,
                 'ciclo'      => $curso->ciclo,
                 'seccion'    => $curso->seccion,
-                'es_selectivo' => $esSelectivo, // Por si quieres ver si lo fue
+                'es_selectivo' => $esSelectivo,
                 'programa'   => $programa,
                 'cantidad_alumnos' => $cantidadAlumnos,
                 'alumnos'    => $alumnosConAsistencias,
@@ -245,10 +238,10 @@ class AsistenciaController extends Controller
             return response()->json([
                 'error' => 'Error al obtener los alumnos y sus asistencias.',
                 'details' => $e->getMessage(),
-                // 'trace' => $e->getTraceAsString()
             ], 500);
         }
     }
+
 
 
 
