@@ -37,6 +37,7 @@ use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VacantesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\FacultadesController;
 
 
 Route::get('/user', function (Request $request) {
@@ -69,6 +70,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'seguimiento-docente' => SeguimientoDocenteController::class,
         'alumnos-matriculados' => AlumnosMatriculadosController::class,
         'alumnos-mat' => AlumnosMatController::class,
+        'facultades' => FacultadesController::class,
     ];
 
     Route::prefix('notas')->group(function () {

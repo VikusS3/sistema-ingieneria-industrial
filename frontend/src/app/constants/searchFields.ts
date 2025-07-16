@@ -26,6 +26,10 @@ export const searchFieldsUsuarios = [
   { label: "Rol", value: "rol" },
 ];
 
+export const searchFieldsFacultades = [
+  { label: "Unidad Posgrado", value: "unidad_posgrado" },
+];
+
 export const searchFieldsSemestres = [{ label: "Semestre", value: "nombre" }];
 
 export const searchFieldsAulas = [
