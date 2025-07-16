@@ -14,6 +14,7 @@ const TableFacultades: React.FC<FacultadesTableProps> = ({
     createColumn("unidad_posgrado", "Unidad Posgrado", 280),
     createColumn("vacantes_posgrado", "Vacantes Posgrado", 180),
     createColumn("postulantes_posgrado", "Postulantes Posgrado", 180),
+    createColumn("porcentaje_posgrado", "Porcentaje Posgrado", 180),
     createColumn("acciones", "Acciones", 150, (params) => (
       <div className="flex justify-center gap-2 items-center">
         <button
@@ -41,6 +42,9 @@ const TableFacultades: React.FC<FacultadesTableProps> = ({
     unidad_posgrado: facultad.unidad_posgrado,
     vacantes_posgrado: facultad.vacantes_posgrado,
     postulantes_posgrado: facultad.postulantes_posgrado,
+    porcentaje_posgrado: `${Math.round(
+      (facultad.postulantes_posgrado / facultad.vacantes_posgrado) * 100 || 0
+    )}%`,
   }));
   return (
     <div style={{ height: 550, width: "100%" }}>
