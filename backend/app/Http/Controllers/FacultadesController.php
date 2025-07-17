@@ -83,6 +83,50 @@ class FacultadesController extends Controller
         return response()->json(['message' => 'Facultad eliminada correctamente']);
     }
 
+
+    public function tasaCumplimientoVacantes()
+    {
+        $facultades = Facultades::all();
+
+        $reporte = $facultades->map(function ($facultad) {
+            $vacantes = $facultad->vacantes_posgrado;
+            $postulantes = $facultad->postulantes_posgrado;
+
+            $porcentaje = $vacantes > 0
+                ? round(($postulantes / $vacantes) * 100, 2)
+                : 0;
+
+            // Normalizar el nombre
+            $nombre = strtoupper($facultad->unidad_posgrado); // A mayúsculas
+            $nombre = preg_replace('/[\(\)]/', '', $nombre); // Eliminar paréntesis
+
+            // Generar iniciales, ignorando preposiciones comunes
+            $palabrasIgnoradas = ['DE', 'DEL', 'LA', 'EL', 'EN', 'Y'];
+            $iniciales = collect(explode(' ', $nombre))
+                ->filter(function ($palabra) use ($palabrasIgnoradas) {
+                    return !in_array($palabra, $palabrasIgnoradas) && strlen($palabra) > 1;
+                })
+                ->map(fn($p) => mb_substr($p, 0, 1))
+                ->implode('.');
+
+            return [
+                'unidad_posgrado' => $iniciales, // Ahora serán iniciales como F.T.S.
+                'vacantes_posgrado' => $vacantes,
+                'postulantes_posgrado' => $postulantes,
+                'porcentaje_cumplimiento' => $porcentaje . '%',
+                'porcentaje_valor' => $porcentaje, // Útil para el gráfico numérico
+            ];
+        });
+
+        return response()->json($reporte);
+    }
+
+
+
+
+    /**
+     * Generate a PDF report of facultades.
+     */
     public function obtenerReporteFacultades()
     {
         $reporte = Facultades::all();

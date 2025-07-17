@@ -336,6 +336,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Ruta de facultades
     Route::get('reporte/facultades', [FacultadesController::class, 'obtenerReporteFacultades']);
+    Route::get('estadistica/facultades', [FacultadesController::class, 'tasaCumplimientoVacantes']);
 });
 
 //Rutas de la API para el login

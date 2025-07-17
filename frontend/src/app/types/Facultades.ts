@@ -12,3 +12,10 @@ export interface FacultadesTableProps {
   onFacultadesChange: (id: number) => void;
   handleDelete: (id: number) => void;
 }
+
+export interface TasaCumplimiento {
+  porcentaje_cumplimiento: string;
+  postulantes_posgrado: number;
+  unidad_posgrado: string;
+  vacantes_posgrado: number;
+}

@@ -1,6 +1,6 @@
 import api from "@/src/app/lib/axiosConfig";
 import { handleError } from "@/src/app/utils/errorHandler";
-import { Facultades } from "../types/Facultades";
+import { Facultades, TasaCumplimiento } from "../types/Facultades";
 
 export const fetchFacultades = async (): Promise<Facultades[]> => {
   try {
@@ -62,5 +62,18 @@ export const createFacultades = async (
     });
   } catch (error) {
     handleError(error);
+  }
+};
+
+export const fetchTasaCumplimientoVacantes = async (): Promise<
+  TasaCumplimiento[]
+> => {
+  try {
+    const response = await api.get("/estadistica/facultades");
+    console.log(response.data);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
   }
 };

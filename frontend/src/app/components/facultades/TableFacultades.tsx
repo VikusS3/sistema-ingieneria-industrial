@@ -11,6 +11,7 @@ const TableFacultades: React.FC<FacultadesTableProps> = ({
   handleDelete,
 }) => {
   const columns: GridColDef[] = [
+    createColumn("id", "ID", 100),
     createColumn("unidad_posgrado", "Unidad Posgrado", 280),
     createColumn("vacantes_posgrado", "Vacantes Posgrado", 180),
     createColumn("postulantes_posgrado", "Postulantes Posgrado", 180),
