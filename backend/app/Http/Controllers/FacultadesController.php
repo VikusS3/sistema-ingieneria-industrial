@@ -96,30 +96,29 @@ class FacultadesController extends Controller
                 ? round(($postulantes / $vacantes) * 100, 2)
                 : 0;
 
-            // Normalizar el nombre
-            $nombre = strtoupper($facultad->unidad_posgrado); // A mayúsculas
-            $nombre = preg_replace('/[\(\)]/', '', $nombre); // Eliminar paréntesis
+            // Obtener nombre limpio (sin "Facultad de")
+            $nombreOriginal = strtoupper($facultad->unidad_posgrado); // Todo a mayúsculas
 
-            // Generar iniciales, ignorando preposiciones comunes
-            $palabrasIgnoradas = ['DE', 'DEL', 'LA', 'EL', 'EN', 'Y'];
-            $iniciales = collect(explode(' ', $nombre))
-                ->filter(function ($palabra) use ($palabrasIgnoradas) {
-                    return !in_array($palabra, $palabrasIgnoradas) && strlen($palabra) > 1;
-                })
-                ->map(fn($p) => mb_substr($p, 0, 1))
-                ->implode('.');
+            // Caso especial: INGENIERIA GEOLOGICA, MINERA, METALURGICA Y GEOGRAFICA
+            if (strpos($nombreOriginal, 'INGENIERIA GEOLOGICA, MINERA, METALURGICA Y GEOGRAFICA') !== false) {
+                $nombreLimpio = 'INGENIERIA GEOLOGICA MINERA';
+            } else {
+                $nombreLimpio = preg_replace('/^FACULTAD (DE|EN)\s+/i', '', $nombreOriginal); // Quitar "FACULTAD DE" o "FACULTAD EN"
+                $nombreLimpio = preg_replace('/[\(\)]/', '', $nombreLimpio); // Eliminar paréntesis
+            }
 
             return [
-                'unidad_posgrado' => $iniciales, // Ahora serán iniciales como F.T.S.
+                'unidad_posgrado' => trim($nombreLimpio), // Solo el nombre limpio, en mayúsculas
                 'vacantes_posgrado' => $vacantes,
                 'postulantes_posgrado' => $postulantes,
                 'porcentaje_cumplimiento' => $porcentaje . '%',
-                'porcentaje_valor' => $porcentaje, // Útil para el gráfico numérico
+                'porcentaje_valor' => $porcentaje,
             ];
         });
 
         return response()->json($reporte);
     }
+
 
 
 
