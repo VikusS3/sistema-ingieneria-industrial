@@ -48,6 +48,10 @@ export interface ChartData {
     data: number[];
     backgroundColor: string[];
     hoverBackgroundColor: string[];
+    borderColor?: string[];
+    borderWidth?: number;
+    yAxisID?: string;
+    type?: T; // Hacer el tipo opcional y basado en el genérico
   }[];
 }
 
@@ -58,9 +62,9 @@ export interface ChartData2<T extends keyof ChartTypeRegistry = "bar"> {
     data: number[];
     backgroundColor: string[];
     hoverBackgroundColor?: string[];
-    borderColor: string[];
+    borderColor?: string[];
     borderWidth?: number;
-    yAxisID: string;
+    yAxisID?: string;
     type?: T; // Hacer el tipo opcional y basado en el genérico
   }[];
 }

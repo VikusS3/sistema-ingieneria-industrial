@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Line } from "react-chartjs-2";
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { fetchCantidadAlumnosInscritosByDiaSemestre } from "@/src/app/services/alumnosServices";
-import { ChartData } from "chart.js";
+import { ChartData } from "@/src/app/types";
 
 import {
   Chart as ChartJS,
@@ -41,38 +41,27 @@ ChartJS.register(
 );
 
 export default function PostulantesPorDia({ semestre }: { semestre: string }) {
-  const [chartData, setChartData] = useState<ChartData<"line"> | null>(null);
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["postulantesPorDia", semestre],
+    queryFn: () => fetchCantidadAlumnosInscritosByDiaSemestre(semestre),
+    enabled: !!semestre, // solo hace fetch si semestre no está vacío
+  });
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await fetchCantidadAlumnosInscritosByDiaSemestre(semestre);
-        const labels = data.map((item: { fecha: string }) => item.fecha);
-        const dataValues = data.map(
-          (item: { cantidad: number }) => item.cantidad
-        );
-
-        setChartData({
-          labels: labels,
-          datasets: [
-            {
-              label: "Cantidad de Postulantes por Día",
-              data: dataValues,
-              borderColor: "#42A5F5",
-              backgroundColor: "rgba(66, 165, 245, 0.2)",
-              pointBackgroundColor: "#42A5F5",
-              pointBorderColor: "#42A5F5",
-              pointHoverBackgroundColor: "#42A5F5",
-              pointHoverBorderColor: "#42A5F5",
-            },
-          ],
-        });
-      } catch (error) {
-        console.error(error);
+  const chartData: ChartData | null = data
+    ? {
+        labels: data.map((item: { fecha: string }) => item.fecha),
+        datasets: [
+          {
+            label: "Cantidad de Postulantes por Día",
+            data: data.map((item: { cantidad: number }) => item.cantidad),
+            backgroundColor: ["#42A5F5", "#FFCE56", "#FF6384", "#4BC0C0"],
+            hoverBackgroundColor: ["#42A5F5", "#FFCE56", "#FF6384", "#4BC0C0"],
+            borderColor: ["#42A5F5", "#FFCE56", "#FF6384", "#4BC0C0"],
+            borderWidth: 2,
+          },
+        ],
       }
-    };
-    fetchData();
-  }, [semestre]);
+    : null;
 
   const lineOptions = {
     ...commonOptions,
@@ -124,13 +113,12 @@ export default function PostulantesPorDia({ semestre }: { semestre: string }) {
     },
   };
 
+  if (isLoading) return <LineChartSkeleton />;
+  if (error) return <p className="text-red-500">Error al cargar datos</p>;
+
   return (
     <div className="w-full h-[400px]">
-      {chartData ? (
-        <Line data={chartData} options={lineOptions} />
-      ) : (
-        <LineChartSkeleton />
-      )}
+      {chartData && <Line data={chartData} options={lineOptions} />}
     </div>
   );
 }

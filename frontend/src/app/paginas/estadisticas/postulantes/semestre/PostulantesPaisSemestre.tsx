@@ -1,5 +1,5 @@
 import { Bar } from "react-chartjs-2";
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { fetchCantidadAlumnosInscritosByPaisSemestre } from "@/src/app/services/alumnosServices";
 import { ChartData } from "@/src/app/types";
 
@@ -41,42 +41,27 @@ export default function PostulantesPaisChartSemestre({
 }: {
   semestre: string;
 }) {
-  const [chartData, setChartData] = useState<ChartData | null>(null);
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["postulantesPais", semestre],
+    queryFn: () => fetchCantidadAlumnosInscritosByPaisSemestre(semestre),
+    enabled: !!semestre, // solo hace fetch si semestre no está vacío
+  });
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await fetchCantidadAlumnosInscritosByPaisSemestre(
-          semestre
-        );
-        const labels = data.map((item: { pais: string }) =>
+  const chartData: ChartData | null = data
+    ? {
+        labels: data.map((item: { pais: string }) =>
           item.pais === "Estados Unidos De América" ? "EE.UU" : item.pais
-        );
-        const dataValues = data.map(
-          (item: { cantidad: number }) => item.cantidad
-        );
-        setChartData({
-          labels: labels,
-          datasets: [
-            {
-              label: "Cantidad de Postulantes",
-              data: dataValues,
-              backgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
-              hoverBackgroundColor: [
-                "#36A2EB",
-                "#FFCE56",
-                "#FF6384",
-                "#4BC0C0",
-              ],
-            },
-          ],
-        });
-      } catch (error) {
-        console.error(error);
+        ),
+        datasets: [
+          {
+            label: "Cantidad de Postulantes",
+            data: data.map((item: { cantidad: number }) => item.cantidad),
+            backgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
+            hoverBackgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
+          },
+        ],
       }
-    };
-    fetchData();
-  }, [semestre]);
+    : null;
 
   const barOptions = {
     ...commonOptions,
@@ -88,13 +73,12 @@ export default function PostulantesPaisChartSemestre({
     },
   };
 
+  if (isLoading) return <BarChartSkeleton />;
+  if (error) return <p className="text-red-500">Error al cargar datos</p>;
+
   return (
     <div className="h-48">
-      {chartData ? (
-        <Bar data={chartData} options={barOptions} />
-      ) : (
-        <BarChartSkeleton />
-      )}
+      {chartData && <Bar data={chartData} options={barOptions} />}
     </div>
   );
 }

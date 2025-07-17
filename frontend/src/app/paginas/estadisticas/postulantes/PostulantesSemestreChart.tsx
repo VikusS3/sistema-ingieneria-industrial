@@ -1,6 +1,7 @@
 import { Line } from "react-chartjs-2";
 import { fetchCantidadAlumnosInscritosBySemestre } from "@/src/app/services/alumnosServices";
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { ChartData } from "@/src/app/types";
 
 import {
   Chart as ChartJS,
@@ -15,7 +16,7 @@ import {
   Tooltip,
   Legend,
   Filler,
-  ChartData,
+  plugins,
 } from "chart.js";
 import { commonOptions } from "@/src/app/constants/graficos";
 import { LineChartSkeleton } from "@/src/app/components/skeletons/estadisticas/SkeletonsCharts";
@@ -32,55 +33,44 @@ ChartJS.register(
   RadialLinearScale,
   Title,
   Filler,
-  Legend
+  plugins
 );
 
 export const PostulantesSemestreChart = () => {
-  const [chartData, setChartData] = useState<ChartData<"line"> | null>(null);
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["postulantesSemestre"],
+    queryFn: fetchCantidadAlumnosInscritosBySemestre,
+  });
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await fetchCantidadAlumnosInscritosBySemestre();
-
-        const labels = data.map((item: { nombre: string }) => item.nombre);
-        const dataValues = data.map(
-          (item: { cantidad_registros: number }) => item.cantidad_registros
-        );
-
-        setChartData({
-          labels: labels,
-          datasets: [
-            {
-              label: "Postulantes por Semestre",
-              data: dataValues,
-              backgroundColor: [
-                "#FF6384",
-                "#36A2EB",
-                "#FFCE56",
-                "#FF6384",
-                "#36A2EB",
-                "#FFCE56",
-              ],
-              borderColor: [
-                "#FF6384",
-                "#36A2EB",
-                "#FFCE56",
-                "#FF6384",
-                "#36A2EB",
-                "#FFCE56",
-              ],
-              borderWidth: 1,
-            },
-          ],
-        });
-      } catch (error) {
-        console.error(error);
+  const chartData: ChartData | null = data
+    ? {
+        labels: data.map((item: { nombre: string }) => item.nombre),
+        datasets: [
+          {
+            label: "Postulantes por Semestre",
+            data: data.map(
+              (item: { cantidad_registros: number }) => item.cantidad_registros
+            ),
+            backgroundColor: [
+              "#FF6384",
+              "#36A2EB",
+              "#FFCE56",
+              "#FF6384",
+              "#36A2EB",
+              "#FFCE56",
+            ],
+            hoverBackgroundColor: [
+              "#FF6384",
+              "#36A2EB",
+              "#FFCE56",
+              "#FF6384",
+              "#36A2EB",
+              "#FFCE56",
+            ],
+          },
+        ],
       }
-    };
-
-    fetchData();
-  }, []);
+    : null;
 
   const lineOptions = {
     ...commonOptions,
@@ -91,13 +81,12 @@ export const PostulantesSemestreChart = () => {
     },
   };
 
+  if (isLoading) return <LineChartSkeleton />;
+  if (error) return <p className="text-red-500">Error al cargar datos</p>;
+
   return (
     <div className="h-48">
-      {chartData ? (
-        <Line data={chartData} options={lineOptions} />
-      ) : (
-        <LineChartSkeleton />
-      )}
+      {chartData && <Line data={chartData} options={lineOptions} />}
     </div>
   );
 };

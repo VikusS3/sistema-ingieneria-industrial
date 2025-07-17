@@ -1,5 +1,5 @@
 import { Pie } from "react-chartjs-2";
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { fetchCantidadAlumnosInscritosBySexoSemestre } from "@/src/app/services/alumnosServices";
 import { ChartData } from "@/src/app/types";
 
@@ -19,7 +19,7 @@ import {
   plugins,
 } from "chart.js";
 import { commonOptions } from "@/src/app/constants/graficos";
-import { BarChartSkeleton } from "@/src/app/components/skeletons/estadisticas/SkeletonsCharts";
+import { PieChartSkeleton } from "@/src/app/components/skeletons/estadisticas/SkeletonsCharts";
 
 ChartJS.register(
   ArcElement,
@@ -41,35 +41,25 @@ export default function PostulantesSexoChartSemestre({
 }: {
   semestre: string;
 }) {
-  const [chartData, setChartData] = useState<ChartData | null>(null);
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["postulantesSexo", semestre],
+    queryFn: () => fetchCantidadAlumnosInscritosBySexoSemestre(semestre),
+    enabled: !!semestre, // solo hace fetch si semestre no está vacío
+  });
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await fetchCantidadAlumnosInscritosBySexoSemestre(
-          semestre
-        );
-        const labels = data.map((item: { sexo: string }) => item.sexo);
-        const dataValues = data.map(
-          (item: { cantidad: number }) => item.cantidad
-        );
-        setChartData({
-          labels: labels,
-          datasets: [
-            {
-              label: "Cantidad de Postulantes",
-              data: dataValues,
-              backgroundColor: ["#36A2EB", "#FFCE56"],
-              hoverBackgroundColor: ["#36A2EB", "#FFCE56"],
-            },
-          ],
-        });
-      } catch (error) {
-        console.error(error);
+  const chartData: ChartData | null = data
+    ? {
+        labels: data.map((item: { sexo: string }) => item.sexo),
+        datasets: [
+          {
+            label: "Cantidad de Postulantes",
+            data: data.map((item: { cantidad: number }) => item.cantidad),
+            backgroundColor: ["#36A2EB", "#FFCE56"],
+            hoverBackgroundColor: ["#36A2EB", "#FFCE56"],
+          },
+        ],
       }
-    };
-    fetchData();
-  }, [semestre]);
+    : null;
 
   const pieOptions = {
     ...commonOptions,
@@ -81,13 +71,12 @@ export default function PostulantesSexoChartSemestre({
     },
   };
 
+  if (isLoading) return <PieChartSkeleton />;
+  if (error) return <p className="text-red-500">Error al cargar datos</p>;
+
   return (
     <div className="h-48">
-      {chartData ? (
-        <Pie data={chartData} options={pieOptions} />
-      ) : (
-        <BarChartSkeleton />
-      )}
+      {chartData && <Pie data={chartData} options={pieOptions} />}
     </div>
   );
 }

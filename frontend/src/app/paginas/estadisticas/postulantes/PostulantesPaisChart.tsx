@@ -1,5 +1,5 @@
 import { Bar } from "react-chartjs-2";
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { fetchCantidadAlumnosInscritosByPais } from "@/src/app/services/alumnosServices";
 import { ChartData } from "@/src/app/types";
 
@@ -37,40 +37,29 @@ ChartJS.register(
 );
 
 export default function PostulantesPaisChart() {
-  const [chartData, setChartData] = useState<ChartData | null>(null);
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["postulantesPais"],
+    queryFn: fetchCantidadAlumnosInscritosByPais,
+  });
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await fetchCantidadAlumnosInscritosByPais();
-        const labels = data.map((item: { pais: string }) =>
+  const chartData: ChartData | null = data
+    ? {
+        labels: data.map((item: { pais: string }) =>
           item.pais === "Estados Unidos De América" ? "EE.UU" : item.pais
-        );
-        const dataValues = data.map(
-          (item: { cantidad: number }) => item.cantidad
-        );
-        setChartData({
-          labels: labels,
-          datasets: [
-            {
-              label: "Cantidad de Postulantes",
-              data: dataValues,
-              backgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
-              hoverBackgroundColor: [
-                "#36A2EB",
-                "#FFCE56",
-                "#FF6384",
-                "#4BC0C0",
-              ],
-            },
-          ],
-        });
-      } catch (error) {
-        console.error(error);
+        ),
+        datasets: [
+          {
+            label: "Cantidad de Postulantes",
+            data: data.map((item: { cantidad: number }) => item.cantidad),
+            backgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
+            hoverBackgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
+          },
+        ],
       }
-    };
-    fetchData();
-  }, []);
+    : null;
+
+  if (isLoading) return <BarChartSkeleton />;
+  if (error) return <p className="text-red-500">Error al cargar datos</p>;
 
   const barOptions = {
     ...commonOptions,

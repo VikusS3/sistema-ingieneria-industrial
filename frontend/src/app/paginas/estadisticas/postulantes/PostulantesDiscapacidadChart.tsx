@@ -1,5 +1,5 @@
 import { Pie } from "react-chartjs-2";
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { fetchCantidadAlumnosInscritosByDiscapacidad } from "@/src/app/services/alumnosServices";
 import { ChartData } from "@/src/app/types";
 
@@ -37,41 +37,24 @@ ChartJS.register(
 );
 
 export default function PostulantesDiscapacidadChart() {
-  const [chartData, setChartData] = useState<ChartData | null>(null);
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["postulantesDiscapacidad"],
+    queryFn: fetchCantidadAlumnosInscritosByDiscapacidad,
+  });
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await fetchCantidadAlumnosInscritosByDiscapacidad();
-        const labels = data.map(
-          (item: { discapacidad: string }) => item.discapacidad
-        );
-        const dataValues = data.map(
-          (item: { cantidad: number }) => item.cantidad
-        );
-        setChartData({
-          labels: labels,
-          datasets: [
-            {
-              label: "Cantidad de Postulantes",
-              data: dataValues,
-              backgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
-              hoverBackgroundColor: [
-                "#36A2EB",
-                "#FFCE56",
-                "#FF6384",
-                "#4BC0C0",
-              ],
-            },
-          ],
-        });
-      } catch (error) {
-        console.error(error);
+  const chartData: ChartData | null = data
+    ? {
+        labels: data.map((item: { discapacidad: string }) => item.discapacidad),
+        datasets: [
+          {
+            label: "Cantidad de Postulantes",
+            data: data.map((item: { cantidad: number }) => item.cantidad),
+            backgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
+            hoverBackgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
+          },
+        ],
       }
-    };
-
-    fetchData();
-  }, []);
+    : null;
 
   const pieOptions = {
     ...commonOptions,
@@ -83,13 +66,12 @@ export default function PostulantesDiscapacidadChart() {
     },
   };
 
+  if (isLoading) return <PieChartSkeleton />;
+  if (error) return <p className="text-red-500">Error al cargar datos</p>;
+
   return (
     <div className="h-48">
-      {chartData ? (
-        <Pie data={chartData} options={pieOptions} />
-      ) : (
-        <PieChartSkeleton />
-      )}
+      {chartData && <Pie data={chartData} options={pieOptions} />}
     </div>
   );
 }

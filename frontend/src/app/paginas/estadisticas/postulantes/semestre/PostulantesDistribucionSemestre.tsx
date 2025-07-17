@@ -1,7 +1,7 @@
 import { Bar } from "react-chartjs-2";
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { fetchCantidadAlumnosInscritosByDistribucionEdadSemestre } from "@/src/app/services/alumnosServices";
-import { ChartData } from "chart.js";
+import { ChartData } from "@/src/app/types";
 
 import {
   Chart as ChartJS,
@@ -41,41 +41,26 @@ export default function PostulantesDistribucionEdadChartSemestre({
 }: {
   semestre: string;
 }) {
-  const [chartData, setChartData] = useState<ChartData<"bar"> | null>(null);
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["postulantesDistribucion", semestre],
+    queryFn: () =>
+      fetchCantidadAlumnosInscritosByDistribucionEdadSemestre(semestre),
+    enabled: !!semestre, // solo hace fetch si semestre no está vacío
+  });
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data =
-          await fetchCantidadAlumnosInscritosByDistribucionEdadSemestre(
-            semestre
-          );
-        const labels = data.map(
-          (item: { rango_edad: string }) => item.rango_edad
-        );
-        const dataValues = data.map((item: { total: number }) => item.total);
-        setChartData({
-          labels: labels,
-          datasets: [
-            {
-              label: "Cantidad de Postulantes",
-              data: dataValues,
-              backgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
-              hoverBackgroundColor: [
-                "#36A2EB",
-                "#FFCE56",
-                "#FF6384",
-                "#4BC0C0",
-              ],
-            },
-          ],
-        });
-      } catch (error) {
-        console.log(error);
+  const chartData: ChartData | null = data
+    ? {
+        labels: data.map((item: { rango_edad: string }) => item.rango_edad),
+        datasets: [
+          {
+            label: "Cantidad de Postulantes",
+            data: data.map((item: { total: number }) => item.total),
+            backgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
+            hoverBackgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
+          },
+        ],
       }
-    };
-    fetchData();
-  }, [semestre]);
+    : null;
 
   const barOptions = {
     ...commonOptions,
@@ -87,13 +72,12 @@ export default function PostulantesDistribucionEdadChartSemestre({
     },
   };
 
+  if (isLoading) return <BarChartSkeleton />;
+  if (error) return <p className="text-red-500">Error al cargar datos</p>;
+
   return (
     <div className="h-48">
-      {chartData ? (
-        <Bar data={chartData} options={barOptions} />
-      ) : (
-        <BarChartSkeleton />
-      )}
+      {chartData && <Bar data={chartData} options={barOptions} />}
     </div>
   );
 }

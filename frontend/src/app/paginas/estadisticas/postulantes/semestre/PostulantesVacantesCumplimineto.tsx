@@ -10,7 +10,7 @@ import {
   Legend,
   ChartData,
 } from "chart.js";
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { fetchCantidadAlumnosInscritosByTasaVacantesSemestre } from "@/src/app/services/alumnosServices";
 
 import { BarChartSkeleton } from "@/src/app/components/skeletons/estadisticas/SkeletonsCharts";
@@ -32,72 +32,56 @@ export default function PostulantesVacantesCumplimientoChartSemestre({
 }: {
   semestre: string;
 }) {
-  const [chartData, setChartData] = useState<ChartData<"bar" | "line"> | null>(
-    null
-  );
   const getInitials = (programa: string) => {
     return programa
-      .split(" ") // Dividimos en palabras
+      .split(" ")
       .filter(
         (word) =>
           word.length > 2 && !["en", "de", "y"].includes(word.toLowerCase())
-      ) // Filtramos preposiciones
-      .map((word) => word[0]) // Tomamos la primera letra de cada palabra
-      .join(""); // Unimos las iniciales
+      )
+      .map((word) => word[0])
+      .join("");
   };
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await fetchCantidadAlumnosInscritosByTasaVacantesSemestre(
-          semestre
-        );
-        const labels = data.map((item: { programa: string }) =>
-          getInitials(item.programa)
-        );
-        const postulantes = data.map(
-          (item: { total_postulantes: number }) => item.total_postulantes
-        );
-        const vacantes = data.map((d) => d.vacantes);
-        const cumplimiento = data.map((d) =>
-          parseFloat(d.porcentaje_cumplimiento)
-        );
-        setChartData({
-          labels: labels,
-          datasets: [
-            {
-              label: "Postulantes",
-              data: postulantes,
-              backgroundColor: ["rgba(54, 162, 235, 0.5)"],
-              hoverBackgroundColor: ["rgba(54, 162, 235, 1)"],
-              borderColor: ["rgba(54, 162, 235, 1)"],
-              yAxisID: "y",
-            },
-            {
-              label: "Vacantes",
-              data: vacantes,
-              backgroundColor: ["rgba(255, 99, 132, 0.5)"],
-              borderColor: ["rgba(255, 99, 132, 1)"],
-              borderWidth: 1,
-              yAxisID: "y",
-            },
-            {
-              label: "Cumplimiento (%)",
-              data: cumplimiento,
-              type: "line" as const,
-              borderColor: ["rgba(75, 192, 192, 1)"],
-              backgroundColor: ["rgba(75, 192, 192, 0.2)"],
-              borderWidth: 2,
-              yAxisID: "y1",
-            },
-          ],
-        });
-      } catch (error) {
-        console.error(error);
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["postulantesVacantesSemestre", semestre],
+    queryFn: () =>
+      fetchCantidadAlumnosInscritosByTasaVacantesSemestre(semestre),
+    enabled: !!semestre,
+  });
+
+  const chartData: ChartData<"bar" | "line"> | null = data
+    ? {
+        labels: data.map((item) => getInitials(item.programa)),
+        datasets: [
+          {
+            label: "Postulantes",
+            data: data.map((item) => item.total_postulantes),
+            backgroundColor: ["rgba(54, 162, 235, 0.5)"],
+            hoverBackgroundColor: ["rgba(54, 162, 235, 1)"],
+            borderColor: ["rgba(54, 162, 235, 1)"],
+            yAxisID: "y",
+          },
+          {
+            label: "Vacantes",
+            data: data.map((d) => d.vacantes),
+            backgroundColor: ["rgba(255, 99, 132, 0.5)"],
+            borderColor: ["rgba(255, 99, 132, 1)"],
+            borderWidth: 1,
+            yAxisID: "y",
+          },
+          {
+            label: "Cumplimiento (%)",
+            data: data.map((d) => parseFloat(d.porcentaje_cumplimiento)),
+            type: "line" as const,
+            borderColor: ["rgba(75, 192, 192, 1)"],
+            backgroundColor: ["rgba(75, 192, 192, 0.2)"],
+            borderWidth: 2,
+            yAxisID: "y1",
+          },
+        ],
       }
-    };
-    fetchData();
-  }, [semestre]);
+    : null;
 
   const options = {
     responsive: true,
@@ -118,17 +102,18 @@ export default function PostulantesVacantesCumplimientoChartSemestre({
     },
   };
 
+  if (isLoading) return <BarChartSkeleton />;
+  if (error) return <p className="text-red-500">Error al cargar datos</p>;
+
   return (
     <div className="w-full h-[400px] flex justify-center">
-      {chartData ? (
+      {chartData && (
         <Chart
           type="bar"
           data={chartData}
           options={options}
           className="w-full"
         />
-      ) : (
-        <BarChartSkeleton />
       )}
     </div>
   );

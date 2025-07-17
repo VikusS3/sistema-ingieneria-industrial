@@ -1,5 +1,5 @@
 import { Bar } from "react-chartjs-2";
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { fetchCantidadAlumnosInscritosByEstadoSemestre } from "@/src/app/services/alumnosServices";
 import { ChartData } from "@/src/app/types";
 
@@ -41,51 +41,25 @@ export default function PostulantesEstadoChartSemestre({
 }: {
   semestre: string;
 }) {
-  const [chartData, setChartData] = useState<ChartData | null>(null);
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["postulantesEstado", semestre],
+    queryFn: () => fetchCantidadAlumnosInscritosByEstadoSemestre(semestre),
+    enabled: !!semestre, // solo hace fetch si semestre no está vacío
+  });
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await fetchCantidadAlumnosInscritosByEstadoSemestre(
-          semestre
-        );
-        const labels = data.map((item: { estado_civil: string }) => {
-          switch (item.estado_civil) {
-            case "C":
-              return "Casado";
-            case "D":
-              return "Divorciado";
-            case "S":
-              return "Soltero";
-            default:
-              return item.estado_civil;
-          }
-        });
-        const dataValues = data.map(
-          (item: { cantidad: number }) => item.cantidad
-        );
-        setChartData({
-          labels: labels,
-          datasets: [
-            {
-              label: "Cantidad de Postulantes",
-              data: dataValues,
-              backgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
-              hoverBackgroundColor: [
-                "#36A2EB",
-                "#FFCE56",
-                "#FF6384",
-                "#4BC0C0",
-              ],
-            },
-          ],
-        });
-      } catch (error) {
-        console.error(error);
+  const chartData: ChartData | null = data
+    ? {
+        labels: data.map((item: { estado_civil: string }) => item.estado_civil),
+        datasets: [
+          {
+            label: "Cantidad de Postulantes",
+            data: data.map((item: { cantidad: number }) => item.cantidad),
+            backgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
+            hoverBackgroundColor: ["#36A2EB", "#FFCE56", "#FF6384", "#4BC0C0"],
+          },
+        ],
       }
-    };
-    fetchData();
-  }, [semestre]);
+    : null;
 
   const barOptions = {
     ...commonOptions,
@@ -96,13 +70,12 @@ export default function PostulantesEstadoChartSemestre({
     },
   };
 
+  if (isLoading) return <BarChartSkeleton />;
+  if (error) return <p className="text-red-500">Error al cargar datos</p>;
+
   return (
     <div className="h-48">
-      {chartData ? (
-        <Bar data={chartData} options={barOptions} />
-      ) : (
-        <BarChartSkeleton />
-      )}
+      {chartData && <Bar data={chartData} options={barOptions} />}
     </div>
   );
 }
