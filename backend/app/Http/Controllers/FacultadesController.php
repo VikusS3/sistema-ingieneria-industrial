@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Facultades;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf as PDF;
+use Illuminate\Support\Facades\DB;
 
 class FacultadesController extends Controller
 {
@@ -79,5 +81,21 @@ class FacultadesController extends Controller
         $facultad->delete();
 
         return response()->json(['message' => 'Facultad eliminada correctamente']);
+    }
+
+    public function obtenerReporteFacultades()
+    {
+        $reporte = Facultades::all();
+        if ($reporte->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron facultades'], 404);
+        }
+        $data = [
+            'title' => 'Reporte de facultades',
+            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
+            'reporte' => $reporte,
+
+        ];
+        $pdf = PDF::loadView('reportes.facultades', $data);
+        return $pdf->download('reporte-facultades.pdf');
     }
 }

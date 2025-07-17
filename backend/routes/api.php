@@ -332,6 +332,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Rutas excel
     Route::get('/exportar/notas/{id_horario}', [NotasController::class, 'exportarNotasHorarioExcel']);
+
+
+    //Ruta de facultades
+    Route::get('reporte/facultades', [FacultadesController::class, 'obtenerReporteFacultades']);
 });
 
 //Rutas de la API para el login

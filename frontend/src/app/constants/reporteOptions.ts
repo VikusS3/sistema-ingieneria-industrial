@@ -12,6 +12,7 @@ import {
   BookAIcon,
   Coffee,
   NotebookPen,
+  Factory,
 } from "lucide-react";
 
 export const reporteOptions = [
@@ -38,6 +39,11 @@ export const reporteOptions = [
     icon: PersonStanding,
     label: "Alumnos Inscritos",
     href: "/paginas/postulantes/reportes",
+  },
+  {
+    icon: Factory,
+    label: "Facultades",
+    href: "/paginas/facultades/reportes",
   },
   {
     icon: Calendar,
