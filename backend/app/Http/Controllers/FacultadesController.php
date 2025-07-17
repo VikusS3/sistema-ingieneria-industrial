@@ -103,7 +103,7 @@ class FacultadesController extends Controller
             if (strpos($nombreOriginal, 'INGENIERIA GEOLOGICA, MINERA, METALURGICA Y GEOGRAFICA') !== false) {
                 $nombreLimpio = 'INGENIERIA GEOLOGICA MINERA';
             } else {
-                $nombreLimpio = preg_replace('/^FACULTAD (DE|EN)\s+/i', '', $nombreOriginal); // Quitar "FACULTAD DE" o "FACULTAD EN"
+                $nombreLimpio = preg_replace('/^FACULTAD (DE|EN)\s+(CIENCIAS\s+)?/i', '', $nombreOriginal); // Quitar "FACULTAD DE" o "FACULTAD EN" y opcionalmente "CIENCIAS"
                 $nombreLimpio = preg_replace('/[\(\)]/', '', $nombreLimpio); // Eliminar paréntesis
             }
 
