@@ -28,16 +28,6 @@ export default function Page() {
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6 max-w-7xl mx-auto">
-          <BentoBox title="Distribucion de Facultades" className="fit-content">
-            <div className="flex items-center gap-2 mb-2">
-              <PieChart className="w-4 h-4 text-yellow-500" />
-              <span className="text-sm text-gray-600">
-                Distribucion de facultades
-              </span>
-            </div>
-            <FacultadesChart />
-          </BentoBox>
-
           <BentoBox
             title="Tasa de cumplimiento de facultades"
             className="fit-content"
@@ -49,6 +39,15 @@ export default function Page() {
               </span>
             </div>
             <FacultadTasaDeCumplimiento />
+          </BentoBox>
+          <BentoBox title="Distribucion de Facultades" className="fit-content">
+            <div className="flex items-center gap-2 mb-2">
+              <PieChart className="w-4 h-4 text-yellow-500" />
+              <span className="text-sm text-gray-600">
+                Distribucion de facultades
+              </span>
+            </div>
+            <FacultadesChart />
           </BentoBox>
         </div>
       </div>
