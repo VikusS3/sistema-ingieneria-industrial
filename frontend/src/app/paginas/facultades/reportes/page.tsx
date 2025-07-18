@@ -12,7 +12,7 @@ export default function DownloadButton() {
         <BackToDashboardReportes />
 
         <h2 className="text-3xl md:text-4xl font-extrabold text-center text-indigo-700">
-          Reporte de Alumnos Inscritos
+          Reporte de Alumnos Inscritos en Facultades
         </h2>
 
         <div className="flex flex-col md:flex-row justify-center gap-6">
