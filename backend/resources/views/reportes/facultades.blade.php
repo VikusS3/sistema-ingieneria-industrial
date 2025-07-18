@@ -85,7 +85,7 @@
                 <tr>
                     <th>Unidad de posgrado</th>
                     <th>Vacantes</th>
-                    <th>Postulantes</th>
+                    <th>Inscritos</th>
                     <th>Porcentaje</th>
                 </tr>
             </thead>
