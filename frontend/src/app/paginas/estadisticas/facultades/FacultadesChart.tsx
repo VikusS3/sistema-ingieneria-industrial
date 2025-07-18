@@ -54,7 +54,27 @@ export default function FacultadesChart() {
     return <p>Error al cargar los datos</p>;
   }
 
-  const labels = data?.map((item) => item.unidad_posgrado) || [];
+  const limpiarNombreFacultad = (nombre: string) => {
+    const nombreOriginal = nombre.toUpperCase();
+
+    if (
+      nombreOriginal.includes(
+        "INGENIERIA GEOLOGICA, MINERA, METALURGICA Y GEOGRAFICA"
+      )
+    ) {
+      return "ING. GEOLOGICA MINERA";
+    }
+
+    const nombreLimpio = nombreOriginal
+      .replace(/^FACULTAD\s+(DE|EN)\s+(CIENCIAS\s+)?/i, "")
+      .replace(/[()]/g, "")
+      .replace(/INGENIERIA/g, "ING.");
+
+    return nombreLimpio.trim();
+  };
+
+  const labels =
+    data?.map((item) => limpiarNombreFacultad(item.unidad_posgrado)) || [];
 
   const porcentaje =
     data?.map(
