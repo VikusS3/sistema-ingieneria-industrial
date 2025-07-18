@@ -90,7 +90,9 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($reporte as $reporte)
+                @foreach ($reporte->sortByDesc(function ($reporte) {
+        return ($reporte->postulantes_posgrado / $reporte->vacantes_posgrado) * 100;
+    }) as $reporte)
                     <tr>
                         <td>{{ $reporte->unidad_posgrado }}</td>
                         <td>{{ $reporte->vacantes_posgrado }}</td>
