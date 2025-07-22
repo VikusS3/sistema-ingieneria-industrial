@@ -258,3 +258,14 @@ ejm: motivacion, soporte, etc ==> ha preguntas mas completas
 # nuevo reporte
 
 [x]Programa, curso, sección, ciclo, docente, nota final(porcentaje) menos de 75% en rojo EXCEL Ordenar por aprobados
+
+## Nuevas tareas
+
+[] obtener el codigo de de los cursos basado en primero: la maestria osea sus iniciales, luego las iniciales el nombre(si tiene un solo nombre poner las primeras letras como iniciales),luego la letra de la seccion A(1), B(2), el ciclo - EL SEMESTRE, las iniciales del progama, se puede obtener de su tabla que tiene la relacion. ESTO SERA UN EXCEL
+
+ejemplo de curso:
+
+PROGRAMA NOMBRE CICLO SECCIÓN CREDITAJE DELEGADO
+Maestría en Supply Chain Management Dirección de Operaciones 3 B 4 Sin Delegado
+
+convertilo a codigo : MSCM-DO-3B-2025-1

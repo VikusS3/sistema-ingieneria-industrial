@@ -1,6 +1,10 @@
 import dynamic from "next/dynamic";
 import { useCallback, useState } from "react";
-import { fetchPDFPreview, downloadPDF } from "@/src/app/lib/axiosConfig";
+import {
+  fetchPDFPreview,
+  downloadPDF,
+  downloadExcelReporte,
+} from "@/src/app/lib/axiosConfig";
 
 export default function useReporteCursos() {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
@@ -21,10 +25,18 @@ export default function useReporteCursos() {
     }
   }, []);
 
+  const handleDownloadExcel = useCallback(
+    (endpoint: string, filename: string) => {
+      downloadExcelReporte(endpoint, filename);
+    },
+    []
+  );
+
   return {
     pdfUrl,
     handleDownload,
     handlePreview,
+    handleDownloadExcel,
     PdfViewerComponent,
   };
 }

@@ -2,11 +2,13 @@
 import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackToDashboardReporte";
 import { reporteButtons } from "@/src/app/constants/reporteOptions";
 import Select from "react-select";
+import { DownloadIcon } from "lucide-react";
 
 import useReporteCursos from "@/src/app/hooks/Cursos/useReporteCursos";
 
 export default function DownloadButton() {
-  const { PdfViewerComponent, handlePreview, pdfUrl } = useReporteCursos();
+  const { PdfViewerComponent, handlePreview, pdfUrl, handleDownloadExcel } =
+    useReporteCursos();
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-100 via-gray-200 to-gray-300 p-8 text-black">
       <div className="max-w-6xl mx-auto p-10 bg-white rounded-3xl shadow-2xl space-y-10">
@@ -34,36 +36,18 @@ export default function DownloadButton() {
           />
         </div>
 
-        {/* Grid de botones (diseño aplicado aunque esté comentado) */}
-        {/* 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-8">
-        {reporteButtons.map((button) => (
-          <div
-            key={button.code}
-            className="p-6 border border-gray-200 rounded-2xl shadow-lg bg-gradient-to-br from-white to-gray-50 flex flex-col items-center space-y-4 transition hover:scale-105 hover:shadow-2xl"
+        {/* Botones de acciones */}
+        <div className="flex justify-center gap-6 flex-wrap">
+          <button
+            className="flex items-center gap-3 px-6 py-3 bg-blue-500 text-white font-semibold rounded-full shadow-lg hover:bg-blue-600 transition-all"
+            onClick={() =>
+              handleDownloadExcel("exportar-cursos", "reporte-cursos.xlsx")
+            }
           >
-            <h3 className="text-xl font-semibold text-gray-700 text-center">
-              {button.title}
-            </h3>
-            <div className="flex gap-3">
-              <ReporteButtonView
-                title="Ver Reporte"
-                onClick={() => handlePreview(`reporte-cursos/${button.code}`)}
-              />
-              <ReporteButtonDownload
-                title="Descargar"
-                onClick={() =>
-                  handleDownload(
-                    `reporte-cursos/${button.code}`,
-                    `reporte-cursos-${button.code}.pdf`
-                  )
-                }
-              />
-            </div>
-          </div>
-        ))}
-      </div>
-      */}
+            <DownloadIcon className="w-5 h-5" />
+            Descargar Reporte de Cursos
+          </button>
+        </div>
 
         {/* Vista previa */}
         {pdfUrl && (

@@ -73,6 +73,10 @@ Route::middleware('auth:sanctum')->group(function () {
         'facultades' => FacultadesController::class,
     ];
 
+    foreach ($resources as $uri => $controller) {
+        Route::apiResource($uri, $controller);
+    }
+
     Route::prefix('notas')->group(function () {
         Route::get('/{id_horario}', [NotasController::class, 'index']); // listar por curso
         Route::post('/', [NotasController::class, 'store']);
@@ -90,11 +94,14 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('reporte/horario/{id_horario}/asistencia-con-nombres/{semana}', [AsistenciaController::class, 'asistenciaPorSemanaConNombres']);
     });
 
+    $cursoRoutes = [
+        '/exportar-cursos' => 'export',
+    ];
 
-
-    foreach ($resources as $uri => $controller) {
-        Route::apiResource($uri, $controller);
+    foreach ($cursoRoutes as $uri => $method) {
+        Route::get($uri, [CursoController::class, $method]);
     }
+
 
     //Rutas de Backup
     Route::post('backup/generate', [BackupController::class, 'generate']);

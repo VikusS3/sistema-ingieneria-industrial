@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\CursosExport;
 use App\Models\Curso;
-use App\Models\Programa;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -140,6 +141,11 @@ class CursoController extends Controller
         } catch (\Exception $e) {
             return response()->json(['message' => 'Error al obtener los cursos.', 'error' => $e->getMessage()], 500);
         }
+    }
+
+    public function export()
+    {
+        return Excel::download(new CursosExport, 'cursos_generados.xlsx');
     }
 
     /*
