@@ -6,6 +6,7 @@ use App\Imports\MatriculadosImport;
 use App\Imports\CursosCodigosImport;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -13,7 +14,7 @@ class CursosPorAlumnoService
 {
     public function generar(UploadedFile $matFile, UploadedFile $curFile, string $maestria): Collection
     {
-        // 1) Importar matriculados con maestría inyectada
+        // 1) Importar matriculados
         $matImport = new MatriculadosImport($maestria);
         Excel::import($matImport, $matFile);
         $matriculados = $matImport->rows;
@@ -23,29 +24,57 @@ class CursosPorAlumnoService
         Excel::import($curImport, $curFile);
         $cursos = $curImport->rows;
 
-        // 3) Construir mapa (programa + nombre + ciclo + seccionNormalizada) -> código
+        // 3) Construir mapa
         $map = [];
         foreach ($cursos as $c) {
             $key = $this->key(
                 $c['programa'],
                 $c['nombre'],
                 $this->normCiclo($c['ciclo']),
-                $this->seccionToNumber($c['seccion']) // <-- letra A,B,C,D -> 1,2,3,4
+                $this->seccionToNumber($c['seccion'])
             );
             $map[$key] = $c['codigo_generado'];
         }
 
-        // 4) Agrupar por alumno con sus cursos mapeados
+        // Log: sample de keys del mapa
+        $this->logMapSample($map);
+
+        // 4) Agrupar por alumno con tracking de errores
         $grouped = [];
+        $ok = 0;
+        $fail = 0;
+
         foreach ($matriculados as $m) {
-            $id      = $m['cod_alumno'];
-            $key     = $this->key(
+            $id     = $m['cod_alumno'];
+            $ciclo  = $this->normCiclo($m['num_ciclo_ano_asig']);
+            $secNum = $this->normSeccionNumber($m['cod_seccion']);
+
+            $key = $this->key(
                 $m['maestria'],
                 $m['des_asignatura'],
-                $this->normCiclo($m['num_ciclo_ano_asig']),
-                $this->normSeccionNumber($m['cod_seccion']) // ya viene como número
+                $ciclo,
+                $secNum
             );
+
             $codigo  = $map[$key] ?? 'SIN_CODIGO';
+
+            if ($codigo === 'SIN_CODIGO') {
+                $fail++;
+                Log::warning('SIN_CODIGO - No se encontró coincidencia', [
+                    'alumno'        => $id,
+                    'first_name'    => $m['nom_alumno'],
+                    'last_name'     => trim(($m['ape_paterno'] ?? '') . ' ' . ($m['ape_materno'] ?? '')),
+                    'maestria'      => $m['maestria'],
+                    'curso'         => $m['des_asignatura'],
+                    'ciclo_m'       => $m['num_ciclo_ano_asig'],
+                    'ciclo_norm'    => $ciclo,
+                    'seccion_m'     => $m['cod_seccion'],
+                    'seccion_norm'  => $secNum,
+                    'key_generada'  => $key,
+                ]);
+            } else {
+                $ok++;
+            }
 
             if (!isset($grouped[$id])) {
                 $grouped[$id] = [
@@ -60,7 +89,14 @@ class CursosPorAlumnoService
             }
         }
 
-        // 5) Determinar máximo de cursos para armar columnas dinámicas
+        Log::info('RESUMEN MAPEOS', [
+            'total_alumnos'   => count($grouped),
+            'total_registros' => count($matriculados),
+            'coincidencias'   => $ok,
+            'sin_codigo'      => $fail,
+        ]);
+
+        // 5) Armado dinámico de columnas
         $max = collect($grouped)->max(fn($a) => count($a['courses'])) ?? 0;
 
         $rows = collect();
@@ -99,16 +135,13 @@ class CursosPorAlumnoService
 
     private function normCiclo($ciclo): string
     {
-        // te aseguras que sea comparable como número en ambos casos
-        if ($ciclo === null || $ciclo === '') return '';
-        return (string) intval($ciclo);
+        $c = intval($ciclo);
+        return (string) ($c === 0 ? 1 : $c); // 0 -> 1 (selectivo)
     }
 
     private function normSeccionNumber($seccion): string
     {
-        // la de matriculados ya viene como número (ej. "1", "2"), normalízala
-        if ($seccion === null || $seccion === '') return '';
-        return (string) intval($seccion);
+        return $this->seccionToNumber((string) $seccion);
     }
 
     private function seccionToNumber(?string $seccion): string
@@ -116,7 +149,6 @@ class CursosPorAlumnoService
         if ($seccion === null) return '';
         $s = strtoupper(trim($seccion));
 
-        // Si ya viene como número, lo regresamos normalizado
         if (ctype_digit($s)) return (string) intval($s);
 
         $map = [
@@ -124,9 +156,15 @@ class CursosPorAlumnoService
             'B' => '2',
             'C' => '3',
             'D' => '4',
-            // amplía si necesitas más
+            'E' => '5',
         ];
 
-        return $map[$s] ?? ''; // si no está en el mapa, no matamos el proceso
+        return $map[$s] ?? '';
+    }
+
+    private function logMapSample(array $map): void
+    {
+        $sample = array_slice($map, 0, 5, true);
+        Log::info('SAMPLE MAP KEYS (programa|curso|ciclo|seccion) => codigo_generado', $sample);
     }
 }
