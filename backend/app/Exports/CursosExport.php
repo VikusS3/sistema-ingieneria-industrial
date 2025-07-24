@@ -8,6 +8,16 @@ use Maatwebsite\Excel\Concerns\WithHeadings;
 
 class CursosExport implements FromCollection, WithHeadings
 {
+    protected $semestre;
+
+    /**
+     * @param int $semestre El semestre (1 o 2)
+     */
+    public function __construct($semestre)
+    {
+        $this->semestre = $semestre;
+    }
+
     /**
      * @return \Illuminate\Support\Collection
      */
@@ -15,11 +25,12 @@ class CursosExport implements FromCollection, WithHeadings
     // [] obtener el código del curso basado en:
     // código del programa (maestría), iniciales del nombre del curso (sin artículos),
     // ciclo, sección, año y semestre actual
+    // Si el curso es Taller de Tesis I, Taller de Tesis II, Taller de Tesis III, Taller de Tesis IV -> Sera TTI, TTII, TTIII, TTIV
 
     public function collection()
     {
         $anio = date('Y');
-        $semestre = 2; // cambiar a 1 o 2 según sea necesario
+        $semestre = $this->semestre; // Usar el semestre pasado como parámetro
 
         $cursos = Curso::with(['programa', 'delegado'])->get();
 
@@ -27,13 +38,34 @@ class CursosExport implements FromCollection, WithHeadings
             // Código del programa (ej: MSCM)
             $programaCodigo = strtoupper($curso->programa->codigo ?? 'SINPROG');
 
-            // Nombre del curso limpio (sin artículos)
-            $cursoNombre = $this->normalizarNombre($curso->nombre ?? '');
+            // Verificar si es un taller de tesis y asignar abreviatura correspondiente
+            $cursoNombre = $curso->nombre ?? '';
+            $abreviaturasTesis = [
+                'Taller de Tesis I' => 'TTI',
+                'Taller de Tesis II' => 'TTII',
+                'Taller de Tesis III' => 'TTIII',
+                'Taller de Tesis IV' => 'TTIV'
+            ];
 
-            // Iniciales del nombre del curso
-            $inicialesCurso = strtoupper(collect(explode(' ', $cursoNombre))->map(function ($word) {
-                return mb_substr($word, 0, 1);
-            })->implode(''));
+            // Si el curso es un taller de tesis, usar la abreviatura correspondiente
+            if (array_key_exists($cursoNombre, $abreviaturasTesis)) {
+                $inicialesCurso = $abreviaturasTesis[$cursoNombre];
+            } else {
+                // Nombre del curso limpio (sin artículos)
+                $cursoNombreLimpio = $this->normalizarNombre($cursoNombre);
+                // Iniciales del nombre del curso
+                $palabras = explode(' ', $cursoNombreLimpio);
+
+                if (count($palabras) === 1 && strlen($palabras[0]) > 0) {
+                    // Si es una sola palabra, tomar las dos primeras letras en mayúsculas
+                    $inicialesCurso = strtoupper(substr($palabras[0], 0, 2));
+                } else {
+                    // Si son varias palabras, tomar la primera letra de cada palabra
+                    $inicialesCurso = strtoupper(collect($palabras)->map(function ($word) {
+                        return mb_substr($word, 0, 1);
+                    })->implode(''));
+                }
+            }
 
             // Ciclo y sección
             $ciclo = $curso->ciclo ?? '';

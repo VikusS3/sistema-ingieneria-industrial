@@ -195,12 +195,19 @@ export const downloadExcel = async (url: string) => {
 
 export const downloadExcelReporte = async (
   url: string,
-  filename = "reporte.xlsx"
+  filename = "reporte.xlsx",
+  semestre?: number
 ) => {
   try {
     const token = getToken();
+    const params = new URLSearchParams();
+
+    if (semestre) {
+      params.append("semestre", semestre.toString());
+    }
+
     const response = await api.get(
-      `${process.env.NEXT_PUBLIC_API_BASE_URL}/${url}`,
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/${url}?${params.toString()}`,
       {
         responseType: "blob",
         headers: {

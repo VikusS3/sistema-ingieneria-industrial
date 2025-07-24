@@ -26,8 +26,8 @@ export default function useReporteCursos() {
   }, []);
 
   const handleDownloadExcel = useCallback(
-    (endpoint: string, filename: string) => {
-      downloadExcelReporte(endpoint, filename);
+    (endpoint: string, filename: string, semestre: number) => {
+      downloadExcelReporte(endpoint, filename, semestre);
     },
     []
   );

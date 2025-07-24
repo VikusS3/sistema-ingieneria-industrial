@@ -3,10 +3,12 @@ import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackTo
 import { reporteButtons } from "@/src/app/constants/reporteOptions";
 import Select from "react-select";
 import { DownloadIcon } from "lucide-react";
-
+import { useState } from "react";
 import useReporteCursos from "@/src/app/hooks/Cursos/useReporteCursos";
+import { toast } from "sonner";
 
 export default function DownloadButton() {
+  const [semestre, setSemestre] = useState("");
   const { PdfViewerComponent, handlePreview, pdfUrl, handleDownloadExcel } =
     useReporteCursos();
   return (
@@ -38,14 +40,34 @@ export default function DownloadButton() {
 
         {/* Botones de acciones */}
         <div className="flex justify-center gap-6 flex-wrap">
+          <select
+            name="semestre"
+            id="semestre"
+            className="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            value={semestre}
+            onChange={(e) => setSemestre(e.target.value)}
+          >
+            <option value="">Seleccione un semestre</option>
+            <option value="1">Semestre 1</option>
+            <option value="2">Semestre 2</option>
+          </select>
           <button
-            className="flex items-center gap-3 px-6 py-3 bg-blue-500 text-white font-semibold rounded-full shadow-lg hover:bg-blue-600 transition-all"
-            onClick={() =>
-              handleDownloadExcel("exportar-cursos", "reporte-cursos.xlsx")
-            }
+            className="flex items-center gap-3 px-6 py-3 bg-blue-500 text-white font-semibold rounded-full shadow-lg hover:bg-blue-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            onClick={() => {
+              if (!semestre) {
+                toast("Por favor seleccione un semestre");
+                return;
+              }
+              handleDownloadExcel(
+                "exportar-cursos",
+                `reporte-cursos-${semestre}-${new Date().getFullYear()}.xlsx`,
+                parseInt(semestre)
+              );
+            }}
+            disabled={!semestre}
           >
             <DownloadIcon className="w-5 h-5" />
-            Descargar Reporte de Cursos
+            Descargar Excel
           </button>
         </div>
 

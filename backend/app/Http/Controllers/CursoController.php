@@ -143,9 +143,23 @@ class CursoController extends Controller
         }
     }
 
-    public function export()
+    /**
+     * Exporta los cursos a un archivo Excel.
+     *
+     * @param Request $request
+     * @param int $semestre El semestre (1 o 2)
+     * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
+     */
+    public function export(Request $request)
     {
-        return Excel::download(new CursosExport, 'cursos_generados.xlsx');
+        $semestre = $request->query('semestre');
+
+        // Validar que el semestre sea 1 o 2
+        $semestre = in_array($semestre, [1, 2]) ? $semestre : ((int)date('n') <= 6 ? 1 : 2);
+
+        $filename = 'cursos_' . date('Y') . '_s' . $semestre . '.xlsx';
+
+        return Excel::download(new CursosExport($semestre), $filename);
     }
 
     /*
