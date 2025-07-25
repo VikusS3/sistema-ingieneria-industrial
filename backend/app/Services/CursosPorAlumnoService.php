@@ -24,29 +24,30 @@ class CursosPorAlumnoService
         Excel::import($curImport, $curFile);
         $cursos = $curImport->rows;
 
-        // 3) Construir mapa
+        // 3) Construir mapa (programa|nombre|ciclo|seccionNum) => codigo
         $map = [];
         foreach ($cursos as $c) {
             $key = $this->key(
                 $c['programa'],
                 $c['nombre'],
-                $this->normCiclo($c['ciclo']),
+                $this->normCiclo($c['ciclo'], null), // cursos no tienen cod_grupo
                 $this->seccionToNumber($c['seccion'])
             );
             $map[$key] = $c['codigo_generado'];
         }
 
-        // Log: sample de keys del mapa
+        // Logs de sample
         $this->logMapSample($map);
+        $this->logMatriculadosSample($matriculados);
 
-        // 4) Agrupar por alumno con tracking de errores
+        // 4) Agrupar por alumno (con logs de fallos)
         $grouped = [];
         $ok = 0;
         $fail = 0;
 
         foreach ($matriculados as $m) {
             $id     = $m['cod_alumno'];
-            $ciclo  = $this->normCiclo($m['num_ciclo_ano_asig']);
+            $ciclo  = $this->normCiclo($m['num_ciclo_ano_asig'], $m['cod_grupo']);
             $secNum = $this->normSeccionNumber($m['cod_seccion']);
 
             $key = $this->key(
@@ -56,9 +57,16 @@ class CursosPorAlumnoService
                 $secNum
             );
 
-            $codigo  = $map[$key] ?? 'SIN_CODIGO';
+            $codigo = $map[$key] ?? null;
 
-            if ($codigo === 'SIN_CODIGO') {
+            // -------- Fallback opcional: si no encuentra, intenta ignorando ciclo y sección --------
+            if (!$codigo) {
+                $fallbackKey = $this->key($m['maestria'], $m['des_asignatura'], '', '');
+                $codigo = $this->tryFallbackByName($fallbackKey, $map);
+            }
+            // ---------------------------------------------------------------------------------------
+
+            if (!$codigo) {
                 $fail++;
                 Log::warning('SIN_CODIGO - No se encontró coincidencia', [
                     'alumno'        => $id,
@@ -70,8 +78,10 @@ class CursosPorAlumnoService
                     'ciclo_norm'    => $ciclo,
                     'seccion_m'     => $m['cod_seccion'],
                     'seccion_norm'  => $secNum,
+                    'cod_grupo'     => $m['cod_grupo'],
                     'key_generada'  => $key,
                 ]);
+                $codigo = 'SIN_CODIGO';
             } else {
                 $ok++;
             }
@@ -96,7 +106,7 @@ class CursosPorAlumnoService
             'sin_codigo'      => $fail,
         ]);
 
-        // 5) Armado dinámico de columnas
+        // 5) Armado dinámico
         $max = collect($grouped)->max(fn($a) => count($a['courses'])) ?? 0;
 
         $rows = collect();
@@ -114,6 +124,8 @@ class CursosPorAlumnoService
         return $rows;
     }
 
+    // ----------------- Helpers -----------------
+
     private function key(?string $programa, ?string $nombre, ?string $ciclo, ?string $seccion): string
     {
         return implode('|', [
@@ -127,16 +139,24 @@ class CursosPorAlumnoService
     private function norm(?string $s): string
     {
         $s = $s ?? '';
-        $s = Str::ascii($s);
-        $s = strtolower(trim($s));
-        $s = preg_replace('/\s+/', ' ', $s);
+        $s = Str::ascii($s);               // quita tildes
+        $s = strtolower(trim($s));         // a minúsculas
+        $s = preg_replace('/\s+/', ' ', $s); // colapsa espacios
         return $s;
     }
 
-    private function normCiclo($ciclo): string
+    /**
+     * ciclo: si es 0 => 1. Si cod_grupo = GE y ciclo=0 => 1 (regla selectivos)
+     */
+    private function normCiclo($ciclo, ?string $codGrupo = null): string
     {
         $c = intval($ciclo);
-        return (string) ($c === 0 ? 1 : $c); // 0 -> 1 (selectivo)
+
+        if (strtoupper((string)$codGrupo) === 'GE' && $c === 0) {
+            return '1';
+        }
+
+        return (string) ($c === 0 ? 1 : $c);
     }
 
     private function normSeccionNumber($seccion): string
@@ -166,5 +186,34 @@ class CursosPorAlumnoService
     {
         $sample = array_slice($map, 0, 5, true);
         Log::info('SAMPLE MAP KEYS (programa|curso|ciclo|seccion) => codigo_generado', $sample);
+    }
+
+    private function logMatriculadosSample(Collection $matriculados): void
+    {
+        $sample = $matriculados->take(5)->map(function ($m) {
+            $cicloNorm = $this->normCiclo($m['num_ciclo_ano_asig'], $m['cod_grupo']);
+            $secNorm   = $this->normSeccionNumber($m['cod_seccion']);
+            return $this->key($m['maestria'], $m['des_asignatura'], $cicloNorm, $secNorm);
+        })->toArray();
+
+        Log::info('SAMPLE MAT KEYS (programa|curso|ciclo|seccion) generadas desde matriculados', $sample);
+    }
+
+    /**
+     * Fallback opcional: intenta matchear por (programa|nombre) ignorando ciclo+seccion.
+     * Úsalo con cuidado: si hay más de 1 coincidencia, devolver la primera puede no ser lo que quieres.
+     */
+    private function tryFallbackByName(string $fallbackKey, array $map): ?string
+    {
+        // $fallbackKey viene con ciclo y seccion vacías, ej: "mii|direccion estrategica||"
+        foreach ($map as $k => $codigo) {
+            // Partimos las 4 partes
+            [$prog, $name, $ciclo, $sec] = explode('|', $k);
+            [$fProg, $fName] = explode('|', $fallbackKey);
+            if ($prog === $fProg && $name === $fName) {
+                return $codigo;
+            }
+        }
+        return null;
     }
 }
