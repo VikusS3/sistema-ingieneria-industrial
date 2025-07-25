@@ -1,66 +1,216 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+## POSIBLE CODIGO PARA CursoPorAlumnoService:
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+<?php
 
-## About Laravel
+namespace App\Services;
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+use App\Imports\MatriculadosImport;
+use App\Imports\CursosCodigosImport;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
+use Maatwebsite\Excel\Facades\Excel;
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+class CursosPorAlumnoService
+{
+    public function generar(UploadedFile $matFile, UploadedFile $curFile, string $maestria): Collection
+    {
+        // 1) Importar matriculados
+        $matImport = new MatriculadosImport($maestria);
+        Excel::import($matImport, $matFile);
+        $matriculados = $matImport->rows;
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+        // 2) Importar cursos
+        $curImport = new CursosCodigosImport();
+        Excel::import($curImport, $curFile);
+        $cursos = $curImport->rows;
 
-## Learning Laravel
+        // 3) Construir mapas
+        $mapFull   = []; // programa|nombre|ciclo|seccion -> codigo
+        $mapByName = []; // programa|nombre|ciclo          -> codigo (para GE)
+        foreach ($cursos as $c) {
+            $fullKey = $this->key(
+                $c['programa'],
+                $c['nombre'],
+                $this->normCiclo($c['ciclo'], null),
+                $this->seccionToNumber($c['seccion'])
+            );
+            $mapFull[$fullKey] = $c['codigo_generado'];
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+            $byNameKey = $this->keyByName($c['programa'], $c['nombre']);
+            // si hay duplicados por nombre, conserva el primero o sobreescribe; decide tu estrategia
+            $mapByName[$byNameKey] = $c['codigo_generado'];
+        }
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+        // Logs de sample
+        $this->logMapSample($mapFull, $mapByName);
+        $this->logMatriculadosSample($matriculados);
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+        // 4) Agrupar por alumno
+        $grouped = [];
+        $ok = 0;
+        $fail = 0;
 
-## Laravel Sponsors
+        foreach ($matriculados as $m) {
+            $id        = $m['cod_alumno'];
+            $isGE      = strtoupper((string)($m['cod_grupo'] ?? '')) === 'GE';
+            $cicloNorm = $this->normCiclo($m['num_ciclo_ano_asig'], $m['cod_grupo']);
+            $secNorm   = $this->normSeccionNumber($m['cod_seccion']);
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+            if ($isGE) {
+                // **IGNORAR ciclo y sección**
+                $key = $this->keyByName($m['maestria'], $m['des_asignatura']);
+                $codigo = $mapByName[$key] ?? null;
+            } else {
+                // Match normal (usa todo)
+                $key = $this->key($m['maestria'], $m['des_asignatura'], $cicloNorm, $secNorm);
+                $codigo = $mapFull[$key] ?? null;
+            }
 
-### Premium Partners
+            if (!$codigo) {
+                $fail++;
+                Log::warning('SIN_CODIGO - No se encontró coincidencia', [
+                    'alumno'        => $id,
+                    'first_name'    => $m['nom_alumno'],
+                    'last_name'     => trim(($m['ape_paterno'] ?? '') . ' ' . ($m['ape_materno'] ?? '')),
+                    'maestria'      => $m['maestria'],
+                    'curso'         => $m['des_asignatura'],
+                    'cod_grupo'     => $m['cod_grupo'],
+                    'ciclo_m'       => $m['num_ciclo_ano_asig'],
+                    'ciclo_norm'    => $cicloNorm,
+                    'seccion_m'     => $m['cod_seccion'],
+                    'seccion_norm'  => $secNorm,
+                    'key_usada'     => $isGE ? $this->keyByName($m['maestria'], $m['des_asignatura'])
+                                              : $this->key($m['maestria'], $m['des_asignatura'], $cicloNorm, $secNorm),
+                    'modo'          => $isGE ? 'byName(GE)' : 'full',
+                ]);
+                $codigo = 'SIN_CODIGO';
+            } else {
+                $ok++;
+            }
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+            if (!isset($grouped[$id])) {
+                $grouped[$id] = [
+                    'first_name' => $m['nom_alumno'],
+                    'last_name'  => trim(($m['ape_paterno'] ?? '') . ' ' . ($m['ape_materno'] ?? '')),
+                    'courses'    => [],
+                ];
+            }
 
-## Contributing
+            if (!in_array($codigo, $grouped[$id]['courses'])) {
+                $grouped[$id]['courses'][] = $codigo;
+            }
+        }
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+        Log::info('RESUMEN MAPEOS', [
+            'total_alumnos'   => count($grouped),
+            'total_registros' => count($matriculados),
+            'coincidencias'   => $ok,
+            'sin_codigo'      => $fail,
+        ]);
 
-## Code of Conduct
+        // 5) Armado dinámico
+        $max = collect($grouped)->max(fn ($a) => count($a['courses'])) ?? 0;
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+        $rows = collect();
+        foreach ($grouped as $alumno) {
+            $row = [
+                'first_name' => $alumno['first_name'],
+                'last_name'  => $alumno['last_name'],
+            ];
+            for ($i = 1; $i <= $max; $i++) {
+                $row["course{$i}"] = $alumno['courses'][$i - 1] ?? '';
+            }
+            $rows->push($row);
+        }
 
-## Security Vulnerabilities
+        return $rows;
+    }
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+    // ----------------- Helpers -----------------
 
-## License
+    private function key(?string $programa, ?string $nombre, ?string $ciclo, ?string $seccion): string
+    {
+        return implode('|', [
+            $this->norm($programa),
+            $this->norm($nombre),
+            $this->norm($ciclo),
+            $this->norm($seccion),
+        ]);
+    }
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+    private function keyByName(?string $programa, ?string $nombre): string
+    {
+        return implode('|', [
+            $this->norm($programa),
+            $this->norm($nombre),
+        ]);
+    }
+
+    private function norm(?string $s): string
+    {
+        $s = $s ?? '';
+        $s = Str::ascii($s);
+        $s = strtolower(trim($s));
+        $s = preg_replace('/\s+/', ' ', $s);
+        return $s;
+    }
+
+    /**
+     * ciclo: si es 0 => 1. Si cod_grupo = GE y ciclo=0 => 1 (regla selectivos)
+     */
+    private function normCiclo($ciclo, ?string $codGrupo = null): string
+    {
+        $c = intval($ciclo);
+
+        if (strtoupper((string)$codGrupo) === 'GE' && $c === 0) {
+            return '1';
+        }
+
+        return (string) ($c === 0 ? 1 : $c);
+    }
+
+    private function normSeccionNumber($seccion): string
+    {
+        return $this->seccionToNumber((string) $seccion);
+    }
+
+    private function seccionToNumber(?string $seccion): string
+    {
+        if ($seccion === null) return '';
+        $s = strtoupper(trim($seccion));
+
+        if (ctype_digit($s)) return (string) intval($s);
+
+        $map = [
+            'A' => '1',
+            'B' => '2',
+            'C' => '3',
+            'D' => '4',
+            'E' => '5',
+        ];
+
+        return $map[$s] ?? '';
+    }
+
+    private function logMapSample(array $mapFull, array $mapByName): void
+    {
+        Log::info('SAMPLE MAP FULL KEYS (prog|curso|ciclo|seccion) => codigo', array_slice($mapFull, 0, 5, true));
+        Log::info('SAMPLE MAP NAME KEYS (prog|curso) => codigo', array_slice($mapByName, 0, 5, true));
+    }
+
+    private function logMatriculadosSample(Collection $matriculados): void
+    {
+        $sample = $matriculados->take(5)->map(function ($m) {
+            $isGE      = strtoupper((string)($m['cod_grupo'] ?? '')) === 'GE';
+            $cicloNorm = $this->normCiclo($m['num_ciclo_ano_asig'], $m['cod_grupo']);
+            $secNorm   = $this->normSeccionNumber($m['cod_seccion']);
+            return $isGE
+                ? $this->keyByName($m['maestria'], $m['des_asignatura'])
+                : $this->key($m['maestria'], $m['des_asignatura'], $cicloNorm, $secNorm);
+        })->toArray();
+
+        Log::info('SAMPLE MAT KEYS generadas (las GE usan prog|curso)', $sample);
+    }
+}
