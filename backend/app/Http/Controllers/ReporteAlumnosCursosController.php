@@ -33,7 +33,9 @@ class ReporteAlumnosCursosController extends Controller
         $map = [
             'MPM'  => 'Maestría en Project Management',
             'MDE'  => 'Maestría en Dirección de Empresas',
+            'MDEIS' => 'Maestría en Dirección de Empresas',
             'MSCM' => 'Maestría en Supply Chain Management',
+            'MGOSL' => 'Maestría en Supply Chain Management',
             'MPRLA' => 'Maestría en Prevención de Riesgos Laborales y Ambientales',
             'MII'  => 'Maestría en Ingeniería Industrial',
             'DII'  => 'Doctorado en Ingeniería Industrial',
