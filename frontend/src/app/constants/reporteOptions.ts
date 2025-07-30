@@ -13,6 +13,7 @@ import {
   Coffee,
   NotebookPen,
   Factory,
+  Sheet,
 } from "lucide-react";
 
 export const reporteOptions = [
@@ -69,6 +70,11 @@ export const reporteOptions = [
     icon: NotebookPen,
     label: "Asistencia",
     href: "/paginas/asistencia/reportes",
+  },
+  {
+    icon: Sheet,
+    label: "Procesamientos",
+    href: "/paginas/procesamientos/reportes",
   },
 ];
 
