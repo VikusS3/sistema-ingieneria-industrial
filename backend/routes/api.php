@@ -38,6 +38,7 @@ use App\Http\Controllers\VacantesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FacultadesController;
+use App\Http\Controllers\FusionController;
 use App\Http\Controllers\ReporteAlumnosCursosController;
 
 Route::get('/user', function (Request $request) {
@@ -348,6 +349,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Ruta de reporte de alumnos por curso
     Route::post('/reporte-alumnos-cursos', [ReporteAlumnosCursosController::class, 'generar']);
+
+    //Ruta de fusion de cursos y usuarios
+    Route::post('/fusion-cursos-usuarios', [FusionController::class, 'fusionar']);
 });
 
 //Rutas de la API para el login

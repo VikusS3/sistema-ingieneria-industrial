@@ -7,6 +7,11 @@ export type GenerarReportePayload = {
   cursos: File;
 };
 
+export type FusionPayload = {
+  cursos: File;
+  usuarios: File;
+};
+
 export async function generarReporteAlumnosCursos({
   matriculados,
   cursos,
@@ -31,6 +36,35 @@ export async function generarReporteAlumnosCursos({
 
   const cd = response.headers["content-disposition"] as string | undefined;
   const fallback = "reporte_alumnos_cursos.xlsx";
+  const filename = cd?.match(/filename="?([^"]+)"?/)?.[1] ?? fallback;
+
+  downloadBlob(response.data, filename);
+}
+
+export async function generarFusionCursosUsuarios({
+  cursos,
+  usuarios,
+}: FusionPayload) {
+  const token = getToken();
+
+  const form = new FormData();
+  form.append("cursos", cursos);
+  form.append("usuarios", usuarios);
+
+  const response = await api.post(
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/fusion-cursos-usuarios`,
+    form,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "multipart/form-data",
+      },
+      responseType: "blob",
+    }
+  );
+
+  const cd = response.headers["content-disposition"] as string | undefined;
+  const fallback = "fusion_cursos_usuarios.xlsx";
   const filename = cd?.match(/filename="?([^"]+)"?/)?.[1] ?? fallback;
 
   downloadBlob(response.data, filename);
