@@ -46,7 +46,7 @@ export default function DownloadButton() {
           </div>
           <div className="space-y-4 text-center">
             <h3 className="text-2xl font-bold text-gray-700">
-              3. Exportar por Código de Cursos
+              3. Generar Código de Cursos
             </h3>
             <div className="flex justify-center gap-4 flex-wrap">
               <select
