@@ -28,7 +28,7 @@ export default function DownloadButton() {
           {/* Vista previa por curso */}
           <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 shadow-sm">
             <h3 className="text-lg font-semibold text-gray-700 mb-4 flex items-center gap-2">
-              <span className="text-blue-600 font-bold">2</span> Vista Previa
+              <span className="text-blue-600 font-bold">1</span> Vista Previa
               por Curso
             </h3>
             <Select
@@ -50,7 +50,7 @@ export default function DownloadButton() {
           {/* Generar código de cursos */}
           <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 shadow-sm">
             <h3 className="text-lg font-semibold text-gray-700 mb-4 flex items-center gap-2">
-              <span className="text-blue-600 font-bold">3</span> Generar Código
+              <span className="text-blue-600 font-bold">2</span> Generar Código
               de Cursos
             </h3>
             <div className="flex flex-col sm:flex-row gap-4">
