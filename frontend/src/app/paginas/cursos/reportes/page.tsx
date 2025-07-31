@@ -13,46 +13,51 @@ export default function DownloadButton() {
   const { PdfViewerComponent, handlePreview, pdfUrl, handleDownloadExcel } =
     useReporteCursos();
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-100 via-gray-200 to-gray-300 p-8 text-black">
-      <div className="max-w-6xl mx-auto p-10 bg-white rounded-3xl shadow-2xl space-y-12">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-gray-100 to-gray-200 p-6">
+      <div className="max-w-6xl mx-auto p-8 bg-white rounded-2xl shadow-lg border border-gray-100 space-y-10">
+        {/* Botón de regreso */}
         <BackToDashboardReportes />
 
-        <h2 className="text-3xl font-extrabold text-gray-800 text-center">
-          Reporte de Cursos
+        {/* Título principal */}
+        <h2 className="text-3xl font-bold tracking-tight text-gray-800 text-center">
+          📊 Reporte de Cursos
         </h2>
 
-        {/* SECCIÓN 2: Vista previa por curso */}
-        <section className=" flex justify-between items-center w-full">
-          <div className="space-y-4 text-center">
-            <h3 className="text-2xl font-bold text-gray-700">
-              2. Vista Previa por Curso
+        {/* SECCIÓN 2: Vista previa y Generar código */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Vista previa por curso */}
+          <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 shadow-sm">
+            <h3 className="text-lg font-semibold text-gray-700 mb-4 flex items-center gap-2">
+              <span className="text-blue-600 font-bold">2</span> Vista Previa
+              por Curso
             </h3>
-            <div className="flex justify-center">
-              <Select
-                options={reporteButtons.map((button) => ({
-                  value: button.code,
-                  label: button.title,
-                }))}
-                onChange={(option) =>
-                  handlePreview(`reporte-cursos/${option?.value}`)
-                }
-                isClearable
-                placeholder="Seleccione un curso..."
-                className="w-full sm:w-96 z-10"
-                classNamePrefix="select"
-                required
-              />
-            </div>
+            <Select
+              options={reporteButtons.map((button) => ({
+                value: button.code,
+                label: button.title,
+              }))}
+              onChange={(option) =>
+                handlePreview(`reporte-cursos/${option?.value}`)
+              }
+              isClearable
+              placeholder="Seleccione un curso..."
+              className="w-full"
+              classNamePrefix="select"
+              required
+            />
           </div>
-          <div className="space-y-4 text-center">
-            <h3 className="text-2xl font-bold text-gray-700">
-              3. Generar Código de Cursos
+
+          {/* Generar código de cursos */}
+          <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 shadow-sm">
+            <h3 className="text-lg font-semibold text-gray-700 mb-4 flex items-center gap-2">
+              <span className="text-blue-600 font-bold">3</span> Generar Código
+              de Cursos
             </h3>
-            <div className="flex justify-center gap-4 flex-wrap">
+            <div className="flex flex-col sm:flex-row gap-4">
               <select
                 name="semestre"
                 id="semestre"
-                className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
                 value={semestre}
                 onChange={(e) => setSemestre(e.target.value)}
               >
@@ -61,7 +66,7 @@ export default function DownloadButton() {
                 <option value="2">Semestre 2</option>
               </select>
               <button
-                className="flex items-center gap-3 px-6 py-3 bg-blue-500 text-white font-semibold rounded-full shadow-lg hover:bg-blue-600 transition-all disabled:opacity-50"
+                className="flex items-center justify-center gap-2 px-5 py-2.5 bg-blue-600 text-white font-medium rounded-lg shadow hover:bg-blue-700 transition-colors disabled:opacity-50"
                 onClick={() => {
                   if (!semestre) {
                     toast("Por favor seleccione un semestre");
@@ -84,11 +89,11 @@ export default function DownloadButton() {
 
         {/* Vista previa PDF */}
         {pdfUrl && (
-          <section className="bg-gray-50 border border-gray-200 rounded-2xl shadow-xl p-6">
-            <h3 className="text-xl font-semibold text-gray-800 mb-4 text-center">
+          <section className="bg-gray-50 border border-gray-200 rounded-xl shadow p-6">
+            <h3 className="text-lg font-semibold text-gray-800 mb-4 text-center">
               Vista Previa del Reporte de Cursos
             </h3>
-            <div className="h-[750px]">
+            <div className="h-[750px] overflow-hidden rounded-lg border border-gray-300">
               <PdfViewerComponent pdfUrl={pdfUrl} />
             </div>
           </section>
