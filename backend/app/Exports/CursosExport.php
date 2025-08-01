@@ -42,9 +42,13 @@ class CursosExport implements FromCollection, WithHeadings
             $cursoNombre = $curso->nombre ?? '';
             $abreviaturasTesis = [
                 'Taller de Tesis I' => 'TTI',
+                'Taller de tesis I' => 'TTI',
                 'Taller de Tesis II' => 'TTII',
+                'Taller de tesis II' => 'TTII',
                 'Taller de Tesis III' => 'TTIII',
-                'Taller de Tesis IV' => 'TTIV'
+                'Taller de tesis III' => 'TTIII',
+                'Taller de Tesis IV' => 'TTIV',
+                'Taller de tesis IV' => 'TTIV'
             ];
 
             // Si el curso es un taller de tesis, usar la abreviatura correspondiente
