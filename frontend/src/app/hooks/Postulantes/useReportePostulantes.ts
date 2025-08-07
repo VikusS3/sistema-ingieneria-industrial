@@ -73,6 +73,18 @@ export default function useReportePostulantes() {
     }
   };
 
+  const handlePreviewPostulantesCargosLaborales = async (semestre: string) => {
+    const result = await fetchPDFPreview(
+      `reportes/alumnos-inscritos/cargo-laboral/${semestre}`
+    );
+    if (typeof result === "string") {
+      setPdfUrl(result);
+    } else {
+      console.error("Failed to fetch PDF preview:", result);
+      setPdfUrl(null);
+    }
+  };
+
   return {
     pdfUrl,
     handleDownload,
@@ -82,5 +94,6 @@ export default function useReportePostulantes() {
     handlePreviewPostulantesSemestreVacantes,
     handlePreviewPostulantesDatosSemestre,
     handlePreviewPostulantesCarreras,
+    handlePreviewPostulantesCargosLaborales,
   };
 }

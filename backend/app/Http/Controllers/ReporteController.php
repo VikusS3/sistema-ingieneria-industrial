@@ -663,6 +663,44 @@ class ReporteController extends Controller
         return $mejorGrupo;
     }
 
+
+    public function obtenerReporteAlumnosInscritosCargoLaboral($semestre = null)
+    {
+        $query = AlumnosInscritos::select(
+            DB::raw("CONCAT(nombres, ' ', apellido_paterno, ' ', COALESCE(apellido_materno, '')) as nombre_completo"),
+            'centro_laboral',
+            'cargo_actual',
+            'programa',
+            'fecha_hora_inscripcion'
+        )
+        ->orderBy('apellido_paterno')
+        ->orderBy('apellido_materno')
+        ->orderBy('nombres');
+
+        if ($semestre) {
+            $query->where('semestre', $semestre);
+        }
+
+        $alumnos = $query->get();
+
+        if ($alumnos->isEmpty()) {
+            return response()->json(['message' => 'No se encontraron alumnos inscritos' . ($semestre ? ' para el semestre ' . $semestre : '')], 404);
+        }
+
+        $data = [
+            'title' => 'Reporte de Alumnos Inscritos - Cargos Laborales' . ($semestre ? ' - Semestre ' . $semestre : ''),
+            'date'  => now()->setTimezone('America/Lima')->format('d/m/Y H:i:s'),
+            'alumnos' => $alumnos
+        ];
+
+        $pdf = PDF::loadView('reportes.alumnos-cargos', $data);
+        $pdf->set_option('isHtml5ParserEnabled', true);
+        $pdf->set_option('isPhpEnabled', true);
+        $pdf->set_option('isRemoteEnabled', true);
+        
+        return $pdf->download('reporte-alumnos-cargos-laborales' . ($semestre ? '-semestre-' . $semestre : '') . '.pdf');
+    }
+
     /*Fin de reportes de alumnos inscritos */
 
     /* ==================================================================================================== 

@@ -13,6 +13,7 @@ export default function DownloadButton() {
     handlePreviewPostulantesSemestreVacantes,
     handlePreviewPostulantesDatosSemestre,
     handlePreviewPostulantesCarreras,
+    handlePreviewPostulantesCargosLaborales,
   } = useReportePostulantes();
   const { semestres } = useSemestre();
 
@@ -97,6 +98,25 @@ export default function DownloadButton() {
               }))}
               onChange={(option) =>
                 handlePreviewPostulantesSemestreVacantes(option?.label || "")
+              }
+              isClearable
+              placeholder="Seleccione un semestre..."
+              className="w-full z-10"
+              classNamePrefix="select"
+            />
+          </ContainerSelect>
+          <ContainerSelect
+            title="Reporte por Cargos Laborales"
+            description="Consulta los postulantes agrupados por cargos laborales."
+            icon="🎯"
+          >
+            <Select
+              options={semestres.map((semestre) => ({
+                value: semestre.id_semestre,
+                label: semestre.nombre,
+              }))}
+              onChange={(option) =>
+                handlePreviewPostulantesCargosLaborales(option?.label || "")
               }
               isClearable
               placeholder="Seleccione un semestre..."
