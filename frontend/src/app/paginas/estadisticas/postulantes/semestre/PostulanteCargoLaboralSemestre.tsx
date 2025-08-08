@@ -117,9 +117,6 @@ export default function PostulanteCargoLaboralSemestre({
   return (
     <div className="w-full">
       <div className="mb-4">
-        <h3 className="text-lg font-semibold">
-          Distribución de Cargos Laborales
-        </h3>
         <p className="text-sm text-gray-600">
           {semestre ? `Semestre: ${semestre}` : "Todos los semestres"} • Total
           de cargos: {data.total_cargos} • Cargos únicos: {data.cargos_unicos}
