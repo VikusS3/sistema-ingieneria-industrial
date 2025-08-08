@@ -15,10 +15,10 @@ use App\Models\SeguimientoDocente;
 use Illuminate\Support\Collection;
 use Barryvdh\DomPDF\Facade\Pdf as PDF;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class ReporteController extends Controller
 {
-
 
     /*Reportes para los silabos */
     public function obtenerReporteSilabus()
@@ -673,9 +673,9 @@ class ReporteController extends Controller
             'programa',
             'fecha_hora_inscripcion'
         )
-        ->orderBy('apellido_paterno')
-        ->orderBy('apellido_materno')
-        ->orderBy('nombres');
+            ->orderBy('apellido_paterno')
+            ->orderBy('apellido_materno')
+            ->orderBy('nombres');
 
         if ($semestre) {
             $query->where('semestre', $semestre);
@@ -697,9 +697,117 @@ class ReporteController extends Controller
         $pdf->set_option('isHtml5ParserEnabled', true);
         $pdf->set_option('isPhpEnabled', true);
         $pdf->set_option('isRemoteEnabled', true);
-        
+
         return $pdf->download('reporte-alumnos-cargos-laborales' . ($semestre ? '-semestre-' . $semestre : '') . '.pdf');
     }
+
+    /**
+     * Obtiene estadísticas de cargos laborales agrupando nombres similares
+     * 
+     * @param string|null $semestre Filtro opcional por semestre (ej: '2023-1')
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function obtenerEstadisticasCargos($semestre = null)
+    {
+        // Construir la consulta base
+        $query = AlumnosInscritos::select('cargo_actual', 'semestre')
+            ->whereNotNull('cargo_actual')
+            ->where('cargo_actual', '!=', '');
+
+        // Aplicar filtro por semestre si se especifica
+        if ($semestre) {
+            $query->where('semestre', $semestre);
+        }
+
+        // Obtener los cargos
+        $cargos = $query->get()
+            ->pluck('cargo_actual')
+            ->toArray();
+
+        // Normalizar y agrupar cargos similares
+        $cargosAgrupados = [];
+        $procesados = [];
+
+        foreach ($cargos as $cargo) {
+            // Saltar si ya procesamos este cargo
+            if (in_array($cargo, $procesados)) {
+                continue;
+            }
+
+            $cargoNormalizado = $this->normalizarCargo($cargo);
+            $similares = [];
+
+            // Buscar cargos similares
+            foreach ($cargos as $otroCargo) {
+                $otroCargoNormalizado = $this->normalizarCargo($otroCargo);
+
+                // Considerar similares si la similitud es mayor al 70%
+                similar_text($cargoNormalizado, $otroCargoNormalizado, $porcentaje);
+
+                if ($porcentaje > 70) {
+                    $similares[] = $otroCargo;
+                    $procesados[] = $otroCargo;
+                }
+            }
+
+            // Si no se encontraron similares, usar el cargo actual
+            if (empty($similares)) {
+                $similares = [$cargo];
+                $procesados[] = $cargo;
+            }
+
+            // Contar ocurrencias únicas
+            $conteo = array_count_values($similares);
+            $total = array_sum($conteo);
+
+            // Usar el cargo más común como representante del grupo
+            arsort($conteo);
+            $cargoRepresentativo = key($conteo);
+
+            $cargosAgrupados[] = [
+                'cargo' => $cargoRepresentativo,
+                'cantidad' => $total,
+                'variantes' => $conteo
+            ];
+        }
+
+        // Ordenar por cantidad descendente
+        usort($cargosAgrupados, function ($a, $b) {
+            return $b['cantidad'] - $a['cantidad'];
+        });
+
+        // Obtener el top 10 de cargos para el gráfico
+        $topCargos = array_slice($cargosAgrupados, 0, 10);
+
+        return response()->json([
+            'total_cargos' => count($cargos),
+            'cargos_unicos' => count($cargosAgrupados),
+            'cargos' => $topCargos,
+            'todos_los_cargos' => $cargosAgrupados // Opcional: incluir todos los cargos si se necesitan
+        ]);
+    }
+
+    /**
+     * Normaliza un cargo para mejorar la comparación
+     * 
+     * @param string $cargo
+     * @return string
+     */
+    private function normalizarCargo($cargo)
+    {
+        // Convertir a minúsculas y quitar acentos
+        $cargo = Str::lower($cargo);
+        $cargo = iconv('UTF-8', 'ASCII//TRANSLIT', $cargo);
+
+        // Remover caracteres especiales y palabras comunes
+        $cargo = preg_replace('/[^a-z0-9\s]/', ' ', $cargo);
+        $palabrasComunes = ['de', 'en', 'y', 'o', 'la', 'el', 'los', 'las', 'del', 'al', 'a', 'por', 'para'];
+        $palabras = array_diff(explode(' ', $cargo), $palabrasComunes);
+
+        return implode(' ', $palabras);
+    }
+
+
 
     /*Fin de reportes de alumnos inscritos */
 

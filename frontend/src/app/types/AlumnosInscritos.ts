@@ -90,6 +90,18 @@ export interface PostulantesTasaVacantesStats {
   vacantes: number;
 }
 
+export interface CargoLaboralStats {
+  cargo: string;
+  cantidad: number;
+  variantes: Record<string, number>;
+}
+
+export interface CargosLaboralesResponse {
+  total_cargos: number;
+  cargos_unicos: number;
+  cargos: CargoLaboralStats[];
+}
+
 export interface AlumnosInscritosTableProps {
   alumnosInscritos: AlumnosInscritos[];
 }

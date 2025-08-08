@@ -12,6 +12,7 @@ import {
   PostulantesEdadPromedioStats,
   PostulantesInscritosPorDiaStats,
   PostulantesUniversidadStats,
+  CargosLaboralesResponse,
 } from "@/src/app/types/AlumnosInscritos";
 import { handleError } from "@/src/app/utils/errorHandler";
 
@@ -288,6 +289,22 @@ export const fetchAlumnosUniversidadSemestre = async (
   } catch (error) {
     handleError(error);
     return [];
+  }
+};
+
+export const fetchEstadisticasCargosLaborales = async (
+  semestre?: string
+): Promise<CargosLaboralesResponse> => {
+  try {
+    const url = semestre
+      ? `/reportes/alumnos-inscritos/cargo-laboral/${semestre}`
+      : "/reportes/alumnos-inscritos/cargo-laboral";
+
+    const response = await api.get(url);
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return { total_cargos: 0, cargos_unicos: 0, cargos: [] };
   }
 };
 /*Fin de funciones para estadisticas de alumnos por semestre, incluyendo la tasa de vacantes*/

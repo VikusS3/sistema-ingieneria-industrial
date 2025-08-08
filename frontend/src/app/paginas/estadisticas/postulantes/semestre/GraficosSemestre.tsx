@@ -16,6 +16,7 @@ import PostulantesVacantesCumplimientoChartSemestre from "./PostulantesVacantesC
 import PostulantesPorDia from "./PostulantesPorDia";
 import PostulantesUniversidadChartSemestre from "./PostulantesUniversidadChart";
 import PostulantesCantidadChart from "./PostulantesCantidadChart";
+import PostulanteCargoLaboralSemestre from "./PostulanteCargoLaboralSemestre";
 
 export default function GraficosSemestre({ semestre }: { semestre: string }) {
   return (
@@ -96,6 +97,16 @@ export default function GraficosSemestre({ semestre }: { semestre: string }) {
             <span className="text-sm text-gray-600">Por Edad</span>
           </div>
           <PostulantesDistribucionEdadChartSemestre semestre={semestre} />
+        </BentoBox>
+      </div>
+
+      <div className="mb-6 w-full mt-6">
+        <BentoBox title="Postulantes Por Cargos Laborales">
+          <div className="flex items-center gap-2 mb-2">
+            <BarChart className="w-4 h-4 text-purple-500" />
+            <span className="text-sm text-gray-600">Por Cargos Laborales</span>
+          </div>
+          <PostulanteCargoLaboralSemestre semestre={semestre} />
         </BentoBox>
       </div>
 
