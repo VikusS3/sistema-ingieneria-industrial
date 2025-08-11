@@ -77,6 +77,7 @@ export const useSemestreForm = (
   const handleCancel = () => {
     resetForm();
     if (onSemestreChange) onSemestreChange();
+    if (onSubmitSuccess) onSubmitSuccess();
   };
 
   return {

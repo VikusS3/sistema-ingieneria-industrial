@@ -96,6 +96,7 @@ export const useUserForm = (
     setDni("");
     setRol("");
     if (onUsuarioChange) onUsuarioChange();
+    if (onSubmitSuccess) onSubmitSuccess();
   };
 
   return {

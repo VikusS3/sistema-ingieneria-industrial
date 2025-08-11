@@ -31,10 +31,7 @@ export default function UserForm({
   } = useUserForm(userId, onUserChange, onSubmitSuccess);
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="grid grid-cols-2 gap-6 p-2  shadow-md rounded-md"
-    >
+    <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-6 p-2">
       <div className="">
         <label className="block text-sm font-medium text-gray-700">
           Nombre

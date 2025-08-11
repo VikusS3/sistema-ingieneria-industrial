@@ -82,6 +82,7 @@ export const useProgramaForm = (
     setNombre("");
     setDescripcion("");
     if (onProgramaChange) onProgramaChange();
+    if (onSubmitSuccess) onSubmitSuccess();
   };
 
   return {

@@ -76,6 +76,7 @@ export const useAulaForm = (
   const handleCancel = () => {
     resetForm();
     onAulaChange?.();
+    onSubmitSuccess?.();
   };
 
   return {

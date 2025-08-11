@@ -40,7 +40,7 @@ export default function Page() {
           <Modal
             isOpen={isModalOpen}
             onClose={closeModal}
-            title="Registrar/Editar Curso"
+            title="Registrar/Editar Usuario"
           >
             <UserForm
               userId={usuarioId}
