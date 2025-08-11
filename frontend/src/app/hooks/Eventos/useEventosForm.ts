@@ -114,6 +114,7 @@ export const useEventosForm = (
     if (onEventoChange) {
       onEventoChange();
     }
+    if (onSubmitSuccess) onSubmitSuccess();
   };
   return {
     tipo,

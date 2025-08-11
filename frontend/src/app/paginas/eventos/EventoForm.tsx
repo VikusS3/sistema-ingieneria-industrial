@@ -165,7 +165,7 @@ export const EventoForm = ({
           className="bg-red-500 text-white p-2 rounded"
           disabled={loading}
         >
-          Limpiar
+          Cancelar
         </button>
       </div>
     </form>

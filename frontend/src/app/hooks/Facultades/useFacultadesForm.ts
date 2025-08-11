@@ -89,6 +89,7 @@ export const useFacultadesForm = (
   const handleCancel = () => {
     resetForm();
     onFacultadesChange?.();
+    onSubmitSuccess?.();
   };
 
   return {

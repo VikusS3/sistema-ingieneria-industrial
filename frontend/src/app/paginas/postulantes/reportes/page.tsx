@@ -87,28 +87,9 @@ export default function DownloadButton() {
           </ContainerSelect>
 
           <ContainerSelect
-            title="Reporte por Semestre y Vacantes"
-            description="Consulta los postulantes con vacantes disponibles."
-            icon="🎯"
-          >
-            <Select
-              options={semestres.map((semestre) => ({
-                value: semestre.id_semestre,
-                label: semestre.nombre,
-              }))}
-              onChange={(option) =>
-                handlePreviewPostulantesSemestreVacantes(option?.label || "")
-              }
-              isClearable
-              placeholder="Seleccione un semestre..."
-              className="w-full z-10"
-              classNamePrefix="select"
-            />
-          </ContainerSelect>
-          <ContainerSelect
             title="Reporte por Cargos Laborales"
             description="Consulta los postulantes agrupados por cargos laborales."
-            icon="🎯"
+            icon="🧥"
           >
             <Select
               options={semestres.map((semestre) => ({
@@ -121,6 +102,26 @@ export default function DownloadButton() {
               isClearable
               placeholder="Seleccione un semestre..."
               className="w-full z-10"
+              classNamePrefix="select"
+            />
+          </ContainerSelect>
+          <ContainerSelect
+            title="Reporte por Semestre y Vacantes"
+            description="Consulta los postulantes con vacantes disponibles."
+            icon="🎯"
+            className="bg-blue-200 rounded-xl p-4 shadow-lg flex flex-col items-center border-2 border-blue-500 "
+          >
+            <Select
+              options={semestres.map((semestre) => ({
+                value: semestre.id_semestre,
+                label: semestre.nombre,
+              }))}
+              onChange={(option) =>
+                handlePreviewPostulantesSemestreVacantes(option?.label || "")
+              }
+              isClearable
+              placeholder="Seleccione un semestre..."
+              className="w-full z-10 "
               classNamePrefix="select"
             />
           </ContainerSelect>
