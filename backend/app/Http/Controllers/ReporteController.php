@@ -664,7 +664,7 @@ class ReporteController extends Controller
     }
 
 
-    public function obtenerReporteAlumnosInscritosCargoLaboral($semestre = null)
+    public function obtenerReporteAlumnosInscritosCargoLaboralPdf($semestre = null)
     {
         $query = AlumnosInscritos::select(
             DB::raw("CONCAT(nombres, ' ', apellido_paterno, ' ', COALESCE(apellido_materno, '')) as nombre_completo"),

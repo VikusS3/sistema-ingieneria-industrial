@@ -26,6 +26,10 @@ export default function useReportePostulantes() {
   };
 
   const handlePreviewPostulantesSemestre = async (semestre: string) => {
+    if (!semestre) {
+      setPdfUrl(null);
+      return;
+    }
     const result = await fetchPDFPreview(
       `reporte/alumnos-inscritos/${semestre}`
     );
@@ -38,6 +42,10 @@ export default function useReportePostulantes() {
   };
 
   const handlePreviewPostulantesSemestreVacantes = async (semestre: string) => {
+    if (!semestre) {
+      setPdfUrl(null);
+      return;
+    }
     const result = await fetchPDFPreview(
       `reporte/alumnos-programa-inscritos-semestre-pdf/${semestre}`
     );
@@ -50,6 +58,10 @@ export default function useReportePostulantes() {
   };
 
   const handlePreviewPostulantesDatosSemestre = async (semestre: string) => {
+    if (!semestre) {
+      setPdfUrl(null);
+      return;
+    }
     const result = await fetchPDFPreview(
       `reporte/alumnos-inscritos-data-semestre/${semestre}`
     );
@@ -62,6 +74,10 @@ export default function useReportePostulantes() {
   };
 
   const handlePreviewPostulantesCarreras = async (semestre: string) => {
+    if (!semestre) {
+      setPdfUrl(null);
+      return;
+    }
     const result = await fetchPDFPreview(
       `reporte/alumnos-inscritos-carreras-pdf/${semestre}`
     );
@@ -74,8 +90,12 @@ export default function useReportePostulantes() {
   };
 
   const handlePreviewPostulantesCargosLaborales = async (semestre: string) => {
+    if (!semestre) {
+      setPdfUrl(null);
+      return;
+    }
     const result = await fetchPDFPreview(
-      `reportes/alumnos-inscritos/cargo-laboral/${semestre}`
+      `reportes/alumnos-inscritos/cargo-laboral-pdf/${semestre}`
     );
     if (typeof result === "string") {
       setPdfUrl(result);
