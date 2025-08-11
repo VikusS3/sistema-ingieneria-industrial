@@ -21,7 +21,6 @@ import {
   Workflow,
   BookOpenCheck,
   Laugh,
-  Cog,
   Factory,
 } from "lucide-react";
 
@@ -77,7 +76,7 @@ export const crudOperations = [
     href: "/paginas/actividad",
   },
   { icon: Users, label: "Usuarios", href: "/paginas/usuarios" },
-  { icon: Cog, label: "Configuraciones", href: "/paginas/configuraciones" },
+  //{ icon: Cog, label: "Configuraciones", href: "/paginas/configuraciones" },
 ];
 
 export const visualOptions = [
