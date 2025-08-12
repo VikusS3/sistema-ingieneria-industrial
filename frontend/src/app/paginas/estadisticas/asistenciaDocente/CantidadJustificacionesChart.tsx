@@ -48,7 +48,7 @@ export const CantidadJustificacionesChart = () => {
 
         const registrosConJustificacion = data.horarios_con_justificacion;
         const registrosSinJustificacion = data.horarios_sin_justificacion;
-        console.log(data);
+
         setChartData({
           labels: ["Con justificación", "Sin justificación"],
           datasets: [

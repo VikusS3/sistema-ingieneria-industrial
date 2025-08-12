@@ -52,8 +52,7 @@ export const usePreguntas = (shouldRefresh: boolean, formularioId: number) => {
             toast.success("Pregunta eliminada correctamente");
             loadPreguntas();
           })
-          .catch((err) => {
-            console.log(err);
+          .catch(() => {
             setError("Error al eliminar la pregunta.");
           });
       }

@@ -133,7 +133,6 @@ export const totalAlumnosMatriculadosSemestreComparacion = async (): Promise<
 > => {
   try {
     const response = await api.get("/estadistica/comparacion-semestre");
-    console.log(response.data);
     return response.data;
   } catch (error) {
     handleError(error);
