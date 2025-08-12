@@ -1,4 +1,3 @@
-// components/ClientToaster.tsx
 "use client";
 
 import { Toaster } from "sonner";
