@@ -10,8 +10,8 @@ const EditSeguimientoModal = ({
   const [nuevoCurso, setNuevoCurso] = useState(seguimiento.curso.nombre);
 
   const handleSave = async () => {
-    await onSave(seguimiento.id_seguimiento, {
-      docente: { nombre: nuevoDocente }, // Ahora TypeScript no se quejará
+    onSave(seguimiento.id_seguimiento, {
+      docente: { nombre: nuevoDocente },
       curso: { nombre: nuevoCurso },
     });
     onClose();
