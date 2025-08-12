@@ -1,5 +1,6 @@
-import Swal from "sweetalert2";
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { downloadPDF } from "@/src/app/lib/axiosConfig";
+import { toast } from "sonner";
 
 export default function useReporteActividad() {
   const handleDownloadFichaEvidencia = async (
@@ -13,13 +14,7 @@ export default function useReporteActividad() {
         `ficha-evidencia-${nombre}-${fecha}.pdf`
       );
     } catch (error) {
-      console.error(error);
-      Swal.fire({
-        title: "Error",
-        text: "No se pudo descargar la ficha de evidencia",
-        icon: "error",
-        confirmButtonText: "Entendido",
-      });
+      toast.error("No se pudo descargar la ficha de evidencia");
     }
   };
 

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import {
   deleteActividad,
   fetchActividades,
@@ -32,7 +33,6 @@ export const useActividad = () => {
           query.refetch();
           toast.warning("Actividad eliminada correctamente");
         } catch (error) {
-          console.error(error);
           toast.error("No se pudo eliminar la actividad");
         }
       }

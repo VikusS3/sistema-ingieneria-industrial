@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { CursoHorario } from "@/src/app/types/Curso";
 import { handleMarcacion } from "@/src/app/services/horarioServices";
@@ -62,7 +63,7 @@ export const CursosProvider = ({ children }: { children: React.ReactNode }) => {
         setCursosMarcados(filtrados);
         localStorage.setItem("cursosMarcados", JSON.stringify(filtrados));
       } catch (error) {
-        console.error("Error al parsear cursosMarcados:", error);
+        toast.error("Error al parsear cursosMarcados");
         localStorage.removeItem("cursosMarcados"); // Limpia si hay datos corruptos
       }
     }
@@ -112,7 +113,6 @@ export const CursosProvider = ({ children }: { children: React.ReactNode }) => {
       actualizarEstadoCurso(horarioId, estado);
     } catch (error) {
       toast.error("No se pudo marcar el curso contacte con el administrador");
-      console.error(error);
     } finally {
       setLoading(false);
     }

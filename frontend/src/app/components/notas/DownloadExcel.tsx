@@ -1,6 +1,8 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState } from "react";
 import { downloadExcel } from "../../lib/axiosConfig";
 import { DownloadIcon } from "lucide-react";
+import { toast } from "sonner";
 interface Props {
   idHorario: number;
 }
@@ -13,8 +15,7 @@ const DescargarExcelNotas: React.FC<Props> = ({ idHorario }) => {
     try {
       await downloadExcel(`exportar/notas/${idHorario}`);
     } catch (error) {
-      console.error(error);
-      alert("No se pudo descargar el archivo.");
+      toast.error("No se pudo descargar el archivo.");
     } finally {
       setLoading(false);
     }

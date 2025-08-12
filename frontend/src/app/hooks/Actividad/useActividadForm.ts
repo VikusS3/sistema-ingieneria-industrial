@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { useEffect, useState } from "react";
 import {
   createActividad,
@@ -63,7 +64,6 @@ export const useActividadForm = (
         setResponsableSupervision(actividadData.responsable_supervision);
         setObservaciones(actividadData.observaciones);
       } catch (error) {
-        console.error(error);
         setError(true);
         toast.error("No se pudo cargar la actividad");
       } finally {
@@ -112,7 +112,6 @@ export const useActividadForm = (
       }
       if (onSubmitSuccess) onSubmitSuccess();
     } catch (error) {
-      console.error(error);
       toast.error("Error al guardar la actividad");
     } finally {
       setLoading(false);
