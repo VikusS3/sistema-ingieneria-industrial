@@ -20,7 +20,7 @@ export const usePreguntas = (shouldRefresh: boolean, formularioId: number) => {
       const preguntasData = await fetchPreguntasByFormulario(formularioId);
       setPreguntas(preguntasData);
     } catch (error) {
-      console.error(error);
+      setError(error as string);
       toast.error("No se pudieron cargar las preguntas");
     } finally {
       setLoading(false);
@@ -54,6 +54,7 @@ export const usePreguntas = (shouldRefresh: boolean, formularioId: number) => {
           })
           .catch(() => {
             setError("Error al eliminar la pregunta.");
+            toast.error("Error al eliminar la pregunta.");
           });
       }
     });
