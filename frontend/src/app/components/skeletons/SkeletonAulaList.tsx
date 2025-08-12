@@ -3,7 +3,7 @@ export default function SkeletonAulaList() {
     <div>
       <h2 className="text-xl font-bold mb-4">Lista de Aulas</h2>
       <ul className="flex flex-row gap-10 justify-center items-center">
-        {Array(3) // Número de placeholders (skeletons) que quieres mostrar
+        {Array(3)
           .fill("")
           .map((_, index) => (
             <li
