@@ -1,5 +1,4 @@
 // src/types/AlumnosMat.ts
-
 export interface AlumnosMat {
   cod_alumno: number;
   ape_paterno: string;
