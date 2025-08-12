@@ -5,8 +5,8 @@ export interface Pregunta {
   orden: number;
   pregunta: string;
   tipo_pregunta: string;
-  pregunta_padre_id?: number | null; // ID de la pregunta padre (opcional)
-  condiciones_visibilidad?: string[]; // Condiciones de visibilidad (opcional)
+  pregunta_padre_id?: number | null;
+  condiciones_visibilidad?: string[];
 }
 
 export interface PreguntaListProps {
