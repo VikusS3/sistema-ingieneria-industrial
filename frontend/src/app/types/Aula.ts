@@ -7,7 +7,7 @@ export interface Aula {
 export interface AulaListProps {
   shouldRefresh: boolean;
   onAulaChange: (id?: number) => void;
-  isModalOpen: boolean; // Nuevo prop para saber si el modal está abierto
+  isModalOpen: boolean;
 }
 
 export interface AulaCardProps {
@@ -21,9 +21,9 @@ export interface AulaCardUserProps {
 }
 
 export interface AulaFormProps {
-  aulaId?: number; // Para distinguir entre crear y editar
-  onAulaChange: (id?: number) => void; // Prop para notificar al padre que se cambió el aula
-  onSubmitSuccess?: () => void; // Prop para notificar al padre que se guardó el aula
+  aulaId?: number;
+  onAulaChange: (id?: number) => void;
+  onSubmitSuccess?: () => void;
 }
 
 export interface AulaListProps {
