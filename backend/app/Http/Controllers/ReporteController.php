@@ -16,9 +16,33 @@ use Illuminate\Support\Collection;
 use Barryvdh\DomPDF\Facade\Pdf as PDF;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Carbon\Carbon;
 
 class ReporteController extends Controller
 {
+    /**
+     * Helper: current date/time in Lima timezone formatted.
+     */
+    private function currentDateLima(string $format = 'd-m-Y'): string
+    {
+        return Carbon::now('America/Lima')->format($format);
+    }
+
+    /**
+     * Helper: Create a PDF instance with common options applied.
+     * Optionally set paper size and orientation.
+     */
+    private function pdf(string $view, array $data, ?string $paper = null, ?string $orientation = null)
+    {
+        $pdf = PDF::loadView($view, $data);
+        $pdf->set_option('isHtml5ParserEnabled', true);
+        $pdf->set_option('isPhpEnabled', true);
+        $pdf->set_option('isRemoteEnabled', true);
+        if ($paper !== null) {
+            $pdf->setPaper($paper, $orientation ?? 'portrait');
+        }
+        return $pdf;
+    }
 
     /*Reportes para los silabos */
     public function obtenerReporteSilabus()
@@ -32,51 +56,33 @@ class ReporteController extends Controller
 
     public function obtenerSilabusNoEntregados()
     {
-        $silabus = Silabus::where('entregado', 0)->get();
-        //recorrer los silabus para obtener los datos de las relaciones
-        foreach ($silabus as $silabu) {
-            $silabu->docente = $silabu->docente()->first();
-            $silabu->programa = $silabu->programa()->first();
-            $silabu->curso = $silabu->curso()->first();
-            $silabu->semestre = $silabu->semestre()->first();
-        }
+        $silabus = Silabus::with('docente', 'programa', 'curso', 'semestre')
+            ->where('entregado', 0)
+            ->get();
 
         $data = [
             'title' => 'Reporte de silabus no entregados',
-            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
+            'date'  => $this->currentDateLima('d-m-Y'),
             'silabus' => $silabus
         ];
 
-        $pdf = PDF::loadView('reportes.silabus', $data);
-        // $pdf->setPaper('A4', 'landscape');  // Puede usar 'portrait' si prefieres vertical
-        $pdf->set_option('isHtml5ParserEnabled', true);
-        $pdf->set_option('isPhpEnabled', true);
-        $pdf->set_option('isRemoteEnabled', true);
+        $pdf = $this->pdf('reportes.silabus', $data);
         return $pdf->download('reporte-silabus-no-entregados.pdf');
     }
 
     public function obtenerReporteSilabusEntregadosPdf()
     {
-        $silabus = Silabus::where('entregado', 1)->get();
-        //recorrer los silabus para obtener los datos de las relaciones
-        foreach ($silabus as $silabu) {
-            $silabu->docente = $silabu->docente()->first();
-            $silabu->programa = $silabu->programa()->first();
-            $silabu->curso = $silabu->curso()->first();
-            $silabu->semestre = $silabu->semestre()->first();
-        }
+        $silabus = Silabus::with('docente', 'programa', 'curso', 'semestre')
+            ->where('entregado', 1)
+            ->get();
 
         $data = [
             'title' => 'Reporte de silabus entregados',
-            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
+            'date'  => $this->currentDateLima('d-m-Y'),
             'silabus' => $silabus
         ];
 
-        $pdf = PDF::loadView('reportes.silabus', $data);
-        // $pdf->setPaper('A4', 'landscape');  // Puede usar 'portrait' si prefieres vertical
-        $pdf->set_option('isHtml5ParserEnabled', true);
-        $pdf->set_option('isPhpEnabled', true);
-        $pdf->set_option('isRemoteEnabled', true);
+        $pdf = $this->pdf('reportes.silabus', $data);
         return $pdf->download('reporte-silabus-entregados.pdf');
     }
 
@@ -90,32 +96,21 @@ class ReporteController extends Controller
         }
 
         // Obtener los silabus entregados para ese programa
-        $silabus = Silabus::where('entregado', 1)
-            ->where('id_programa', $programa->id_programa) // Ahora usamos el ID del programa
+        $silabus = Silabus::with('docente', 'programa', 'curso', 'semestre')
+            ->where('entregado', 1)
+            ->where('id_programa', $programa->id_programa)
             ->get();
-
-        // Recorrer los silabus para obtener los datos de las relaciones
-        foreach ($silabus as $silabu) {
-            $silabu->docente = $silabu->docente()->first();
-            $silabu->programa = $silabu->programa()->first();
-            $silabu->curso = $silabu->curso()->first();
-            $silabu->semestre = $silabu->semestre()->first();
-        }
 
         // Preparar los datos para el reporte
         $data = [
             'title' => "Reporte de silabus entregados para el programa {$programa->nombre}",
-            'date'  => now()->setTimezone('America/Lima')->format('d-m-Y'),
+            'date'  => $this->currentDateLima('d-m-Y'),
             'silabus' => $silabus,
             'nombrePrograma' => $programa->nombre,
         ];
 
         // Generar el PDF
-        $pdf = PDF::loadView('reportes.silabusPrograma', $data);
-        // $pdf->setPaper('A4', 'landscape');  // Puede usar 'portrait' si prefieres vertical
-        $pdf->set_option('isHtml5ParserEnabled', true);
-        $pdf->set_option('isPhpEnabled', true);
-        $pdf->set_option('isRemoteEnabled', true);
+        $pdf = $this->pdf('reportes.silabusPrograma', $data);
 
         return $pdf->download("reporte-silabus-entregados-{$programa->nombre}.pdf");
     }
@@ -432,7 +427,6 @@ class ReporteController extends Controller
             ->selectRaw('TRIM(BOTH " -" FROM a.programa) as programa, COUNT(*) as total_postulantes')
             ->where('a.semestre', $semestre)
             ->groupBy('programa')
-            ->orderBy('apellido_paterno', 'asc')
             ->get();
 
         $totalVacantes = 0;
