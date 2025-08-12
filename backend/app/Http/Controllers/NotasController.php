@@ -130,7 +130,7 @@ class NotasController extends Controller
         return response()->json(['message' => 'Nota eliminada correctamente']);
     }
 
-    // ======== Funciones auxiliares ========
+    // ======== Funciones auxiliares ======== //
     private function calcularPromedio($n1, $n2, $n3)
     {
         $notas = array_filter([$n1, $n2, $n3], fn($n) => $n !== null);
