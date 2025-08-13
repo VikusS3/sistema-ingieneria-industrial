@@ -139,12 +139,12 @@
             <p><strong>Total Vacantes:</strong> {{ $total_vacantes }}</p>
             <p><strong>Total Postulantes:</strong> {{ $total_postulantes }}</p>
             <p><strong>Vacantes Faltantes:</strong> {{ $vacantes_faltantes }}</p>
-            <p><strong>Porcentaje Global de Cumplimiento:</strong> {{ $total_porcentaje_cumplimiento }}%</p>
+            <p><strong>Porcentaje Total de Cumplimiento:</strong> {{ $total_porcentaje_cumplimiento }}%</p>
         </div>
 
         <div class="footer">
             <p><strong>Universidad Nacional Mayor de San Marcos - Facultad de Ingeniería Industrial</strong></p>
-            <p>Unidad de Postgrado</p>
+            <p>Unidad de Posgrado</p>
             <p>Fecha de generación: {{ \Carbon\Carbon::now('America/Lima')->format('d/m/Y') }}</p>
             <p><em>Reporte generado automáticamente por el sistema</em></p>
         </div>
