@@ -31,7 +31,7 @@ class FusionCursosUsuariosService
         // 4) Fusionar
         $fusion = collect();
         foreach ($cursos as $c) {
-            $key = $this->key($c['first_name'] ?? $c[0] ?? '', $c['last_name'] ?? $c[1] ?? '');
+            $key = $this->key($c['firstname'] ?? $c[0] ?? '', $c['lastname'] ?? $c[1] ?? '');
             if (isset($mapUsuarios[$key])) {
                 $fusion->push(array_merge(
                     [
@@ -39,8 +39,8 @@ class FusionCursosUsuariosService
                         'password' => $mapUsuarios[$key]['password'],
                     ],
                     [
-                        'first_name' => $c['first_name'] ?? $c[0] ?? '',
-                        'last_name'  => $c['last_name'] ?? $c[1] ?? '',
+                        'firstname' => $c['firstname'] ?? $c[0] ?? '',
+                        'lastname'  => $c['lastname'] ?? $c[1] ?? '',
                         'course1'    => $c['course1'] ?? $c[2] ?? '',
                         'course2'    => $c['course2'] ?? $c[3] ?? '',
                         'course3'    => $c['course3'] ?? $c[4] ?? '',

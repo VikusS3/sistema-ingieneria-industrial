@@ -22,6 +22,6 @@ class ReporteCursosExport implements FromCollection, WithHeadings
 
     public function headings(): array
     {
-        return ['first_name', 'last_name', 'course1', 'course2', 'course3', 'course4'];
+        return ['firstname', 'lastname', 'course1', 'course2', 'course3', 'course4'];
     }
 }
