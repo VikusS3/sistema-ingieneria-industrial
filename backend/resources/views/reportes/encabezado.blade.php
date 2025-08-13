@@ -64,7 +64,7 @@
         <h1>Universidad Nacional Mayor de San Marcos</h1>
         <p>(Universidad del Perú, DECANA DE AMÉRICA)</p>
         <p class="negrita">Facultad de Ingeniería Industrial</p>
-        <p class="negrita">UNIDAD DE POSTGRADO</p>
+        <p class="negrita">UNIDAD DE POSGRADO</p>
     </div>
 
     <div class="right">
