@@ -32,7 +32,9 @@ class CursosExport implements FromCollection, WithHeadings
         $anio = date('Y');
         $semestre = $this->semestre; // Usar el semestre pasado como parámetro
 
-        $cursos = Curso::with(['programa', 'delegado'])->get();
+        $cursos = Curso::with(['programa', 'delegado'])
+            ->get()
+            ->sortBy('programa.nombre');
 
         return $cursos->map(function ($curso) use ($anio, $semestre) {
             // Código del programa (ej: MSCM)
