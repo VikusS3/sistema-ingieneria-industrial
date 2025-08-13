@@ -73,7 +73,7 @@ export const reporteOptions = [
   },
   {
     icon: Sheet,
-    label: "Procesamientos",
+    label: "Procesamientos Moodle",
     href: "/paginas/procesamientos/reportes",
   },
 ];
