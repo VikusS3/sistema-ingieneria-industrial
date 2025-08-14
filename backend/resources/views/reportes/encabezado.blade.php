@@ -17,8 +17,6 @@
     .header-content {
         display: inline-block;
         text-align: center;
-
-
     }
 
     .left {
