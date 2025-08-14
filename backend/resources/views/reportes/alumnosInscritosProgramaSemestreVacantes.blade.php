@@ -108,7 +108,6 @@
                         {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
                 </p>
             </div>
-
         </div>
 
         <table>
