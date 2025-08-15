@@ -102,10 +102,10 @@
             <h1>{{ $title }} - {{ $semestre }}</h1>
             <div class="header-2__info">
                 <p>
-                    <span class="inline">Fecha de Reporte: {{ $date }}</span>
-                    -
-                    <span class="inline">Hora de Generación:
-                        {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
+                    <span class="inline">Fecha y hora de Reporte: {{ $date }}  {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
+                    
+                    <!-- <span class="inline">Hora de Generación:
+                        {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span> -->
                 </p>
             </div>
         </div>
@@ -116,8 +116,8 @@
                     <th>Programa</th>
                     <th>Vacantes Disponibles</th>
                     <th>Postulantes Inscritos</th>
-                    <th>Porcentaje de Cumplimiento</th>
-                    <th>Vacantes Faltantes</th>
+                    <th>Vacantes x Cubrir</th>
+                    <th>Nivel de Cumplimiento</th>
                 </tr>
             </thead>
             <tbody>
@@ -126,8 +126,8 @@
                         <td>{{ $item['programa'] }}</td>
                         <td>{{ $item['vacantes'] }}</td>
                         <td>{{ $item['total_postulantes'] }}</td>
-                        <td>{{ $item['porcentaje_cumplimiento'] }}%</td>
                         <td>{{ $item['vacantes_faltantes'] }}</td>
+                        <td>{{ $item['porcentaje_cumplimiento'] }}%</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -138,13 +138,13 @@
             <p><strong>Total Vacantes:</strong> {{ $total_vacantes }}</p>
             <p><strong>Total Postulantes:</strong> {{ $total_postulantes }}</p>
             <p><strong>Vacantes Faltantes:</strong> {{ $vacantes_faltantes }}</p>
-            <p><strong>Porcentaje Total de Cumplimiento:</strong> {{ $total_porcentaje_cumplimiento }}%</p>
+            <p><strong>Nivel Total de Cumplimiento:</strong> {{ $total_porcentaje_cumplimiento }}%</p>
         </div>
 
         <div class="footer">
             <p><strong>Universidad Nacional Mayor de San Marcos - Facultad de Ingeniería Industrial</strong></p>
             <p>Unidad de Posgrado</p>
-            <p>Fecha de generación: {{ \Carbon\Carbon::now('America/Lima')->format('d/m/Y') }}</p>
+            <!-- <p>Fecha de generación: {{ \Carbon\Carbon::now('America/Lima')->format('d/m/Y') }}</p> -->
             <p><em>Reporte generado automáticamente por el sistema</em></p>
         </div>
     </div>

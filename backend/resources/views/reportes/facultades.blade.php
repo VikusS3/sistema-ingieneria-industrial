@@ -86,7 +86,7 @@
                     <th>Unidad de posgrado</th>
                     <th>Vacantes</th>
                     <th>Inscritos</th>
-                    <th>Porcentaje</th>
+                    <th>Nivel de Cumplimiento</th>
                 </tr>
             </thead>
             <tbody>
@@ -107,13 +107,13 @@
 
     <div class="footer">
         <p>Universidad Nacional Mayor de San Marcos - Facultad de Ingeniería</p>
-        <p>Unidad de Postgrado</p>
+        <p>Unidad de Posgrado</p>
         <div>
             <p>
-                <span class="inline">Fecha de Reporte: {{ $date }}</span>
-                -
-                <span class="inline">Hora de Generación:
-                    {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
+                <span class="inline">Fecha y Hora de Reporte: {{ $date }}   {{ \Carbon\Carbon::now('America/Lima')->format('H:i:s') }}</span>
+                
+                <!-- <span class="inline">Hora de Generación:
+                   </span> -->
             </p>
         </div>
         <p>Reporte generado automáticamente por el sistema</p>
