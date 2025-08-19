@@ -7,6 +7,7 @@ use App\Models\AlumnosMat;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Barryvdh\DomPDF\Facade\Pdf as PDF;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -585,18 +586,158 @@ class AlumnosMatController extends Controller
         return response()->json($creditos);
     }
 
-    public function cantidadDeAlumnosPorCodigoDePlan(Request $request)
+    /**
+     * Abrevia el nombre de un curso tomando las iniciales de cada palabra
+     *
+     * @param string $curso Nombre completo del curso
+     * @return string Nombre abreviado del curso
+     */
+    private function abreviarCurso($curso)
+    {
+        // Lista de palabras comunes que no se incluirán en la abreviatura
+        $excluidas = ['de', 'y', 'en', 'la', 'el', 'los', 'las', 'del', 'con', 'para', 'por'];
+
+        $palabras = explode(' ', $curso);
+        $iniciales = '';
+
+        foreach ($palabras as $palabra) {
+            $palabra = trim($palabra);
+            // Solo agregar inicial si la palabra no está en la lista de excluidas
+            if (!in_array(mb_strtolower($palabra), $excluidas) && !empty($palabra)) {
+                $iniciales .= mb_substr($palabra, 0, 1);
+            }
+        }
+
+        return $iniciales;
+    }
+
+    public function alumnosMatJson(Request $request)
     {
         $query = AlumnosMat::query();
 
-        if ($request->has('cod_semestre')) {
+        if ($request->filled('cod_semestre')) {
             $query->where('cod_semestre', $request->cod_semestre);
         }
 
-        $alumnos = $query->select('cod_plan', DB::raw('COUNT(DISTINCT cod_alumno) as total'))
-            ->groupBy('cod_plan')
+        // Trae filas únicas por combinación relevante
+        $rows = $query->select(
+            'cod_maestria',
+            'num_ciclo_ano_asig',
+            'des_asignatura',
+            'cod_seccion',
+            'cod_alumno'
+        )
+            ->distinct()
+            ->orderBy('cod_maestria')
+            ->orderBy('num_ciclo_ano_asig')
+            ->orderBy('des_asignatura')
+            ->orderBy('cod_seccion')
             ->get();
 
-        return response()->json($alumnos);
+        $programas = [];
+
+        foreach ($rows as $row) {
+            $prog  = (string) $row->cod_maestria;
+            $ciclo = (int) $row->num_ciclo_ano_asig;
+            $rawCurso = trim((string) $row->des_asignatura);
+            $cursoKey = Str::upper(Str::ascii($rawCurso));
+            $seccion  = $row->cod_seccion ?? 1;
+            $alumno   = (string) $row->cod_alumno;
+
+            // --- Programa ---
+            if (!isset($programas[$prog])) {
+                $programas[$prog] = [
+                    'programa' => $prog,
+                    'total' => 0,
+                    'ciclos' => [],
+                    'ciclos_especiales' => [],
+                    '_alumnos' => [],
+                ];
+            }
+
+            // --- Ciclo (normales o especiales) ---
+            $grupo = ($ciclo === 0) ? 'ciclos_especiales' : 'ciclos';
+
+            if (!isset($programas[$prog][$grupo][$ciclo])) {
+                $programas[$prog][$grupo][$ciclo] = [
+                    'ciclo' => $ciclo,
+                    'total' => 0,
+                    'cursos' => [],
+                    '_alumnos' => [],
+                ];
+            }
+
+            // --- Curso ---
+            if (!isset($programas[$prog][$grupo][$ciclo]['cursos'][$cursoKey])) {
+                $programas[$prog][$grupo][$ciclo]['cursos'][$cursoKey] = [
+                    'curso' => $this->abreviarCurso($rawCurso),
+                    'total' => 0,
+                    'secciones' => [],
+                    '_alumnos' => [],
+                ];
+            }
+
+            // --- Sección ---
+            if (!isset($programas[$prog][$grupo][$ciclo]['cursos'][$cursoKey]['secciones'][$seccion])) {
+                $programas[$prog][$grupo][$ciclo]['cursos'][$cursoKey]['secciones'][$seccion] = [
+                    'seccion' => $seccion,
+                    'total' => 0,
+                    '_alumnos' => [],
+                ];
+            }
+
+            // === Registrar alumno (sets evitan duplicados) ===
+            // Primero verificamos si el alumno ya fue contado en este ciclo
+            $alumnoYaContadoEnCiclo = isset($programas[$prog][$grupo][$ciclo]['_alumnos'][$alumno]);
+            
+            // Sección
+            if (!isset($programas[$prog][$grupo][$ciclo]['cursos'][$cursoKey]['secciones'][$seccion]['_alumnos'][$alumno])) {
+                $programas[$prog][$grupo][$ciclo]['cursos'][$cursoKey]['secciones'][$seccion]['_alumnos'][$alumno] = true;
+                $programas[$prog][$grupo][$ciclo]['cursos'][$cursoKey]['secciones'][$seccion]['total']++;
+            }
+
+            // Curso
+            if (!isset($programas[$prog][$grupo][$ciclo]['cursos'][$cursoKey]['_alumnos'][$alumno])) {
+                $programas[$prog][$grupo][$ciclo]['cursos'][$cursoKey]['_alumnos'][$alumno] = true;
+                $programas[$prog][$grupo][$ciclo]['cursos'][$cursoKey]['total']++;
+            }
+
+            // Ciclo - Solo sumar si el alumno no ha sido contado en este ciclo
+            if (!$alumnoYaContadoEnCiclo) {
+                $programas[$prog][$grupo][$ciclo]['_alumnos'][$alumno] = true;
+                $programas[$prog][$grupo][$ciclo]['total']++;
+                
+                // Programa - Solo sumar si el alumno no ha sido contado en este programa
+                if (!isset($programas[$prog]['_alumnos'][$alumno])) {
+                    $programas[$prog]['_alumnos'][$alumno] = true;
+                    $programas[$prog]['total']++;
+                }
+            }
+        }
+
+        // --- Ordenar y limpiar ---
+        foreach ($programas as &$progData) {
+            unset($progData['_alumnos']);
+
+            foreach (['ciclos', 'ciclos_especiales'] as $grupo) {
+                ksort($progData[$grupo]);
+                foreach ($progData[$grupo] as &$cicloData) {
+                    unset($cicloData['_alumnos']);
+                    uasort($cicloData['cursos'], fn($a, $b) => strnatcasecmp($a['curso'], $b['curso']));
+                    foreach ($cicloData['cursos'] as &$cursoData) {
+                        unset($cursoData['_alumnos']);
+                        ksort($cursoData['secciones']);
+                        $cursoData['secciones'] = array_values(array_map(function ($sec) {
+                            unset($sec['_alumnos']);
+                            return $sec;
+                        }, $cursoData['secciones']));
+                    }
+                    $cicloData['cursos'] = array_values($cicloData['cursos']);
+                }
+                $progData[$grupo] = array_values($progData[$grupo]);
+            }
+        }
+
+        return response()->json(array_values($programas));
     }
 }

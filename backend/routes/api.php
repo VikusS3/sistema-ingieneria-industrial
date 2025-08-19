@@ -124,6 +124,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'alumnos-mat-total-alumnos-por-especialidad-pdf' => [AlumnosMatController::class, 'totalAlumnosMatPorEspecialidadPdf'],
         'alumnos-mat-distribucion-creditos' => [AlumnosMatController::class, 'distribucionCreditos'],
         'alumnos-mat-cantidad-alumnos-por-plan' => [AlumnosMatController::class, 'cantidadDeAlumnosPorCodigoDePlan'],
+        'alumnos-mat-json' => [AlumnosMatController::class, 'alumnosMatJson'],
     ];
 
     foreach ($AlumnosMatriculadosRoutes as $uri => $action) {

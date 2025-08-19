@@ -167,3 +167,35 @@ export const totalComparacionProgramaSemestre = async (
     return [];
   }
 };
+
+// Respuesta real del endpoint /api/alumnos-mat-json
+// [{ programa: string, total: number, ciclos: [{ ciclo: number, total: number, cursos: [{ curso: string, total: number, secciones: [{ seccion: string, total: number }] }]}] }]
+export const totalAlumnosMatriculadosPorEspecialidad = async (
+  semestre?: string
+): Promise<
+  Array<{
+    programa: string;
+    total: number;
+    ciclos: Array<{
+      ciclo: number;
+      total: number;
+      cursos: Array<{
+        curso: string;
+        total: number;
+        secciones: Array<{ seccion: string; total: number }>;
+      }>;
+    }>;
+  }>
+> => {
+  try {
+    const response = await api.get(`/alumnos-mat-json`, {
+      params: {
+        cod_semestre: semestre,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return [];
+  }
+};

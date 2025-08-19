@@ -4,6 +4,7 @@ import MatriculadosCantidadChart from "../MatriculadosCantidadChart";
 import MatriculadosProgramaChart from "../MatriculadosProgramaChart";
 import MatriculadosPorAnioIngreso from "../MatriculadosPorSemestre";
 import MatriculadosCicloChart from "../MatriculadosInscritosChart";
+import MatriculadosEspecialidad from "../MatriculadosEspecialidad";
 
 export default function GraficosSemestreMatriculados(
   { codSemestre }: { codSemestre?: string } = { codSemestre: undefined }
@@ -37,6 +38,10 @@ export default function GraficosSemestreMatriculados(
             <MatriculadosCicloChart codSemestre={codSemestre} />
           </BentoBox>
         </div>
+
+        <BentoBox title="Matriculados por Especialidad" className="h-[500px] ">
+          <MatriculadosEspecialidad codSemestre={codSemestre} />
+        </BentoBox>
       </div>
     </>
   );
