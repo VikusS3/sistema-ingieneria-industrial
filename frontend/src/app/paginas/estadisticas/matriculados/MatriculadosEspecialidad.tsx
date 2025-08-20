@@ -78,15 +78,20 @@ export default function MatriculadosEspecialidad(
     labels = data.map((p) => p.programa);
     const totals = data.map((p) => p.total);
 
+    // Colores para maestrías (programas que empiezan con "MAESTRIA")
+    const backgroundColors = data.map((p, i) => {
+      const numColores = 10;
+      const hue = (i * 360) / numColores;
+      return `hsl(${hue}, 70%, 70%)`;
+    });
+
     chartData = {
       labels,
       datasets: [
         {
           label: "Total matriculados",
           data: totals,
-          backgroundColor: "#36A2EB",
-          borderColor: "#1f78b4",
-          borderWidth: 1,
+          backgroundColor: backgroundColors,
         },
       ],
     };
@@ -220,19 +225,21 @@ export default function MatriculadosEspecialidad(
   } as const;
 
   return (
-    <div className="h-[450px] w-full">
-      <Bar options={options} data={chartData} />
+    <div className="w-full">
       {nivel !== "programa" && (
         <button
           onClick={() => {
             if (nivel === "curso") setNivel("ciclo");
             else if (nivel === "ciclo") setNivel("programa");
           }}
-          className="mt-4 px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 text-sm"
+          className="mb-4 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 text-base font-medium flex items-center gap-2 shadow-md"
         >
-          ⬅ Volver
+          <span className="text-xl">⬅</span> Volver
         </button>
       )}
+      <div className="h-[450px] w-full">
+        <Bar options={options} data={chartData} />
+      </div>
     </div>
   );
 }

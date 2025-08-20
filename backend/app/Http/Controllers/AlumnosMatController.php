@@ -586,6 +586,21 @@ class AlumnosMatController extends Controller
         return response()->json($creditos);
     }
 
+    public function cantidadDeAlumnosPorCodigoDePlan(Request $request)
+    {
+        $query = AlumnosMat::query();
+
+        if ($request->has('cod_semestre')) {
+            $query->where('cod_semestre', $request->cod_semestre);
+        }
+
+        $totalPorPlan = $query->select('cod_plan', DB::raw('COUNT(DISTINCT cod_alumno) as total'))
+            ->groupBy('cod_plan')
+            ->get();
+
+        return response()->json($totalPorPlan);
+    }
+
     /**
      * Abrevia el nombre de un curso tomando las iniciales de cada palabra
      *
@@ -689,7 +704,7 @@ class AlumnosMatController extends Controller
             // === Registrar alumno (sets evitan duplicados) ===
             // Primero verificamos si el alumno ya fue contado en este ciclo
             $alumnoYaContadoEnCiclo = isset($programas[$prog][$grupo][$ciclo]['_alumnos'][$alumno]);
-            
+
             // Sección
             if (!isset($programas[$prog][$grupo][$ciclo]['cursos'][$cursoKey]['secciones'][$seccion]['_alumnos'][$alumno])) {
                 $programas[$prog][$grupo][$ciclo]['cursos'][$cursoKey]['secciones'][$seccion]['_alumnos'][$alumno] = true;
@@ -706,7 +721,7 @@ class AlumnosMatController extends Controller
             if (!$alumnoYaContadoEnCiclo) {
                 $programas[$prog][$grupo][$ciclo]['_alumnos'][$alumno] = true;
                 $programas[$prog][$grupo][$ciclo]['total']++;
-                
+
                 // Programa - Solo sumar si el alumno no ha sido contado en este programa
                 if (!isset($programas[$prog]['_alumnos'][$alumno])) {
                     $programas[$prog]['_alumnos'][$alumno] = true;
