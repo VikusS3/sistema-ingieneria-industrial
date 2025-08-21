@@ -22,6 +22,7 @@ import {
   BookOpenCheck,
   Laugh,
   Factory,
+  Plane,
 } from "lucide-react";
 
 export const crudOperations = [
@@ -65,6 +66,7 @@ export const crudOperations = [
   },
   { icon: PencilRuler, label: "Postulantes", href: "/paginas/postulantes" },
   { icon: Laugh, label: "Matriculados", href: "/paginas/matriculados" },
+  { icon: Plane, label: "Egresados", href: "/paginas/egresados" },
   {
     icon: TicketsPlane,
     label: "Vacantes",

@@ -146,6 +146,14 @@ export const searchFieldAlumnosMatriculados = [
   { label: "COE Alumno", value: "coe_alumno" },
 ];
 
+export const searchFieldsEgresados = [
+  { label: "Apellido Paterno", value: "ape_paterno" },
+  { label: "Apellido Materno", value: "ape_materno" },
+  { label: "Nombre Alumno", value: "nom_alumno" },
+  { label: "Maestría", value: "cod_maestria" },
+  { label: "Semestre Egresado", value: "cod_sem_ult_mat" },
+];
+
 export const searchFieldRegistroAsistenciaDocente = [
   { label: "Docente", value: "docente" },
   { label: "Fecha", value: "fecha" },

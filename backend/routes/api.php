@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ActividadesController;
+use App\Http\Controllers\AlumnoExcelController;
 use App\Http\Controllers\AlumnosInscritosController;
 use App\Http\Controllers\AlumnosMatController;
 use App\Http\Controllers\AlumnosMatriculadosController;
@@ -131,6 +132,17 @@ Route::middleware('auth:sanctum')->group(function () {
     foreach ($AlumnosMatriculadosRoutes as $uri => $action) {
         Route::get($uri, $action);
     }
+
+    $AlumnosEgresadosRoutes = [
+        'importar/alumnos-egresados' => [AlumnoExcelController::class, 'importar'],
+    ];
+
+    foreach ($AlumnosEgresadosRoutes as $uri => $action) {
+        Route::post($uri, $action);
+    }
+
+    Route::get('alumnos-egresados', [AlumnoExcelController::class, 'index']);
+    Route::delete('alumnos-egresados/{cod_maestria}/{cod_sem_ult_mat}', [AlumnoExcelController::class, 'deleteAlumnos']);
 
     Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);
     Route::get('curso/all-cursos', [CursoController::class, 'showAll']);
