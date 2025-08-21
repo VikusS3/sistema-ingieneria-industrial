@@ -9,12 +9,12 @@ const columns: GridColDef[] = [
   createColumn("ape_paterno", "Apellido Paterno", 130),
   createColumn("ape_materno", "Apellido Materno", 130),
   createColumn("nom_alumno", "Nombre", 200),
-  createColumn("anio_ingreso", "Año Ingreso", 150),
   createColumn("cod_sem_ult_mat", "Semestre", 150),
   createColumn("cod_maestria", "Maestría", 150),
+  createColumn("ppd_hist", "PPD Hist", 150),
+  createColumn("anio_ingreso", "Año Ingreso", 150),
   createColumn("cod_plan", "Plan", 150),
   createColumn("cod_especialidad", "Especialidad", 150),
-  createColumn("ppd_hist", "PPD Hist", 150),
 ];
 
 const EgresadosTable: React.FC<EgresadosTableProps> = ({ egresados }) => {
