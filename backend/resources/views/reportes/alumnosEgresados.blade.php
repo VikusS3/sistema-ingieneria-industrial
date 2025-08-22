@@ -114,9 +114,7 @@
                 <thead>
                     <tr>
                         <th>Código Alumno</th>
-                        <th>A. Paterno</th>
-                        <th>A. Materno</th>
-                        <th>Nombres</th>
+                        <th>Nombres Completos</th>
                         <th>Año Ingreso</th>
                         <th>Semestre Últ. Matrícula</th>
                         <th>Promedio Ponderado</th>
@@ -126,9 +124,7 @@
                     @foreach ($alumnos as $alumno)
                         <tr>
                             <td>{{ $alumno->cod_alumno }}</td>
-                            <td>{{ $alumno->ape_paterno }}</td>
-                            <td>{{ $alumno->ape_materno }}</td>
-                            <td>{{ $alumno->nom_alumno }}</td>
+                            <td>{{ $alumno->ape_paterno }} {{ $alumno->ape_materno }}, {{ $alumno->nom_alumno }}</td>
                             <td>{{ $alumno->anio_ingreso }}</td>
                             @php
                                 $semestres = explode(',', $alumno->cod_sem_ult_mat);
