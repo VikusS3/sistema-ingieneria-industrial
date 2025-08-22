@@ -1087,6 +1087,8 @@ class ReporteController extends Controller
                 'date'     => now()->setTimezone('America/Lima')->format('d-m-Y'),
                 'alumnos'  => $alumnos,
                 'cantidad' => $alumnos->count(),
+                'cod_maestria' => $cod_maestria,
+                'cod_sem_ult_mat' => $cod_sem_ult_mat,
             ];
             $pdf = PDF::loadView('reportes.alumnosEgresados', $data);
             return $pdf->download('reporte-alumnos-egresados.pdf');

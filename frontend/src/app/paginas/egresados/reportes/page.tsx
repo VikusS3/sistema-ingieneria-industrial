@@ -5,7 +5,7 @@ import { BackToDashboardReportes } from "@/src/app/components/backButtons/BackTo
 import useReporteEgresados from "@/src/app/hooks/Egresados/useReporteEgresados";
 import { useProgramas } from "@/src/app/hooks/Programas/useProgramas";
 import { useSemestre } from "@/src/app/hooks/Semestre/useSemestre";
-import { Eye } from "lucide-react";
+import { Download, Eye } from "lucide-react";
 import { useEffect, useState } from "react";
 import Select from "react-select";
 
@@ -20,6 +20,7 @@ export default function DownloadButton() {
     PdfViewerComponent,
     setPdfUrl,
     handlePreviewEgresadosPorProgramaSemestre,
+    handleDownloadEgresadosPorProgramaSemestre,
   } = useReporteEgresados();
   const { programas } = useProgramas();
   const { semestres } = useSemestre();
@@ -101,6 +102,19 @@ export default function DownloadButton() {
           >
             <Eye className="w-5 h-5" />
             Ver Alumnos Egresados
+          </button>
+          <button
+            className="flex items-center gap-2 px-6 py-3 bg-green-600 text-white text-lg font-medium rounded-full shadow hover:bg-green-700 transition"
+            onClick={() => {
+              handleDownloadEgresadosPorProgramaSemestre(
+                selectPrograma?.value || "",
+                selectSemestre || ""
+              );
+            }}
+            disabled={!selectPrograma || !selectSemestre}
+          >
+            <Download className="w-5 h-5" />
+            Descargar Reporte
           </button>
         </section>
 

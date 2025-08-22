@@ -8,23 +8,15 @@ export default function useReporteEgresados() {
     () => import("@/src/app/components/ui/PdfViewerComponent")
   );
 
-  const handleDownload = () => {
+  const handleDownloadEgresadosPorProgramaSemestre = (
+    cod_maestria: string,
+    cod_sem_ult_mat: string
+  ) => {
     downloadPDF(
-      "reporte/alumnos-egresados-pdf",
-      "reporte-alumnos-egresados.pdf"
+      `reporte/alumnos-egresados/${cod_maestria}/${cod_sem_ult_mat}`,
+      `reporte-alumnos-egresados-${cod_maestria}-${cod_sem_ult_mat}.pdf`
     );
   };
-
-  const handlePreview = async () => {
-    const result = await fetchPDFPreview("reporte/alumnos-egresados-pdf");
-    if (typeof result === "string") {
-      setPdfUrl(result);
-    } else {
-      console.error("Failed to fetch PDF preview:", result);
-      setPdfUrl(null);
-    }
-  };
-
   //funcion para pasarle el endpoint correcto a la funcion de descarga
   const handlePreviewEgresadosPorProgramaSemestre = async (
     cod_maestria: string,
@@ -44,9 +36,8 @@ export default function useReporteEgresados() {
   return {
     pdfUrl,
     PdfViewerComponent,
-    handleDownload,
-    handlePreview,
     setPdfUrl,
     handlePreviewEgresadosPorProgramaSemestre,
+    handleDownloadEgresadosPorProgramaSemestre,
   };
 }

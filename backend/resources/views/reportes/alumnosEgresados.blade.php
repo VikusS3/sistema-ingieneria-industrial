@@ -83,6 +83,10 @@
             padding-top: 10px;
             margin-top: 30px;
         }
+
+        span {
+            font-weight: bold;
+        }
     </style>
 </head>
 
@@ -90,8 +94,12 @@
 
     @include('reportes.encabezado')
 
+
+
     <div class="container">
-        <div class="report-title">Reporte de Alumnos Egresados</div>
+        <div class="report-title">Reporte de Alumnos Egresados Maestría <span> {{ $cod_maestria }} </span> Semestre
+            <span>{{ substr($cod_sem_ult_mat, 0, 4) }}-{{ substr($cod_sem_ult_mat, -1) }}</span>
+        </div>
 
         <div class="header-2__info">
             <p>
@@ -111,8 +119,7 @@
                         <th>Nombres</th>
                         <th>Año Ingreso</th>
                         <th>Semestre Últ. Matrícula</th>
-                        <th>PPD Hist</th>
-                        <th>Código Maestría</th>
+                        <th>Promedio Ponderado</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -132,7 +139,7 @@
                             @endphp
                             <td>{{ $codSem }}</td>
                             <td>{{ $alumno->ppd_hist }}</td>
-                            <td>{{ $alumno->cod_maestria }}</td>
+
                         </tr>
                     @endforeach
                 </tbody>
