@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Actividad;
+use App\Models\AlumnoExcel;
 use App\Models\AlumnosInscritos;
 use App\Models\Curso;
 use App\Models\Delegado;
@@ -1068,5 +1069,29 @@ class ReporteController extends Controller
 
         $pdf = PDF::loadView('reportes.cumplimientoSeguimientoPrograma', $data);
         return $pdf->download('reporte-cumplimiento-seguimiento-general.pdf');
+    }
+
+
+    //Funciones para los reportes
+    public function reporteAlumnosEgresadosProgramaSemestre($cod_maestria, $cod_sem_ult_mat)
+    {
+
+        try {
+            $alumnos = AlumnoExcel::where('cod_maestria', $cod_maestria)
+                ->where('cod_sem_ult_mat', $cod_sem_ult_mat)
+                ->get();
+
+
+            $data = [
+                'title'    => 'Reporte de alumnos egresados',
+                'date'     => now()->setTimezone('America/Lima')->format('d-m-Y'),
+                'alumnos'  => $alumnos,
+                'cantidad' => $alumnos->count(),
+            ];
+            $pdf = PDF::loadView('reportes.alumnosEgresados', $data);
+            return $pdf->download('reporte-alumnos-egresados.pdf');
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error al obtener los alumnos.', 'error' => $e->getMessage()], 500);
+        }
     }
 }

@@ -19,7 +19,9 @@ class AlumnoExcelImport implements ToModel, WithHeadingRow
     {
         return \App\Models\AlumnoExcel::updateOrCreate(
             [
-                'cod_alumno' => $row['cod_alumno'], // campo clave para buscar el registro
+                'cod_alumno'      => $row['cod_alumno'],
+                'cod_maestria'    => $this->cod_maestria,
+                'cod_sem_ult_mat' => $row['cod_sem_ult_mat'],
             ],
             [
                 'ape_paterno'      => $row['ape_paterno'],
@@ -29,8 +31,6 @@ class AlumnoExcelImport implements ToModel, WithHeadingRow
                 'cod_especialidad' => $row['cod_especialidad'],
                 'ppd_hist'         => $row['ppd_hist'],
                 'anio_ingreso'     => $row['anio_ingreso'],
-                'cod_sem_ult_mat'  => $row['cod_sem_ult_mat'],
-                'cod_maestria'     => $this->cod_maestria,
             ]
         );
     }

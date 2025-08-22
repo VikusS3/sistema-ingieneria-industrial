@@ -14,6 +14,7 @@ import {
   NotebookPen,
   Factory,
   Sheet,
+  Plane,
 } from "lucide-react";
 
 export const reporteOptions = [
@@ -60,6 +61,11 @@ export const reporteOptions = [
     icon: BookOpenCheck,
     label: "Ficha de Alumnos Cursos",
     href: "/paginas/matriculados/reportes",
+  },
+  {
+    icon: Plane,
+    label: "Egresados",
+    href: "/paginas/egresados/reportes",
   },
   {
     icon: BookAIcon,

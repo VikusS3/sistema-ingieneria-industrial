@@ -133,16 +133,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get($uri, $action);
     }
 
-    $AlumnosEgresadosRoutes = [
-        'importar/alumnos-egresados' => [AlumnoExcelController::class, 'importar'],
-    ];
-
-    foreach ($AlumnosEgresadosRoutes as $uri => $action) {
-        Route::post($uri, $action);
-    }
-
+    Route::post('importar/alumnos-egresados', [AlumnoExcelController::class, 'importar']);
     Route::get('alumnos-egresados', [AlumnoExcelController::class, 'index']);
     Route::delete('alumnos-egresados/{cod_maestria}/{cod_sem_ult_mat}', [AlumnoExcelController::class, 'deleteAlumnos']);
+    Route::get('reporte/alumnos-egresados/{cod_maestria}/{cod_sem_ult_mat}', [ReporteController::class, 'reporteAlumnosEgresadosProgramaSemestre']);
 
     Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);
     Route::get('curso/all-cursos', [CursoController::class, 'showAll']);
