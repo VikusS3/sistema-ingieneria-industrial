@@ -7,7 +7,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\AlumnoExcelImport;
 use App\Models\AlumnoExcel;
 use Barryvdh\DomPDF\Facade\Pdf as PDF;
-
+use Illuminate\Support\Facades\DB;
 
 class AlumnoExcelController extends Controller
 {
@@ -40,16 +40,12 @@ class AlumnoExcelController extends Controller
     }
 
 
-    public function deleteAlumnos(Request $request)
+    public function deleteAlumnos($cod_maestria, $cod_sem_ult_mat)
     {
-        $request->validate([
-            'cod_maestria' => 'required|string|max:50',
-            'cod_sem_ult_mat' => 'required|string|max:50',
-        ]);
 
         try {
-            $eliminados = AlumnoExcel::where('cod_maestria', $request->cod_maestria)
-                ->where('cod_sem_ult_mat', $request->cod_sem_ult_mat)
+            $eliminados = AlumnoExcel::where('cod_maestria', $cod_maestria)
+                ->where('cod_sem_ult_mat', $cod_sem_ult_mat)
                 ->delete();
 
             return response()->json([
@@ -61,6 +57,32 @@ class AlumnoExcelController extends Controller
                 'message' => 'Error al eliminar los alumnos.',
                 'error' => $e->getMessage()
             ], 500);
+        }
+    }
+
+    //funciones para estadisticas
+
+    public function getTotalEgresadosPorSemestre()
+    {
+        try {
+            $totalPorSemestre = AlumnoExcel::select('cod_sem_ult_mat', DB::raw('COUNT(*) as total'))
+                ->groupBy('cod_sem_ult_mat')
+                ->get();
+            return response()->json($totalPorSemestre, 200);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error al obtener el total de egresados.', 'error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function getTotalEgresadosPorMaestria()
+    {
+        try {
+            $totalPorMaestria = AlumnoExcel::select('cod_maestria', DB::raw('COUNT(*) as total'))
+                ->groupBy('cod_maestria')
+                ->get();
+            return response()->json($totalPorMaestria, 200);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error al obtener el total de egresados.', 'error' => $e->getMessage()], 500);
         }
     }
 }

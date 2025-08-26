@@ -137,6 +137,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('alumnos-egresados', [AlumnoExcelController::class, 'index']);
     Route::delete('alumnos-egresados/{cod_maestria}/{cod_sem_ult_mat}', [AlumnoExcelController::class, 'deleteAlumnos']);
     Route::get('reporte/alumnos-egresados/{cod_maestria}/{cod_sem_ult_mat}', [ReporteController::class, 'reporteAlumnosEgresadosProgramaSemestre']);
+    Route::get('estadisticas/alumnos-egresados-semestre', [AlumnoExcelController::class, 'getTotalEgresadosPorSemestre']);
+    Route::get('estadisticas/alumnos-egresados-maestria', [AlumnoExcelController::class, 'getTotalEgresadosPorMaestria']);
 
     Route::get('docente/activos-list', [DocenteController::class, 'showDocentesActivos']);
     Route::get('curso/all-cursos', [CursoController::class, 'showAll']);
