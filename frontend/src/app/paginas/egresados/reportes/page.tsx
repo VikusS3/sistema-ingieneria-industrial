@@ -49,7 +49,25 @@ export default function DownloadButton() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
           <div className="w-full max-w-lg p-6 border border-gray-200 rounded-2xl shadow-xl bg-gradient-to-br from-white to-gray-50">
             <h3 className="text-xl font-semibold text-gray-700 mb-4 text-center">
-              Filtrar por Programa y Semestre
+              Filtrar por Programa
+            </h3>
+            <Select
+              value={selectPrograma}
+              options={programas.map((programa) => ({
+                value: programa.codigo,
+                label: programa.nombre,
+              }))}
+              isClearable
+              placeholder="Seleccione un programa..."
+              className="w-full z-10"
+              classNamePrefix="select"
+              onChange={(v: any) => setSelectPrograma(v)}
+            />
+          </div>
+
+          <div className="w-full max-w-lg p-6 border border-gray-200 rounded-2xl shadow-xl bg-gradient-to-br from-white to-gray-50">
+            <h3 className="text-xl font-semibold text-gray-700 mb-4 text-center">
+              Filtrar por Semestre
             </h3>
             <Select
               id="semestre"
@@ -66,24 +84,6 @@ export default function DownloadButton() {
               getOptionLabel={(option) => option.nombre}
               getOptionValue={(option) => option?.nombre || ""}
               isClearable
-            />
-          </div>
-
-          <div className="w-full max-w-lg p-6 border border-gray-200 rounded-2xl shadow-xl bg-gradient-to-br from-white to-gray-50">
-            <h3 className="text-xl font-semibold text-gray-700 mb-4 text-center">
-              Filtrar por Programa
-            </h3>
-            <Select
-              value={selectPrograma}
-              options={programas.map((programa) => ({
-                value: programa.codigo,
-                label: programa.nombre,
-              }))}
-              isClearable
-              placeholder="Seleccione un programa..."
-              className="w-full z-10"
-              classNamePrefix="select"
-              onChange={(v: any) => setSelectPrograma(v)}
             />
           </div>
         </div>
