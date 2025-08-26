@@ -85,4 +85,16 @@ class AlumnoExcelController extends Controller
             return response()->json(['message' => 'Error al obtener el total de egresados.', 'error' => $e->getMessage()], 500);
         }
     }
+
+    public function getTotalEgresadosPorAnioIngreso()
+    {
+        try {
+            $totalPorAnioIngreso = AlumnoExcel::select('anio_ingreso', DB::raw('COUNT(*) as total'))
+                ->groupBy('anio_ingreso')
+                ->get();
+            return response()->json($totalPorAnioIngreso, 200);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Error al obtener el total de egresados.', 'error' => $e->getMessage()], 500);
+        }
+    }
 }

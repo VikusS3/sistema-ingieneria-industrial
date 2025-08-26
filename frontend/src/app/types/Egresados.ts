@@ -24,3 +24,8 @@ export interface EgresadosMaestria {
   cod_maestria: string;
   total: number;
 }
+
+export interface EgresadosAnioIngreso {
+  anio_ingreso: string;
+  total: number;
+}

@@ -1,11 +1,12 @@
 "use client";
 
 import { BentoBox } from "@/src/app/components/ui/BentoBox";
-import { LayoutGrid, BarChart2Icon } from "lucide-react";
+import { LayoutGrid, BarChart2Icon, LineChart } from "lucide-react";
 
 import { BackButton } from "@/src/app/components/Buttons/BackButton";
 import EgresadosSemestreChart from "./EgresadosSemestreChart";
 import EgresadosMaestriaChart from "./EgresadosMaestriaChart";
+import EgresadosAnioChart from "./EgresadosAnioChart";
 
 export default function Page() {
   return (
@@ -45,6 +46,16 @@ export default function Page() {
             </span>
           </div>
           <EgresadosMaestriaChart />
+        </BentoBox>
+
+        <BentoBox title="Egresados Por Año de Ingreso" className="h-[300px] ">
+          <div className="flex items-center gap-2 mb-2">
+            <LineChart className="w-4 h-4 text-yellow-500" />
+            <span className="text-sm text-gray-600">
+              Distribucion de egresados por año de ingreso
+            </span>
+          </div>
+          <EgresadosAnioChart />
         </BentoBox>
       </div>
     </div>

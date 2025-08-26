@@ -1,6 +1,7 @@
 import api from "../lib/axiosConfig";
 import {
   Egresados,
+  EgresadosAnioIngreso,
   EgresadosMaestria,
   EgresadosSemestre,
 } from "../types/Egresados";
@@ -51,6 +52,21 @@ export const getTotalEgresadosPorMaestria = async (): Promise<
 > => {
   try {
     const response = await api.get("estadisticas/alumnos-egresados-maestria");
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching Egresados:", error);
+    handleError(error);
+    return [];
+  }
+};
+
+export const getTotalEgresadosPorAnioIngreso = async (): Promise<
+  EgresadosAnioIngreso[]
+> => {
+  try {
+    const response = await api.get(
+      "estadisticas/alumnos-egresados-anio-ingreso"
+    );
     return response.data;
   } catch (error) {
     console.error("Error fetching Egresados:", error);
