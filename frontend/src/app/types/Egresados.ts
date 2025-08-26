@@ -14,3 +14,13 @@ export interface Egresados {
 export interface EgresadosTableProps {
   egresados: Egresados[];
 }
+
+export interface EgresadosSemestre {
+  cod_sem_ult_mat: string;
+  total: number;
+}
+
+export interface EgresadosMaestria {
+  cod_maestria: string;
+  total: number;
+}
