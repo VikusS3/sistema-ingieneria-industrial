@@ -26,37 +26,39 @@ export default function Page() {
 
         <BackButton title="Volver a Egresados" href="/paginas/egresados" />
       </header>
+      <div className="max-w-7xl mx-auto ">
+        <div>
+          <BentoBox title="Egresados Por Semestre" className="h-[300px] ">
+            <div className="flex items-center gap-2 mb-2">
+              <BarChart2Icon className="w-4 h-4 text-yellow-500" />
+              <span className="text-sm text-gray-600">
+                Distribucion de egresados por semestre
+              </span>
+            </div>
+            <EgresadosSemestreChart />
+          </BentoBox>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 mt-6">
+          <BentoBox title="Egresados Por Maestria" className="h-[300px] ">
+            <div className="flex items-center gap-2 mb-2">
+              <BarChart2Icon className="w-4 h-4 text-yellow-500" />
+              <span className="text-sm text-gray-600">
+                Distribucion de egresados por maestria
+              </span>
+            </div>
+            <EgresadosMaestriaChart />
+          </BentoBox>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-7xl mx-auto">
-        <BentoBox title="Egresados Por Semestre" className="h-[300px] ">
-          <div className="flex items-center gap-2 mb-2">
-            <BarChart2Icon className="w-4 h-4 text-yellow-500" />
-            <span className="text-sm text-gray-600">
-              Distribucion de egresados por semestre
-            </span>
-          </div>
-          <EgresadosSemestreChart />
-        </BentoBox>
-
-        <BentoBox title="Egresados Por Maestria" className="h-[300px] ">
-          <div className="flex items-center gap-2 mb-2">
-            <BarChart2Icon className="w-4 h-4 text-yellow-500" />
-            <span className="text-sm text-gray-600">
-              Distribucion de egresados por maestria
-            </span>
-          </div>
-          <EgresadosMaestriaChart />
-        </BentoBox>
-
-        <BentoBox title="Egresados Por Año de Ingreso" className="h-[300px] ">
-          <div className="flex items-center gap-2 mb-2">
-            <LineChart className="w-4 h-4 text-yellow-500" />
-            <span className="text-sm text-gray-600">
-              Distribucion de egresados por año de ingreso
-            </span>
-          </div>
-          <EgresadosAnioChart />
-        </BentoBox>
+          <BentoBox title="Egresados Por Año de Ingreso" className="h-[300px] ">
+            <div className="flex items-center gap-2 mb-2">
+              <LineChart className="w-4 h-4 text-yellow-500" />
+              <span className="text-sm text-gray-600">
+                Distribucion de egresados por año de ingreso
+              </span>
+            </div>
+            <EgresadosAnioChart />
+          </BentoBox>
+        </div>
       </div>
     </div>
   );
