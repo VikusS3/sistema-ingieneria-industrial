@@ -94,6 +94,7 @@ export const handleSubmit = async (
 export const useEgresados = () => {
   const [file, setFile] = useState<File | null>(null);
   const [maestria, setMaestria] = useState<string>("");
+  const [semestre, setSemestre] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
 
   const {
@@ -117,37 +118,23 @@ export const useEgresados = () => {
     cod_maestria: string,
     cod_sem_ult_mat: string
   ) => {
-    if (!cod_maestria.trim()) {
-      MySwal.fire({
-        title: "Debe seleccionar una maestría",
-        icon: "warning",
-      });
-      return;
-    }
-
-    const result = await MySwal.fire({
-      title: "¿Está seguro?",
-      text: "No podrá revertir esta acción",
+    const confirm = await Swal.fire({
+      title: "¿Estás seguro?",
+      text: `Esto eliminará todos los registros de ${cod_maestria} - ${cod_sem_ult_mat}`,
       icon: "warning",
       showCancelButton: true,
       confirmButtonText: "Sí, eliminar",
       cancelButtonText: "Cancelar",
     });
 
-    if (result.isConfirmed) {
+    if (confirm.isConfirmed) {
       try {
         await deleteEgresados(cod_maestria, cod_sem_ult_mat);
-        MySwal.fire({
-          title: "Alumnos eliminados correctamente",
-          icon: "success",
-        });
-        refetch();
-      } catch (error) {
-        console.error(error);
-        MySwal.fire({
-          title: "Error al eliminar alumnos",
-          icon: "error",
-        });
+        Swal.fire("Eliminado", "Los registros fueron eliminados", "success");
+        refetchAlumnosEgresados();
+      } catch (error: any) {
+        console.error("Error al eliminar alumnos:", error);
+        Swal.fire("Error", "No se pudo eliminar", "error");
       }
     }
   };
@@ -166,5 +153,7 @@ export const useEgresados = () => {
     file,
     setMaestria,
     maestria,
+    setSemestre,
+    semestre,
   };
 };

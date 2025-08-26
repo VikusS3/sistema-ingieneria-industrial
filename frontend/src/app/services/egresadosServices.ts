@@ -1,5 +1,9 @@
 import api from "../lib/axiosConfig";
-import { Egresados } from "../types/Egresados";
+import {
+  Egresados,
+  EgresadosMaestria,
+  EgresadosSemestre,
+} from "../types/Egresados";
 import { handleError } from "../utils/errorHandler";
 
 export const fetchEgresados = async (): Promise<Egresados[]> => {
@@ -24,6 +28,32 @@ export const deleteEgresados = async (
     return response.data;
   } catch (error) {
     console.error("Error deleting Egresados:", error);
+    handleError(error);
+    return [];
+  }
+};
+
+export const getTotalEgresadosPorSemestre = async (): Promise<
+  EgresadosSemestre[]
+> => {
+  try {
+    const response = await api.get("estadisticas/alumnos-egresados-semestre");
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching Egresados:", error);
+    handleError(error);
+    return [];
+  }
+};
+
+export const getTotalEgresadosPorMaestria = async (): Promise<
+  EgresadosMaestria[]
+> => {
+  try {
+    const response = await api.get("estadisticas/alumnos-egresados-maestria");
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching Egresados:", error);
     handleError(error);
     return [];
   }
