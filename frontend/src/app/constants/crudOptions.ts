@@ -27,6 +27,10 @@ import {
 
 export const crudOperations = [
   { icon: Calendar, label: "Horario", href: "/paginas/horario" },
+  { icon: PencilRuler, label: "Postulantes", href: "/paginas/postulantes" },
+  { icon: Laugh, label: "Matriculados", href: "/paginas/matriculados" },
+  { icon: Plane, label: "Egresados", href: "/paginas/egresados" },
+  { icon: ClipboardMinus, label: "Reportes", href: "/paginas/reportes" },
   { icon: GraduationCap, label: "Docentes", href: "/paginas/docentes" },
   { icon: UserCheck, label: "Delegados", href: "/paginas/delegados" },
   { icon: BookOpen, label: "Programas", href: "/paginas/programas" },
@@ -58,15 +62,13 @@ export const crudOperations = [
     href: "/paginas/calendarioEventos",
   },
   { icon: BookCopy, label: "Encuestas", href: "/paginas/encuestas" },
-  { icon: ClipboardMinus, label: "Reportes", href: "/paginas/reportes" },
+
   {
     icon: HelpCircleIcon,
     label: "Mesa de Ayuda",
     href: "/paginas/mesaDeAyuda",
   },
-  { icon: PencilRuler, label: "Postulantes", href: "/paginas/postulantes" },
-  { icon: Laugh, label: "Matriculados", href: "/paginas/matriculados" },
-  { icon: Plane, label: "Egresados", href: "/paginas/egresados" },
+
   {
     icon: TicketsPlane,
     label: "Vacantes",
