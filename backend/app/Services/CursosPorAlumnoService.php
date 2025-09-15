@@ -62,7 +62,7 @@ class CursosPorAlumnoService
             // -------- Fallback opcional: si no encuentra, intenta ignorando ciclo y sección --------
             if (!$codigo) {
                 $fallbackKey = $this->key($m['maestria'], $m['des_asignatura'], '', '');
-                $codigo = $this->tryFallbackByName($fallbackKey, $map);
+                $codigo = $this->tryFallbackByName($fallbackKey, $map, $secNum);
             }
             // ---------------------------------------------------------------------------------------
 
@@ -126,15 +126,26 @@ class CursosPorAlumnoService
 
     // ----------------- Helpers -----------------
 
-    private function key(?string $programa, ?string $nombre, ?string $ciclo, ?string $seccion): string
+    private function normalizeText(string $text): string
     {
-        return implode('|', [
-            $this->norm($programa),
-            $this->norm($nombre),
-            $this->norm($ciclo),
-            $this->norm($seccion),
-        ]);
+        $text = strtolower(trim($text));
+        $text = str_replace(
+            ['á', 'é', 'í', 'ó', 'ú', 'Á', 'É', 'Í', 'Ó', 'Ú'],
+            ['a', 'e', 'i', 'o', 'u', 'a', 'e', 'i', 'o', 'u'],
+            $text
+        );
+        $text = preg_replace('/\s+/', ' ', $text); // espacios dobles
+        return $text;
     }
+
+    private function key(string $programa, string $curso, string $ciclo, string $seccion): string
+    {
+        return $this->normalizeText($programa) . '|' .
+            $this->normalizeText($curso)   . '|' .
+            $ciclo . '|' .
+            $seccion;
+    }
+
 
     private function norm(?string $s): string
     {
@@ -203,17 +214,33 @@ class CursosPorAlumnoService
      * Fallback opcional: intenta matchear por (programa|nombre) ignorando ciclo+seccion.
      * Úsalo con cuidado: si hay más de 1 coincidencia, devolver la primera puede no ser lo que quieres.
      */
-    private function tryFallbackByName(string $fallbackKey, array $map): ?string
+    private function tryFallbackByName(string $fallbackKey, array $map, ?string $seccion = null): ?string
     {
-        // $fallbackKey viene con ciclo y seccion vacías, ej: "mii|direccion estrategica||"
+        [$fProg, $fName] = explode('|', $fallbackKey);
+
+        $matches = [];
         foreach ($map as $k => $codigo) {
-            // Partimos las 4 partes
             [$prog, $name, $ciclo, $sec] = explode('|', $k);
-            [$fProg, $fName] = explode('|', $fallbackKey);
             if ($prog === $fProg && $name === $fName) {
-                return $codigo;
+                $matches[] = ['codigo' => $codigo, 'sec' => $sec];
             }
         }
+
+        // si hay coincidencia única, devolver esa
+        if (count($matches) === 1) {
+            return $matches[0]['codigo'];
+        }
+
+        // si hay varias, intenta filtrar por sección
+        if ($seccion) {
+            foreach ($matches as $m) {
+                if ($m['sec'] === $seccion) {
+                    return $m['codigo'];
+                }
+            }
+        }
+
+        // sino, devuelve null
         return null;
     }
 }
