@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import api from "../lib/axiosConfig";
 import { getToken } from "../lib/auth";
 import { downloadBlob } from "../lib/donwloadBlod";
@@ -16,29 +17,34 @@ export async function generarReporteAlumnosCursos({
   matriculados,
   cursos,
 }: GenerarReportePayload) {
-  const token = getToken();
+  try {
+    const token = getToken();
 
-  const form = new FormData();
-  form.append("matriculados", matriculados);
-  form.append("cursos", cursos);
+    const form = new FormData();
+    form.append("matriculados", matriculados);
+    form.append("cursos", cursos);
 
-  const response = await api.post(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/reporte-alumnos-cursos`,
-    form,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "multipart/form-data",
-      },
-      responseType: "blob",
-    }
-  );
+    const response = await api.post(
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/reporte-alumnos-cursos`,
+      form,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "multipart/form-data",
+        },
+        responseType: "blob",
+      }
+    );
 
-  const cd = response.headers["content-disposition"] as string | undefined;
-  const fallback = "reporte_alumnos_cursos.xlsx";
-  const filename = cd?.match(/filename="?([^"]+)"?/)?.[1] ?? fallback;
+    const cd = response.headers["content-disposition"] as string | undefined;
+    const fallback = "reporte_alumnos_cursos.xlsx";
+    const filename = cd?.match(/filename="?([^"]+)"?/)?.[1] ?? fallback;
 
-  downloadBlob(response.data, filename);
+    downloadBlob(response.data, filename);
+  } catch (error: any) {
+    console.error("Error al generar el reporte de alumnos y cursos:", error);
+    throw error;
+  }
 }
 
 export async function generarFusionCursosUsuarios({

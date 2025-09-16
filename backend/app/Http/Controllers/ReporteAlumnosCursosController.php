@@ -14,8 +14,8 @@ class ReporteAlumnosCursosController extends Controller
     public function generar(Request $request, CursosPorAlumnoService $service)
     {
         $request->validate([
-            'matriculados' => 'required|file|mimes:xlsx,xls,csv',
-            'cursos'       => 'required|file|mimes:xlsx,xls,csv',
+            'matriculados' => 'required|file',
+            'cursos'       => 'required|file',
         ]);
 
         $matFile = $request->file('matriculados');
