@@ -78,6 +78,7 @@
         <table>
             <thead>
                 <tr>
+                    <th>Nro</th>
                     <th>Programa</th>
                     <th>Ciclo</th>
                     <th>Nombre del Curso</th>
@@ -92,6 +93,7 @@
                         $horario = $curso->horarios->first();
                     @endphp
                     <tr>
+                        <td>{{ $loop->iteration }}</td>
                         <td>{{ $curso->programa->codigo ?? 'n/a' }}</td>
                         <td>{{ $curso->ciclo }}</td>
                         <td>{{ $curso->nombre }}</td>
