@@ -18,33 +18,41 @@ class FusionCursosUsuariosService
         // 2) Importar usuarios
         $usuarios = Excel::toCollection(new GenericImport, $usuariosFile)->first();
 
-        // 3) Mapear usuarios por nombre completo normalizado
+        // 3) Mapear usuarios con tokens normalizados
         $mapUsuarios = [];
         foreach ($usuarios as $u) {
-            $key = $this->key($u['firstname'] ?? $u[1] ?? '', $u['lastname'] ?? $u[2] ?? '');
-            $mapUsuarios[$key] = [
-                'username' => $u['username'] ?? $u[0] ?? '',
-                'password' => $u['password'] ?? $u[3] ?? '',
-            ];
+            $tokens = $this->normalizeTokens(
+                $u['firstname'] ?? $u[1] ?? '',
+                $u['lastname'] ?? $u[2] ?? ''
+            );
+            if (!empty($tokens)) {
+                $mapUsuarios[implode('|', $tokens)] = [
+                    'username' => $u['username'] ?? $u[0] ?? '',
+                    'password' => $u['password'] ?? $u[3] ?? '',
+                ];
+            }
         }
 
         // 4) Fusionar
         $fusion = collect();
         foreach ($cursos as $c) {
-            $key = $this->key($c['firstname'] ?? $c[0] ?? '', $c['lastname'] ?? $c[1] ?? '');
-            if (isset($mapUsuarios[$key])) {
+            $tokensCurso = $this->normalizeTokens(
+                $c['firstname'] ?? $c[0] ?? '',
+                $c['lastname'] ?? $c[1] ?? ''
+            );
+
+            $match = $this->findUserMatch($tokensCurso, $mapUsuarios);
+
+            if ($match) {
                 $fusion->push(array_merge(
-                    [
-                        'username' => $mapUsuarios[$key]['username'],
-                        'password' => $mapUsuarios[$key]['password'],
-                    ],
+                    $match,
                     [
                         'firstname' => $c['firstname'] ?? $c[0] ?? '',
                         'lastname'  => $c['lastname'] ?? $c[1] ?? '',
-                        'course1'    => $c['course1'] ?? $c[2] ?? '',
-                        'course2'    => $c['course2'] ?? $c[3] ?? '',
-                        'course3'    => $c['course3'] ?? $c[4] ?? '',
-                        'course4'    => $c['course4'] ?? $c[5] ?? '',
+                        'course1'   => $c['course1'] ?? $c[2] ?? '',
+                        'course2'   => $c['course2'] ?? $c[3] ?? '',
+                        'course3'   => $c['course3'] ?? $c[4] ?? '',
+                        'course4'   => $c['course4'] ?? $c[5] ?? '',
                     ]
                 ));
             }
@@ -53,12 +61,30 @@ class FusionCursosUsuariosService
         return $fusion;
     }
 
-    private function key(string $first, string $last): string
+    private function normalizeTokens(string $first, string $last): array
     {
-        // Normaliza para evitar errores por tildes o mayúsculas
         $full = trim($first . ' ' . $last);
-        $full = Str::ascii($full);
+        $full = Str::ascii($full); // quitar tildes
         $full = strtolower(preg_replace('/\s+/', ' ', $full));
-        return $full;
+        $tokens = explode(' ', $full);
+        return array_values(array_filter($tokens)); // elimina vacíos
+    }
+
+    private function findUserMatch(array $tokensCurso, array $mapUsuarios): ?array
+    {
+        foreach ($mapUsuarios as $tokensUserStr => $userData) {
+            $tokensUser = explode('|', $tokensUserStr);
+
+            // Coincidencia exacta de conjuntos (independiente del orden)
+            if (empty(array_diff($tokensCurso, $tokensUser)) && empty(array_diff($tokensUser, $tokensCurso))) {
+                return $userData;
+            }
+
+            // Coincidencia parcial (cuando uno tiene menos palabras pero todas coinciden)
+            if (count(array_intersect($tokensCurso, $tokensUser)) >= min(count($tokensCurso), count($tokensUser))) {
+                return $userData;
+            }
+        }
+        return null;
     }
 }
