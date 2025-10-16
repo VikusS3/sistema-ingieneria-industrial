@@ -19,66 +19,90 @@ class EncuestaImport implements ToCollection
 
     public function collection(Collection $rows)
     {
-        // Elimina la fila de encabezado
-        $rows->shift();
+        if ($rows->isEmpty()) return;
+
+        // Leer encabezado
+        $encabezado = $rows->shift();
+
+        // Buscar índices de columnas clave según texto real del Excel
+        $indices = [
+            'programa' => $this->buscarIndice($encabezado, 'programa de la unidad de posgrado'),
+            'motivacion' => $this->buscarIndice($encabezado, 'motiva el interés'),
+            'claridad' => $this->buscarIndice($encabezado, 'transmite con claridad'),
+            'metodos' => $this->buscarIndice($encabezado, 'métodos de enseñanza'),
+            'actitud' => $this->buscarIndice($encabezado, 'trato respetuoso'),
+            'objetivos' => $this->buscarIndice($encabezado, 'cumplido con los objetivos'),
+            'material' => $this->buscarIndice($encabezado, 'material didáctico'),
+            'expectativas' => $this->buscarIndice($encabezado, 'expectativas de aprendizaje'),
+            'novedad' => $this->buscarIndice($encabezado, 'información nueva'),
+            'soporte' => $this->buscarIndice($encabezado, 'soporte adecuado'),
+            'comunicacion' => $this->buscarIndice($encabezado, 'comunicación fluida'),
+            'tramites' => $this->buscarIndice($encabezado, 'trámites administrativos'),
+            'respuesta' => $this->buscarIndice($encabezado, 'personal administrativo responde'),
+            'sugerencia' => $this->buscarIndice($encabezado, 'mejorar'),
+        ];
 
         foreach ($rows as $fila) {
-            // Convertir marca temporal
+            // Marca temporal
             $valorFecha = $fila[0] ?? null;
-            $marcaTemporal = null;
+            $marcaTemporal = $this->parseFecha($valorFecha);
 
-            if (is_numeric($valorFecha)) {
-                $marcaTemporal = Date::excelToDateTimeObject($valorFecha)->format('Y-m-d H:i:s');
-            } else {
-                try {
-                    $marcaTemporal = Carbon::parse($valorFecha)->format('Y-m-d H:i:s');
-                } catch (\Exception $e) {
-                    $marcaTemporal = null;
-                }
-            }
-
-            // Combinar ciclo (buscar el primero no vacío entre columna 2 y 8)
-            $ciclo = null;
-            for ($i = 2; $i <= 8; $i++) {
-                if (!empty($fila[$i])) {
-                    $ciclo = $fila[$i];
-                    break;
-                }
-            }
-
-            // Combinar curso/docente (entre columnas 9 y 36)
-            $cursoDocente = null;
-            for ($i = 9; $i <= 36; $i++) {
-                if (!empty($fila[$i])) {
-                    $cursoDocente = $fila[$i];
-                    break;
-                }
-            }
+            // Ciclo y curso/docente
+            $ciclo = $this->buscarPrimeroNoVacio($fila, 2, 10);
+            $cursoDocente = $this->buscarPrimeroNoVacio($fila, 10, 80);
 
             Encuesta::create([
-                'formulario_id' => $this->formularioId, // Aquí se asocia
+                'formulario_id' => $this->formularioId,
                 'marca_temporal' => $marcaTemporal,
-                'programa' => $fila[1] ?? null,
+                'programa' => $fila[$indices['programa']] ?? null,
                 'ciclo' => $ciclo,
                 'curso_docente' => $cursoDocente,
-
-                'motivacion' => $fila[38] ?? null,
-                'claridad' => $fila[39] ?? null,
-                'metodos' => $fila[40] ?? null,
-                'actitud' => $fila[41] ?? null,
-
-                'objetivos' => $fila[42] ?? null,
-                'material' => $fila[43] ?? null,
-                'expectativas' => $fila[44] ?? null,
-                'novedad' => $fila[45] ?? null,
-
-                'soporte' => $fila[46] ?? null,
-                'comunicacion' => $fila[47] ?? null,
-                'tramites' => $fila[48] ?? null,
-                'respuesta' => $fila[49] ?? null,
-
-                'sugerencia' => $fila[50] ?? null,
+                'motivacion' => $fila[$indices['motivacion']] ?? null,
+                'claridad' => $fila[$indices['claridad']] ?? null,
+                'metodos' => $fila[$indices['metodos']] ?? null,
+                'actitud' => $fila[$indices['actitud']] ?? null,
+                'objetivos' => $fila[$indices['objetivos']] ?? null,
+                'material' => $fila[$indices['material']] ?? null,
+                'expectativas' => $fila[$indices['expectativas']] ?? null,
+                'novedad' => $fila[$indices['novedad']] ?? null,
+                'soporte' => $fila[$indices['soporte']] ?? null,
+                'comunicacion' => $fila[$indices['comunicacion']] ?? null,
+                'tramites' => $fila[$indices['tramites']] ?? null,
+                'respuesta' => $fila[$indices['respuesta']] ?? null,
+                'sugerencia' => $fila[$indices['sugerencia']] ?? null,
             ]);
+        }
+    }
+
+    private function buscarIndice($encabezado, $palabra)
+    {
+        foreach ($encabezado as $index => $columna) {
+            if (stripos($columna, $palabra) !== false) {
+                return $index;
+            }
+        }
+        return null;
+    }
+
+    private function buscarPrimeroNoVacio($fila, $inicio, $fin)
+    {
+        for ($i = $inicio; $i <= $fin; $i++) {
+            if (!empty($fila[$i])) {
+                return trim($fila[$i]);
+            }
+        }
+        return null;
+    }
+
+    private function parseFecha($valor)
+    {
+        if (is_numeric($valor)) {
+            return Date::excelToDateTimeObject($valor)->format('Y-m-d H:i:s');
+        }
+        try {
+            return Carbon::parse($valor)->format('Y-m-d H:i:s');
+        } catch (\Exception $e) {
+            return null;
         }
     }
 }

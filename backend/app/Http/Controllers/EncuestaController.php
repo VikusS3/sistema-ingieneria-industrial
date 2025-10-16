@@ -81,6 +81,87 @@ class EncuestaController extends Controller
         return response()->json($cursosDocentes);
     }
 
+    // public function obtenerEvaluacionDocenteDesdeExcel($formularioId)
+    // {
+    //     $camposEvaluacion = ['motivacion', 'claridad', 'metodos', 'actitud'];
+    //     $camposCurso = ['objetivos', 'material', 'expectativas', 'novedad'];
+
+    //     $formulario = Formulario::find($formularioId);
+    //     if (!$formulario) {
+    //         return response()->json(['message' => 'Formulario no encontrado.'], 404);
+    //     }
+
+    //     // Extraer semestre desde el nombre del formulario
+    //     preg_match('/(\d{4})[-\s]?(I|II)/i', $formulario->nombre, $coincidencias);
+    //     $semestreExtraido = $coincidencias ? "{$coincidencias[1]}-{$coincidencias[2]}" : 'N/A';
+
+    //     $encuestas = Encuesta::where('formulario_id', $formularioId)->get();
+
+    //     if ($encuestas->isEmpty()) {
+    //         return response()->json(['message' => 'No hay encuestas registradas para este formulario.'], 404);
+    //     }
+
+    //     // Agrupar por docente y ciclo
+    //     $estadisticas = $encuestas->groupBy(function ($item) {
+    //         return $item->curso_docente . '|' . $item->ciclo;
+    //     })->map(function ($grupo, $key) use ($camposEvaluacion, $camposCurso) {
+    //         [$docenteKey, $cicloKey] = explode('|', $key);
+
+    //         [$evaluacionStats, $sumaEvaluacion] = $this->calcularEstadisticas($grupo, $camposEvaluacion);
+    //         [$cursoStats, $sumaCurso] = $this->calcularEstadisticas($grupo, $camposCurso);
+
+    //         $totalMaximosEvaluacion = count($camposEvaluacion) * 5;
+    //         $totalMaximosCurso = count($camposCurso) * 5;
+
+    //         $porcentajeEval = round(($sumaEvaluacion * 100) / $totalMaximosEvaluacion, 2);
+    //         $vigesimalEval = round(($sumaEvaluacion * 20) / $totalMaximosEvaluacion, 2);
+    //         $porcentajeCurso = round(($sumaCurso * 100) / $totalMaximosCurso, 2);
+    //         $vigesimalCurso = round(($sumaCurso * 20) / $totalMaximosCurso, 2);
+
+    //         return [
+    //             'docente' => $docenteKey,
+    //             'ciclo' => $cicloKey,
+    //             'total_respuestas' => $grupo->count(),
+    //             'estadisticas_evaluacion' => $evaluacionStats,
+    //             'resultado_final_evaluacion' => [
+    //                 'total_maximos' => $totalMaximosEvaluacion,
+    //                 'total_obtenidos' => round($sumaEvaluacion, 2),
+    //                 'porcentaje_general' => $porcentajeEval . '%',
+    //                 'calificacion_vigesimal_general' => $vigesimalEval,
+    //             ],
+    //             'estadisticas_curso' => $cursoStats,
+    //             'resultado_final_curso' => [
+    //                 'total_maximos' => $totalMaximosCurso,
+    //                 'total_obtenidos' => round($sumaCurso, 2),
+    //                 'porcentaje_general' => $porcentajeCurso . '%',
+    //                 'calificacion_vigesimal_general' => $vigesimalCurso,
+    //             ],
+    //             'resultado_final' => [
+    //                 'total_maximos' => $totalMaximosEvaluacion + $totalMaximosCurso,
+    //                 'total_obtenidos' => round($sumaEvaluacion + $sumaCurso, 2),
+    //                 'porcentaje_general' => round(($porcentajeEval + $porcentajeCurso) / 2, 2) . '%',
+    //                 'calificacion_vigesimal_general' => round(($vigesimalEval + $vigesimalCurso) / 2, 2),
+    //             ],
+    //             'sugerencias' => $grupo->pluck('sugerencia')->filter()->unique()->values(),
+    //             'maestrias' => $grupo->pluck('programa')->filter()->unique()->values(),
+    //         ];
+    //     });
+
+    //     // Ordenar por ciclo
+    //     $estadisticas = $estadisticas->sortBy('ciclo');
+
+    //     $data = [
+    //         'title' => 'Reporte de Evaluación Docente',
+    //         'date' => now()->setTimezone('America/Lima')->format('d-m-Y'),
+    //         'estadisticas' => $estadisticas,
+    //         'semestre' => $semestreExtraido,
+    //     ];
+
+    //     $pdf = Pdf::loadView('reportes.evaluacionDocenteExcel', $data);
+    //     return $pdf->download("reporte-evaluacion-docente-{$formularioId}.pdf");
+    // }
+
+
 
     public function obtenerEvaluacionDocenteDesdeExcel($formularioId)
     {
@@ -93,7 +174,7 @@ class EncuestaController extends Controller
         }
 
         // Extraer semestre desde el nombre del formulario
-        preg_match('/(\d{4})[-\s]?(I|II)/i', $formulario->nombre, $coincidencias);
+        preg_match('/Encuesta de satisfacción docentes (\d{4})-(I|II)/i', $formulario->nombre, $coincidencias);
         $semestreExtraido = $coincidencias ? "{$coincidencias[1]}-{$coincidencias[2]}" : 'N/A';
 
         $encuestas = Encuesta::where('formulario_id', $formularioId)->get();
