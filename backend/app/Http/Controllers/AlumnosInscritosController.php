@@ -11,7 +11,42 @@ use Maatwebsite\Excel\Facades\Excel;
 
 
 class AlumnosInscritosController extends Controller
+
 {
+
+    private function limpiarPrograma($programa)
+    {
+        if (!$programa) return $programa;
+
+        // Quitar SEMIPRESENCIAL o PRESENCIAL (case insensitive)
+        $programa = preg_replace('/^(SEMIPRESENCIAL|PRESENCIAL)\s*-\s*/i', '', $programa);
+
+        // Quitar guiones sobrantes al final
+        $programa = rtrim($programa, " -");
+
+        // Preposiciones que no deben estar en mayúsculas
+        $preposiciones = ['en', 'de', 'del', 'la', 'las', 'los', 'el', 'y', 'o', 'a', 'ante', 'bajo', 'cabe', 'con', 'contra', 'durante', 'entre', 'hacia', 'para', 'por', 'según', 'sin', 'sobre', 'tras'];
+
+        // Convertir a minúsculas y dividir en palabras
+        $palabras = explode(' ', strtolower(trim($programa)));
+        $resultado = [];
+
+        foreach ($palabras as $index => $palabra) {
+            // Primera palabra siempre mayúscula
+            if ($index === 0) {
+                $resultado[] = ucfirst($palabra);
+            } else if (in_array($palabra, $preposiciones)) {
+                $resultado[] = $palabra;
+            } else {
+                $resultado[] = ucfirst($palabra);
+            }
+        }
+
+        $programa = implode(' ', $resultado);
+
+        // Formato final: " - nombre del programa - "
+        return " - " . $programa . " - ";
+    }
     public function importar(Request $request)
     {
         $request->validate([
@@ -37,32 +72,32 @@ class AlumnosInscritosController extends Controller
             $record = [
                 'nro' => $row[0],
                 'facultad' => $row[1],
-                'programa' => $row[2],
+                'programa' => $this->limpiarPrograma($row[2]),
                 'codigo_postulante' => $row[3],
                 'apellido_paterno' => $row[4],
                 'apellido_materno' => $row[5],
                 'nombres' => $row[6],
-                'nro_documento' => $row[7],
-                'nro_secuencia' => $row[8],
-                'telefono_fijo' => $row[9],
-                'telefono_celular' => $row[10],
-                'correo_electronico' => $row[11],
-                'fecha_nacimiento' => $row[12],
-                'pais' => $row[13],
-                'sexo' => $row[14],
-                'estado_civil' => $row[15],
-                'domicilio' => $row[16],
-                'bachiller' => $row[17],
-                'universidad_bachiller' => $row[18],
-                'año_bachiller' => $row[19],
-                'magister' => $row[20],
-                'universidad_magister' => $row[21],
-                'año_magister' => $row[22],
-                'centro_laboral' => $row[23],
-                'cargo_actual' => $row[24],
-                'año_cargo' => $row[25],
-                'fecha_hora_inscripcion' => $row[26],
-                'ap_casada' => $row[27],
+                'ap_casada' => $row[7],
+                'nro_documento' => $row[8],
+                'nro_secuencia' => $row[9],
+                'telefono_fijo' => $row[10],
+                'telefono_celular' => $row[11],
+                'correo_electronico' => $row[12],
+                'fecha_nacimiento' => $row[13],
+                'pais' => $row[14],
+                'sexo' => $row[15],
+                'estado_civil' => $row[16],
+                'domicilio' => $row[17],
+                'bachiller' => $row[18],
+                'universidad_bachiller' => $row[19],
+                'año_bachiller' => $row[20],
+                'magister' => $row[21],
+                'universidad_magister' => $row[22],
+                'año_magister' => $row[23],
+                'centro_laboral' => $row[24],
+                'cargo_actual' => $row[25],
+                'año_cargo' => $row[26],
+                'fecha_hora_inscripcion' => $row[27],
                 'discapacidad' => $row[28],
                 'tipo_discapacidad' => $row[29],
             ];
